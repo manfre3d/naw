@@ -12,4 +12,5 @@ import { IconComponent } from '../icon/icon.component';
 })
 export class FooterComponent {
   subDescriptor = input.required<FooterSection>();
+  readonly year = new Date().getFullYear();
 }

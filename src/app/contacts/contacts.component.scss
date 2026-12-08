@@ -37,19 +37,6 @@
   justify-content: center;
 }
 
-.contacts-reply {
-  margin-top: 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-
-  app-icon { font-size: 0.65rem; }
-}
-
 .contacts-email {
   display: inline-flex;
   align-items: center;

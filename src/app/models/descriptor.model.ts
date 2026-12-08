@@ -7,11 +7,6 @@ export interface LinkElement {
   label: string;
 }
 
-export interface HeroStat {
-  value: string;
-  label: string;
-}
-
 export interface NavItem {
   description: string;
   link: string;
@@ -32,9 +27,8 @@ export interface HeroSection {
   ctaDownload: string;
   ctaContact: string;
   scrollCueLabel: string;
-  typingPhrases: string[];
+  role: string;
   linkElements: LinkElement[];
-  stats?: HeroStat[];
 }
 
 // --- Skills ---
@@ -139,6 +133,7 @@ export interface ProjectsSection {
   label: string;
   title: string;
   linkLabel: string;
+  liveDemoLabel: string;
   groups?: ProjectGroup[];  // optional segmented filter (e.g. Client Work / Side Projects)
   elements: ProjectElement[];
 }
@@ -152,7 +147,7 @@ export interface ContactsSection {
   mail: string;
   primaryTitleText: string;
   secondaryTitleText: string;
-  replyPromise?: string;
+  socialsLabel: string;
   linkElements?: LinkElement[];
 }
 

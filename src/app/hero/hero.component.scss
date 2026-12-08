@@ -28,19 +28,16 @@
   gap: 14px;
   grid-template-columns: repeat(12, 1fr);
   grid-template-areas:
-    "id id id id id id id id pt pt pt pt"
-    "id id id id id id id id pt pt pt pt"
-    "st st st st st st st st pt pt pt pt";
+    "id id id id id id id id pt pt pt pt";
 
-  // Mobile: lead with the 3D portrait, then the identity text, then the proof band
+  // Mobile: lead with the 3D portrait, then the identity text
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
-    grid-template-areas: "pt" "id" "st";
+    grid-template-areas: "pt" "id";
   }
 }
 
 .hero-identity { grid-area: id; }
-.hero-stats    { grid-area: st; }
 .hero-portrait { grid-area: pt; }
 
 // ── Identity tile ─────────────────────────────────────────────────────────────
@@ -120,46 +117,6 @@
 .hero-socials {
   display: flex;
   gap: 0.6rem;
-}
-
-// ── KPI proof band ────────────────────────────────────────────────────────────
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin: 0;
-
-  @media (max-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.hero-stat {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: 1.25rem 1.35rem;
-}
-
-.stat-value {
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3vw, 2.35rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--color-text);
-  font-variant-numeric: tabular-nums;
-  margin: 0;
-}
-
-.stat-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-weight: 400;
 }
 
 // ── Portrait tile ─────────────────────────────────────────────────────────────

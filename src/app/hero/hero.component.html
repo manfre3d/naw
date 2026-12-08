@@ -12,7 +12,7 @@
 
       <h1 class="hero-name">{{ subDescriptor().primaryHeaderText }}</h1>
 
-      <p class="hero-role">{{ subDescriptor().typingPhrases[0] }}</p>
+      <p class="hero-role">{{ subDescriptor().role }}</p>
 
       <p class="hero-bio">{{ subDescriptor().bio }}</p>
 
@@ -36,19 +36,7 @@
       </div>
     </div>
 
-    <!-- KPI proof band -->
-    @if (subDescriptor().stats?.length) {
-      <dl class="hero-stats">
-        @for (stat of subDescriptor().stats; track stat.label) {
-          <div class="tile tile--hover hero-stat">
-            <dd class="stat-value">{{ stat.value }}</dd>
-            <dt class="stat-label">{{ stat.label }}</dt>
-          </div>
-        }
-      </dl>
-    }
-
-    <!-- Portrait — hosts the interactive 3D portrait; photo is the fallback -->
+    <!-- Portrait: hosts the interactive 3D portrait; the photo is the fallback -->
     <div class="tile tile--hover hero-portrait">
       <div class="hero-photo-frame">
         @if (showPhoto()) {
@@ -59,7 +47,7 @@
         }
       </div>
       @if (!showPhoto()) {
-        <span class="hero-portrait-tag" aria-hidden="true">◈ 3D</span>
+        <span class="hero-portrait-tag" aria-hidden="true">3D</span>
       }
     </div>
 
