@@ -202,7 +202,7 @@ Prerequisito della privacy policy: elimina il trasferimento IP a Google e Font A
   - Rimuovere lo script kit `src/index.html:90`.
 - Aggiornare `CLAUDE.md` (sezione Styling: niente più CDN) e segnare P0-4 DONE in `.claude/plan.md`.
 
-### PR 2 — `feature/motion-cleanup` (valutazione oggettiva degli effetti)
+### PR 2 — ✅ `feature/motion-cleanup` (valutazione oggettiva degli effetti)
 Criterio: un effetto resta solo se comunica contenuto o orienta l'utente. Tutti rispettano già
 `prefers-reduced-motion`, quindi il criterio è il valore, non l'accessibilità.
 
@@ -226,6 +226,7 @@ Criterio: un effetto resta solo se comunica contenuto o orienta l'utente. Tutti 
 - Alone rosa hard-coded `app.component.scss:8` (`rgba(212,102,138)`): eliminare (fuori palette,
   colore fuori dai token).
 - Aggiornare `CLAUDE.md` (pipeline, ActiveSectionService, preloader) e la skill threejs se cita lo sfondo.
+- Esteso in implementazione con lo stesso criterio: rimosse anche le animazioni GSAP ScrollTrigger di cinque sezioni (card con flip 3D, particelle in loop, icone che ruotano), il nome animato lettera per lettera, il testo che si scrive da solo, i loop infiniti (pulse-dot, ring-pulse, cue-bob) e la dipendenza `gsap`. Initial bundle 523 → 390 kB raw (149 → 105 kB transfer).
 
 ### PR 3 — `feature/copy-cleanup` (EN + IT allineati)
 - **Stat strip hero**: rimuovere `stats` dai due descriptor, il blocco `hero-stats` in

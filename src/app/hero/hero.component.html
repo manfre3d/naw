@@ -10,21 +10,9 @@
         </span>
       }
 
-      <h1 class="hero-name" [attr.aria-label]="subDescriptor().primaryHeaderText">
-        <span aria-hidden="true">
-          @for (word of nameWords(); track $index) {
-            <span class="hero-name-word">
-              @for (char of word; track $index) {
-                <span class="hero-name-char">{{ char }}</span>
-              }
-            </span>
-          }
-        </span>
-      </h1>
+      <h1 class="hero-name">{{ subDescriptor().primaryHeaderText }}</h1>
 
-      <div class="hero-role-row" [attr.aria-label]="subDescriptor().typingPhrases.join(' / ')">
-        <span class="hero-role" aria-hidden="true">{{ displayedText() }}</span><span class="hero-cursor" aria-hidden="true">|</span>
-      </div>
+      <p class="hero-role">{{ subDescriptor().typingPhrases[0] }}</p>
 
       <p class="hero-bio">{{ subDescriptor().bio }}</p>
 
@@ -33,11 +21,10 @@
           [href]="subDescriptor().cvPath"
           download="Manfredi_Piraino_CV.pdf"
           class="btn-primary"
-          appMagneticHover
         >
           <app-icon name="download" /> {{ subDescriptor().ctaDownload }}
         </a>
-        <a href="#contacts" class="btn-outline" appMagneticHover>{{ subDescriptor().ctaContact }}</a>
+        <a href="#contacts" class="btn-outline">{{ subDescriptor().ctaContact }}</a>
       </div>
 
       <div class="hero-socials">

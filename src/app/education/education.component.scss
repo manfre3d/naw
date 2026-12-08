@@ -27,8 +27,6 @@
   transition: border-color var(--transition-base), box-shadow var(--transition-base),
               transform var(--transition-base);
 
-  // Shimmer sweep on hover comes from the shared global `.shine-sweep` utility.
-
   &:hover {
     border-color: var(--color-accent-border-strong);
     box-shadow: var(--shadow-md);

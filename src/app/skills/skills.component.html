@@ -5,7 +5,7 @@
   <h3 class="tier-label">{{ subDescriptor().coreLabel }}</h3>
   <div class="core-grid">
     @for (skill of subDescriptor().core; track skill.name) {
-      <div class="core-card spotlight-glow" appSpotlight>
+      <div class="core-card">
         <div class="core-head">
           @if (skill.icon) {
             <app-icon [name]="skill.icon" />
