@@ -16,7 +16,7 @@
   <div class="projects-carousel" role="region" aria-roledescription="carousel" [attr.aria-label]="subDescriptor().title">
     @if (pages() > 1) {
       <button type="button" class="carousel-btn carousel-btn--prev" [disabled]="activePage() === 0" (click)="prev()" aria-label="Previous projects">
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <app-icon name="arrow-left" />
       </button>
     }
 
@@ -51,12 +51,12 @@
             <div class="project-links">
               @if (project.liveUrl) {
                 <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="project-link project-link--demo" [attr.aria-label]="'Live demo of ' + project.name">
-                  Live Demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  Live Demo <app-icon name="external-link" />
                 </a>
               }
               @if (project.link) {
                 <a [href]="project.link" target="_blank" rel="noopener noreferrer" class="project-link" [attr.aria-label]="'View ' + project.name + ' on GitHub'">
-                  {{ subDescriptor().linkLabel }} <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  {{ subDescriptor().linkLabel }} <app-icon name="github" />
                 </a>
               }
             </div>
@@ -67,7 +67,7 @@
 
     @if (pages() > 1) {
       <button type="button" class="carousel-btn carousel-btn--next" [disabled]="activePage() >= pages() - 1" (click)="next()" aria-label="Next projects">
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <app-icon name="arrow-right" />
       </button>
     }
   </div>

@@ -66,7 +66,7 @@ FA6 CDN kit), `@angular/forms`, `@angular/animations`,
 `@angular/platform-browser-dynamic`, `@angular/localize` (drop the
 `/// <reference types="@angular/localize" />` line in `main.ts` with it).
 
-### 4. Self-host icons and fonts (remove render-blocking third parties)
+### 4. ✅ DONE (2026-12-08) — Self-host icons and fonts (remove render-blocking third parties)
 `index.html` loads a Font Awesome 6 **kit script from CDN** (`kit.fontawesome.com`)
 and Google Fonts CSS. Both are external runtime dependencies in `<head>`
 (perf + GDPR concern for an EU-audience site).
@@ -168,3 +168,117 @@ skip-nav, `aria-pressed`, `aria-expanded`, `inert` mobile menu · design tokens
 with documented AA contrast picks · SSR guards via `isPlatformBrowser` ·
 sitemap/robots/JSON-LD/OG present · hero image has explicit dimensions +
 `fetchpriority="high"`.
+
+---
+
+## Launch-readiness plan (2026-12-08): portfolio conforme ai canoni "non vibe-coded" + requisiti di lancio
+
+### Context
+Il sito (manfredipiraino.com, già online via GitHub Pages) viola alcune regole fissate dall'utente
+(memoria `anti-vibe-coded-rules`): elementi a pillola, trattini lunghi, metriche da template,
+copy vuoto, effetti di movimento decorativi, sfondo "plexus" di particelle. Mancano inoltre
+privacy policy e termini, obbligatori nel gate di lancio. Obiettivo: sito sobrio, credibile per
+la candidatura Sibill, con pagine legali veritiere e il minimo di terze parti.
+
+Regola di lavoro: un branch `feature/*` + PR per ogni blocco (merge lo fa l'utente, master
+auto-deploya). Nessun trailer Co-Authored-By. Ordine pensato perché ogni PR sia rilasciabile da sola.
+
+---
+
+### PR 1 — ✅ `feature/self-host-assets` (zero terze parti a runtime)
+Prerequisito della privacy policy: elimina il trasferimento IP a Google e Font Awesome.
+- **Font**: aggiungere `@fontsource/space-grotesk` (500/600/700), `@fontsource/inter`
+  (verificare i pesi realmente usati, oggi ne carica 6), `@fontsource/jetbrains-mono` (400/500/700),
+  solo subset `latin`. Import in `src/styles.scss`; rimuovere preconnect + `<link>` Google Fonts
+  da `src/index.html:83-85`. Token `--font-*` invariati.
+- **Icone**: 15 icone FA in uso (github, linkedin, angular, java, envelope, arrow-left/right,
+  arrow-up-right-from-square, chevron-down, clock, code, download, moon, sun,
+  wand-magic-sparkles). Nuovo `IconComponent` standalone (`src/app/icon/`) con mappa nome → path
+  SVG inline (path presi da FA Free, licenza CC BY 4.0: commento di attribuzione nel file).
+  `input.required<IconName>()`, `aria-hidden`, `fill: currentColor`, size via `1em`.
+  - Nei descriptor `"icon": "fa-brands fa-github"` → `"icon": "github"`; aggiornare il tipo in
+    `src/app/models/descriptor.model.ts` a un union `IconName`.
+  - Sostituire gli `<i class="fa-...">` in hero, header, projects, contacts, footer, skills.
+  - Rimuovere lo script kit `src/index.html:90`.
+- Aggiornare `CLAUDE.md` (sezione Styling: niente più CDN) e segnare P0-4 DONE in `.claude/plan.md`.
+
+### PR 2 — `feature/motion-cleanup` (valutazione oggettiva degli effetti)
+Criterio: un effetto resta solo se comunica contenuto o orienta l'utente. Tutti rispettano già
+`prefers-reduced-motion`, quindi il criterio è il valore, non l'accessibilità.
+
+| Effetto | Verdetto | Motivo |
+|---|---|---|
+| Sfondo three.js (`scene-background`, rete di punti+linee) | **Rimuovere** | È il "plexus" da template AI per eccellenza; non comunica nulla; costa un canvas WebGL + RAF per tutta la sessione |
+| Ritratto 3D hero | **Tenere** | È il segno distintivo, legato al contenuto (la persona) |
+| `cursor-glow` globale | Rimuovere | Effetto cursore decorativo |
+| `spotlight-glow` + `SpotlightDirective` (skills, experience, projects) | Rimuovere | Segue il puntatore, puro decoro |
+| `MagneticHoverDirective` (CTA hero) | Rimuovere | Sposta il bersaglio del click |
+| `.shine-sweep` (card Education, `.btn-primary`) | Rimuovere | Riflesso decorativo |
+| `scroll-progress` | Rimuovere | Ridondante con la nav a sezioni |
+| `tilt-3d.directive.ts` | Eliminare | Codice morto, non usato da nessun template |
+| Preloader (`src/index.html:92-197`) | **Rimuovere del tutto** | Con il prerender il contenuto è già nell'HTML; il preloader lo nasconde per almeno 800 ms (peggiora LCP) e le frasi rotanti sono copy da template. Con font self-hosted + `font-display: swap` il flash che copriva sparisce |
+| Scroll-reveal (`styles.scss:240`) | Tenere, attenuato | `translateY(24px)` 0.6s → solo opacity + `8px`, 0.3s |
+| Hover lift `.tile--hover` | Tenere | Feedback di interazione standard, `-3px` |
+
+- Con lo sfondo rimosso diventa inutile `ActiveSectionService` (usato solo da scene-background e
+  da `dynamic-single-container.component.ts:43,51`): eliminare servizio e chiamata.
+- Pillole: `border-radius: 999px` → `var(--radius-sm)` in `hero.component.scss:87` e `:292`.
+- Alone rosa hard-coded `app.component.scss:8` (`rgba(212,102,138)`): eliminare (fuori palette,
+  colore fuori dai token).
+- Aggiornare `CLAUDE.md` (pipeline, ActiveSectionService, preloader) e la skill threejs se cita lo sfondo.
+
+### PR 3 — `feature/copy-cleanup` (EN + IT allineati)
+- **Stat strip hero**: rimuovere `stats` dai due descriptor, il blocco `hero-stats` in
+  `hero.component.html:53+`, gli stili e `HeroStat` nel model. Il ">50%" resta nella descrizione
+  del progetto Reale Mutua, dove ha contesto.
+- **Trattini lunghi** nel testo visibile: descriptor (4 EN + 4 IT), `<title>`, og/twitter title e
+  og:image:alt in `src/index.html`, `experience.component.html:41`, `aria-label` header.
+  Sostituire con due punti, virgola o `·` secondo il caso (es. "Manfredi Piraino · Software Engineer").
+- **Copy vuoto**: riscrivere "You're looking at it", "Drop me a line, I always reply",
+  `replyPromise`, footer "Built with ❤ by…" → "© 2026 Manfredi Piraino" + link Privacy · Termini (PR 4).
+  Le riscritture vanno proposte nel diff per approvazione, senza inventare fatti.
+- Verifica finale: `grep -n "—"` e ricerca emoji su descriptor e template = 0 risultati visibili.
+
+### PR 4 — `feature/legal-pages`
+- **Routing**: oggi `app.routes.ts` è vuoto e `AppComponent` renderizza tutto. Spostare il
+  contenuto attuale in `HomeComponent` (route `''`), `AppComponent` → `<router-outlet />`.
+  Route `privacy` e `terms` → `LegalPageComponent` (lazy). `provideRouter(routes,
+  withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'top' }))`.
+  Il prerender scopre le route statiche da solo → `dist/naw/browser/privacy/index.html`,
+  servite da GitHub Pages su `/privacy` e `/terms`.
+- **Contenuto data-driven** come il resto: `src/legal.en.json` / `src/legal.it.json`
+  (titolo, data ultimo aggiornamento, sezioni heading + paragrafi), scelti via `LanguageService`.
+- **Layout**: riusa `.section-title`, token tipografici, `ThemeService`; barra minima con
+  marchio "mp." → `/`, toggle lingua e tema. `<meta name="robots" content="noindex">` via `Meta`,
+  `Title` per pagina. Non aggiunte alla sitemap.
+- Link dal footer; i link di nav dell'header diventano `/#skills` ecc. solo dove serve uscire
+  dalla home.
+- **Privacy policy (GDPR art. 13)**, contenuti veritieri dopo PR 1:
+  titolare (nome + email, vedi sotto), dati trattati (log tecnici IP di GitHub Pages; email se
+  l'utente scrive), finalità e basi giuridiche, hosting GitHub Inc. (USA; verificare in fase di
+  stesura l'adesione al Data Privacy Framework e citare la loro privacy statement), nessun cookie,
+  nessun analytics, `localStorage` solo per tema e lingua (preferenze tecniche, nessun consenso
+  richiesto), conservazione, diritti artt. 15-22 e reclamo al Garante, data aggiornamento.
+- **Termini**: uso dei contenuti (copyright, CV scaricabile solo per valutazione professionale),
+  nessuna garanzia, link esterni, legge italiana. Non obbligatori per legge su un portfolio
+  non commerciale, ma richiesti dal gate di lancio.
+- Aggiornare `CLAUDE.md` ("no routing" non sarà più vero).
+
+### Da confermare prima di PR 4
+- Titolare: nome + email già pubblica sono sufficienti per l'art. 13(1)(a) GDPR.
+- **Partita IVA**: se l'utente ne ha una e il sito promuove la sua attività, va indicata nel sito
+  (art. 35 DPR 633/1972). Se non c'è, niente da aggiungere.
+
+---
+
+### Verifica (per ogni PR)
+- `npm run build`: nessun errore, budget rispettati; confrontare initial/lazy con la baseline
+  in `.claude/plan.md` (attesa: lazy three-module invariato perché resta il ritratto; nessuna
+  richiesta a fonts.googleapis / kit.fontawesome).
+- `npm start` + skill `verify`: home in EN/IT, light/dark, mobile; DevTools Network senza
+  domini terzi (PR 1); nessun effetto cursore/preloader (PR 2); `/privacy` e `/terms` caricati
+  sia da navigazione sia da URL diretto dopo build (`npx http-server dist/naw/browser`), anchor
+  `/#contacts` funzionante (PR 4).
+- `ng test` sugli spec esistenti (attenzione: Karma richiede Chrome, vedi nota in plan.md).
+- Prima del merge finale: subagent `SiteAuditor` (budget, asset morti, a11y/SEO/i18n).
+- Grep di controllo: `999px`, `—`, `fa-`, `googleapis`, emoji → zero occorrenze visibili.

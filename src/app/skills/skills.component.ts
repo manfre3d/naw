@@ -3,11 +3,12 @@ import { SkillsSection } from '../models/descriptor.model';
 import { SpotlightDirective } from '../directives/spotlight.directive';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [SpotlightDirective],
+  imports: [SpotlightDirective, IconComponent],
   templateUrl: './skills.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './skills.component.scss'

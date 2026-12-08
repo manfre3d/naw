@@ -65,7 +65,7 @@
   justify-content: center;
   gap: 0.4rem;
 
-  i { font-size: 0.65rem; }
+  app-icon { font-size: 0.65rem; }
 }
 
 @keyframes ring-pulse {
@@ -101,7 +101,7 @@
     pointer-events: none;
   }
 
-  i { font-size: 0.85rem; transition: transform var(--transition-fast); }
+  app-icon { font-size: 0.85rem; transition: transform var(--transition-fast); }
 
   &:hover {
     border-color: var(--color-accent);
@@ -109,6 +109,6 @@
     transform: translateY(-2px);
     box-shadow: 0 8px 32px var(--color-accent-glow);
 
-    i { transform: translateX(4px); }
+    app-icon { transform: translateX(4px); }
   }
 }

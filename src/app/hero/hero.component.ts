@@ -3,11 +3,12 @@ import { HeroSection } from '../models/descriptor.model';
 import { MagneticHoverDirective } from '../directives/magnetic-hover.directive';
 import { HeroPortrait3dComponent } from '../hero-portrait-3d/hero-portrait-3d.component';
 import { gsap } from 'gsap';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [MagneticHoverDirective, HeroPortrait3dComponent],
+  imports: [MagneticHoverDirective, HeroPortrait3dComponent, IconComponent],
   templateUrl: './hero.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './hero.component.scss'

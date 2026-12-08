@@ -374,7 +374,7 @@ a {
   overflow: hidden;
   transition: background-color var(--transition-fast), transform var(--transition-fast);
 
-  i { font-size: 0.78rem; }
+  app-icon { font-size: 0.78rem; }
 
   &::after {
     content: '';
