@@ -223,7 +223,7 @@
         {
           "img": "assets/screenshot_aipocondriaco.jpg",
           "imgWidth": 1100,
-          "imgHeight": 573,
+          "imgHeight": 501,
           "name": "AiPocondriaco",
           "description": "Satirical AI health-anxiety companion. Users describe symptoms via streaming chat powered by Google Gemini, receive a theatrical health assessment, and get an AI-generated portrait of their fictional condition. Demo mode available without API key.",
           "tags": ["Angular", "Node.js", "Express", "Google Gemini", "PostgreSQL", "TypeScript"],
