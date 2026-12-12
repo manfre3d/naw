@@ -228,7 +228,7 @@ Criterio: un effetto resta solo se comunica contenuto o orienta l'utente. Tutti 
 - Aggiornare `CLAUDE.md` (pipeline, ActiveSectionService, preloader) e la skill threejs se cita lo sfondo.
 - Esteso in implementazione con lo stesso criterio: rimosse anche le animazioni GSAP ScrollTrigger di cinque sezioni (card con flip 3D, particelle in loop, icone che ruotano), il nome animato lettera per lettera, il testo che si scrive da solo, i loop infiniti (pulse-dot, ring-pulse, cue-bob) e la dipendenza `gsap`. Initial bundle 523 → 390 kB raw (149 → 105 kB transfer).
 
-### PR 3 — `feature/copy-cleanup` (EN + IT allineati)
+### PR 3 — ✅ `feature/copy-cleanup` (EN + IT allineati)
 - **Stat strip hero**: rimuovere `stats` dai due descriptor, il blocco `hero-stats` in
   `hero.component.html:53+`, gli stili e `HeroStat` nel model. Il ">50%" resta nella descrizione
   del progetto Reale Mutua, dove ha contesto.
@@ -239,6 +239,7 @@ Criterio: un effetto resta solo se comunica contenuto o orienta l'utente. Tutti 
   `replyPromise`, footer "Built with ❤ by…" → "© 2026 Manfredi Piraino" + link Privacy · Termini (PR 4).
   Le riscritture vanno proposte nel diff per approvazione, senza inventare fatti.
 - Verifica finale: `grep -n "—"` e ricerca emoji su descriptor e template = 0 risultati visibili.
+- Fatto in implementazione: `typingPhrases` → `role`; rimossi `replyPromise` (promessa "24h" non verificabile) e l'icona clock; "or find me on" e "Live Demo" spostati nei descrittori (`socialsLabel`, `liveDemoLabel`); tolto "◈" dal tag 3D; meta AI aggiornata a "side projects" con Double-O Agent tra le prove. Restano in inglese le sole aria-label di header e carousel progetti: da localizzare in un passaggio separato.
 
 ### PR 4 — `feature/legal-pages`
 - **Routing**: oggi `app.routes.ts` è vuoto e `AppComponent` renderizza tutto. Spostare il

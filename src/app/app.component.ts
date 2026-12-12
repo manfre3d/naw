@@ -9,13 +9,13 @@ import descriptorIt from '../descriptor.it.json';
 
 const META = {
   en: {
-    title:         'Manfredi Piraino — Software Engineer',
+    title:         'Manfredi Piraino · Software Engineer',
     description:   'Portfolio of Manfredi Piraino, Consultant Software Engineer at Blue Reply. Specialised in Angular, Spring Boot, cloud microservices, and enterprise-grade applications.',
     ogDescription: 'Consultant Software Engineer at Blue Reply. Angular, Spring Boot, cloud microservices, enterprise applications.',
     locale:        'en_GB',
   },
   it: {
-    title:         'Manfredi Piraino — Software Engineer',
+    title:         'Manfredi Piraino · Software Engineer',
     description:   'Portfolio di Manfredi Piraino, Consultant Software Engineer in Blue Reply. Specializzato in Angular, Spring Boot, microservizi cloud e applicazioni enterprise.',
     ogDescription: 'Consultant Software Engineer in Blue Reply. Angular, Spring Boot, microservizi cloud, applicazioni enterprise.',
     locale:        'it_IT',

@@ -29,17 +29,7 @@
       "ctaDownload": "Download CV",
       "ctaContact": "Get in Touch",
       "scrollCueLabel": "Scroll to content",
-      "typingPhrases": [
-        "Enterprise Full Stack Engineer",
-        "AI & Cloud Native Developer",
-        "Scalable Systems Architect"
-      ],
-      "stats": [
-        { "value": "4+",  "label": "Years enterprise" },
-        { "value": "5",   "label": "Enterprise clients" },
-        { "value": ">50%","label": "Dev time saved" },
-        { "value": "4",   "label": "Sectors served" }
-      ],
+      "role": "Full Stack Software Engineer",
       "linkElements": [
         { "link": "https://github.com/manfre3d",                    "icon": "github",   "color": "white", "label": "GitHub" },
         { "link": "https://www.linkedin.com/in/manfredi-piraino",   "icon": "linkedin", "color": "white", "label": "LinkedIn" },
@@ -58,14 +48,14 @@
           "name": "Angular",
           "icon": "angular",
           "meta": "primary stack",
-          "note": "You're looking at it — SSR, signals, standalone",
+          "note": "This site: SSR, signals, standalone components",
           "proof": { "label": "EJ200 · Vites", "href": "#projects" }
         },
         {
           "name": "TypeScript",
           "icon": "code",
           "meta": "daily driver",
-          "note": "Typed end to end — Angular to Node",
+          "note": "Angular frontends and Node backends",
           "proof": { "label": "AiPocondriaco", "href": "#projects" }
         },
         {
@@ -78,9 +68,9 @@
         {
           "name": "AI Engineering",
           "icon": "wand",
-          "meta": "2 live builds",
-          "note": "OpenAI API, embeddings & an AI-first workflow",
-          "proof": { "label": "AiPocondriaco · py-tts", "href": "#projects" }
+          "meta": "side projects",
+          "note": "OpenAI and Gemini APIs, tool-calling agents, embeddings",
+          "proof": { "label": "Double-O Agent · AiPocondriaco · py-tts", "href": "#projects" }
         }
       ],
       "secondaryLabel": "Also working with",
@@ -164,7 +154,7 @@
               "client": "Reale Mutua Assicurazioni",
               "name": "Project Vites",
               "img": "assets/reale-mutua-logo.png",
-              "description": "Key developer for the digital transformation of enterprise insurance systems. Design of a JSON-configurable interface generator integrated with Spring Boot microservices, reducing frontend implementation time by >50%. Modern and scalable Angular frontend."
+              "description": "Key developer for the digital transformation of enterprise insurance systems. Design of a JSON-configurable interface generator integrated with Spring Boot microservices, reducing frontend implementation time by >50%. Angular frontend."
             },
             {
               "client": "BPER Banca",
@@ -236,6 +226,7 @@
       "label": "Work",
       "title": "Featured Work",
       "linkLabel": "View on GitHub",
+      "liveDemoLabel": "Live demo",
       "groups": [
         { "id": "personal", "label": "Side Projects" },
         { "id": "work", "label": "Client Work" }
@@ -246,12 +237,12 @@
           "name": "EJ200 Eurofighter Engine App",
           "status": "Enterprise · Avio Aero / GE Aerospace",
           "category": "work",
-          "description": "Critical application supporting the EJ200 engine of the Eurofighter combat aircraft. Led migration from monolithic to microservices architecture and delivered new features in collaboration with cross-functional teams at one of Europe's leading aerospace groups.",
+          "description": "Critical application supporting the EJ200 engine of the Eurofighter combat aircraft. Led migration from monolithic to microservices architecture and delivered new features in collaboration with cross-functional teams.",
           "tags": ["Angular", "Spring Boot", "Java", "Microservices", "Docker"]
         },
         {
           "img": "assets/reale_mutua_office.jpg",
-          "name": "Project Vites — Insurance Platform",
+          "name": "Project Vites: Insurance Platform",
           "status": "Enterprise · Reale Mutua Assicurazioni",
           "category": "work",
           "description": "JSON-configurable interface generator integrated with Spring Boot microservices, cutting frontend implementation time by >50%. Core of the digital transformation programme for Italy's oldest insurance company.",
@@ -259,7 +250,7 @@
         },
         {
           "img": "assets/bper_banca_hq.jpg",
-          "name": "ESB Middleware — Core Banking",
+          "name": "ESB Middleware for Core Banking",
           "status": "Enterprise · BPER Banca",
           "category": "work",
           "description": "ESB layer routing messages between core banking systems via Apache Camel and Spring Boot. Kafka queue management, CI/CD on OpenShift via Jenkins, and production monitoring with Kibana and Dynatrace.",
@@ -304,8 +295,8 @@
       "label": "Say hello",
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Get in Touch",
-      "secondaryTitleText": "Open to roles and collaborations. Drop me a line — I always reply.",
-      "replyPromise": "Reply within 24h",
+      "secondaryTitleText": "Open to roles and collaborations. Email or LinkedIn both reach me.",
+      "socialsLabel": "Or find me on",
       "linkElements": [
         { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "", "label": "GitHub" },
         { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "", "label": "LinkedIn" }
@@ -315,7 +306,7 @@
       "id": "footer",
       "type": "FOOTER",
       "style": "SECTION",
-      "footerText": "Built with ❤ by Manfredi Piraino",
+      "footerText": "Manfredi Piraino",
       "linkElements": [
         { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "white", "label": "GitHub" },
         { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "white", "label": "LinkedIn" },

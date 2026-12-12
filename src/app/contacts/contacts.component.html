@@ -7,7 +7,7 @@
     <app-icon name="arrow-right" />
   </a>
   @if (subDescriptor().linkElements?.length) {
-    <p class="contacts-or">or find me on</p>
+    <p class="contacts-or">{{ subDescriptor().socialsLabel }}</p>
     <div class="contacts-socials">
       @for (link of subDescriptor().linkElements; track link.link) {
         <a [href]="link.link" target="_blank" rel="noopener noreferrer" class="social-icon" [attr.aria-label]="link.label">
@@ -15,10 +15,5 @@
         </a>
       }
     </div>
-  }
-  @if (subDescriptor().replyPromise) {
-    <p class="contacts-reply">
-      <app-icon name="clock" /> {{ subDescriptor().replyPromise }}
-    </p>
   }
 </div>

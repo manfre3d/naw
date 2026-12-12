@@ -29,17 +29,7 @@
       "ctaDownload": "Scarica il CV",
       "ctaContact": "Contattami",
       "scrollCueLabel": "Scorri ai contenuti",
-      "typingPhrases": [
-        "Enterprise Full Stack Engineer",
-        "AI & Cloud Native Developer",
-        "Scalable Systems Architect"
-      ],
-      "stats": [
-        { "value": "4+",  "label": "Anni di esperienza" },
-        { "value": "5",   "label": "Clienti enterprise" },
-        { "value": ">50%","label": "Riduzione dei tempi di sviluppo"},
-        { "value": "4",   "label": "Settori industriali" }
-      ],
+      "role": "Full Stack Software Engineer",
       "linkElements": [
         { "link": "https://github.com/manfre3d",                    "icon": "github",   "color": "white", "label": "GitHub" },
         { "link": "https://www.linkedin.com/in/manfredi-piraino",   "icon": "linkedin", "color": "white", "label": "LinkedIn" },
@@ -58,14 +48,14 @@
           "name": "Angular",
           "icon": "angular",
           "meta": "stack principale",
-          "note": "Lo stai guardando — SSR, signals, standalone",
+          "note": "Questo sito: SSR, signals, componenti standalone",
           "proof": { "label": "EJ200 · Vites", "href": "#projects" }
         },
         {
           "name": "TypeScript",
           "icon": "code",
           "meta": "uso quotidiano",
-          "note": "Tipizzato end-to-end — da Angular a Node",
+          "note": "Frontend Angular e backend Node",
           "proof": { "label": "AiPocondriaco", "href": "#projects" }
         },
         {
@@ -78,9 +68,9 @@
         {
           "name": "AI Engineering",
           "icon": "wand",
-          "meta": "2 progetti live",
-          "note": "OpenAI API, embeddings e workflow AI-first",
-          "proof": { "label": "AiPocondriaco · py-tts", "href": "#projects" }
+          "meta": "progetti personali",
+          "note": "API OpenAI e Gemini, agenti con tool calling, embeddings",
+          "proof": { "label": "Double-O Agent · AiPocondriaco · py-tts", "href": "#projects" }
         }
       ],
       "secondaryLabel": "Lavoro anche con",
@@ -164,7 +154,7 @@
               "client": "Reale Mutua Assicurazioni",
               "name": "Progetto Vites",
               "img": "assets/reale-mutua-logo.png",
-              "description": "Sviluppatore chiave per la trasformazione digitale dei sistemi assicurativi enterprise. Progettazione di un generatore di interfacce JSON-configurable integrato con microservizi Spring Boot, con riduzione >50% dei tempi di implementazione frontend. Frontend Angular moderno e scalabile."
+              "description": "Sviluppatore chiave per la trasformazione digitale dei sistemi assicurativi enterprise. Progettazione di un generatore di interfacce JSON-configurable integrato con microservizi Spring Boot, con riduzione >50% dei tempi di implementazione frontend. Frontend Angular."
             },
             {
               "client": "BPER Banca",
@@ -236,6 +226,7 @@
       "label": "Lavori",
       "title": "Lavori in Evidenza",
       "linkLabel": "Vedi su GitHub",
+      "liveDemoLabel": "Demo live",
       "groups": [
         { "id": "personal", "label": "Progetti Personali" },
         { "id": "work", "label": "Su Commissione" }
@@ -246,12 +237,12 @@
           "name": "EJ200 Eurofighter Engine App",
           "status": "Enterprise · Avio Aero / GE Aerospace",
           "category": "work",
-          "description": "Applicativo critico per il motore EJ200 dell'Eurofighter. Migrazione da architettura monolitica a microservizi e sviluppo di nuove funzionalità in collaborazione con team cross-funzionali di uno dei principali gruppi aerospaziali europei.",
+          "description": "Applicativo critico per il motore EJ200 dell'Eurofighter. Migrazione da architettura monolitica a microservizi e sviluppo di nuove funzionalità in collaborazione con team cross-funzionali.",
           "tags": ["Angular", "Spring Boot", "Java", "Microservizi", "Docker"]
         },
         {
           "img": "assets/reale_mutua_office.jpg",
-          "name": "Progetto Vites — Piattaforma Assicurativa",
+          "name": "Progetto Vites: Piattaforma Assicurativa",
           "status": "Enterprise · Reale Mutua Assicurazioni",
           "category": "work",
           "description": "Generatore di interfacce JSON-configurable integrato con microservizi Spring Boot, con riduzione >50% dei tempi di implementazione frontend. Fulcro del programma di trasformazione digitale della più antica compagnia assicurativa italiana.",
@@ -259,7 +250,7 @@
         },
         {
           "img": "assets/bper_banca_hq.jpg",
-          "name": "Middleware ESB — Core Banking",
+          "name": "Middleware ESB per il Core Banking",
           "status": "Enterprise · BPER Banca",
           "category": "work",
           "description": "Layer ESB per il routing di messaggi tra sistemi core bancari via Apache Camel e Spring Boot. Gestione code Kafka, CI/CD su OpenShift via Jenkins, monitoraggio in produzione con Kibana e Dynatrace.",
@@ -304,8 +295,8 @@
       "label": "Contatti",
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Parliamo",
-      "secondaryTitleText": "Aperto a nuove opportunità e collaborazioni. Scrivimi, rispondo sempre.",
-      "replyPromise": "Rispondo entro 24h",
+      "secondaryTitleText": "Aperto a nuove opportunità e collaborazioni. Puoi scrivermi via email o su LinkedIn.",
+      "socialsLabel": "Oppure trovami su",
       "linkElements": [
         { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "", "label": "GitHub" },
         { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "", "label": "LinkedIn" }
@@ -315,7 +306,7 @@
       "id": "footer",
       "type": "FOOTER",
       "style": "SECTION",
-      "footerText": "Realizzato con ❤ da Manfredi Piraino",
+      "footerText": "Manfredi Piraino",
       "linkElements": [
         { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "white", "label": "GitHub" },
         { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "white", "label": "LinkedIn" },
