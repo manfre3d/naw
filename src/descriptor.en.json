@@ -120,14 +120,11 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Experience",
-      "currentLabel": "Current",
       "elements": [
         {
           "company": "Blue Reply",
           "role": "Consultant Software Engineer",
-          "period": "2026 – Present",
-          "current": true,
-          "img": "assets/blue_reply_it_logo.jpg",
+          "period": "2026 – now",
           "projects": [
             {
               "client": "Avio Aero",
@@ -139,9 +136,8 @@
         },
         {
           "company": "Bit S.p.A.",
-          "role": "Full Stack Software Engineer · consultant for Blue Reply",
+          "role": "Full Stack Software Engineer, consultant for Blue Reply",
           "period": "2022 – 2025",
-          "img": "assets/bit-logo.png",
           "projects": [
             {
               "client": "Reale Mutua Assicurazioni",
@@ -178,36 +174,35 @@
       "title": "Education",
       "elements": [
         {
-          "img": "assets/unipegaso.jpeg",
           "institution": "Università Pegaso",
           "degree": "BSc in Computer Science",
           "period": "2024 – 2025",
-          "location": "109/110 · Turin, Italy",
-          "description": "Focused on software development, algorithms, and practical project implementations."
+          "location": "Turin",
+          "grade": "109/110",
+          "description": "Software development, algorithms and hands-on project work."
         },
         {
-          "img": "assets/boolean.png",
           "institution": "Boolean Careers",
           "degree": "Master in Web Development",
           "period": "2021 – 2022",
-          "location": "Milan, Italy",
-          "description": "Intensive 700-hour programme in frontend and backend web development, culminating in a comprehensive food delivery application developed in a collaborative team environment."
+          "location": "Milan",
+          "description": "700-hour full-stack web programme, ending in a team-built food delivery app."
         },
         {
-          "img": "assets/unipegaso.jpeg",
           "institution": "Università Pegaso",
           "degree": "MSc in Security Engineering",
           "period": "2019 – 2021",
-          "location": "110/110 cum laude · Palermo, Italy",
-          "description": "Multidisciplinary security engineering programme covering risk management, system resilience, and safety-critical processes, with modules on information security."
+          "location": "Palermo",
+          "grade": "110/110 cum laude",
+          "description": "Risk management, resilience, safety-critical processes and information security."
         },
         {
-          "img": "assets/unipegaso.jpeg",
           "institution": "Università Pegaso",
           "degree": "BSc in Civil Engineering",
           "period": "2017 – 2019",
-          "location": "100/110 · Palermo, Italy",
-          "description": "Specialised in structural and geotechnical engineering with practical construction management experience."
+          "location": "Palermo",
+          "grade": "100/110",
+          "description": "Structural and geotechnical engineering, with hands-on construction site management."
         }
       ]
     },

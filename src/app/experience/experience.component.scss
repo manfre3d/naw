@@ -1,199 +1,96 @@
 :host {
   display: block;
-  position: relative;
 }
 
-.section-wrapper { position: relative; z-index: 1; }
-
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
+.chrono {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.employer-block {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+.chrono__entry {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: var(--grid-gap);
 
-  &:hover {
-    border-color: var(--color-accent-border-strong);
-    box-shadow: var(--shadow-md);
+  & + & {
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
   }
 }
 
-.employer-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--color-border);  // separate the employer from its project rail
-  flex-wrap: wrap;
-}
-
-.employer-marker {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.employer-logo {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-}
-
-.employer-initial {
+.chrono__date {
+  margin: 0;
+  padding-top: 0.35em;  // optical: sits the small date on the employer name's first line
   font-family: var(--font-mono);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-accent-text);
-}
-
-.employer-meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.employer-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--color-text);
-  margin-bottom: 0.15rem;
-}
-
-.employer-badges {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.35rem;
-}
-
-.employer-current-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.15rem 0.5rem;
-  background-color: var(--color-accent-light);
-  border: 1px solid var(--color-accent-border);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-accent-text);
-}
-
-.employer-role {
   font-size: var(--text-sm);
-  color: var(--color-accent-text);
-  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+  white-space: nowrap;
+
+  @media (max-width: 600px) { padding-top: 0; }
 }
 
-.projects-track {
+.employer__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.employer__role {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.clients {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  border-left: 2px solid transparent;
-  border-image: linear-gradient(to bottom, var(--color-accent-border-strong), var(--color-accent-border) 60%, transparent) 1;
-  padding-left: 1.5rem;
-  margin-left: 0.5rem;
+  gap: var(--space-5);
 }
 
-.project-entry {
+.client__heading {
   display: flex;
-  gap: 0.875rem;
   align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text);
 }
 
-.project-bullet {
+.client__logo {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  margin-top: 1px;
-}
-
-.project-logo {
   width: 20px;
   height: 20px;
+  margin-top: 0.1em;
   object-fit: contain;
+  border-radius: calc(var(--radius-sm) / 2);
 }
 
-.project-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-muted);
+.client__name {
+  font-weight: 600;
 }
 
-.project-body {
-  flex: 1;
-}
-
-.project-header {
-  font-size: 0.875rem;
-  color: var(--color-text);
-  font-weight: 500;
-  margin-bottom: 0.3rem;
-  line-height: 1.4;
-}
-
-.project-name-label {
-  color: var(--color-muted);
-  font-weight: 400;
-}
-
-.project-desc {
-  font-size: 0.85rem;
-  color: var(--color-muted);
+.client__desc {
+  max-width: 68ch;
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
   line-height: 1.65;
-  text-align: left;
-}
-
-@media (max-width: 600px) {
-  .timeline { gap: 1.25rem; }
-
-  .employer-block { padding: 1.25rem; }
-
-  .employer-header {
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-    padding-bottom: 1rem;
-  }
-
-  .employer-name { font-size: 1.1rem; }
-
-  .employer-badges {
-    width: 100%;            // drop below the name row so it never squeezes the company name
-    flex-direction: row;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .projects-track {
-    gap: 1rem;
-    padding-left: 1.1rem;
-    margin-left: 0.25rem;
-  }
-
-  .project-entry { gap: 0.7rem; }
+  color: var(--color-muted);
 }

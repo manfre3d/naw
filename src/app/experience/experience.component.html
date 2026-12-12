@@ -1,51 +1,29 @@
 <div class="section-wrapper">
   <h2 class="section-title">{{ subDescriptor().title }}</h2>
   <div class="section-body">
-    <div class="timeline">
+    <ol class="chrono">
       @for (item of subDescriptor().elements; track item.company) {
-        <div class="employer-block">
-          <div class="employer-header">
-            <div class="employer-marker">
-              @if (item.img) {
-                <img [src]="item.img" [alt]="item.company" class="employer-logo" width="30" height="30" loading="lazy" />
-              } @else {
-                <span class="employer-initial">{{ item.company.charAt(0) }}</span>
-              }
-            </div>
-            <div class="employer-meta">
-              <h3 class="employer-name">{{ item.company }}</h3>
-              <p class="employer-role">{{ item.role }}</p>
-            </div>
-            <div class="employer-badges">
-              <span class="badge-chip badge-chip--accent">{{ item.period }}</span>
-              @if (item.current) {
-                <span class="employer-current-badge">{{ subDescriptor().currentLabel }}</span>
-              }
-            </div>
-          </div>
-
-          <div class="projects-track">
-            @for (project of item.projects; track project.name) {
-              <div class="project-entry">
-                <div class="project-bullet">
-                  @if (project.img) {
-                    <img [src]="project.img" [alt]="project.client" class="project-logo" width="20" height="20" loading="lazy" />
-                  } @else {
-                    <span class="project-dot"></span>
-                  }
-                </div>
-                <div class="project-body">
-                  <h4 class="project-header">
-                    <strong>{{ project.client }}</strong>
-                    <span class="project-name-label"> · {{ project.name }}</span>
+        <li class="chrono__entry">
+          <p class="chrono__date">{{ item.period }}</p>
+          <div>
+            <h3 class="employer__name">{{ item.company }}</h3>
+            <p class="employer__role">{{ item.role }}</p>
+            <ul class="clients">
+              @for (project of item.projects; track project.name) {
+                <li>
+                  <h4 class="client__heading">
+                    @if (project.img) {
+                      <img [src]="project.img" alt="" class="client__logo" width="20" height="20" loading="lazy" />
+                    }
+                    <span><span class="client__name">{{ project.client }}</span>, {{ project.name }}</span>
                   </h4>
-                  <p class="project-desc">{{ project.description }}</p>
-                </div>
-              </div>
-            }
+                  <p class="client__desc">{{ project.description }}</p>
+                </li>
+              }
+            </ul>
           </div>
-        </div>
+        </li>
       }
-    </div>
+    </ol>
   </div>
 </div>
