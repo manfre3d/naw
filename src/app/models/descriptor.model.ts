@@ -22,13 +22,12 @@ export interface HeroSection {
   primaryHeaderText: string;
   bio: string;
   availableForWork: boolean;
-  availableBadge: string;
+  availableText: string;
   cvPath: string;
   ctaDownload: string;
-  ctaContact: string;
-  scrollCueLabel: string;
+  ctaEmail: string;
+  email: string;
   role: string;
-  linkElements: LinkElement[];
 }
 
 // --- Skills ---

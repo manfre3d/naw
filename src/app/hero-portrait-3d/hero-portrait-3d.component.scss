@@ -1,4 +1,4 @@
-// Fills .hero-photo-frame (position: relative) and overlays the sibling <img>.
+// Fills .hero-portrait (position: relative) and overlays the sibling <img>.
 // A real layout box (not display:contents) so the canvas's parentElement is a
 // measurable element for the Resize/Intersection observers.
 :host {

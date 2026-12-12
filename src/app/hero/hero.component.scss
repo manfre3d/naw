@@ -1,202 +1,119 @@
-// ── Wrapper ───────────────────────────────────────────────────────────────────
-.hero-wrapper {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100dvh; // avoids mobile address-bar clipping; vh above is the fallback
-  display: flex;
-  align-items: center;
-  padding: calc(var(--header-h) + 3.5rem) 1.5rem 4rem;
-  overflow: hidden;
-
-  // Mobile: don't force a full-viewport hero — keeps the portrait from eating the
-  // whole screen so the name and the section below stay within reach.
-  @media (max-width: 860px) {
-    min-height: 0;
-    align-items: stretch;
-    padding: calc(var(--header-h) + 1.25rem) 1.1rem 2.5rem;
-  }
-}
-
-// ── Bento grid ────────────────────────────────────────────────────────────────
-.hero-bento {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: var(--content-max);
-  margin: 0 auto;
+// Sits on the shared 12-column grid: text in columns 1-7, portrait in 8-12.
+// As tall as its content, so the next section starts near the fold.
+.hero {
   display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-areas:
-    "id id id id id id id id pt pt pt pt";
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: center;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--gutter) var(--space-5);
 
-  // Mobile: lead with the 3D portrait, then the identity text
   @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-    grid-template-areas: "pt" "id";
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-6);
+    padding-top: var(--space-6);
   }
 }
 
-.hero-identity { grid-area: id; }
-.hero-portrait { grid-area: pt; }
+.hero-text {
+  grid-column: 1 / span 7;
+  min-width: 0;
 
-// ── Identity tile ─────────────────────────────────────────────────────────────
-.hero-identity {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.1rem;
-  padding: 2.25rem;
-
-  @media (max-width: 520px) { padding: 1.6rem; }
+  @media (max-width: 860px) { grid-column: 1; }
 }
 
-// "Available" badge
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--color-accent-border);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-accent-text);
-  background-color: var(--color-accent-light);
-  letter-spacing: 0.02em;
-}
-
-.badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--color-status-available);
-  flex-shrink: 0;
-}
-
-// Name — the typographic anchor
 .hero-name {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.2vw, 4rem);
+  font-size: var(--text-display);
   font-weight: 700;
+  line-height: 0.95;
   letter-spacing: -0.035em;
   color: var(--color-text);
-  line-height: 1.03;
-  margin: 0;
   text-wrap: balance;
 }
 
-// Role line
 .hero-role {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--color-accent-text);
-  letter-spacing: 0.02em;
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-text);
 }
 
-// Short bio
 .hero-bio {
-  font-size: 1.0rem;
+  max-width: 60ch;
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-md);
+  line-height: 1.55;
   color: var(--color-muted);
-  line-height: 1.7;
-  max-width: 46ch;
-  margin: 0;
+
+  @media (max-width: 860px) { font-size: var(--text-base); }
 }
 
-// CTAs
+.hero-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hero-status-dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-status-available);
+}
+
 .hero-actions {
   display: flex;
-  gap: 0.75rem;
   flex-wrap: wrap;
-  margin-top: 0.4rem;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-5);
 }
 
-// CTA buttons (.btn-primary / .btn-outline) are shared primitives in styles.scss
+.hero-email {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 
-.hero-socials {
-  display: flex;
-  gap: 0.6rem;
+  &:hover { text-decoration-thickness: 2px; }
 }
 
-// ── Portrait tile ─────────────────────────────────────────────────────────────
+// Unframed: no surface, border or radius. The photo's edges dissolve into the
+// page background so the figure reads as part of the page, not a widget.
 .hero-portrait {
-  padding: 0;
-  overflow: hidden;
-  min-height: 420px;
+  position: relative;
+  grid-column: 8 / -1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
 
-  @media (max-width: 860px) { min-height: clamp(260px, 40vh, 340px); }
-}
+  @media (max-width: 860px) {
+    grid-column: 1;
+    width: min(100%, 20rem);
+  }
 
-.hero-photo-frame {
-  position: absolute;
-  inset: 0;
+  app-hero-portrait-3d {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
 }
 
 .hero-photo {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
-  display: block;
-  transition: transform var(--transition-base);
-
-  .hero-portrait:hover & { transform: scale(1.03); }
+  object-position: 60% top;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent);
 }
-
-// The 3D portrait component fills the tile
-.hero-portrait app-hero-portrait-3d {
-  position: absolute;
-  inset: 0;
-  display: block;
-}
-
-// Accent rim + "3D" affordance
-.hero-portrait::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 1px var(--color-accent-border),
-              inset 0 -46px 60px -34px color-mix(in srgb, var(--color-accent) 40%, transparent);
-}
-
-.hero-portrait-tag {
-  position: absolute;
-  top: 13px;
-  right: 13px;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent-text);
-  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
-  border: 1px solid var(--color-accent-border);
-  border-radius: var(--radius-sm);
-  padding: 0.25rem 0.6rem;
-  backdrop-filter: blur(6px);
-}
-
-// ── Scroll cue ────────────────────────────────────────────────────────────────
-.scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: 1.5rem;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  color: var(--color-muted);
-  font-size: 0.85rem;
-  z-index: 2;
-  transition: color var(--transition-fast);
-
-  &:hover { color: var(--color-accent-text); }
-
-  @media (max-width: 860px) { display: none; }
-}
-

@@ -1,23 +1,55 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HeroComponent } from './hero.component';
+import { HeroSection } from '../models/descriptor.model';
+
+const HERO: HeroSection = {
+  id: 'home',
+  type: 'HERO',
+  style: 'SECTION',
+  imgPath: 'assets/photo.jpg',
+  primaryHeaderText: 'Manfredi Piraino',
+  bio: 'Bio',
+  availableForWork: true,
+  availableText: 'Available for new roles',
+  cvPath: 'assets/cv.pdf',
+  ctaDownload: 'Download CV',
+  ctaEmail: 'Email me',
+  email: 'me@example.com',
+  role: 'Full Stack Software Engineer',
+};
 
 describe('HeroComponent', () => {
-  let component: HeroComponent;
   let fixture: ComponentFixture<HeroComponent>;
+  let el: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HeroComponent]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(HeroComponent);
-    component = fixture.componentInstance;
+    fixture.componentRef.setInput('subDescriptor', HERO);
     fixture.detectChanges();
+    el = fixture.nativeElement;
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders the name as the h1', () => {
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Manfredi Piraino');
+  });
+
+  it('links the email CTA to a mailto address', () => {
+    expect(el.querySelector('.hero-email')?.getAttribute('href')).toBe('mailto:me@example.com');
+  });
+
+  it('shows the photo when no 3D model is configured', () => {
+    expect(el.querySelector('img.hero-photo')).not.toBeNull();
+  });
+
+  it('hides the availability line when not available', () => {
+    fixture.componentRef.setInput('subDescriptor', { ...HERO, availableForWork: false });
+    fixture.detectChanges();
+    expect(el.querySelector('.hero-status')).toBeNull();
   });
 });

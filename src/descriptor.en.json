@@ -24,17 +24,12 @@
       "primaryHeaderText": "Manfredi Piraino",
       "bio": "Consultant Software Engineer at Blue Reply. I build enterprise-grade applications with Angular, Spring Boot, and cloud microservices.",
       "availableForWork": true,
-      "availableBadge": "Available for opportunities",
+      "availableText": "Available for new roles",
       "cvPath": "assets/cv_manfredi_piraino_eng_2026.pdf",
       "ctaDownload": "Download CV",
-      "ctaContact": "Get in Touch",
-      "scrollCueLabel": "Scroll to content",
-      "role": "Full Stack Software Engineer",
-      "linkElements": [
-        { "link": "https://github.com/manfre3d",                    "icon": "github",   "color": "white", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino",   "icon": "linkedin", "color": "white", "label": "LinkedIn" },
-        { "link": "mailto:manfredipiraino@gmail.com",               "icon": "envelope",  "color": "white", "label": "Email" }
-      ]
+      "ctaEmail": "Email me",
+      "email": "manfredipiraino@gmail.com",
+      "role": "Full Stack Software Engineer"
     },
     {
       "id": "skills",
