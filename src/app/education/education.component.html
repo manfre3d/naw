@@ -1,23 +1,23 @@
 <div class="section-wrapper">
-  <p class="section-label">{{ subDescriptor().label }}</p>
   <h2 class="section-title">{{ subDescriptor().title }}</h2>
-
-  <div class="edu-grid">
-    @for (item of subDescriptor().elements; track item.degree) {
-      <div class="edu-card">
-        <div class="edu-logo-wrapper">
-          <img [src]="item.img" [alt]="item.institution" class="edu-logo" width="32" height="32" loading="lazy" />
-        </div>
-        <div class="edu-body">
-          <h3 class="edu-degree">{{ item.degree }}</h3>
-          <p class="edu-institution">{{ item.institution }}</p>
-          <div class="edu-meta">
-            <span class="badge-chip badge-chip--muted">{{ item.period }}</span>
-            <span class="badge-chip badge-chip--muted">{{ item.location }}</span>
+  <div class="section-body">
+    <div class="edu-grid">
+      @for (item of subDescriptor().elements; track item.degree) {
+        <div class="edu-card">
+          <div class="edu-logo-wrapper">
+            <img [src]="item.img" [alt]="item.institution" class="edu-logo" width="32" height="32" loading="lazy" />
           </div>
-          <p class="edu-desc">{{ item.description }}</p>
+          <div class="edu-body">
+            <h3 class="edu-degree">{{ item.degree }}</h3>
+            <p class="edu-institution">{{ item.institution }}</p>
+            <div class="edu-meta">
+              <span class="badge-chip badge-chip--muted">{{ item.period }}</span>
+              <span class="badge-chip badge-chip--muted">{{ item.location }}</span>
+            </div>
+            <p class="edu-desc">{{ item.description }}</p>
+          </div>
         </div>
-      </div>
-    }
+      }
+    </div>
   </div>
 </div>

@@ -40,8 +40,7 @@
       "id": "skills",
       "type": "SKILLS",
       "style": "SECTION",
-      "label": "What I work with",
-      "title": "Tech Stack",
+      "title": "Skills",
       "coreLabel": "Core stack",
       "core": [
         {
@@ -125,8 +124,7 @@
       "id": "experience",
       "type": "EXPERIENCE",
       "style": "SECTION",
-      "label": "Career",
-      "title": "Work Experience",
+      "title": "Experience",
       "currentLabel": "Current",
       "elements": [
         {
@@ -182,7 +180,6 @@
       "id": "education",
       "type": "EDUCATION",
       "style": "SECTION",
-      "label": "Background",
       "title": "Education",
       "elements": [
         {
@@ -223,8 +220,7 @@
       "id": "projects",
       "type": "PROJECTS",
       "style": "SECTION",
-      "label": "Work",
-      "title": "Featured Work",
+      "title": "Projects",
       "linkLabel": "View on GitHub",
       "liveDemoLabel": "Live demo",
       "groups": [
@@ -292,9 +288,8 @@
       "id": "contacts",
       "type": "CONTACTS",
       "style": "SECTION",
-      "label": "Say hello",
       "mail": "manfredipiraino@gmail.com",
-      "primaryTitleText": "Get in Touch",
+      "primaryTitleText": "Contact",
       "secondaryTitleText": "Open to roles and collaborations. Email or LinkedIn both reach me.",
       "socialsLabel": "Or find me on",
       "linkElements": [
