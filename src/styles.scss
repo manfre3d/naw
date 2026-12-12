@@ -109,13 +109,15 @@ hr {
   --space-7: 3rem;
   --space-8: 4rem;
 
-  // Type scale
+  // Type scale: ratio 1.25 on a 16px base (12/14/16/20/25/31/39)
   --text-xs:   0.75rem;
-  --text-sm:   0.85rem;
-  --text-base: 0.95rem;
-  --text-md:   1.1rem;
-  --text-lg:   1.35rem;
-  --text-xl:   1.5rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-md:   1.25rem;
+  --text-lg:   1.5625rem;
+  --text-xl:   1.953rem;
+  --text-2xl:  2.441rem;
+  --text-display: clamp(3rem, 7vw, 5.5rem);  // the name in the hero, nothing else
 
   // Z-index scale
   --z-header:  100;
@@ -132,8 +134,13 @@ hr {
   --transition-base: 300ms ease;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  // Layout
+  // Layout: one 12-column grid shared by header, hero, sections and footer.
+  // --page-max is the outer box (content + gutters); use it for every row.
   --content-max: 1140px;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --grid-gap: 2rem;
+  --page-max: calc(var(--content-max) + 2 * var(--gutter));
+  --section-space: clamp(4rem, 9vw, 7rem);  // distance between two section titles' tops
   --header-h: 56px;
 
   // Footer (inverted surface — always dark, so text tokens are light in both themes)
@@ -224,51 +231,40 @@ a {
 }
 
 // ── Section layout ────────────────────────────────────────────────────────────
+// Title on the left 3 columns, content on the right 9; stacked below 860px.
+// Markup: .section-wrapper > h2.section-title + .section-body
 .section-wrapper {
-  padding: 6rem 1.5rem;
-  max-width: var(--content-max);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-5);
+  max-width: var(--page-max);
   margin: 0 auto;
-}
-
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-accent-text);
-  margin-bottom: 0.6rem;
-
-  // Node-chain leading rule — gradient fades like a particle connection
-  &::before {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-accent));
-    opacity: 0.7;
-  }
-
-  // Trailing node dot
-  &::after {
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background-color: var(--color-accent);
-    opacity: 0.5;
-    flex-shrink: 0;
-  }
+  padding: calc(var(--section-space) / 2) var(--gutter);
 }
 
 .section-title {
+  grid-column: 1 / span 3;
+  align-self: start;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
   color: var(--color-text);
-  margin-bottom: 3rem;
+}
+
+.section-body {
+  grid-column: 4 / -1;
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .section-title,
+  .section-body {
+    grid-column: 1 / -1;
+  }
 }
 
 // ── Tile primitive ───────────────────────────────────────────────────────────
@@ -293,8 +289,7 @@ a {
 
 // ── Reusable chip / badge primitive ──────────────────────────────────────────
 .badge-chip {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);

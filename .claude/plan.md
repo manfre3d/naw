@@ -289,3 +289,85 @@ Criterio: un effetto resta solo se comunica contenuto o orienta l'utente. Tutti 
 - `ng test` sugli spec esistenti (attenzione: Karma richiede Chrome, vedi nota in plan.md).
 - Prima del merge finale: subagent `SiteAuditor` (budget, asset morti, a11y/SEO/i18n).
 - Grep di controllo: `999px`, `—`, `fa-`, `googleapis`, emoji → zero occorrenze visibili.
+
+---
+
+## Piano visivo (2026-12-12): da "kit di card" a CV impaginato
+
+Base: screenshot del sito live (1440×900 e 390×844, tema chiaro e scuro). In headless manca WebGL, quindi il ritratto compare come foto di fallback.
+
+### Diagnosi
+Il sito ricade nel "kit di card SaaS": ogni contenuto è chiuso in riquadri bianchi identici (radius 18), con chip ed etichette monospace in maiuscolo ovunque. Nel dettaglio:
+
+| # | Problema | Dove |
+|---|---|---|
+| D1 | Tre larghezze diverse: header 960px, hero ~1140px, sezioni ~1092px. Logo e nav non sono allineati al contenuto | header, hero, `.section-wrapper` |
+| D2 | Hero alto 100vh con una card centrata: a 1440×900 restano ~300px vuoti sopra e ~250px sotto, più il chevron. Il ritratto, l'elemento più distintivo, è incorniciato come un widget, con tag "3D" e sfumatura teal | hero |
+| D3 | Eyebrow sopra ogni titolo ("—— WHAT I WORK WITH •", CAREER, BACKGROUND, WORK, SAY HELLO): maiuscolo spaziato, linea e puntino. È un segnale tipico da template e ripete il titolo | `.section-label` |
+| D4 | Titoli generici: Tech Stack, Work Experience, Featured Work, Get in Touch | descriptor |
+| D5 | Monospace per ogni piccola etichetta (ruolo, badge, date, chip, meta dei progetti, note delle skill): tre famiglie in competizione | globale |
+| D6 | Una quarantina di chip tra skill, date, meta della formazione e tag dei progetti: rumore senza gerarchia | skills, education, projects |
+| D7 | Esperienza: card dentro card, date come badge, il badge "CURRENT" ripete "Present". È una sequenza temporale, ma non è impaginata come tale | experience |
+| D8 | Formazione: 4 card identiche per un contenuto che è un elenco; il logo Pegaso compare 3 volte | education |
+| D9 | Progetti: numerazione 01/02/03 su contenuto non sequenziale, meta "OPEN SOURCE · LIVE" in maiuscolo, descrizioni troncate a metà frase con "...", screenshot piccoli e illeggibili, due CTA per card | projects |
+| D10 | Contatti centrati mentre il resto è allineato a sinistra, "→" nel bottone email, macchie radiali azzurre decorative. I social compaiono 3 volte: hero, contatti, footer | contacts |
+| D11 | Ritmo verticale irregolare: vuoti di 250-300px tra le sezioni | `.section-wrapper` + margini dei componenti |
+| D12 | Mobile: l'hero sono due card impilate e il nome finisce sotto la piega, dopo il ritratto | hero |
+
+### Direzione
+- **Soggetto e pubblico**: full-stack engineer che consegna in contesti regolamentati (aerospazio, banca, assicurazioni), con progetti AI personali. Chi legge è un recruiter o tech lead (candidatura Sibill, fintech), e in 30 secondi deve capire chi è, cosa ha consegnato e come scaricare il CV o scrivere.
+- **Idea**: la pagina è un CV impaginato bene, non una dashboard. Il contenuto sta sullo sfondo e la struttura la danno la griglia e la tipografia, non i riquadri. L'unico elemento memorabile è il ritratto 3D, libero nell'hero; tutto il resto resta quieto.
+- **Colore**: palette Deep Teal invariata (bg `#F5F8FA`, testo `#0C1820`, muted `#556069`, bordo `#D7E1E6`, accento `#0E82AC` e `#0B6A90` per il testo, più gli equivalenti dark). L'accento serve solo per link e CTA primaria, non per le etichette.
+- **Tipografia**:
+  - Space Grotesk per nome e titoli, Inter per tutto il resto.
+  - JetBrains Mono solo dove il contenuto è un dato tabellare: le date di esperienza e formazione, con cifre allineate.
+  - Niente maiuscolo spaziato e niente meta uniti da "·".
+  - Scala 1.25 (14/16/20/25/31/39), nome in clamp 48-88px.
+- **Layout**:
+  - Una griglia unica a 12 colonne su 1140px, condivisa da header, hero, sezioni e footer.
+  - Ogni sezione ha il titolo a sinistra (3 colonne) e il contenuto a destra (9 colonne); su mobile si impila.
+  - Tutto allineato a sinistra, contatti compresi.
+
+```
+mp.               Experience  Projects  Skills  Education  Contact    EN/IT ◐
+─────────────────────────────────────────────────────────────────────────────
+Manfredi Piraino                                       [ritratto 3D senza
+Full stack software engineer. Angular, Spring Boot,     cornice, fuso con
+cloud microservices. Consultant at Blue Reply.          lo sfondo]
+● Available for new roles
+[Download CV]  Email me
+
+Experience     2026-now   Blue Reply, Consultant Software Engineer
+                          Avio Aero: EJ200 engine application ...
+               2022-2025  Bit S.p.A., Full Stack Software Engineer
+                          Reale Mutua: Project Vites ...
+```
+
+Verifica contro il default: la colonna date | contenuto è comune nei portfolio di sviluppatori, ma qui è il contenuto a richiederla (è un CV con una cronologia vera). La scelta distintiva resta il ritratto 3D senza cornice; non si aggiungono altri effetti.
+
+### Interventi (una PR ciascuno, in ordine)
+1. **V1 `feature/visual-foundations`**: griglia unica, token di spaziatura delle sezioni, scala tipografica.
+   - Rimuovere `.section-label` (eyebrow).
+   - Titoli semplici: Experience, Projects, Skills, Education, Contact (IT: Esperienza, Progetti, Competenze, Formazione, Contatti).
+   - Monospace limitato alle date.
+2. **V2 `feature/hero-redesign`**:
+   - Niente card e niente 100vh: l'hero è alto quanto il suo contenuto, senza chevron.
+   - Nome grande, ruolo in Inter, disponibilità come testo semplice con pallino.
+   - CTA: Download CV ed Email. I social escono dall'hero e restano nel footer.
+   - Ritratto senza card, senza tag "3D" e senza sfumatura.
+   - Mobile: prima il nome, poi il ritratto, più basso.
+3. **V3 `feature/timeline-layout`**:
+   - Esperienza come cronologia a due colonne (date | contenuto), senza card, con logo cliente piccolo in linea e senza "CURRENT".
+   - Formazione come elenco compatto (date | titolo, ente, voto, luogo) con descrizione di una riga.
+4. **V4 `feature/skills-plain`**:
+   - Le 4 competenze principali come elenco con una riga di prova ciascuna, senza card e senza etichette maiuscole.
+   - "Also working with" come righe di testo separate da virgole, niente chip.
+5. **V5 `feature/projects-redesign`**:
+   - Niente numerazione né meta in maiuscolo, descrizione completa, screenshot più grandi.
+   - Una sola azione principale (Demo live) e GitHub come link testuale; tag come riga di testo.
+   - Valutare una lista al posto del carosello: i side project sono 3.
+6. **V6 `feature/contact-footer`**:
+   - Contatti allineati alla griglia, email come link grande senza "→", via le macchie radiali e i social duplicati.
+   - Footer su una riga allineata alla griglia.
+
+Prima del codice: mockup HTML (artifact) dell'hero e di una sezione per confermare la direzione. Ogni PR va verificata con screenshot desktop e mobile, chiaro e scuro.

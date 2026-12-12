@@ -40,8 +40,7 @@
       "id": "skills",
       "type": "SKILLS",
       "style": "SECTION",
-      "label": "Tecnologie",
-      "title": "Tech Stack",
+      "title": "Competenze",
       "coreLabel": "Stack principale",
       "core": [
         {
@@ -125,8 +124,7 @@
       "id": "experience",
       "type": "EXPERIENCE",
       "style": "SECTION",
-      "label": "Carriera",
-      "title": "Esperienza Lavorativa",
+      "title": "Esperienza",
       "currentLabel": "Attuale",
       "elements": [
         {
@@ -182,8 +180,7 @@
       "id": "education",
       "type": "EDUCATION",
       "style": "SECTION",
-      "label": "Formazione",
-      "title": "Percorso Accademico",
+      "title": "Formazione",
       "elements": [
         {
           "img": "assets/unipegaso.jpeg",
@@ -223,8 +220,7 @@
       "id": "projects",
       "type": "PROJECTS",
       "style": "SECTION",
-      "label": "Lavori",
-      "title": "Lavori in Evidenza",
+      "title": "Progetti",
       "linkLabel": "Vedi su GitHub",
       "liveDemoLabel": "Demo live",
       "groups": [
@@ -292,9 +288,8 @@
       "id": "contacts",
       "type": "CONTACTS",
       "style": "SECTION",
-      "label": "Contatti",
       "mail": "manfredipiraino@gmail.com",
-      "primaryTitleText": "Parliamo",
+      "primaryTitleText": "Contatti",
       "secondaryTitleText": "Aperto a nuove opportunità e collaborazioni. Puoi scrivermi via email o su LinkedIn.",
       "socialsLabel": "Oppure trovami su",
       "linkElements": [

@@ -54,7 +54,6 @@ export interface SkillsSection {
   id: string;
   type: 'SKILLS';
   style: string;
-  label: string;
   title: string;
   coreLabel: string;
   core: CoreSkill[];
@@ -83,7 +82,6 @@ export interface ExperienceSection {
   id: string;
   type: 'EXPERIENCE';
   style: string;
-  label: string;
   title: string;
   currentLabel: string;
   elements: ExperienceElement[];
@@ -103,7 +101,6 @@ export interface EducationSection {
   id: string;
   type: 'EDUCATION';
   style: string;
-  label: string;
   title: string;
   elements: EducationElement[];
 }
@@ -130,7 +127,6 @@ export interface ProjectsSection {
   id: string;
   type: 'PROJECTS';
   style: string;
-  label: string;
   title: string;
   linkLabel: string;
   liveDemoLabel: string;
@@ -143,7 +139,6 @@ export interface ContactsSection {
   id: string;
   type: 'CONTACTS';
   style: string;
-  label: string;
   mail: string;
   primaryTitleText: string;
   secondaryTitleText: string;

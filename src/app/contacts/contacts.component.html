@@ -1,19 +1,20 @@
-<div class="section-wrapper contacts-wrapper">
-  <p class="section-label">{{ subDescriptor().label }}</p>
+<div class="section-wrapper">
   <h2 class="section-title">{{ subDescriptor().primaryTitleText }}</h2>
-  <p class="contacts-sub">{{ subDescriptor().secondaryTitleText }}</p>
-  <a href="mailto:{{ subDescriptor().mail }}" class="contacts-email">
-    {{ subDescriptor().mail }}
-    <app-icon name="arrow-right" />
-  </a>
-  @if (subDescriptor().linkElements?.length) {
-    <p class="contacts-or">{{ subDescriptor().socialsLabel }}</p>
-    <div class="contacts-socials">
-      @for (link of subDescriptor().linkElements; track link.link) {
-        <a [href]="link.link" target="_blank" rel="noopener noreferrer" class="social-icon" [attr.aria-label]="link.label">
-          <app-icon [name]="link.icon" />
-        </a>
-      }
-    </div>
-  }
+  <div class="section-body">
+    <p class="contacts-sub">{{ subDescriptor().secondaryTitleText }}</p>
+    <a href="mailto:{{ subDescriptor().mail }}" class="contacts-email">
+      {{ subDescriptor().mail }}
+      <app-icon name="arrow-right" />
+    </a>
+    @if (subDescriptor().linkElements?.length) {
+      <p class="contacts-or">{{ subDescriptor().socialsLabel }}</p>
+      <div class="contacts-socials">
+        @for (link of subDescriptor().linkElements; track link.link) {
+          <a [href]="link.link" target="_blank" rel="noopener noreferrer" class="social-icon" [attr.aria-label]="link.label">
+            <app-icon [name]="link.icon" />
+          </a>
+        }
+      </div>
+    }
+  </div>
 </div>
