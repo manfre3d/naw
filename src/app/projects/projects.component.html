@@ -1,83 +1,47 @@
 <div class="section-wrapper">
   <h2 class="section-title">{{ subDescriptor().title }}</h2>
   <div class="section-body">
-    @if (groups().length) {
-      <div class="group-toggle" role="group" aria-label="Filter projects">
-        @for (g of groups(); track g.id) {
-          <button type="button" class="group-toggle-btn" [class.active]="activeGroup() === g.id"
-            [attr.aria-pressed]="activeGroup() === g.id" (click)="setGroup(g.id)">
-            {{ g.label }}
-          </button>
-        }
-      </div>
-    }
-
-    <div class="projects-carousel" role="region" aria-roledescription="carousel" [attr.aria-label]="subDescriptor().title">
-      @if (pages() > 1) {
-        <button type="button" class="carousel-btn carousel-btn--prev" [disabled]="activePage() === 0" (click)="prev()" aria-label="Previous projects">
-          <app-icon name="arrow-left" />
-        </button>
-      }
-
-      <ul #track class="projects-track" tabindex="0">
-        @for (project of filteredProjects(); track project.name; let i = $index) {
-          <li class="project-slide">
-            <div class="project-image-wrapper" [class.logo-card]="project.logoCard">
-              <img [src]="project.img" [alt]="project.name" class="project-image" loading="lazy" />
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span class="project-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
-                @if (project.status) {
-                  <span class="project-status">{{ project.status }}</span>
-                }
-              </div>
-              <h3 class="project-name">
-                @if (project.link) {
-                  <a [href]="project.link" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
-                } @else {
-                  {{ project.name }}
-                }
-              </h3>
-              <p class="project-desc">{{ project.description }}</p>
-              @if (project.tags?.length) {
-                <div class="project-tags">
-                  @for (tag of project.tags; track tag) {
-                    <span class="project-tag">{{ tag }}</span>
+    @for (group of groupedProjects(); track group.id) {
+      <div class="project-group">
+        <h3 class="project-group-title" [id]="'projects-' + group.id">{{ group.label }}</h3>
+        <ul class="project-list" [attr.aria-labelledby]="'projects-' + group.id">
+          @for (project of group.projects; track project.name; let i = $index) {
+            @let nameId = 'project-' + group.id + '-' + i;
+            @let mainUrl = project.liveUrl ?? project.link;
+            <li class="project">
+              <img class="project-image" [src]="project.img" [alt]="project.name"
+                [width]="project.imgWidth" [height]="project.imgHeight" loading="lazy" decoding="async" />
+              <div class="project-info">
+                <h4 class="project-name" [id]="nameId">
+                  @if (mainUrl) {
+                    <a [href]="mainUrl" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
+                  } @else {
+                    {{ project.name }}
                   }
-                </div>
-              }
-              <div class="project-links">
-                @if (project.liveUrl) {
-                  <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="project-link project-link--demo" [attr.aria-label]="'Live demo of ' + project.name">
-                    {{ subDescriptor().liveDemoLabel }} <app-icon name="external-link" />
-                  </a>
+                </h4>
+                @if (project.client) {
+                  <p class="project-client">{{ project.client }}</p>
                 }
-                @if (project.link) {
-                  <a [href]="project.link" target="_blank" rel="noopener noreferrer" class="project-link" [attr.aria-label]="'View ' + project.name + ' on GitHub'">
-                    {{ subDescriptor().linkLabel }} <app-icon name="github" />
-                  </a>
+                <p class="project-desc">{{ project.description }}</p>
+                @if (project.tags?.length) {
+                  <p class="project-tags">{{ project.tags!.join(', ') }}</p>
+                }
+                @if (project.liveUrl || project.link) {
+                  <p class="project-links">
+                    @if (project.liveUrl) {
+                      <a class="project-link project-link--primary" [href]="project.liveUrl" target="_blank"
+                        rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ subDescriptor().liveDemoLabel }}</a>
+                    }
+                    @if (project.link) {
+                      <a class="project-link" [href]="project.link" target="_blank"
+                        rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ subDescriptor().linkLabel }}</a>
+                    }
+                  </p>
                 }
               </div>
-            </div>
-          </li>
-        }
-      </ul>
-
-      @if (pages() > 1) {
-        <button type="button" class="carousel-btn carousel-btn--next" [disabled]="activePage() >= pages() - 1" (click)="next()" aria-label="Next projects">
-          <app-icon name="arrow-right" />
-        </button>
-      }
-    </div>
-
-    @if (pages() > 1) {
-      <div class="carousel-dots" role="group" aria-label="Project pages">
-        @for (page of pageList(); track page) {
-          <button type="button" class="carousel-dot" [class.active]="activePage() === page"
-            [attr.aria-current]="activePage() === page ? 'true' : null"
-            [attr.aria-label]="'Go to page ' + (page + 1)" (click)="goTo(page)"></button>
-        }
+            </li>
+          }
+        </ul>
       </div>
     }
   </div>

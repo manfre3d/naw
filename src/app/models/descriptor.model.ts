@@ -102,14 +102,15 @@ export interface EducationSection {
 // --- Projects ---
 export interface ProjectElement {
   img: string;
+  imgWidth: number;   // intrinsic size, set as width/height attributes to reserve space (no CLS)
+  imgHeight: number;
   name: string;
   description: string;
+  category: string;   // matches a ProjectGroup id
+  client?: string;
   link?: string;
   liveUrl?: string;
   tags?: string[];
-  status?: string;
-  logoCard?: boolean;
-  category?: string;  // matches a ProjectGroup id — drives the segmented filter
 }
 
 export interface ProjectGroup {
@@ -124,7 +125,7 @@ export interface ProjectsSection {
   title: string;
   linkLabel: string;
   liveDemoLabel: string;
-  groups?: ProjectGroup[];  // optional segmented filter (e.g. Client Work / Side Projects)
+  groups: ProjectGroup[];
   elements: ProjectElement[];
 }
 
