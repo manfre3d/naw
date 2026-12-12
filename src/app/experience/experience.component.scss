@@ -80,6 +80,8 @@
   height: 20px;
   margin-top: 0.1em;
   object-fit: contain;
+  padding: 1px;
+  background-color: var(--color-logo-plate);
   border-radius: calc(var(--radius-sm) / 2);
 }
 

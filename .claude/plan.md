@@ -371,3 +371,9 @@ Verifica contro il default: la colonna date | contenuto è comune nei portfolio 
    - Footer su una riga allineata alla griglia.
 
 Prima del codice: mockup HTML (artifact) dell'hero e di una sezione per confermare la direzione. Ogni PR va verificata con screenshot desktop e mobile, chiaro e scuro.
+
+### Stato (2026-12-12)
+V1–V6 fatte in parallelo (V1 prima, poi V2–V6 su worktree separati con file in esclusiva), più:
+7. **V7 `feature/visual-cleanup`**: rimossi i primitivi morti (`.tile`, `.badge-chip`, `.social-icon`) e il sollevamento al hover dei bottoni; `--color-logo-plate` dietro i loghi clienti (visibili in dark); `LinkElement` ridotto a link + label; 7 icone e 4 immagini non più usate eliminate; spec di header e dynamic-single-container sistemati (22/22 verdi).
+
+Aperti: foto di fallback del ritratto con sfondo grigio (in dark si vede un ovale chiaro: serve una versione scontornata); foto dei lavori su commissione pesanti quanto gli screenshot dei progetti; sovrapposizione tra "Client work" ed Esperienza.

@@ -14,6 +14,7 @@ describe('DynamicSingleContainerComponent', () => {
     
     fixture = TestBed.createComponent(DynamicSingleContainerComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('section', { id: 'footer', type: 'FOOTER', style: 'SECTION', footerText: 'Test', linkElements: [], legalLinks: [] });
     fixture.detectChanges();
   });
 

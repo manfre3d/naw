@@ -16,8 +16,8 @@ describe('FooterComponent', () => {
       { description: 'Terms of use', link: 'terms/' },
     ],
     linkElements: [
-      { link: 'https://github.com/example', icon: 'github', color: '', label: 'GitHub' },
-      { link: 'mailto:someone@example.com', icon: 'envelope', color: '', label: 'Email' },
+      { link: 'https://github.com/example', label: 'GitHub' },
+      { link: 'mailto:someone@example.com', label: 'Email' },
     ],
   };
 

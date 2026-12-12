@@ -2,8 +2,6 @@ import type { IconName } from '../icon/icons';
 
 export interface LinkElement {
   link: string;
-  icon: IconName;
-  color: string;
   label: string;
 }
 

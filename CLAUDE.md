@@ -57,7 +57,7 @@ AppComponent (skip link + <router-outlet />)
 - Accent used as text must be `--color-accent-text` (AA contrast), never raw `--color-accent`
 - Layout: one 12-column grid. Every row (header, hero, sections, footer) is `max-width: var(--page-max)` with `padding-inline: var(--gutter)`. Sections are `.section-wrapper > h2.section-title + .section-body` (title in 3 columns, content in 9, stacked below 860px); vertical rhythm comes from `--section-space`
 - Type scale tokens `--text-xs` … `--text-2xl` (ratio 1.25) and `--text-display` (the hero name only). Monospace (`--font-mono`) only for dates; no uppercase tracked labels, no eyebrows above titles
-- Shared primitives in `styles.scss`: `.tile` (+ `.tile--hover`), `.btn-primary` / `.btn-outline`, `.badge-chip`, `.section-title` / `.section-body` — reuse these before writing new component styles
+- Content sits on the page background: no cards, chips, shadows or decorative washes. Shared primitives in `styles.scss`: `.btn-primary` / `.btn-outline`, `.section-title` / `.section-body`. Third-party logos sit on `--color-logo-plate` so they stay visible in dark mode
 - `src/index.html` carries a pre-paint theme script (sets `data-theme` before hydration to avoid a flash) — keep it in sync with `ThemeService`. No preloader: content is prerendered and must be visible on first paint
 - Motion is restrained on purpose: one short scroll-reveal per section, hover feedback, and the 3D hero portrait. No pointer-following effects, infinite loops, typing/letter animations, or animation libraries
 
