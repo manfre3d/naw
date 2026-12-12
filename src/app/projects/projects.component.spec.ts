@@ -10,6 +10,7 @@ const mockSection: ProjectsSection = {
   label: 'Work',
   title: 'Featured Work',
   linkLabel: 'View on GitHub',
+  liveDemoLabel: 'Live demo',
   groups: [
     { id: 'work', label: 'Client Work' },
     { id: 'personal', label: 'Side Projects' }

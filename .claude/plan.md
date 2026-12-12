@@ -241,7 +241,7 @@ Criterio: un effetto resta solo se comunica contenuto o orienta l'utente. Tutti 
 - Verifica finale: `grep -n "—"` e ricerca emoji su descriptor e template = 0 risultati visibili.
 - Fatto in implementazione: `typingPhrases` → `role`; rimossi `replyPromise` (promessa "24h" non verificabile) e l'icona clock; "or find me on" e "Live Demo" spostati nei descrittori (`socialsLabel`, `liveDemoLabel`); tolto "◈" dal tag 3D; meta AI aggiornata a "side projects" con Double-O Agent tra le prove. Restano in inglese le sole aria-label di header e carousel progetti: da localizzare in un passaggio separato.
 
-### PR 4 — `feature/legal-pages`
+### PR 4 — ✅ `feature/legal-pages`
 - **Routing**: oggi `app.routes.ts` è vuoto e `AppComponent` renderizza tutto. Spostare il
   contenuto attuale in `HomeComponent` (route `''`), `AppComponent` → `<router-outlet />`.
   Route `privacy` e `terms` → `LegalPageComponent` (lazy). `provideRouter(routes,
@@ -265,8 +265,13 @@ Criterio: un effetto resta solo se comunica contenuto o orienta l'utente. Tutti 
   nessuna garanzia, link esterni, legge italiana. Non obbligatori per legge su un portfolio
   non commerciale, ma richiesti dal gate di lancio.
 - Aggiornare `CLAUDE.md` ("no routing" non sarà più vero).
+- Fatto in implementazione, con due scostamenti motivati:
+  - Niente `withInMemoryScrolling`: con `scrollPositionRestoration: 'top'` un click su `#sezione` (che il router vede come `popstate`) riporterebbe in cima. I link tra home e pagine legali sono `<a href>` semplici verso l'HTML prerenderizzato (URL con slash finale come le serve GitHub Pages), quindi il router non deve gestire lo scroll.
+  - L'header della home resta invariato (link `#sezione`); le pagine legali hanno una barra propria (marchio → home, toggle lingua/tema estratti in `SiteControlsComponent`) e un footer con i due link.
+  - Verificati su docs.github.com (8/12/2026): adesione di GitHub all'EU-U.S. DPF e log degli IP dei visitatori di GitHub Pages "for security purposes".
+  - Nessuna partita IVA (confermato dall'utente): nulla da indicare.
 
-### Da confermare prima di PR 4
+### Da confermare prima di PR 4 (risolto)
 - Titolare: nome + email già pubblica sono sufficienti per l'art. 13(1)(a) GDPR.
 - **Partita IVA**: se l'utente ne ha una e il sito promuove la sua attività, va indicata nel sito
   (art. 35 DPR 633/1972). Se non c'è, niente da aggiungere.

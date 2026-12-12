@@ -307,6 +307,10 @@
       "type": "FOOTER",
       "style": "SECTION",
       "footerText": "Manfredi Piraino",
+      "legalLinks": [
+        { "description": "Privacy policy", "link": "privacy/" },
+        { "description": "Terms of use", "link": "terms/" }
+      ],
       "linkElements": [
         { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "white", "label": "GitHub" },
         { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "white", "label": "LinkedIn" },

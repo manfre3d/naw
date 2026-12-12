@@ -9,31 +9,7 @@
     </div>
 
     <div class="nav-right">
-      <div class="lang-toggle">
-        <button
-          class="lang-btn"
-          [class.active]="langService.currentLang() === 'en'"
-          [attr.aria-pressed]="langService.currentLang() === 'en'"
-          aria-label="Switch to English"
-          (click)="langService.setLang('en')"
-        >EN</button>
-        <span class="lang-sep">/</span>
-        <button
-          class="lang-btn"
-          [class.active]="langService.currentLang() === 'it'"
-          [attr.aria-pressed]="langService.currentLang() === 'it'"
-          aria-label="Passa all'italiano"
-          (click)="langService.setLang('it')"
-        >IT</button>
-      </div>
-
-      <button
-        class="theme-toggle"
-        (click)="themeService.toggle()"
-        [attr.aria-label]="themeService.currentTheme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
-      >
-        <app-icon [name]="themeService.currentTheme() === 'light' ? 'moon' : 'sun'" />
-      </button>
+      <app-site-controls />
 
       <button
         #hamburgerBtn

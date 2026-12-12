@@ -167,6 +167,7 @@ export interface FooterSection {
   style: string;
   footerText: string;
   linkElements: LinkElement[];
+  legalLinks: NavItem[];
 }
 
 export type DescriptorSection =

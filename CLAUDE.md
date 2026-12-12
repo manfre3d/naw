@@ -15,7 +15,7 @@ Deployment is automatic: push to `master` triggers the GitHub Actions workflow, 
 
 ## Architecture
 
-This is an Angular 22 SSR portfolio site with **no routing** — the entire page is one scroll-based SPA.
+This is an Angular 22 SSR portfolio site: the portfolio is one scroll-based page (`/`), plus two prerendered legal pages (`/privacy/`, `/terms/`). Links between these pages are plain `<a href>` (full page loads of prerendered HTML), not `routerLink`; in-page navigation is plain `#section` anchors. The router uses no scroll options on purpose: with `scrollPositionRestoration` on, a hash click (a `popstate` for the router) would jump to the top.
 
 ### Data-driven rendering
 
@@ -30,14 +30,18 @@ The TypeScript interfaces for each section type live in `src/app/models/descript
 ### Rendering pipeline
 
 ```
-AppComponent
-  → reads descriptor JSON via computed() from LanguageService
+AppComponent (skip link + <router-outlet />)
+  → HomeComponent ('' route): reads descriptor JSON via computed() from LanguageService, sets title/meta
   → DynamicContainerComponent (loops over sections[])
       → DynamicSingleContainerComponent (per section)
           → renders the matching section component via @switch on section.type
 ```
 
 `DynamicSingleContainerComponent` also registers each section with `ScrollAnimationService` for scroll-reveal via `IntersectionObserver`.
+
+### Legal pages
+
+`LegalPageComponent` (lazy, routes `privacy` and `terms`, picked via route `data.doc`) renders `src/legal.{en,it}.json` (interfaces in `src/app/models/legal.model.ts`). It sets `robots: noindex`, its own canonical/`og:url`, and drops the home page's hreflang links; these pages stay out of `sitemap.xml`. The texts describe what the site actually does (GitHub Pages hosting logs, no cookies/analytics, `localStorage` for theme and language, email contact): if you add a third-party request, a form, analytics or a new storage key, update both privacy files and their `updated` date in the same change. The lang/theme toggles are `SiteControlsComponent`, shared by the header and the legal pages.
 
 ### Key services
 

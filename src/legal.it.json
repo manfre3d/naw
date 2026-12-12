@@ -1,0 +1,139 @@
+{
+  "ui": {
+    "home": "Torna al portfolio",
+    "updatedLabel": "Ultimo aggiornamento",
+    "privacy": "Informativa privacy",
+    "terms": "Termini d'uso"
+  },
+  "privacy": {
+    "title": "Informativa privacy",
+    "description": "Come manfredipiraino.com tratta i dati personali: nessun cookie, nessuna analitica, log di hosting su GitHub Pages, email che mi invii.",
+    "updated": "8 dicembre 2026",
+    "sections": [
+      {
+        "heading": "Titolare del trattamento",
+        "paragraphs": [
+          "Questo sito è il portfolio personale di Manfredi Piraino, titolare dei trattamenti descritti in questa pagina."
+        ],
+        "links": [
+          { "label": "manfredipiraino@gmail.com", "href": "mailto:manfredipiraino@gmail.com" }
+        ]
+      },
+      {
+        "heading": "Cosa questo sito non fa",
+        "paragraphs": [
+          "Il sito non imposta cookie e non usa strumenti di analisi, pubblicità, pixel di tracciamento o widget social. Non ci sono moduli né account.",
+          "Font e icone sono serviti da questo dominio, quindi durante la navigazione il tuo browser non contatta servizi di terze parti."
+        ]
+      },
+      {
+        "heading": "Log di hosting",
+        "paragraphs": [
+          "Il sito è ospitato su GitHub Pages, servizio di GitHub, Inc., con sede negli Stati Uniti. Quando visiti un sito GitHub Pages, GitHub registra il tuo indirizzo IP per motivi di sicurezza. Io non ho accesso a questi log. GitHub tratta questi dati come descritto nella sua informativa.",
+          "La base giuridica è il legittimo interesse a mantenere il sito sicuro e disponibile (art. 6, par. 1, lett. f GDPR). GitHub aderisce all'EU-U.S. Data Privacy Framework, riconosciuto dalla Commissione europea come garanzia di un livello di protezione adeguato con la decisione del 10 luglio 2023."
+        ],
+        "links": [
+          { "label": "GitHub General Privacy Statement", "href": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" },
+          { "label": "GitHub Pages: raccolta dei dati", "href": "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection" }
+        ]
+      },
+      {
+        "heading": "Se mi scrivi",
+        "paragraphs": [
+          "Se mi scrivi via email ricevo il tuo indirizzo, il tuo nome se lo indichi e il contenuto del messaggio. Li uso solo per risponderti e proseguire la conversazione che hai avviato, ad esempio su una posizione o una collaborazione.",
+          "La base giuridica è l'esecuzione di misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b GDPR) o, per gli altri messaggi, il mio legittimo interesse a risponderti (art. 6, par. 1, lett. f GDPR). La mia casella è un account Gmail, quindi i messaggi sono conservati da Google. Li conservo finché la conversazione è attuale e li cancello prima se me lo chiedi."
+        ]
+      },
+      {
+        "heading": "Preferenze salvate nel browser",
+        "paragraphs": [
+          "Il sito salva nel local storage del browser il tema scelto (chiaro o scuro) e, se la selezioni, la lingua. Questi valori restano sul tuo dispositivo, non vengono mai inviati a me né ad altri e non servono a riconoscerti.",
+          "Servono solo a far funzionare una funzione che usi, quindi non richiedono consenso (art. 122 del Codice privacy, d.lgs. 196/2003). Puoi cancellarli eliminando i dati di questo sito dal browser."
+        ]
+      },
+      {
+        "heading": "Link esterni",
+        "paragraphs": [
+          "I link a GitHub, LinkedIn e alle demo dei progetti portano ad altri siti, con le loro informative. I relativi trattamenti iniziano solo se li apri."
+        ]
+      },
+      {
+        "heading": "I tuoi diritti",
+        "paragraphs": [
+          "Puoi chiedere l'accesso ai tuoi dati, la rettifica o la cancellazione, la limitazione del trattamento, l'opposizione e la portabilità (artt. 15-22 GDPR). Scrivimi all'indirizzo indicato sopra. Non vengono prese decisioni su di te con mezzi automatizzati.",
+          "Puoi anche proporre reclamo al Garante per la protezione dei dati personali o all'autorità di controllo del Paese UE in cui vivi o lavori."
+        ],
+        "links": [
+          { "label": "garanteprivacy.it", "href": "https://www.garanteprivacy.it" }
+        ]
+      },
+      {
+        "heading": "Modifiche",
+        "paragraphs": [
+          "Se questa informativa cambia, cambia anche la data in cima alla pagina."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Termini d'uso",
+    "description": "Termini d'uso di manfredipiraino.com, il portfolio personale di Manfredi Piraino.",
+    "updated": "8 dicembre 2026",
+    "sections": [
+      {
+        "heading": "Il sito",
+        "paragraphs": [
+          "manfredipiraino.com è il portfolio personale di Manfredi Piraino. Presenta la mia esperienza professionale e i miei progetti. Qui non si vende nulla e non serve alcun account. Usando il sito accetti questi termini."
+        ]
+      },
+      {
+        "heading": "Contenuti e diritto d'autore",
+        "paragraphs": [
+          "Testi, foto, ritratto 3D e CV presenti sul sito sono miei e protetti dal diritto d'autore. Puoi consultarli, linkarli e scaricare il CV per valutare il mio profilo per una posizione o una collaborazione. Ogni altro uso, come ripubblicarli altrove, richiede il mio permesso scritto."
+        ]
+      },
+      {
+        "heading": "Nomi e marchi",
+        "paragraphs": [
+          "I nomi di aziende, clienti e tecnologie appartengono ai rispettivi titolari. Compaiono qui per descrivere il mio lavoro e non implicano alcuna approvazione da parte loro. Le icone provengono da Font Awesome Free, con licenza CC BY 4.0."
+        ],
+        "links": [
+          { "label": "Licenza Font Awesome Free", "href": "https://fontawesome.com/license/free" }
+        ]
+      },
+      {
+        "heading": "Accuratezza e disponibilità",
+        "paragraphs": [
+          "Mantengo le informazioni corrette e aggiornate, ma sono fornite così come sono, senza garanzie. Il sito può cambiare o non essere disponibile in qualsiasi momento."
+        ]
+      },
+      {
+        "heading": "Link esterni",
+        "paragraphs": [
+          "Non sono responsabile dei contenuti o della disponibilità dei siti collegati da qui."
+        ]
+      },
+      {
+        "heading": "Responsabilità",
+        "paragraphs": [
+          "Nei limiti consentiti dalla legge, non rispondo di danni derivanti dall'uso di questo sito. Nulla in questi termini limita i diritti che ti riconosce la legge in modo inderogabile."
+        ]
+      },
+      {
+        "heading": "Legge applicabile",
+        "paragraphs": [
+          "Questi termini sono regolati dalla legge italiana."
+        ]
+      },
+      {
+        "heading": "Contatti",
+        "paragraphs": [
+          "Per domande su questi termini o per chiedere il permesso di usare i contenuti, scrivimi."
+        ],
+        "links": [
+          { "label": "manfredipiraino@gmail.com", "href": "mailto:manfredipiraino@gmail.com" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+<header class="legal-bar">
+  <a href="./" class="legal-brand" aria-label="Manfredi Piraino, home">mp<span class="accent">.</span></a>
+  <app-site-controls />
+</header>
+
+<main id="main-content" class="legal">
+  <h1 class="section-title legal-title">{{ document().title }}</h1>
+  <p class="legal-updated">{{ content().ui.updatedLabel }}: {{ document().updated }}</p>
+
+  @for (section of document().sections; track section.heading) {
+    <section class="legal-section">
+      <h2>{{ section.heading }}</h2>
+      @for (paragraph of section.paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      @if (section.links?.length) {
+        <ul class="legal-links">
+          @for (link of section.links; track link.href) {
+            <li>
+              @if (link.href.startsWith('mailto:')) {
+                <a [href]="link.href">{{ link.label }}</a>
+              } @else {
+                <a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+
+  <a href="./" class="btn-outline legal-back">{{ content().ui.home }}</a>
+</main>
+
+<footer class="legal-footer">
+  <span>© {{ year }} Manfredi Piraino</span>
+  <nav class="legal-footer-links">
+    <a href="privacy/" [attr.aria-current]="docKey === 'privacy' ? 'page' : null">{{ content().ui.privacy }}</a>
+    <a href="terms/" [attr.aria-current]="docKey === 'terms' ? 'page' : null">{{ content().ui.terms }}</a>
+  </nav>
+</footer>

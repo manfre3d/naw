@@ -1,21 +1,17 @@
-import { Component, ChangeDetectionStrategy, inject, input, signal, afterNextRender, viewChild, ElementRef, HostListener } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, signal, afterNextRender, viewChild, ElementRef, HostListener } from '@angular/core';
 import { HeaderSection } from '../models/descriptor.model';
-import { LanguageService } from '../services/language.service';
-import { ThemeService } from '../services/theme.service';
-import { IconComponent } from '../icon/icon.component';
+import { SiteControlsComponent } from '../site-controls/site-controls.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [IconComponent],
+  imports: [SiteControlsComponent],
   templateUrl: './header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
   subDescriptor   = input.required<HeaderSection>();
-  langService     = inject(LanguageService);
-  themeService    = inject(ThemeService);
   menuOpen        = signal(false);
   activeId = signal<string>('');
 

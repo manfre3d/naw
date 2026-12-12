@@ -60,66 +60,11 @@
   &.active { color: var(--color-accent-text); }
 }
 
-// --- Right slot: lang toggle + hamburger ---
+// --- Right slot: site controls + hamburger ---
 .nav-right {
   display: flex;
   align-items: center;
   gap: 1rem;
-}
-
-.lang-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
-}
-
-.lang-sep {
-  font-size: 0.75rem;
-  color: var(--color-border);
-  user-select: none;
-}
-
-.lang-btn {
-  background: none;
-  border: none;
-  padding: 0.35rem 0.5rem;
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-muted);
-  cursor: pointer;
-  transition: color var(--transition-fast);
-
-  &:hover  { color: var(--color-text); }
-  &.active { color: var(--color-accent-text); }
-}
-
-// --- Theme toggle ---
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-2);
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition:
-    border-color var(--transition-fast),
-    color var(--transition-fast),
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
-
-  &:hover {
-    border-color: var(--color-accent-border);
-    color: var(--color-accent-text);
-    background-color: var(--color-accent-light);
-    transform: translateY(-1px);
-  }
 }
 
 // --- Hamburger button ---

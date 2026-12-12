@@ -34,3 +34,17 @@
   font-size: 0.8rem;
   color: var(--color-footer-text-muted);
 }
+
+.footer-legal {
+  display: flex;
+  gap: var(--space-4);
+  font-size: 0.8rem;
+
+  a {
+    color: var(--color-footer-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { color: var(--color-accent); }
+  }
+}

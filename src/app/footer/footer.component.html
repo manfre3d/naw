@@ -9,4 +9,9 @@
   <p class="footer-copy">
     © {{ year }} {{ subDescriptor().footerText }}
   </p>
+  <nav class="footer-legal">
+    @for (item of subDescriptor().legalLinks; track item.link) {
+      <a [href]="item.link">{{ item.description }}</a>
+    }
+  </nav>
 </footer>
