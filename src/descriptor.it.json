@@ -290,12 +290,7 @@
       "style": "SECTION",
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Contatti",
-      "secondaryTitleText": "Aperto a nuove opportunità e collaborazioni. Puoi scrivermi via email o su LinkedIn.",
-      "socialsLabel": "Oppure trovami su",
-      "linkElements": [
-        { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "", "label": "LinkedIn" }
-      ]
+      "secondaryTitleText": "Aperto a nuove opportunità e collaborazioni."
     },
     {
       "id": "footer",

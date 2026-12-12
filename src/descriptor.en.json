@@ -290,12 +290,7 @@
       "style": "SECTION",
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Contact",
-      "secondaryTitleText": "Open to roles and collaborations. Email or LinkedIn both reach me.",
-      "socialsLabel": "Or find me on",
-      "linkElements": [
-        { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "", "label": "LinkedIn" }
-      ]
+      "secondaryTitleText": "Open to new roles and collaborations."
     },
     {
       "id": "footer",

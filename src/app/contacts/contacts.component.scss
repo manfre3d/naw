@@ -1,57 +1,32 @@
-// Glow lives on :host (full viewport width) rather than the max-width
-// .section-wrapper, so it spans the whole page instead of being clipped to
-// the centered content column.
 :host {
   display: block;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 60% 60% at 50% 110%, var(--color-accent-light) 0%, transparent 68%),
-    radial-gradient(ellipse 30% 30% at 20%  90%, var(--color-accent-light) 0%, transparent 70%),
-    radial-gradient(ellipse 30% 30% at 80%  90%, var(--color-accent-light) 0%, transparent 70%);
+}
+
+.section-wrapper {
+  padding-bottom: var(--section-space);
 }
 
 .contacts-sub {
-  font-size: 1rem;
+  max-width: 60ch;
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-muted);
-  max-width: 480px;
-  margin: 0 0 2.5rem;
-  line-height: 1.7;
-}
-
-.contacts-or {
-  margin-top: 1.75rem;
-  font-size: 0.8rem;
-  color: var(--color-muted);
-}
-
-.contacts-socials {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
 }
 
 .contacts-email {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-md), 6vw, var(--text-xl));
   font-weight: 600;
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  padding: 0.75rem 1.75rem;
-  border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast), color var(--transition-fast),
-              transform var(--transition-fast), box-shadow var(--transition-fast);
-
-  app-icon { font-size: 0.85rem; transition: transform var(--transition-fast); }
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 
   &:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent-text);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px var(--color-accent-glow);
-
-    app-icon { transform: translateX(4px); }
+    text-decoration-thickness: 2px;
   }
 }

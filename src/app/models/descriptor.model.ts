@@ -142,8 +142,6 @@ export interface ContactsSection {
   mail: string;
   primaryTitleText: string;
   secondaryTitleText: string;
-  socialsLabel: string;
-  linkElements?: LinkElement[];
 }
 
 // --- Header ---
