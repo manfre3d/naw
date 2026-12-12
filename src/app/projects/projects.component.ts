@@ -1,15 +1,12 @@
 import { Component, ChangeDetectionStrategy, input, ElementRef, inject, afterNextRender, signal, computed, effect, viewChild, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ProjectsSection } from '../models/descriptor.model';
-import { SpotlightDirective } from '../directives/spotlight.directive';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [SpotlightDirective, IconComponent],
+  imports: [IconComponent],
   templateUrl: './projects.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './projects.component.scss'
@@ -17,7 +14,6 @@ import { IconComponent } from '../icon/icon.component';
 export class ProjectsComponent {
   subDescriptor = input.required<ProjectsSection>();
 
-  private readonly el = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly track = viewChild<ElementRef<HTMLUListElement>>('track');
 
@@ -54,17 +50,6 @@ export class ProjectsComponent {
         }, { passive: true });
       }
       window.addEventListener('resize', () => this.measure(), { passive: true });
-
-      if (this.reducedMotion) return;
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.fromTo(
-        this.el.nativeElement.querySelectorAll('.project-slide'),
-        { y: 40, opacity: 0 },
-        {
-          y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'power3.out',
-          scrollTrigger: { trigger: this.el.nativeElement, start: 'top 82%' }
-        }
-      );
     });
 
     // Switching group changes the slide count — reset to the first page and

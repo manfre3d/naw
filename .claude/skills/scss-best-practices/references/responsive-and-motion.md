@@ -73,8 +73,8 @@ For elements whose initial state is `opacity: 0` (set by an animation's `from` k
 
 ```scss
 @media (prefers-reduced-motion: reduce) {
-  .hero-name-char {
-    opacity: 1;   // GSAP normally sets this; without animation it would stay 0
+  .hidden {
+    opacity: 1;   // the reveal transition normally sets this; without it the element would stay invisible
   }
 }
 ```

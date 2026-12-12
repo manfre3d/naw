@@ -67,5 +67,5 @@ npx lighthouse http://localhost:8080 --view --preset=desktop
 
 While `zone.js` is active, any `setTimeout`/`requestAnimationFrame`/`mousemove`
 loop triggers app-wide change detection. New animation code must either use
-GSAP/three inside `NgZone.runOutsideAngular`, or wait for the zoneless
+three.js inside `NgZone.runOutsideAngular`, or wait for the zoneless
 migration (plan.md P1-7) which removes the issue class entirely.

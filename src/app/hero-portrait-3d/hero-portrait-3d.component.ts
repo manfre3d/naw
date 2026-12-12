@@ -167,7 +167,7 @@ export class HeroPortrait3dComponent implements OnDestroy {
     });
     this.resizeObs.observe(frame);
 
-    // Theme-aware exposure/key (mirrors scene-background reading data-theme).
+    // Theme-aware exposure/key, read from the data-theme attribute.
     const applyTheme = () => {
       const dark = document.documentElement.dataset['theme'] === 'dark';
       renderer.toneMappingExposure = dark ? 1.0 : 1.15;

@@ -44,7 +44,6 @@ AppComponent
 - **`LanguageService`** (`src/app/services/language.service.ts`) — signal-based `en`/`it` language switch, persisted to `localStorage`. Initial lang auto-detected from `navigator.language`.
 - **`ThemeService`** (`src/app/services/theme.service.ts`) — signal-based `light`/`dark` theme toggle, persisted to `localStorage`. Initial theme resolved from `localStorage` → `prefers-color-scheme`. Applies theme via `data-theme` attribute on `<html>` and updates the `theme-color` meta tag.
 - **`ScrollAnimationService`** (`src/app/services/scroll-animation.service.ts`) — registers sections with `IntersectionObserver`; respects `prefers-reduced-motion`.
-- **`ActiveSectionService`** (`src/app/services/active-section.service.ts`) — tracks which section dominates the viewport (signal), drives the three.js background's per-section visual params.
 
 ### Styling
 
@@ -52,8 +51,9 @@ AppComponent
 - No CSS framework — `styles.scss` opens with a minimal reset (Bootstrap-reboot essentials); layout is plain flex/grid
 - No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`), inline SVG paths from Font Awesome Free; add a new icon to `icons.ts` from the FA package rather than loading a kit. Fonts: self-hosted via `@fontsource/*` (latin subset, only the weights in use), registered in `angular.json` → `styles`, exposed as `--font-display` / `--font-body` / `--font-mono`
 - Accent used as text must be `--color-accent-text` (AA contrast), never raw `--color-accent`
-- Shared primitives in `styles.scss`: `.tile` (bento surface, + `.tile--hover`), `.btn-primary` / `.btn-outline`, `.badge-chip`, `.section-label` / `.section-title`, `.spotlight-glow`, `.shine-sweep` — reuse these before writing new component styles
-- `src/index.html` carries a pre-paint theme script (sets `data-theme` before hydration to avoid a flash) and a localized landing preloader — keep both in sync with `ThemeService` / `LanguageService`
+- Shared primitives in `styles.scss`: `.tile` (bento surface, + `.tile--hover`), `.btn-primary` / `.btn-outline`, `.badge-chip`, `.section-label` / `.section-title` — reuse these before writing new component styles
+- `src/index.html` carries a pre-paint theme script (sets `data-theme` before hydration to avoid a flash) — keep it in sync with `ThemeService`. No preloader: content is prerendered and must be visible on first paint
+- Motion is restrained on purpose: one short scroll-reveal per section, hover feedback, and the 3D hero portrait. No pointer-following effects, infinite loops, typing/letter animations, or animation libraries
 
 ### 3D assets
 
@@ -78,7 +78,7 @@ Invoke the matching skill before the work it covers.
 Project skills (`.claude/skills/`):
 - **`modern-best-practice-angular-components`** — writing or refactoring components (signals, `input()`/`output()`, native control flow, `afterNextRender`, no needless lifecycle hooks). The codebase is already fully on these patterns; match them.
 - **`scss-best-practices`** — component SCSS and `styles.scss` tokens (naming, token discipline, dark mode, responsive, a11y). Colour stays in tokens; components never hard-code it.
-- **`threejs-3d-animations`** — the `scene-background` and `hero-portrait-3d` components (scene setup, RAF loops, SSR guards, GPU disposal, reduced-motion bails).
+- **`threejs-3d-animations`** — the `hero-portrait-3d` component (scene setup, RAF loops, SSR guards, GPU disposal, reduced-motion bails).
 - **`site-quality-audit`** — before deploys / after UI/content/dependency changes (bundle budgets, dead or oversized assets, a11y/SEO/i18n). Backs the `SiteAuditor` subagent.
 
 Built-in skills that fit this repo:

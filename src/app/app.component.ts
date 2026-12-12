@@ -1,9 +1,7 @@
-import { Component, ChangeDetectionStrategy, computed, effect, inject, afterNextRender } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, effect, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
-import { gsap } from 'gsap';
 import { DynamicContainerComponent } from './dynamic-container/dynamic-container.component';
-import { SceneBackgroundComponent } from './scene-background/scene-background.component';
 import { DescriptorSection } from './models/descriptor.model';
 import { LanguageService } from './services/language.service';
 import descriptorEn from '../descriptor.en.json';
@@ -27,7 +25,7 @@ const META = {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [DynamicContainerComponent, SceneBackgroundComponent],
+  imports: [DynamicContainerComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.component.scss'
@@ -45,20 +43,6 @@ export class AppComponent {
   );
 
   constructor() {
-    afterNextRender(() => {
-      // Skip on touch/no-hover devices (glow is CSS-hidden there) and for reduced motion
-      if (!window.matchMedia('(hover: hover)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const glow = this.doc.querySelector<HTMLElement>('.cursor-glow');
-      if (!glow) return;
-      const moveX = gsap.quickTo(glow, 'x', { duration: 0.65, ease: 'power2.out' });
-      const moveY = gsap.quickTo(glow, 'y', { duration: 0.65, ease: 'power2.out' });
-      this.doc.addEventListener('mousemove', (e: MouseEvent) => {
-        moveX(e.clientX - 350);
-        moveY(e.clientY - 350);
-      });
-    });
-
     effect(() => {
       const lang = this.langService.currentLang();
       const m = META[lang];

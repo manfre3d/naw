@@ -22,7 +22,7 @@
 
     <ul #track class="projects-track" tabindex="0">
       @for (project of filteredProjects(); track project.name; let i = $index) {
-        <li class="project-slide spotlight-glow" appSpotlight>
+        <li class="project-slide">
           <div class="project-image-wrapper" [class.logo-card]="project.logoCard">
             <img [src]="project.img" [alt]="project.name" class="project-image" loading="lazy" />
           </div>
