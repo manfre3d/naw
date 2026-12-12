@@ -297,9 +297,9 @@
         { "description": "Termini d'uso", "link": "terms/" }
       ],
       "linkElements": [
-        { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "white", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "white", "label": "LinkedIn" },
-        { "link": "mailto:manfredipiraino@gmail.com",             "icon": "envelope",  "color": "white", "label": "Email" }
+        { "link": "https://github.com/manfre3d", "label": "GitHub" },
+        { "link": "https://www.linkedin.com/in/manfredi-piraino", "label": "LinkedIn" },
+        { "link": "mailto:manfredipiraino@gmail.com", "label": "Email" }
       ]
     }
   ]

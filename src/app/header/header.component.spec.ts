@@ -14,6 +14,7 @@ describe('HeaderComponent', () => {
     
     fixture = TestBed.createComponent(HeaderComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('subDescriptor', { id: 'header', type: 'HEADER', animation: false, nav: { navigationList: [{ description: 'Skills', link: '#skills' }] } });
     fixture.detectChanges();
   });
 

@@ -91,7 +91,8 @@ hr {
   --color-accent-text:          #0B6A90;  // accent as *text* — AA (≥6:1) on light surfaces incl. accent-light chips
   --color-accent-solid:         #0C7295;  // accent *fill* under white text — AA (≥5.4:1) in both themes
   --color-on-accent:            #FFFFFF;
-  --color-status-available:     #16A34A;  // "available" dot — ≥3:1 on light bg (UI contrast)
+  --color-status-available:     #16A34A;
+  --color-logo-plate:           #FFFFFF;  // behind third-party logos, white in both themes so dark logos stay visible  // "available" dot — ≥3:1 on light bg (UI contrast)
 
   // Radii
   --radius-sm: 8px;
@@ -267,68 +268,6 @@ a {
   }
 }
 
-// ── Tile primitive ───────────────────────────────────────────────────────────
-// Shared bento surface — the connective chrome across hero and every section.
-// Add .tile--hover for the lift-on-hover interaction.
-.tile {
-  position: relative;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--color-ring);
-  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
-}
-.tile--hover:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent-border-strong);
-  box-shadow: var(--shadow-md);
-}
-@media (hover: none) {
-  .tile--hover:hover { transform: none; }
-}
-
-// ── Reusable chip / badge primitive ──────────────────────────────────────────
-.badge-chip {
-  font-size: var(--text-xs);
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  white-space: nowrap;
-
-  &--accent {
-    background-color: var(--color-accent-light);
-    border-color: var(--color-accent-border);
-    color: var(--color-accent-text);
-  }
-
-  &--muted {
-    background-color: var(--color-surface-2);
-    color: var(--color-muted);
-  }
-}
-
-// ── Social icon ──────────────────────────────────────────────────────────────
-.social-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  color: var(--color-muted);
-  font-size: 0.9rem;
-  transition: border-color var(--transition-fast), color var(--transition-fast),
-              background-color var(--transition-fast), transform var(--transition-fast);
-
-  &:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent-text);
-    background-color: var(--color-accent-light);
-    transform: translateY(-2px);
-  }
-}
-
 // ── CTA buttons ──────────────────────────────────────────────────────────────
 // Shared button primitives — primary (accent fill) and outline (neutral
 // → accent on hover). Used by the hero CTAs; available to any section.
@@ -341,14 +280,13 @@ a {
   color: var(--color-on-accent);
   border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  font-size: var(--text-sm);
+  transition: background-color var(--transition-fast);
 
-  app-icon { font-size: 0.78rem; }
+  app-icon { font-size: 0.8em; }
 
   &:hover {
     background-color: var(--color-accent-hover);
-    transform: translateY(-2px);
   }
 }
 
@@ -358,13 +296,12 @@ a {
   color: var(--color-text);
   border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  font-size: var(--text-sm);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 
   &:hover {
     border-color: var(--color-accent-border-strong);
     color: var(--color-accent-text);
-    transform: translateY(-2px);
   }
 }
 
