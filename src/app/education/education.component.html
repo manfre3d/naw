@@ -1,23 +1,17 @@
 <div class="section-wrapper">
   <h2 class="section-title">{{ subDescriptor().title }}</h2>
   <div class="section-body">
-    <div class="edu-grid">
+    <ol class="edu">
       @for (item of subDescriptor().elements; track item.degree) {
-        <div class="edu-card">
-          <div class="edu-logo-wrapper">
-            <img [src]="item.img" [alt]="item.institution" class="edu-logo" width="32" height="32" loading="lazy" />
+        <li class="edu__entry">
+          <p class="edu__date">{{ item.period }}</p>
+          <div>
+            <h3 class="edu__degree">{{ item.degree }}</h3>
+            <p class="edu__meta">{{ item.institution }}, {{ item.location }}@if (item.grade) {, {{ item.grade }}}</p>
+            <p class="edu__desc">{{ item.description }}</p>
           </div>
-          <div class="edu-body">
-            <h3 class="edu-degree">{{ item.degree }}</h3>
-            <p class="edu-institution">{{ item.institution }}</p>
-            <div class="edu-meta">
-              <span class="badge-chip badge-chip--muted">{{ item.period }}</span>
-              <span class="badge-chip badge-chip--muted">{{ item.location }}</span>
-            </div>
-            <p class="edu-desc">{{ item.description }}</p>
-          </div>
-        </div>
+        </li>
       }
-    </div>
+    </ol>
   </div>
 </div>

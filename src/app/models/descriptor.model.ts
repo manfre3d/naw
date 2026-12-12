@@ -70,11 +70,9 @@ export interface ExperienceProject {
 }
 
 export interface ExperienceElement {
-  img?: string;
   company: string;
   role: string;
   period: string;
-  current?: boolean;
   projects: ExperienceProject[];
 }
 
@@ -83,17 +81,16 @@ export interface ExperienceSection {
   type: 'EXPERIENCE';
   style: string;
   title: string;
-  currentLabel: string;
   elements: ExperienceElement[];
 }
 
 // --- Education ---
 export interface EducationElement {
-  img: string;
   institution: string;
   degree: string;
   period: string;
   location: string;
+  grade?: string;
   description: string;
 }
 
