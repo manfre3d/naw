@@ -10,15 +10,10 @@ const mockSection: ProjectsSection = {
   title: 'Projects',
   linkLabel: 'Source on GitHub',
   liveDemoLabel: 'Live demo',
-  groups: [
-    { id: 'personal', label: 'Side projects' },
-    { id: 'work', label: 'Client work' },
-    { id: 'empty', label: 'Empty' }
-  ],
   elements: [
-    { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', description: 'First', client: 'Acme', category: 'work', tags: ['Angular', 'Java'] },
-    { img: 'c.jpg', imgWidth: 1100, imgHeight: 573, name: 'Gamma', description: 'Third', category: 'personal', link: 'https://example.com/c-src', liveUrl: 'https://example.com/c' },
-    { img: 'd.jpg', imgWidth: 800, imgHeight: 533, name: 'Delta', description: 'Fourth', category: 'personal', link: 'https://example.com/d' }
+    { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', description: 'First', tags: ['Angular', 'Java'] },
+    { img: 'c.jpg', imgWidth: 1100, imgHeight: 573, name: 'Gamma', description: 'Third', link: 'https://example.com/c-src', liveUrl: 'https://example.com/c' },
+    { img: 'd.jpg', imgWidth: 800, imgHeight: 533, name: 'Delta', description: 'Fourth', link: 'https://example.com/d' }
   ]
 };
 
@@ -43,16 +38,11 @@ describe('ProjectsComponent', () => {
     el = fixture.nativeElement;
   });
 
-  it('renders every project as a list, grouped under a sub-heading per non-empty group', () => {
-    expect(texts('.project-group-title')).toEqual(['Side projects', 'Client work']);
-    expect(texts('.project-name')).toEqual(['Gamma', 'Delta', 'Alpha']);
+  it('renders every project in descriptor order as one list under the section title', () => {
+    expect(el.querySelectorAll('.project-list').length).toBe(1);
+    expect(texts('.project-name')).toEqual(['Alpha', 'Gamma', 'Delta']);
+    expect(el.querySelector('h3.project-name')).not.toBeNull();
     expect(el.querySelector('button')).toBeNull();
-  });
-
-  it('labels each list by its group heading', () => {
-    const list = el.querySelector('.project-list')!;
-    const heading = el.querySelector(`#${list.getAttribute('aria-labelledby')}`);
-    expect(heading?.textContent?.trim()).toBe('Side projects');
   });
 
   it('reserves image space with intrinsic width and height', () => {
@@ -62,9 +52,8 @@ describe('ProjectsComponent', () => {
     expect(img.alt).toBe('Alpha');
   });
 
-  it('shows client and tags as plain text', () => {
+  it('shows tags as plain text and no links when the project has none', () => {
     const alpha = project('Alpha');
-    expect(alpha.querySelector('.project-client')?.textContent?.trim()).toBe('Acme');
     expect(alpha.querySelector('.project-tags')?.textContent?.trim()).toBe('Angular, Java');
     expect(alpha.querySelector('.project-name a')).toBeNull();
     expect(alpha.querySelector('.project-links')).toBeNull();

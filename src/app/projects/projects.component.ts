@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { ProjectsSection } from '../models/descriptor.model';
 
 @Component({
@@ -10,11 +10,4 @@ import { ProjectsSection } from '../models/descriptor.model';
 })
 export class ProjectsComponent {
   subDescriptor = input.required<ProjectsSection>();
-
-  readonly groupedProjects = computed(() => {
-    const { groups, elements } = this.subDescriptor();
-    return groups
-      .map((group) => ({ ...group, projects: elements.filter((p) => p.category === group.id) }))
-      .filter((group) => group.projects.length);
-  });
 }

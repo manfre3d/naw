@@ -104,16 +104,9 @@ export interface ProjectElement {
   imgHeight: number;
   name: string;
   description: string;
-  category: string;   // matches a ProjectGroup id
-  client?: string;
   link?: string;
   liveUrl?: string;
   tags?: string[];
-}
-
-export interface ProjectGroup {
-  id: string;
-  label: string;
 }
 
 export interface ProjectsSection {
@@ -123,7 +116,6 @@ export interface ProjectsSection {
   title: string;
   linkLabel: string;
   liveDemoLabel: string;
-  groups: ProjectGroup[];
   elements: ProjectElement[];
 }
 

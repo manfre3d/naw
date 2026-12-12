@@ -1,48 +1,40 @@
 <div class="section-wrapper">
   <h2 class="section-title">{{ subDescriptor().title }}</h2>
   <div class="section-body">
-    @for (group of groupedProjects(); track group.id) {
-      <div class="project-group">
-        <h3 class="project-group-title" [id]="'projects-' + group.id">{{ group.label }}</h3>
-        <ul class="project-list" [attr.aria-labelledby]="'projects-' + group.id">
-          @for (project of group.projects; track project.name; let i = $index) {
-            @let nameId = 'project-' + group.id + '-' + i;
-            @let mainUrl = project.liveUrl ?? project.link;
-            <li class="project">
-              <img class="project-image" [src]="project.img" [alt]="project.name"
-                [width]="project.imgWidth" [height]="project.imgHeight" loading="lazy" decoding="async" />
-              <div class="project-info">
-                <h4 class="project-name" [id]="nameId">
-                  @if (mainUrl) {
-                    <a [href]="mainUrl" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
-                  } @else {
-                    {{ project.name }}
-                  }
-                </h4>
-                @if (project.client) {
-                  <p class="project-client">{{ project.client }}</p>
+    <ul class="project-list">
+      @for (project of subDescriptor().elements; track project.name; let i = $index) {
+        @let nameId = 'project-' + i;
+        @let mainUrl = project.liveUrl ?? project.link;
+        <li class="project">
+          <img class="project-image" [src]="project.img" [alt]="project.name"
+            [width]="project.imgWidth" [height]="project.imgHeight" loading="lazy" decoding="async" />
+          <div class="project-info">
+            <h3 class="project-name" [id]="nameId">
+              @if (mainUrl) {
+                <a [href]="mainUrl" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
+              } @else {
+                {{ project.name }}
+              }
+            </h3>
+            <p class="project-desc">{{ project.description }}</p>
+            @if (project.tags?.length) {
+              <p class="project-tags">{{ project.tags!.join(', ') }}</p>
+            }
+            @if (project.liveUrl || project.link) {
+              <p class="project-links">
+                @if (project.liveUrl) {
+                  <a class="project-link project-link--primary" [href]="project.liveUrl" target="_blank"
+                    rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ subDescriptor().liveDemoLabel }}</a>
                 }
-                <p class="project-desc">{{ project.description }}</p>
-                @if (project.tags?.length) {
-                  <p class="project-tags">{{ project.tags!.join(', ') }}</p>
+                @if (project.link) {
+                  <a class="project-link" [href]="project.link" target="_blank"
+                    rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ subDescriptor().linkLabel }}</a>
                 }
-                @if (project.liveUrl || project.link) {
-                  <p class="project-links">
-                    @if (project.liveUrl) {
-                      <a class="project-link project-link--primary" [href]="project.liveUrl" target="_blank"
-                        rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ subDescriptor().liveDemoLabel }}</a>
-                    }
-                    @if (project.link) {
-                      <a class="project-link" [href]="project.link" target="_blank"
-                        rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ subDescriptor().linkLabel }}</a>
-                    }
-                  </p>
-                }
-              </div>
-            </li>
-          }
-        </ul>
-      </div>
-    }
+              </p>
+            }
+          </div>
+        </li>
+      }
+    </ul>
   </div>
 </div>
