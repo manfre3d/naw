@@ -219,7 +219,7 @@
   color: var(--color-accent-text);
   transition: color var(--transition-fast);
 
-  i { font-size: 0.78rem; }
+  app-icon { font-size: 0.78rem; }
 
   &:hover { color: var(--color-accent-hover); }
 

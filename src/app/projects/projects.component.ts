@@ -4,11 +4,12 @@ import { ProjectsSection } from '../models/descriptor.model';
 import { SpotlightDirective } from '../directives/spotlight.directive';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [SpotlightDirective],
+  imports: [SpotlightDirective, IconComponent],
   templateUrl: './projects.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './projects.component.scss'

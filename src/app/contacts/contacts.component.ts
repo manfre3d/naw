@@ -2,11 +2,12 @@ import { Component, ChangeDetectionStrategy, input, ElementRef, inject, afterNex
 import { ContactsSection } from '../models/descriptor.model';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-contacts',
   standalone: true,
-  imports: [],
+  imports: [IconComponent],
   templateUrl: './contacts.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './contacts.component.scss'

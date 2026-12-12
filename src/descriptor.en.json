@@ -41,9 +41,9 @@
         { "value": "4",   "label": "Sectors served" }
       ],
       "linkElements": [
-        { "link": "https://github.com/manfre3d",                    "icon": "fa-brands fa-github",   "color": "white", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino",   "icon": "fa-brands fa-linkedin", "color": "white", "label": "LinkedIn" },
-        { "link": "mailto:manfredipiraino@gmail.com",               "icon": "fa-solid fa-envelope",  "color": "white", "label": "Email" }
+        { "link": "https://github.com/manfre3d",                    "icon": "github",   "color": "white", "label": "GitHub" },
+        { "link": "https://www.linkedin.com/in/manfredi-piraino",   "icon": "linkedin", "color": "white", "label": "LinkedIn" },
+        { "link": "mailto:manfredipiraino@gmail.com",               "icon": "envelope",  "color": "white", "label": "Email" }
       ]
     },
     {
@@ -56,28 +56,28 @@
       "core": [
         {
           "name": "Angular",
-          "icon": "fa-brands fa-angular",
+          "icon": "angular",
           "meta": "primary stack",
           "note": "You're looking at it — SSR, signals, standalone",
           "proof": { "label": "EJ200 · Vites", "href": "#projects" }
         },
         {
           "name": "TypeScript",
-          "icon": "fa-solid fa-code",
+          "icon": "code",
           "meta": "daily driver",
           "note": "Typed end to end — Angular to Node",
           "proof": { "label": "AiPocondriaco", "href": "#projects" }
         },
         {
           "name": "Java · Spring Boot",
-          "icon": "fa-brands fa-java",
+          "icon": "java",
           "meta": "in production",
           "note": "Enterprise backends & microservices",
           "proof": { "label": "Core banking ESB", "href": "#projects" }
         },
         {
           "name": "AI Engineering",
-          "icon": "fa-solid fa-wand-magic-sparkles",
+          "icon": "wand",
           "meta": "2 live builds",
           "note": "OpenAI API, embeddings & an AI-first workflow",
           "proof": { "label": "AiPocondriaco · py-tts", "href": "#projects" }
@@ -307,8 +307,8 @@
       "secondaryTitleText": "Open to roles and collaborations. Drop me a line — I always reply.",
       "replyPromise": "Reply within 24h",
       "linkElements": [
-        { "link": "https://github.com/manfre3d",                  "icon": "fa-brands fa-github",   "color": "", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "fa-brands fa-linkedin", "color": "", "label": "LinkedIn" }
+        { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "", "label": "GitHub" },
+        { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "", "label": "LinkedIn" }
       ]
     },
     {
@@ -317,9 +317,9 @@
       "style": "SECTION",
       "footerText": "Built with ❤ by Manfredi Piraino",
       "linkElements": [
-        { "link": "https://github.com/manfre3d",                  "icon": "fa-brands fa-github",   "color": "white", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "fa-brands fa-linkedin", "color": "white", "label": "LinkedIn" },
-        { "link": "mailto:manfredipiraino@gmail.com",             "icon": "fa-solid fa-envelope",  "color": "white", "label": "Email" }
+        { "link": "https://github.com/manfre3d",                  "icon": "github",   "color": "white", "label": "GitHub" },
+        { "link": "https://www.linkedin.com/in/manfredi-piraino", "icon": "linkedin", "color": "white", "label": "LinkedIn" },
+        { "link": "mailto:manfredipiraino@gmail.com",             "icon": "envelope",  "color": "white", "label": "Email" }
       ]
     }
   ]

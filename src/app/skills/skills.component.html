@@ -8,7 +8,7 @@
       <div class="core-card spotlight-glow" appSpotlight>
         <div class="core-head">
           @if (skill.icon) {
-            <i [class]="skill.icon" aria-hidden="true"></i>
+            <app-icon [name]="skill.icon" />
           }
           @if (skill.meta) {
             <span class="core-meta">{{ skill.meta }}</span>

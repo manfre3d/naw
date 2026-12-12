@@ -2,11 +2,12 @@ import { Component, ChangeDetectionStrategy, inject, input, signal, afterNextRen
 import { HeaderSection } from '../models/descriptor.model';
 import { LanguageService } from '../services/language.service';
 import { ThemeService } from '../services/theme.service';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [],
+  imports: [IconComponent],
   templateUrl: './header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './header.component.scss'

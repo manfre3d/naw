@@ -35,7 +35,7 @@
           class="btn-primary"
           appMagneticHover
         >
-          <i class="fa-solid fa-download" aria-hidden="true"></i> {{ subDescriptor().ctaDownload }}
+          <app-icon name="download" /> {{ subDescriptor().ctaDownload }}
         </a>
         <a href="#contacts" class="btn-outline" appMagneticHover>{{ subDescriptor().ctaContact }}</a>
       </div>
@@ -43,7 +43,7 @@
       <div class="hero-socials">
         @for (link of subDescriptor().linkElements; track link.link) {
           <a [href]="link.link" target="_blank" rel="noopener noreferrer" class="social-icon" [attr.aria-label]="link.label">
-            <i [class]="link.icon" aria-hidden="true"></i>
+            <app-icon [name]="link.icon" />
           </a>
         }
       </div>
@@ -79,6 +79,6 @@
   </div>
 
   <a href="#skills" class="scroll-cue" [attr.aria-label]="subDescriptor().scrollCueLabel">
-    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    <app-icon name="chevron-down" />
   </a>
 </div>

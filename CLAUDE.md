@@ -50,7 +50,7 @@ AppComponent
 
 - SCSS throughout; design tokens (CSS custom properties, light + `[data-theme="dark"]` blocks) and global styles live in `src/styles.scss`
 - No CSS framework — `styles.scss` opens with a minimal reset (Bootstrap-reboot essentials); layout is plain flex/grid
-- Icons: Font Awesome 6 via CDN kit script in `src/index.html`; fonts: Google Fonts (Space Grotesk, Inter, JetBrains Mono) via CDN, exposed as `--font-display` / `--font-body` / `--font-mono`
+- No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`), inline SVG paths from Font Awesome Free; add a new icon to `icons.ts` from the FA package rather than loading a kit. Fonts: self-hosted via `@fontsource/*` (latin subset, only the weights in use), registered in `angular.json` → `styles`, exposed as `--font-display` / `--font-body` / `--font-mono`
 - Accent used as text must be `--color-accent-text` (AA contrast), never raw `--color-accent`
 - Shared primitives in `styles.scss`: `.tile` (bento surface, + `.tile--hover`), `.btn-primary` / `.btn-outline`, `.badge-chip`, `.section-label` / `.section-title`, `.spotlight-glow`, `.shine-sweep` — reuse these before writing new component styles
 - `src/index.html` carries a pre-paint theme script (sets `data-theme` before hydration to avoid a flash) and a localized landing preloader — keep both in sync with `ThemeService` / `LanguageService`

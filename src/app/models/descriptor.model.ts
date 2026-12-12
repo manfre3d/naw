@@ -1,6 +1,8 @@
+import type { IconName } from '../icon/icons';
+
 export interface LinkElement {
   link: string;
-  icon: string;
+  icon: IconName;
   color: string;
   label: string;
 }
@@ -38,7 +40,7 @@ export interface HeroSection {
 // --- Skills ---
 export interface Skill {
   name: string;
-  icon?: string;
+  icon?: IconName;
 }
 
 export interface SkillCategory {
@@ -48,7 +50,7 @@ export interface SkillCategory {
 
 export interface CoreSkill {
   name: string;
-  icon?: string;
+  icon?: IconName;
   meta?: string;
   note: string;
   proof?: { label: string; href: string };
