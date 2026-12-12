@@ -1,0 +1,44 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W = 800, H = 1000;  // 4:5 like the hero box
+const canvas = document.createElement('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = Number(new URLSearchParams(location.search).get('exp') || 1.1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100); camera.position.set(0, 0, 5);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2, 2.5, 3);
+const fill = new THREE.DirectionalLight(0xffffff, 0.55); fill.position.set(-2.5, 0.5, 2);
+const rim = new THREE.DirectionalLight(0x2CC0DE, 1.0); rim.position.set(-3, 1.5, -2.5);
+scene.add(key, fill, rim, new THREE.AmbientLight(0xffffff, 0.32));
+const group = new THREE.Group(); scene.add(group);
+group.rotation.y = 0.24; group.rotation.x = 0.05;
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+loader.load('/src/assets/models/portrait.glb', (gltf) => {
+  const obj = gltf.scene;
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  const scale = 2.7 / (0.58 * (size.y || 1));
+  obj.scale.setScalar(scale);
+  obj.position.x = -center.x * scale; obj.position.z = -center.z * scale; obj.position.y = 1.25 - box.max.y * scale;
+  group.add(obj);
+  renderer.render(scene, camera);
+  // Same soft bottom fade as the live canvas (mask: #000 70% -> transparent 97%), baked into alpha.
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  const g = out.getContext('2d'); g.drawImage(canvas, 0, 0);
+  g.globalCompositeOperation = 'destination-in';
+  const grad = g.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0.70, 'rgba(0,0,0,1)'); grad.addColorStop(0.97, 'rgba(0,0,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  window.RESULT = out.toDataURL('image/png');
+}, undefined, (e) => { window.RESULT = 'ERR ' + e; });
+</script></body></html>
