@@ -225,7 +225,7 @@
           "imgWidth": 1100,
           "imgHeight": 501,
           "name": "AiPocondriaco",
-          "description": "AI companion ipocondriaco satirico. L'utente descrive i sintomi via chat in streaming con Google Gemini, riceve una valutazione teatrale del proprio stato di salute e un ritratto AI della condizione immaginaria. Demo disponibile senza API key.",
+          "description": "AI companion ipocondriaco satirico. L'utente descrive i sintomi in una chat in streaming con Google Gemini, riceve una valutazione teatrale del proprio stato di salute e un ritratto AI della condizione immaginaria. La demo online gira senza API key, con risposte preimpostate.",
           "tags": ["Angular", "Node.js", "Express", "Google Gemini", "PostgreSQL", "TypeScript"],
           "link": "https://github.com/manfre3d/AiPocondriaco",
           "liveUrl": "https://aipocondriaco.onrender.com"
