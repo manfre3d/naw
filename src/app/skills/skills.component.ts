@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, input } from '@angular/core';
 import { SkillsSection } from '../models/descriptor.model';
 import { IconComponent } from '../icon/icon.component';
 
@@ -12,4 +12,11 @@ import { IconComponent } from '../icon/icon.component';
 })
 export class SkillsComponent {
   subDescriptor = input.required<SkillsSection>();
+
+  protected readonly categoryRows = computed(() =>
+    this.subDescriptor().categories.map(category => ({
+      name: category.name,
+      skills: category.skills.map(skill => skill.name).join(', ')
+    }))
+  );
 }

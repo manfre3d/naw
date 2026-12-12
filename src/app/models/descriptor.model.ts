@@ -33,7 +33,6 @@ export interface HeroSection {
 // --- Skills ---
 export interface Skill {
   name: string;
-  icon?: IconName;
 }
 
 export interface SkillCategory {
@@ -44,7 +43,6 @@ export interface SkillCategory {
 export interface CoreSkill {
   name: string;
   icon?: IconName;
-  meta?: string;
   note: string;
   proof?: { label: string; href: string };
 }

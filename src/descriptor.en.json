@@ -41,30 +41,26 @@
         {
           "name": "Angular",
           "icon": "angular",
-          "meta": "primary stack",
           "note": "This site: SSR, signals, standalone components",
-          "proof": { "label": "EJ200 · Vites", "href": "#projects" }
+          "proof": { "label": "EJ200, Vites", "href": "#projects" }
         },
         {
           "name": "TypeScript",
           "icon": "code",
-          "meta": "daily driver",
           "note": "Angular frontends and Node backends",
           "proof": { "label": "AiPocondriaco", "href": "#projects" }
         },
         {
-          "name": "Java · Spring Boot",
+          "name": "Java and Spring Boot",
           "icon": "java",
-          "meta": "in production",
-          "note": "Enterprise backends & microservices",
+          "note": "Enterprise backends and microservices in production",
           "proof": { "label": "Core banking ESB", "href": "#projects" }
         },
         {
           "name": "AI Engineering",
           "icon": "wand",
-          "meta": "side projects",
-          "note": "OpenAI and Gemini APIs, tool-calling agents, embeddings",
-          "proof": { "label": "Double-O Agent · AiPocondriaco · py-tts", "href": "#projects" }
+          "note": "Side projects with OpenAI and Gemini APIs, tool-calling agents and embeddings",
+          "proof": { "label": "Double-O Agent, AiPocondriaco, py-tts", "href": "#projects" }
         }
       ],
       "secondaryLabel": "Also working with",
