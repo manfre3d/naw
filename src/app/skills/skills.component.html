@@ -2,40 +2,29 @@
   <h2 class="section-title">{{ subDescriptor().title }}</h2>
   <div class="section-body">
     <h3 class="tier-label">{{ subDescriptor().coreLabel }}</h3>
-    <div class="core-grid">
+    <ul class="core-list" role="list">
       @for (skill of subDescriptor().core; track skill.name) {
-        <div class="core-card">
-          <div class="core-head">
+        <li class="core-item">
+          <h4 class="core-name">
             @if (skill.icon) {
               <app-icon [name]="skill.icon" />
             }
-            @if (skill.meta) {
-              <span class="core-meta">{{ skill.meta }}</span>
-            }
-          </div>
-          <h4 class="core-name">{{ skill.name }}</h4>
+            {{ skill.name }}
+          </h4>
           <p class="core-note">{{ skill.note }}</p>
           @if (skill.proof; as proof) {
-            <a class="core-proof" [href]="proof.href">
-              <span class="proof-arrow" aria-hidden="true">→</span>{{ proof.label }}
-            </a>
+            <a class="core-proof" [href]="proof.href">{{ proof.label }}</a>
           }
-        </div>
+        </li>
       }
-    </div>
+    </ul>
 
     <h3 class="tier-label">{{ subDescriptor().secondaryLabel }}</h3>
     <dl class="stack-rows">
-      @for (category of subDescriptor().categories; track category.name) {
+      @for (row of categoryRows(); track row.name) {
         <div class="stack-row">
-          <dt class="row-name">{{ category.name }}</dt>
-          <dd class="row-skills-wrap">
-            <ul class="row-skills" role="list">
-              @for (skill of category.skills; track skill.name) {
-                <li class="badge-chip badge-chip--muted">{{ skill.name }}</li>
-              }
-            </ul>
-          </dd>
+          <dt class="row-name">{{ row.name }}</dt>
+          <dd class="row-skills">{{ row.skills }}</dd>
         </div>
       }
     </dl>
