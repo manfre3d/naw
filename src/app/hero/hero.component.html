@@ -1,59 +1,31 @@
-<div class="hero-wrapper">
-  <div class="hero-bento">
+<div class="hero">
+  <div class="hero-text">
+    <h1 class="hero-name">{{ subDescriptor().primaryHeaderText }}</h1>
+    <p class="hero-role">{{ subDescriptor().role }}</p>
+    <p class="hero-bio">{{ subDescriptor().bio }}</p>
 
-    <!-- Identity -->
-    <div class="tile tile--hover hero-identity">
-      @if (subDescriptor().availableForWork) {
-        <span class="hero-badge">
-          <span class="badge-dot"></span>
-          {{ subDescriptor().availableBadge }}
-        </span>
-      }
+    @if (subDescriptor().availableForWork) {
+      <p class="hero-status">
+        <span class="hero-status-dot" aria-hidden="true"></span>
+        {{ subDescriptor().availableText }}
+      </p>
+    }
 
-      <h1 class="hero-name">{{ subDescriptor().primaryHeaderText }}</h1>
-
-      <p class="hero-role">{{ subDescriptor().role }}</p>
-
-      <p class="hero-bio">{{ subDescriptor().bio }}</p>
-
-      <div class="hero-actions">
-        <a
-          [href]="subDescriptor().cvPath"
-          download="Manfredi_Piraino_CV.pdf"
-          class="btn-primary"
-        >
-          <app-icon name="download" /> {{ subDescriptor().ctaDownload }}
-        </a>
-        <a href="#contacts" class="btn-outline">{{ subDescriptor().ctaContact }}</a>
-      </div>
-
-      <div class="hero-socials">
-        @for (link of subDescriptor().linkElements; track link.link) {
-          <a [href]="link.link" target="_blank" rel="noopener noreferrer" class="social-icon" [attr.aria-label]="link.label">
-            <app-icon [name]="link.icon" />
-          </a>
-        }
-      </div>
+    <div class="hero-actions">
+      <a [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf" class="btn-primary">
+        <app-icon name="download" /> {{ subDescriptor().ctaDownload }}
+      </a>
+      <a [href]="'mailto:' + subDescriptor().email" class="hero-email">{{ subDescriptor().ctaEmail }}</a>
     </div>
-
-    <!-- Portrait: hosts the interactive 3D portrait; the photo is the fallback -->
-    <div class="tile tile--hover hero-portrait">
-      <div class="hero-photo-frame">
-        @if (showPhoto()) {
-          <img [src]="subDescriptor().imgPath" alt="Manfredi Piraino" class="hero-photo" width="290" height="380" fetchpriority="high" />
-        }
-        @if (subDescriptor().portraitModelPath; as modelPath) {
-          <app-hero-portrait-3d [modelPath]="modelPath" (fallback)="onPortraitFallback()" />
-        }
-      </div>
-      @if (!showPhoto()) {
-        <span class="hero-portrait-tag" aria-hidden="true">3D</span>
-      }
-    </div>
-
   </div>
 
-  <a href="#skills" class="scroll-cue" [attr.aria-label]="subDescriptor().scrollCueLabel">
-    <app-icon name="chevron-down" />
-  </a>
+  <!-- Hosts the interactive 3D portrait; the photo is the fallback -->
+  <div class="hero-portrait">
+    @if (showPhoto()) {
+      <img [src]="subDescriptor().imgPath" alt="Manfredi Piraino" class="hero-photo" width="800" height="800" fetchpriority="high" />
+    }
+    @if (subDescriptor().portraitModelPath; as modelPath) {
+      <app-hero-portrait-3d [modelPath]="modelPath" (fallback)="onPortraitFallback()" />
+    }
+  </div>
 </div>
