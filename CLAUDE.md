@@ -70,6 +70,8 @@ npx @gltf-transform/cli optimize in.glb out.glb \
   --compress meshopt --texture-compress webp --texture-size 2048 --no-simplify
 ```
 
+The photo fallback (`src/assets/portrait-cutout.webp`) is a transparent render of the same model and scene: re-render it with `tools/portrait-fallback/` after changing either.
+
 `--no-simplify` preserves fine detail (face/hair); the size win comes from texture resize + WebP + Meshopt. The model is lazy-loaded, so it never counts against the `initial` bundle budget — but keep it lean.
 
 ### Subagents

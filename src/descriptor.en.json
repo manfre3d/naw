@@ -19,7 +19,7 @@
       "id": "home",
       "type": "HERO",
       "style": "SECTION",
-      "imgPath": "assets/profesional_profile_picture_mp.jpg",
+      "imgPath": "assets/portrait-cutout.webp",
       "portraitModelPath": "assets/models/portrait.glb",
       "primaryHeaderText": "Manfredi Piraino",
       "bio": "Consultant Software Engineer at Blue Reply. I build enterprise-grade applications with Angular, Spring Boot, and cloud microservices.",
