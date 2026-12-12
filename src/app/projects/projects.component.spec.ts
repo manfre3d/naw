@@ -7,27 +7,29 @@ const mockSection: ProjectsSection = {
   id: 'projects',
   type: 'PROJECTS',
   style: 'SECTION',
-  title: 'Featured Work',
-  linkLabel: 'View on GitHub',
+  title: 'Projects',
+  linkLabel: 'Source on GitHub',
   liveDemoLabel: 'Live demo',
   groups: [
-    { id: 'work', label: 'Client Work' },
-    { id: 'personal', label: 'Side Projects' }
+    { id: 'personal', label: 'Side projects' },
+    { id: 'work', label: 'Client work' },
+    { id: 'empty', label: 'Empty' }
   ],
   elements: [
-    { img: 'a.jpg', name: 'Alpha', description: 'First', status: 'Enterprise', category: 'work' },
-    { img: 'b.jpg', name: 'Beta', description: 'Second', status: 'Enterprise', category: 'work' },
-    { img: 'c.jpg', name: 'Gamma', description: 'Third', category: 'personal', link: 'https://example.com/c', liveUrl: 'https://example.com/c' },
-    { img: 'd.jpg', name: 'Delta', description: 'Fourth', category: 'personal', link: 'https://example.com/d' }
+    { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', description: 'First', client: 'Acme', category: 'work', tags: ['Angular', 'Java'] },
+    { img: 'c.jpg', imgWidth: 1100, imgHeight: 573, name: 'Gamma', description: 'Third', category: 'personal', link: 'https://example.com/c-src', liveUrl: 'https://example.com/c' },
+    { img: 'd.jpg', imgWidth: 800, imgHeight: 533, name: 'Delta', description: 'Fourth', category: 'personal', link: 'https://example.com/d' }
   ]
 };
 
 describe('ProjectsComponent', () => {
-  let component: ProjectsComponent;
   let fixture: ComponentFixture<ProjectsComponent>;
+  let el: HTMLElement;
 
-  const slideNames = () =>
-    Array.from(fixture.nativeElement.querySelectorAll('.project-name')).map((el: any) => el.textContent.trim());
+  const texts = (selector: string) =>
+    Array.from(el.querySelectorAll(selector)).map((n) => n.textContent!.trim());
+  const project = (name: string) =>
+    Array.from(el.querySelectorAll<HTMLElement>('.project')).find((p) => p.querySelector('.project-name')!.textContent!.trim() === name)!;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -36,44 +38,51 @@ describe('ProjectsComponent', () => {
     .compileComponents();
 
     fixture = TestBed.createComponent(ProjectsComponent);
-    component = fixture.componentInstance;
     fixture.componentRef.setInput('subDescriptor', mockSection);
     fixture.detectChanges();
+    el = fixture.nativeElement;
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders every project as a list, grouped under a sub-heading per non-empty group', () => {
+    expect(texts('.project-group-title')).toEqual(['Side projects', 'Client work']);
+    expect(texts('.project-name')).toEqual(['Gamma', 'Delta', 'Alpha']);
+    expect(el.querySelector('button')).toBeNull();
   });
 
-  it('renders a toggle button per group and defaults to the first group', () => {
-    const toggles = fixture.nativeElement.querySelectorAll('.group-toggle-btn');
-    expect(toggles.length).toBe(2);
-    expect(component.activeGroup()).toBe('work');
+  it('labels each list by its group heading', () => {
+    const list = el.querySelector('.project-list')!;
+    const heading = el.querySelector(`#${list.getAttribute('aria-labelledby')}`);
+    expect(heading?.textContent?.trim()).toBe('Side projects');
   });
 
-  it('renders only the active group\'s slides', () => {
-    const slides = fixture.nativeElement.querySelectorAll('.project-slide');
-    expect(slides.length).toBe(2);
-    expect(slideNames()).toEqual(['Alpha', 'Beta']);
+  it('reserves image space with intrinsic width and height', () => {
+    const img = project('Alpha').querySelector('img')!;
+    expect(img.getAttribute('width')).toBe('1100');
+    expect(img.getAttribute('height')).toBe('529');
+    expect(img.alt).toBe('Alpha');
   });
 
-  it('switching group filters the slides', () => {
-    component.setGroup('personal');
-    fixture.detectChanges();
-    expect(component.activeGroup()).toBe('personal');
-    expect(slideNames()).toEqual(['Gamma', 'Delta']);
+  it('shows client and tags as plain text', () => {
+    const alpha = project('Alpha');
+    expect(alpha.querySelector('.project-client')?.textContent?.trim()).toBe('Acme');
+    expect(alpha.querySelector('.project-tags')?.textContent?.trim()).toBe('Angular, Java');
+    expect(alpha.querySelector('.project-name a')).toBeNull();
+    expect(alpha.querySelector('.project-links')).toBeNull();
   });
 
-  it('starts on the first page with sane defaults', () => {
-    expect(component.activePage()).toBe(0);
-    expect(component.pages()).toBeGreaterThanOrEqual(1);
-    expect(component.pageList().length).toBe(component.pages());
+  it('links the name to the live demo and offers demo plus source links', () => {
+    const gamma = project('Gamma');
+    expect(gamma.querySelector<HTMLAnchorElement>('.project-name a')!.href).toBe('https://example.com/c');
+    const links = Array.from(gamma.querySelectorAll<HTMLAnchorElement>('.project-link'));
+    expect(links.map((a) => a.textContent!.trim())).toEqual(['Live demo', 'Source on GitHub']);
+    expect(links[0].classList).toContain('project-link--primary');
+    const nameId = gamma.querySelector('.project-name')!.id;
+    links.forEach((a) => expect(a.getAttribute('aria-describedby')).toBe(nameId));
   });
 
-  it('does not scroll before the first page or past the last', () => {
-    expect(() => component.prev()).not.toThrow();
-    expect(component.activePage()).toBe(0);
-    expect(() => component.goTo(999)).not.toThrow();
-    expect(component.activePage()).toBeLessThanOrEqual(component.pages() - 1);
+  it('falls back to the repository when there is no live demo', () => {
+    const delta = project('Delta');
+    expect(delta.querySelector<HTMLAnchorElement>('.project-name a')!.href).toBe('https://example.com/d');
+    expect(texts('.project-link').filter((t) => t === 'Live demo').length).toBe(1);
   });
 });
