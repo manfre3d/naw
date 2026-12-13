@@ -7,10 +7,10 @@
       "nav": {
         "navigationList": [
           { "description": "Home",        "link": "#home" },
-          { "description": "Competenze",  "link": "#skills" },
-          { "description": "Esperienza",  "link": "#experience" },
-          { "description": "Formazione",  "link": "#education" },
           { "description": "Progetti",    "link": "#projects" },
+          { "description": "Esperienza",  "link": "#experience" },
+          { "description": "Competenze",  "link": "#skills" },
+          { "description": "Formazione",  "link": "#education" },
           { "description": "Contatti",    "link": "#contacts" }
         ]
       }
@@ -32,6 +32,98 @@
       "role": "Full Stack Software Engineer",
       "turnHintPointer": "Trascina per ruotare",
       "turnHintTouch": "Scorri per ruotare"
+    },
+    {
+      "id": "projects",
+      "type": "PROJECTS",
+      "style": "SECTION",
+      "title": "Progetti",
+      "linkLabel": "Codice su GitHub",
+      "liveDemoLabel": "Demo live",
+      "elements": [
+        {
+          "img": "assets/double_o_agent_it.jpg",
+          "imgWidth": 1100,
+          "imgHeight": 672,
+          "name": "Double-O Agent",
+          "description": "Demo spy-noir di un agente IA che svolge le missioni meno glamour della contabilità delle piccole imprese: dà la caccia alle fatture doppie e legge i dati dalle fatture in PDF, trasmettendo ogni mossa a un cruscotto in diretta. HQ (Angular) avvia e osserva le missioni; Control (NestJS) esegue il loop dell'agente con tool e trasmette il feed via SSE.",
+          "tags": ["Angular", "NestJS", "TypeScript", "Agenti IA", "OpenAI", "PostgreSQL", "SSE"],
+          "link": "https://github.com/manfre3d/double-o-agent",
+          "liveUrl": "https://double-o-agent.onrender.com"
+        },
+        {
+          "img": "assets/screenshot_aipocondriaco.jpg",
+          "imgWidth": 1100,
+          "imgHeight": 501,
+          "name": "AiPocondriaco",
+          "description": "AI companion ipocondriaco satirico. L'utente descrive i sintomi in una chat in streaming con Google Gemini, riceve una valutazione teatrale del proprio stato di salute e un ritratto AI della condizione immaginaria. La demo online gira senza API key, con risposte preimpostate.",
+          "tags": ["Angular", "Node.js", "Express", "Google Gemini", "PostgreSQL", "TypeScript"],
+          "link": "https://github.com/manfre3d/AiPocondriaco",
+          "liveUrl": "https://aipocondriaco.onrender.com"
+        },
+        {
+          "img": "assets/py_tts_home.jpg",
+          "imgWidth": 1100,
+          "imgHeight": 560,
+          "name": "py-tts",
+          "description": "Convertitore documento-audio con supporto per PDF, DOCX e TXT. Upload drag-and-drop, progresso in tempo reale via SSE, otto voci, pulizia testo opzionale con GPT-4o-mini, REST API e player WaveSurfer.js con seek e controllo velocità.",
+          "tags": ["Python", "Flask", "gTTS", "OpenAI", "Bootstrap", "WaveSurfer.js"],
+          "link": "https://github.com/manfre3d/py-tts",
+          "liveUrl": "https://py-tts.onrender.com"
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "type": "EXPERIENCE",
+      "style": "SECTION",
+      "title": "Esperienza",
+      "elements": [
+        {
+          "company": "Blue Reply",
+          "role": "Consultant Software Engineer",
+          "period": "2026 – oggi",
+          "projects": [
+            {
+              "client": "Avio Aero",
+              "name": "Sviluppo Applicativo Aeronautico",
+              "img": "assets/geavioaero_logo.jpg",
+              "description": "Sviluppo e manutenzione di un applicativo critico per il motore EJ200 dell'Eurofighter. Migrazione da architettura monolitica a microservizi e implementazione di nuove funzionalità in collaborazione con team cross-funzionali."
+            }
+          ]
+        },
+        {
+          "company": "Bit S.p.A.",
+          "role": "Full Stack Software Engineer, consulente per Blue Reply",
+          "period": "2022 – 2025",
+          "projects": [
+            {
+              "client": "Reale Mutua Assicurazioni",
+              "name": "Progetto Vites",
+              "img": "assets/reale-mutua-logo.png",
+              "description": "Sviluppatore chiave per la trasformazione digitale dei sistemi assicurativi enterprise. Progettazione di un generatore di interfacce JSON-configurable integrato con microservizi Spring Boot, con riduzione >50% dei tempi di implementazione frontend. Frontend Angular."
+            },
+            {
+              "client": "BPER Banca",
+              "name": "Progetto Middleware ESB",
+              "img": "assets/bper_logo.png",
+              "description": "Sviluppo e manutenzione microservizi layer ESB con Apache Camel e Spring Boot. Gestione code Kafka per message brokering tra sistemi core bancari. Monitoring con Kibana e Dynatrace. Pipeline CI/CD tramite Jenkins su OpenShift."
+            },
+            {
+              "client": "Faber",
+              "name": "Progetto IoT Asset Monitoring",
+              "img": "assets/Faber_logo_darkforest_P3435C.png",
+              "description": "Monitoraggio real-time sensori industriali IoT. Frontend Angular, backend Express.js, dati sensori gestiti con Cassandra (DB distribuito NoSQL)."
+            },
+            {
+              "client": "Leonardo Velivoli",
+              "name": "Progetto INESS",
+              "img": "assets/leonardo-logo.png",
+              "description": "Sviluppo e manutenzione dell'applicazione INESS (WPF/.NET, MVVM) per logistica aeronautica. Creazione test automatici con Telerik Test Studio e Eggplant, riducendo l'effort QA."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "skills",
@@ -114,58 +206,6 @@
       ]
     },
     {
-      "id": "experience",
-      "type": "EXPERIENCE",
-      "style": "SECTION",
-      "title": "Esperienza",
-      "elements": [
-        {
-          "company": "Blue Reply",
-          "role": "Consultant Software Engineer",
-          "period": "2026 – oggi",
-          "projects": [
-            {
-              "client": "Avio Aero",
-              "name": "Sviluppo Applicativo Aeronautico",
-              "img": "assets/geavioaero_logo.jpg",
-              "description": "Sviluppo e manutenzione di un applicativo critico per il motore EJ200 dell'Eurofighter. Migrazione da architettura monolitica a microservizi e implementazione di nuove funzionalità in collaborazione con team cross-funzionali."
-            }
-          ]
-        },
-        {
-          "company": "Bit S.p.A.",
-          "role": "Full Stack Software Engineer, consulente per Blue Reply",
-          "period": "2022 – 2025",
-          "projects": [
-            {
-              "client": "Reale Mutua Assicurazioni",
-              "name": "Progetto Vites",
-              "img": "assets/reale-mutua-logo.png",
-              "description": "Sviluppatore chiave per la trasformazione digitale dei sistemi assicurativi enterprise. Progettazione di un generatore di interfacce JSON-configurable integrato con microservizi Spring Boot, con riduzione >50% dei tempi di implementazione frontend. Frontend Angular."
-            },
-            {
-              "client": "BPER Banca",
-              "name": "Progetto Middleware ESB",
-              "img": "assets/bper_logo.png",
-              "description": "Sviluppo e manutenzione microservizi layer ESB con Apache Camel e Spring Boot. Gestione code Kafka per message brokering tra sistemi core bancari. Monitoring con Kibana e Dynatrace. Pipeline CI/CD tramite Jenkins su OpenShift."
-            },
-            {
-              "client": "Faber",
-              "name": "Progetto IoT Asset Monitoring",
-              "img": "assets/Faber_logo_darkforest_P3435C.png",
-              "description": "Monitoraggio real-time sensori industriali IoT. Frontend Angular, backend Express.js, dati sensori gestiti con Cassandra (DB distribuito NoSQL)."
-            },
-            {
-              "client": "Leonardo Velivoli",
-              "name": "Progetto INESS",
-              "img": "assets/leonardo-logo.png",
-              "description": "Sviluppo e manutenzione dell'applicazione INESS (WPF/.NET, MVVM) per logistica aeronautica. Creazione test automatici con Telerik Test Studio e Eggplant, riducendo l'effort QA."
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "education",
       "type": "EDUCATION",
       "style": "SECTION",
@@ -201,46 +241,6 @@
           "location": "Palermo",
           "grade": "100/110",
           "description": "Ingegneria strutturale e geotecnica, con pratica nella gestione dei cantieri."
-        }
-      ]
-    },
-    {
-      "id": "projects",
-      "type": "PROJECTS",
-      "style": "SECTION",
-      "title": "Progetti",
-      "linkLabel": "Codice su GitHub",
-      "liveDemoLabel": "Demo live",
-      "elements": [
-        {
-          "img": "assets/double_o_agent_it.jpg",
-          "imgWidth": 1100,
-          "imgHeight": 672,
-          "name": "Double-O Agent",
-          "description": "Demo spy-noir di un agente IA che svolge le missioni meno glamour della contabilità delle piccole imprese: dà la caccia alle fatture doppie e legge i dati dalle fatture in PDF, trasmettendo ogni mossa a un cruscotto in diretta. HQ (Angular) avvia e osserva le missioni; Control (NestJS) esegue il loop dell'agente con tool e trasmette il feed via SSE.",
-          "tags": ["Angular", "NestJS", "TypeScript", "Agenti IA", "OpenAI", "PostgreSQL", "SSE"],
-          "link": "https://github.com/manfre3d/double-o-agent",
-          "liveUrl": "https://double-o-agent.onrender.com"
-        },
-        {
-          "img": "assets/screenshot_aipocondriaco.jpg",
-          "imgWidth": 1100,
-          "imgHeight": 501,
-          "name": "AiPocondriaco",
-          "description": "AI companion ipocondriaco satirico. L'utente descrive i sintomi in una chat in streaming con Google Gemini, riceve una valutazione teatrale del proprio stato di salute e un ritratto AI della condizione immaginaria. La demo online gira senza API key, con risposte preimpostate.",
-          "tags": ["Angular", "Node.js", "Express", "Google Gemini", "PostgreSQL", "TypeScript"],
-          "link": "https://github.com/manfre3d/AiPocondriaco",
-          "liveUrl": "https://aipocondriaco.onrender.com"
-        },
-        {
-          "img": "assets/py_tts_home.jpg",
-          "imgWidth": 1100,
-          "imgHeight": 560,
-          "name": "py-tts",
-          "description": "Convertitore documento-audio con supporto per PDF, DOCX e TXT. Upload drag-and-drop, progresso in tempo reale via SSE, otto voci, pulizia testo opzionale con GPT-4o-mini, REST API e player WaveSurfer.js con seek e controllo velocità.",
-          "tags": ["Python", "Flask", "gTTS", "OpenAI", "Bootstrap", "WaveSurfer.js"],
-          "link": "https://github.com/manfre3d/py-tts",
-          "liveUrl": "https://py-tts.onrender.com"
         }
       ]
     },
