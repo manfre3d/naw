@@ -24,7 +24,7 @@
 
 .edu__date {
   margin: 0;
-  padding-top: 0.15em;  // optical: sits the small date on the degree's first line
+  padding-top: 0.35em;  // optical: sits the small date on the degree's first line
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
@@ -37,9 +37,10 @@
 .edu__degree {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
   font-weight: 600;
-  line-height: 1.35;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   color: var(--color-text);
 }
 
