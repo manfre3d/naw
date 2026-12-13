@@ -17,6 +17,8 @@ const HERO: HeroSection = {
   ctaEmail: 'Email me',
   email: 'me@example.com',
   role: 'Full Stack Software Engineer',
+  turnHintPointer: 'Drag to turn',
+  turnHintTouch: 'Swipe to turn',
 };
 
 describe('HeroComponent', () => {

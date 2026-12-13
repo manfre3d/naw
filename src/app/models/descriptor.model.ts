@@ -26,6 +26,8 @@ export interface HeroSection {
   ctaEmail: string;
   email: string;
   role: string;
+  turnHintPointer: string;
+  turnHintTouch: string;
 }
 
 // --- Skills ---

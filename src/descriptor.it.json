@@ -29,7 +29,9 @@
       "ctaDownload": "Scarica il CV",
       "ctaEmail": "Scrivimi",
       "email": "manfredipiraino@gmail.com",
-      "role": "Full Stack Software Engineer"
+      "role": "Full Stack Software Engineer",
+      "turnHintPointer": "Trascina per ruotare",
+      "turnHintTouch": "Scorri per ruotare"
     },
     {
       "id": "skills",
