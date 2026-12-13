@@ -1,32 +1,59 @@
+// Top half of the closing band (.band on the host); the footer below shares
+// the same surface, so neither side adds a gap or a colour change.
 :host {
   display: block;
 }
 
 .section-wrapper {
-  padding-bottom: var(--section-space);
+  padding-block: var(--section-space);
+
+  // The page-wide rule above sections would read as a stray line on the band.
+  &::before {
+    display: none;
+  }
+}
+
+.section-title {
+  grid-column: 1 / -1;
+  position: static;
+  color: var(--color-band-text);
+}
+
+.section-body {
+  grid-column: 1 / -1;
 }
 
 .contacts-sub {
   max-width: 60ch;
-  margin: 0 0 var(--space-4);
-  font-size: var(--text-base);
-  line-height: 1.6;
-  color: var(--color-muted);
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--color-band-text-muted);
 }
 
 .contacts-email {
+  display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(var(--text-md), 6vw, var(--text-xl));
+  font-size: var(--text-section);
   font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   overflow-wrap: anywhere;
-  color: var(--color-accent-text);
+  color: var(--color-band-text);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
 
   &:hover {
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 4px;
+  }
+
+  @media (max-width: 560px) {
+    font-size: var(--text-lg);
+    text-decoration-thickness: 1px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 }

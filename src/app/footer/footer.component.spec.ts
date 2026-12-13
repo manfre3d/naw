@@ -43,4 +43,8 @@ describe('FooterComponent', () => {
     expect(links[2].target).toBe('_blank');
     expect(links[3].target).toBe('');
   });
+
+  it('shares the closing band with Contacts', () => {
+    expect(fixture.nativeElement.classList).toContain('band');
+  });
 });
