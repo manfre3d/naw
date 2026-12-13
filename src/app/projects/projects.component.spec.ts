@@ -11,7 +11,7 @@ const mockSection: ProjectsSection = {
   linkLabel: 'Source on GitHub',
   liveDemoLabel: 'Live demo',
   elements: [
-    { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', description: 'First', tags: ['Angular', 'Java'] },
+    { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', description: 'Alpha leads. Then the detail. And more.', tags: ['Angular', 'Java'] },
     { img: 'c.jpg', imgWidth: 1100, imgHeight: 573, name: 'Gamma', description: 'Third', link: 'https://example.com/c-src', liveUrl: 'https://example.com/c' },
     { img: 'd.jpg', imgWidth: 800, imgHeight: 533, name: 'Delta', description: 'Fourth', link: 'https://example.com/d' }
   ]
@@ -38,8 +38,10 @@ describe('ProjectsComponent', () => {
     el = fixture.nativeElement;
   });
 
-  it('renders every project in descriptor order as one list under the section title', () => {
+  it('renders every project in descriptor order as one list under a full-width title', () => {
     expect(el.querySelectorAll('.project-list').length).toBe(1);
+    expect(el.querySelector('h2.section-title')!.textContent!.trim()).toBe('Projects');
+    expect(el.querySelector('.section-body')).toBeNull();
     expect(texts('.project-name')).toEqual(['Alpha', 'Gamma', 'Delta']);
     expect(el.querySelector('h3.project-name')).not.toBeNull();
     expect(el.querySelector('button')).toBeNull();
@@ -50,6 +52,15 @@ describe('ProjectsComponent', () => {
     expect(img.getAttribute('width')).toBe('1100');
     expect(img.getAttribute('height')).toBe('529');
     expect(img.alt).toBe('Alpha');
+  });
+
+  it('sets the first sentence of the description apart from the rest', () => {
+    const alpha = project('Alpha');
+    expect(alpha.querySelector('.project-lead')!.textContent!.trim()).toBe('Alpha leads.');
+    expect(alpha.querySelector('.project-more')!.textContent!.trim()).toBe('Then the detail. And more.');
+    const gamma = project('Gamma');
+    expect(gamma.querySelector('.project-lead')!.textContent!.trim()).toBe('Third');
+    expect(gamma.querySelector('.project-more')).toBeNull();
   });
 
   it('shows tags as plain text and no links when the project has none', () => {
