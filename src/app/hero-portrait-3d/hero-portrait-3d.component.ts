@@ -18,7 +18,7 @@ import type * as THREE from 'three';
 // <img> sibling stays as the SSR / reduced-motion / load-failure fallback: the
 // canvas is transparent until the model loads, then fades in over the photo.
 // Still at rest: dragging turns the figure, releasing eases it back to its pose.
-// Frames are rendered on demand only (drag, ease-back, resize, theme change).
+// Frames are rendered on demand only (drag, ease-back, resize).
 @Component({
   selector: 'app-hero-portrait-3d',
   standalone: true,
@@ -32,12 +32,15 @@ export class HeroPortrait3dComponent implements OnDestroy {
   // Portrait framing: fraction of the figure's height shown in the frame
   // (head → crossed arms). Larger = zoom out (more of the body); smaller = zoom
   // in on the face. The rest of the body falls out the bottom of the frame.
-  showFraction = input(0.58);
+  showFraction = input(0.5);
 
   // Emitted only when the 3D portrait cannot be shown (reduced motion, no
   // WebGL, or the model failed to load) so the hero can reveal the <img>
   // fallback. On success nothing is emitted and the photo is never rendered.
   readonly fallback = output<void>();
+
+  // Emitted once the model is on screen and can be dragged.
+  readonly ready = output<void>();
 
   private canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
 
@@ -52,7 +55,6 @@ export class HeroPortrait3dComponent implements OnDestroy {
   private model: THREE.Object3D | null = null;
 
   private resizeObs?: ResizeObserver;
-  private themeObs?: MutationObserver;
   private readonly listeners = new AbortController();
 
   constructor() {
@@ -71,7 +73,6 @@ export class HeroPortrait3dComponent implements OnDestroy {
     cancelAnimationFrame(this.rafId);
     this.listeners.abort();
     this.resizeObs?.disconnect();
-    this.themeObs?.disconnect();
     this.disposeModel();
     this.envTex?.dispose();
     this.pmrem?.dispose();
@@ -100,7 +101,7 @@ export class HeroPortrait3dComponent implements OnDestroy {
       this.zone.run(() => this.fallback.emit());
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(W, H, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -118,13 +119,16 @@ export class HeroPortrait3dComponent implements OnDestroy {
     scene.environment = this.envTex;
     (roomEnv as unknown as { dispose?: () => void }).dispose?.();
 
-    const key = new THREE.DirectionalLight(0xffffff, 2.2);
+    // One lighting setup: the portrait always sits on the petrol band, which
+    // is the same in both themes.
+    renderer.toneMappingExposure = 1.15;
+    const key = new THREE.DirectionalLight(0xffffff, 2.4);
     key.position.set(2, 2.5, 3);
     // Soft fill opposite the key — lifts the shadow side of the face/hair.
-    const fill = new THREE.DirectionalLight(0xffffff, 0.55);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.6);
     fill.position.set(-2.5, 0.5, 2);
     // Teal accent rim — separates the figure and ties it to the Deep Teal palette.
-    const rim = new THREE.DirectionalLight(0x2CC0DE, 1.0);
+    const rim = new THREE.DirectionalLight(0x2CC0DE, 1.3);
     rim.position.set(-3, 1.5, -2.5);
     const ambient = new THREE.AmbientLight(0xffffff, 0.32);
     scene.add(key, fill, rim, ambient);
@@ -138,6 +142,9 @@ export class HeroPortrait3dComponent implements OnDestroy {
     const BASE_YAW = 0.24;
     const BASE_PITCH = 0.05;
     const MAX_TURN = 1.0;
+    // Fixed radians per CSS pixel, so the same hand movement turns the figure
+    // the same amount at every frame size (MAX_TURN after ~190px).
+    const TURN_PER_PX = Math.PI / 600;
     group.rotation.set(BASE_PITCH, BASE_YAW, 0);
 
     let turnTarget = 0;
@@ -174,8 +181,8 @@ export class HeroPortrait3dComponent implements OnDestroy {
     }, { signal });
     canvasEl.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      const dx = (e.clientX - startX) / (W || 1);
-      turnTarget = Math.max(-MAX_TURN, Math.min(MAX_TURN, dx * Math.PI));
+      const dx = e.clientX - startX;
+      turnTarget = Math.max(-MAX_TURN, Math.min(MAX_TURN, dx * TURN_PER_PX));
       requestRender();
     }, { signal });
     const release = () => {
@@ -199,21 +206,6 @@ export class HeroPortrait3dComponent implements OnDestroy {
     });
     this.resizeObs.observe(frame);
 
-    // Theme-aware exposure/key, read from the data-theme attribute.
-    const applyTheme = () => {
-      const dark = document.documentElement.dataset['theme'] === 'dark';
-      renderer.toneMappingExposure = dark ? 1.0 : 1.15;
-      key.intensity = dark ? 2.0 : 2.4;
-      fill.intensity = dark ? 0.4 : 0.6;
-      // Teal rim: strong in dark mode to separate the figure from the near-black
-      // background and echo the accent; subtler in light mode.
-      rim.intensity = dark ? 2.8 : 1.3;
-      requestRender();
-    };
-    applyTheme();
-    this.themeObs = new MutationObserver(applyTheme);
-    this.themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
     // ── Load the model ───────────────────────────────────────────────────────
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
@@ -233,12 +225,13 @@ export class HeroPortrait3dComponent implements OnDestroy {
         obj.scale.setScalar(scale);
         obj.position.x = -center.x * scale;
         obj.position.z = -center.z * scale;
-        obj.position.y = 1.25 - box.max.y * scale;
+        obj.position.y = 1.38 - box.max.y * scale;
 
         group.add(obj);
         this.model = obj;
         canvasEl.classList.add('is-ready');
         requestRender();
+        this.zone.run(() => this.ready.emit());
       },
       undefined,
       (err) => {

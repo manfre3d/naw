@@ -79,7 +79,6 @@ hr {
   --color-border:       #D7E1E6;
   --color-text:         #0C1820;
   --color-muted:        #556069;  // AA (≥6:1) on every light surface, incl. surface-2
-  --color-ring:         rgba(12, 24, 32, 0.04);  // inner top-highlight on tiles
 
   // Accent — Deep Teal (petrol, hue 196° — a blue-leaning trust anchor)
   --color-accent:               #0E82AC;
@@ -87,7 +86,6 @@ hr {
   --color-accent-light:         rgba(14, 130, 172, 0.09);
   --color-accent-border:        rgba(14, 130, 172, 0.30);
   --color-accent-border-strong: rgba(14, 130, 172, 0.55);
-  --color-accent-glow:          rgba(14, 130, 172, 0.16);
   --color-accent-text:          #0B6A90;  // accent as *text* — AA (≥6:1) on light surfaces incl. accent-light chips
   --color-accent-solid:         #0C7295;  // accent *fill* under white text — AA (≥5.4:1) in both themes
   --color-on-accent:            #FFFFFF;
@@ -98,7 +96,6 @@ hr {
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --radius-xl: 26px;
 
   // Spacing scale
   --space-1: 0.25rem;
@@ -111,6 +108,7 @@ hr {
   --space-8: 4rem;
 
   // Type scale: ratio 1.25 on a 16px base (12/14/16/20/25/31/39)
+  --text-section: clamp(2.25rem, 4vw, 3.25rem);  // section titles (h2)
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
   --text-base: 1rem;
@@ -118,17 +116,12 @@ hr {
   --text-lg:   1.5625rem;
   --text-xl:   1.953rem;
   --text-2xl:  2.441rem;
-  --text-display: clamp(3rem, 7vw, 5.5rem);  // the name in the hero, nothing else
+  --text-display: clamp(4.5rem, 30vw, 20rem);  // the surname in the hero, nothing else
 
   // Z-index scale
   --z-header:  100;
   --z-overlay: 200;
   --z-top:     9999;
-
-  // Elevation — slate-tinted
-  --shadow-sm: 0 1px 2px rgba(14, 21, 37, 0.05), 0 3px 10px rgba(14, 21, 37, 0.05);
-  --shadow-md: 0 10px 30px rgba(14, 21, 37, 0.09), 0 3px 8px rgba(14, 21, 37, 0.05);
-  --shadow-lg: 0 22px 55px rgba(14, 21, 37, 0.13);
 
   // Motion
   --transition-fast: 150ms ease;
@@ -149,11 +142,17 @@ hr {
   --color-footer-text:       rgba(255, 255, 255, 0.62);
   --color-footer-text-muted: rgba(255, 255, 255, 0.52);
 
+  // Solid accent band: the hero and the closing contacts + footer band, nothing
+  // else. Same in both themes, so these tokens are not overridden in dark.
+  --color-band-bg:         var(--color-accent-solid);
+  --color-band-text:       #FFFFFF;  // 5.45:1 on the band
+  --color-band-text-muted: #E6F4F8;  // 4.84:1, body text only (≥14px)
+  --color-band-rule:       rgba(255, 255, 255, 0.28);
+  --color-band-focus:      #FFFFFF;  // focus ring on the band (accent ring is 1.25:1 there)
+  --color-band-status:     #4ADE80;  // "available" dot on the band, 3.1:1 (UI contrast)
+
   // Header backdrop (frosted glass — overridden in dark theme)
   --color-header-bg: rgba(245, 248, 250, 0.82);
-
-  // Frosted scrim for text sitting directly over the scene canvas (overridden in dark theme)
-  --color-scrim: rgba(245, 248, 250, 0.72);
 
   color-scheme: light;
 }
@@ -166,24 +165,18 @@ hr {
   --color-border:       #253842;
   --color-text:         #E7F0F3;
   --color-muted:        #869AA1;  // AA (≥6:1) on every dark surface
-  --color-ring:         rgba(255, 255, 255, 0.05);
   --color-status-available: #4ADE80;  // brighter green reads better on dark (11:1)
   --color-footer-bg:    #050E12;
   --color-header-bg:    rgba(8, 19, 26, 0.82);
-  --color-scrim:        rgba(8, 19, 26, 0.72);
 
   --color-accent:               #2CC0DE;
   --color-accent-hover:         #63DEF2;
   --color-accent-light:         rgba(44, 192, 222, 0.12);
   --color-accent-border:        rgba(44, 192, 222, 0.25);
   --color-accent-border-strong: rgba(44, 192, 222, 0.50);
-  --color-accent-glow:          rgba(44, 192, 222, 0.22);
   --color-accent-text:          #63DEF2;  // light petrol/cyan on dark surfaces clears AA (≥8:1)
   // --color-accent-solid intentionally inherits the light #0C7295 so white text stays AA on it
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30), 0 3px 10px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.50), 0 3px 8px rgba(0, 0, 0, 0.32);
-  --shadow-lg: 0 22px 55px rgba(0, 0, 0, 0.55);
 
   color-scheme: dark;
 }
@@ -217,6 +210,16 @@ a {
 }
 :focus:not(:focus-visible) {
   outline: none;
+}
+
+// ── Accent band ──────────────────────────────────────────────────────────────
+// The solid petrol surface of the hero and of the closing contacts + footer
+// band. Its own text and focus colours, identical in both themes.
+.band {
+  background-color: var(--color-band-bg);
+  color: var(--color-band-text);
+
+  :focus-visible { outline-color: var(--color-band-focus); }
 }
 
 // ── Scroll reveal ─────────────────────────────────────────────────────────────

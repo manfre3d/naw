@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, signal, afterNextRender, viewChild, ElementRef, HostListener } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, signal, afterNextRender, viewChild, ElementRef, HostListener, DestroyRef, inject } from '@angular/core';
 import { HeaderSection } from '../models/descriptor.model';
 import { SiteControlsComponent } from '../site-controls/site-controls.component';
 
@@ -8,17 +8,27 @@ import { SiteControlsComponent } from '../site-controls/site-controls.component'
   imports: [SiteControlsComponent],
   templateUrl: './header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: './header.component.scss'
+  styleUrl: './header.component.scss',
+  host: { '[class.on-band]': 'onBand()' },
 })
 export class HeaderComponent {
   subDescriptor   = input.required<HeaderSection>();
   menuOpen        = signal(false);
   activeId = signal<string>('');
+  // True while the hero band is under the header. Prerendered as true: the
+  // page always loads at the top, over the band.
+  onBand = signal(true);
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
 
   private hamburgerBtn = viewChild<ElementRef<HTMLButtonElement>>('hamburgerBtn');
 
   constructor() {
-    afterNextRender(() => this.trackActiveSection());
+    afterNextRender(() => {
+      this.trackHeroBand();
+      this.trackActiveSection();
+    });
   }
 
   /** Close the mobile menu on Escape and return focus to the toggle button. */
@@ -31,6 +41,25 @@ export class HeaderComponent {
 
   isActive(link: string): boolean {
     return this.activeId() === link.replace('#', '');
+  }
+
+  /** Switches the header from band colours to glass once the hero has scrolled out from under it. */
+  private trackHeroBand(): void {
+    const hero = document.getElementById('home');
+    if (!hero || !('IntersectionObserver' in window)) {
+      this.onBand.set(false);
+      return;
+    }
+
+    // The root is the viewport below the header: the hero intersects it until
+    // its bottom edge passes under the header.
+    const headerH = Math.round(this.host.nativeElement.getBoundingClientRect().height);
+    const observer = new IntersectionObserver(
+      ([entry]) => this.onBand.set(entry.isIntersecting),
+      { rootMargin: `-${headerH}px 0px 0px 0px`, threshold: 0 }
+    );
+    observer.observe(hero);
+    this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
   /** Scroll-spy: highlight the nav entry whose section is currently in view. */

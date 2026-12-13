@@ -27,7 +27,13 @@
   transition: color var(--transition-fast);
 
   &:hover  { color: var(--color-text); }
-  &.active { color: var(--color-accent-text); }
+  // Underlined as well as coloured: on the hero band both colours are near-white.
+  &.active {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
 }
 
 // --- Theme toggle ---

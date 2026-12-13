@@ -7,7 +7,7 @@ whenever the model or the scene setup changes:
 
 ```bash
 python3 -m http.server 4302 &                     # from the repo root
-node tools/portrait-fallback/render.mjs /tmp/cutout.png 1.1   # 1.1 = exposure
+node tools/portrait-fallback/render.mjs /tmp/cutout.png 1.15  # 1.15 = exposure
 cwebp -q 82 -alpha_q 90 -m 6 /tmp/cutout.png -o src/assets/portrait-cutout.webp
 ```
 

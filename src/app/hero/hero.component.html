@@ -1,31 +1,43 @@
-<div class="hero">
-  <div class="hero-text">
-    <h1 class="hero-name">{{ subDescriptor().primaryHeaderText }}</h1>
-    <p class="hero-role">{{ subDescriptor().role }}</p>
-    <p class="hero-bio">{{ subDescriptor().bio }}</p>
+<div class="band hero-band">
+  <div class="hero">
+    <h1 class="hero-name">
+      <span class="hero-first">{{ name().first }} </span><span class="hero-last">{{ name().last }}</span>
+    </h1>
 
-    @if (subDescriptor().availableForWork) {
-      <p class="hero-status">
-        <span class="hero-status-dot" aria-hidden="true"></span>
-        {{ subDescriptor().availableText }}
-      </p>
-    }
+    <div class="hero-intro">
+      <p class="hero-role">{{ subDescriptor().role }}</p>
+      <p class="hero-bio">{{ subDescriptor().bio }}</p>
 
-    <div class="hero-actions">
-      <a [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf" class="btn-primary">
-        <app-icon name="download" /> {{ subDescriptor().ctaDownload }}
-      </a>
-      <a [href]="'mailto:' + subDescriptor().email" class="hero-email">{{ subDescriptor().ctaEmail }}</a>
+      <div class="hero-actions">
+        <a [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf" class="hero-cv">
+          <app-icon name="download" /> {{ subDescriptor().ctaDownload }}
+        </a>
+        <a [href]="'mailto:' + subDescriptor().email" class="hero-email">{{ subDescriptor().ctaEmail }}</a>
+      </div>
+
+      @if (subDescriptor().availableForWork) {
+        <p class="hero-status">
+          <span class="hero-status-dot" aria-hidden="true"></span>
+          {{ subDescriptor().availableText }}
+        </p>
+      }
     </div>
-  </div>
 
-  <!-- Hosts the interactive 3D portrait; the photo is the fallback -->
-  <div class="hero-portrait">
-    @if (showPhoto()) {
-      <img [src]="subDescriptor().imgPath" alt="Manfredi Piraino" class="hero-photo" width="800" height="1000" fetchpriority="high" />
-    }
-    @if (subDescriptor().portraitModelPath; as modelPath) {
-      <app-hero-portrait-3d [modelPath]="modelPath" (fallback)="onPortraitFallback()" />
-    }
+    <!-- Hosts the interactive 3D portrait; the photo is the fallback -->
+    <div class="hero-portrait">
+      @if (showPhoto()) {
+        <img [src]="subDescriptor().imgPath" alt="Manfredi Piraino" class="hero-photo" width="800" height="1000" fetchpriority="high" />
+      }
+      @if (subDescriptor().portraitModelPath; as modelPath) {
+        <app-hero-portrait-3d [modelPath]="modelPath" (ready)="portraitReady.set(true)" (fallback)="onPortraitFallback()" />
+      }
+      @if (showTurnHint()) {
+        <p class="hero-hint" aria-hidden="true">
+          <app-icon name="arrows-left-right" />
+          <span class="hero-hint-pointer">{{ subDescriptor().turnHintPointer }}</span>
+          <span class="hero-hint-touch">{{ subDescriptor().turnHintTouch }}</span>
+        </p>
+      }
+    </div>
   </div>
 </div>
