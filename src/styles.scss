@@ -108,7 +108,7 @@ hr {
   --space-8: 4rem;
 
   // Type scale: ratio 1.25 on a 16px base (12/14/16/20/25/31/39)
-  --text-section: clamp(2.25rem, 4vw, 3.25rem);  // section titles (h2)
+  --text-section: clamp(1.75rem, 4vw - 0.4375rem, 2.625rem);  // section titles (h2)
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
   --text-base: 1rem;
@@ -238,6 +238,7 @@ a {
 // Title on the left 3 columns, content on the right 9; stacked below 860px.
 // Markup: .section-wrapper > h2.section-title + .section-body
 .section-wrapper {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--grid-gap);
@@ -245,6 +246,22 @@ a {
   max-width: var(--page-max);
   margin: 0 auto;
   padding: calc(var(--section-space) / 2) var(--gutter);
+
+  // The rule that opens a section. Always this pseudo-element, never a border,
+  // so a section can drop it with `.section-wrapper::before { display: none }`.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: var(--gutter);
+    height: 1px;
+    background-color: var(--color-border);
+  }
+}
+
+// The hero is a coloured band: the section right after it needs no rule.
+app-dynamic-single-container:has(> section > .hero) + app-dynamic-single-container .section-wrapper::before {
+  display: none;
 }
 
 .section-title {
@@ -252,11 +269,16 @@ a {
   align-self: start;
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-size: var(--text-section);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
   color: var(--color-text);
+
+  @media (min-width: 861px) {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
 }
 
 .section-body {
@@ -265,6 +287,11 @@ a {
 }
 
 @media (max-width: 860px) {
+  // One track: eleven 2rem gaps alone would overflow a 320px viewport.
+  .section-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .section-title,
   .section-body {
     grid-column: 1 / -1;
