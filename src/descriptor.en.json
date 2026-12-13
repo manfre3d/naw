@@ -42,7 +42,7 @@
           "name": "Angular",
           "icon": "angular",
           "note": "This site: SSR, signals, standalone components",
-          "proof": { "label": "EJ200, Vites", "href": "#projects" }
+          "proof": { "label": "EJ200, Vites", "href": "#experience" }
         },
         {
           "name": "TypeScript",
@@ -54,7 +54,7 @@
           "name": "Java and Spring Boot",
           "icon": "java",
           "note": "Enterprise backends and microservices in production",
-          "proof": { "label": "Core banking ESB", "href": "#projects" }
+          "proof": { "label": "Core banking ESB", "href": "#experience" }
         },
         {
           "name": "AI Engineering",
