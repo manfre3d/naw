@@ -287,6 +287,11 @@ app-dynamic-single-container:has(> section > .hero) + app-dynamic-single-contain
 }
 
 @media (max-width: 860px) {
+  // One track: eleven 2rem gaps alone would overflow a 320px viewport.
+  .section-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .section-title,
   .section-body {
     grid-column: 1 / -1;
