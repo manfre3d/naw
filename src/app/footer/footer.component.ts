@@ -6,6 +6,7 @@ import { FooterSection } from '../models/descriptor.model';
   standalone: true,
   templateUrl: './footer.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'band' },
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {

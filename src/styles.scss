@@ -137,11 +137,6 @@ hr {
   --section-space: clamp(4rem, 9vw, 7rem);  // distance between two section titles' tops
   --header-h: 56px;
 
-  // Footer (inverted surface — always dark, so text tokens are light in both themes)
-  --color-footer-bg: #08131A;
-  --color-footer-text:       rgba(255, 255, 255, 0.62);
-  --color-footer-text-muted: rgba(255, 255, 255, 0.52);
-
   // Solid accent band: the hero and the closing contacts + footer band, nothing
   // else. Same in both themes, so these tokens are not overridden in dark.
   --color-band-bg:         var(--color-accent-solid);
@@ -166,7 +161,6 @@ hr {
   --color-text:         #E7F0F3;
   --color-muted:        #869AA1;  // AA (≥6:1) on every dark surface
   --color-status-available: #4ADE80;  // brighter green reads better on dark (11:1)
-  --color-footer-bg:    #050E12;
   --color-header-bg:    rgba(8, 19, 26, 0.82);
 
   --color-accent:               #2CC0DE;
