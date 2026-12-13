@@ -18,10 +18,7 @@ section > * {
   min-height: var(--header-h);
   z-index: var(--z-header);
   top: 0;
-  background-color: var(--color-header-bg);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border-bottom: 1px solid var(--color-border);
-  transition: background-color var(--transition-base), border-color var(--transition-base);
+  // Surface (band colours or glass) is owned by app-header, which knows
+  // whether the hero is under it.
 }
 
