@@ -17,8 +17,8 @@ import type * as THREE from 'three';
 // Browser-only 3D portrait rendered into the hero photo frame. The static
 // <img> sibling stays as the SSR / reduced-motion / load-failure fallback: the
 // canvas is transparent until the model loads, then fades in over the photo.
-// Lifecycle mirrors SceneBackgroundComponent (lazy three, afterNextRender,
-// reduced-motion bail, paused when hidden/offscreen) with full GPU disposal.
+// Still at rest: dragging turns the figure, releasing eases it back to its pose.
+// Frames are rendered on demand only (drag, ease-back, resize, theme change).
 @Component({
   selector: 'app-hero-portrait-3d',
   standalone: true,
@@ -45,8 +45,6 @@ export class HeroPortrait3dComponent implements OnDestroy {
   private readonly zone = inject(NgZone);
 
   private rafId = 0;
-  private running = false;
-  private tickFn: (() => void) | null = null;
 
   private renderer: THREE.WebGLRenderer | null = null;
   private pmrem: THREE.PMREMGenerator | null = null;
@@ -55,10 +53,7 @@ export class HeroPortrait3dComponent implements OnDestroy {
 
   private resizeObs?: ResizeObserver;
   private themeObs?: MutationObserver;
-  private io?: IntersectionObserver;
-
-  private onPointerMove?: (e: PointerEvent) => void;
-  private onVisibility?: () => void;
+  private readonly listeners = new AbortController();
 
   constructor() {
     afterNextRender(() => {
@@ -73,27 +68,14 @@ export class HeroPortrait3dComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     if (!this.isBrowser) return;
-    this.stop();
-    if (this.onPointerMove) window.removeEventListener('pointermove', this.onPointerMove);
-    if (this.onVisibility) document.removeEventListener('visibilitychange', this.onVisibility);
+    cancelAnimationFrame(this.rafId);
+    this.listeners.abort();
     this.resizeObs?.disconnect();
     this.themeObs?.disconnect();
-    this.io?.disconnect();
     this.disposeModel();
     this.envTex?.dispose();
     this.pmrem?.dispose();
     this.renderer?.dispose();
-  }
-
-  private start(): void {
-    if (this.running || !this.tickFn) return;
-    this.running = true;
-    this.tickFn();
-  }
-
-  private stop(): void {
-    this.running = false;
-    cancelAnimationFrame(this.rafId);
   }
 
   private async init(): Promise<void> {
@@ -150,13 +132,62 @@ export class HeroPortrait3dComponent implements OnDestroy {
     const group = new THREE.Group();
     scene.add(group);
 
-    // ── Interaction state (no per-frame allocation) ──────────────────────────
-    let pxT = 0, pyT = 0, pxC = 0, pyC = 0;
-    this.onPointerMove = (e: PointerEvent) => {
-      pxT = e.clientX / window.innerWidth - 0.5;
-      pyT = e.clientY / window.innerHeight - 0.5;
+    // ── Render on demand ─────────────────────────────────────────────────────
+    // Resting 3/4 pose with a slight chin-up. Drag adds a yaw offset (at most
+    // ~57° either way); on release it eases back to the pose.
+    const BASE_YAW = 0.24;
+    const BASE_PITCH = 0.05;
+    const MAX_TURN = 1.0;
+    group.rotation.set(BASE_PITCH, BASE_YAW, 0);
+
+    let turnTarget = 0;
+    let turn = 0;
+    let dragging = false;
+    let lastT = 0;
+    const renderFrame = (now: number) => {
+      const dt = lastT ? Math.min((now - lastT) / 1000, 0.05) : 1 / 60;
+      lastT = now;
+      // Exponential ease, frame-rate independent: snappy under the finger,
+      // softer on the way back to rest.
+      turn += (turnTarget - turn) * (1 - Math.exp(-dt * (dragging ? 18 : 6)));
+      const settled = !dragging && Math.abs(turnTarget - turn) < 1e-4;
+      if (settled) turn = turnTarget;
+      group.rotation.y = BASE_YAW + turn;
+      renderer.render(scene, camera);
+      this.rafId = settled ? 0 : requestAnimationFrame(renderFrame);
+      if (settled) lastT = 0;
     };
-    window.addEventListener('pointermove', this.onPointerMove, { passive: true });
+    const requestRender = () => {
+      if (!this.rafId) this.rafId = requestAnimationFrame(renderFrame);
+    };
+
+    // Horizontal drag turns the figure; vertical swipes still scroll the page
+    // (touch-action: pan-y in the stylesheet).
+    const signal = this.listeners.signal;
+    let startX = 0;
+    canvasEl.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX;
+      canvasEl.setPointerCapture(e.pointerId);
+      canvasEl.classList.add('is-dragging');
+    }, { signal });
+    canvasEl.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = (e.clientX - startX) / (W || 1);
+      turnTarget = Math.max(-MAX_TURN, Math.min(MAX_TURN, dx * Math.PI));
+      requestRender();
+    }, { signal });
+    const release = () => {
+      if (!dragging) return;
+      dragging = false;
+      turnTarget = 0;
+      canvasEl.classList.remove('is-dragging');
+      requestRender();
+    };
+    canvasEl.addEventListener('pointerup', release, { signal });
+    canvasEl.addEventListener('pointercancel', release, { signal });
+    canvasEl.addEventListener('lostpointercapture', release, { signal });
 
     this.resizeObs = new ResizeObserver(() => {
       W = frame.clientWidth || W;
@@ -164,6 +195,7 @@ export class HeroPortrait3dComponent implements OnDestroy {
       renderer.setSize(W, H, false);
       camera.aspect = W / H;
       camera.updateProjectionMatrix();
+      requestRender();
     });
     this.resizeObs.observe(frame);
 
@@ -176,28 +208,11 @@ export class HeroPortrait3dComponent implements OnDestroy {
       // Teal rim: strong in dark mode to separate the figure from the near-black
       // background and echo the accent; subtler in light mode.
       rim.intensity = dark ? 2.8 : 1.3;
+      requestRender();
     };
     applyTheme();
     this.themeObs = new MutationObserver(applyTheme);
     this.themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
-    // Run only while the frame is on screen and the tab is visible.
-    let inView = true;
-    const update = () => {
-      if (inView && !document.hidden) this.start();
-      else this.stop();
-    };
-    this.io = new IntersectionObserver(
-      (entries) => {
-        inView = entries[0]?.isIntersecting ?? true;
-        update();
-      },
-      { threshold: 0 },
-    );
-    this.io.observe(frame);
-
-    this.onVisibility = update;
-    document.addEventListener('visibilitychange', this.onVisibility);
 
     // ── Load the model ───────────────────────────────────────────────────────
     const loader = new GLTFLoader();
@@ -223,6 +238,7 @@ export class HeroPortrait3dComponent implements OnDestroy {
         group.add(obj);
         this.model = obj;
         canvasEl.classList.add('is-ready');
+        requestRender();
       },
       undefined,
       (err) => {
@@ -230,25 +246,6 @@ export class HeroPortrait3dComponent implements OnDestroy {
         this.zone.run(() => this.fallback.emit());
       },
     );
-
-    // ── Render loop ──────────────────────────────────────────────────────────
-    // Resting portrait orientation — a 3/4 turn reads more dynamic than dead-on.
-    const BASE_YAW = 0.24;    // ~ +14° yaw (turn direction)
-    const BASE_PITCH = 0.05;  // slight upward tilt (confident chin-up)
-    this.tickFn = () => {
-      if (!this.running) return;
-      this.rafId = requestAnimationFrame(this.tickFn!);
-      const t = performance.now() * 0.001;
-      pxC += (pxT - pxC) * 0.05;
-      pyC += (pyT - pyC) * 0.05;
-      // Resting 3/4 pose — a flattering angle vs. a flat, dead-on portrait, with
-      // a slight chin-up for confidence. Mouse-follow + idle drift modulate it.
-      group.rotation.y = BASE_YAW + pxC * 0.55 + Math.sin(t * 0.5) * 0.07;
-      group.rotation.x = BASE_PITCH + pyC * 0.3 + Math.sin(t * 0.7) * 0.035;
-      group.position.y = Math.sin(t * 0.8) * 0.04;
-      renderer.render(scene, camera);
-    };
-    this.start();
   }
 
   private disposeModel(): void {

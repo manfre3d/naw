@@ -1,6 +1,7 @@
 // Fills .hero-portrait (position: relative) and overlays the sibling <img>.
 // A real layout box (not display:contents) so the canvas's parentElement is a
-// measurable element for the Resize/Intersection observers.
+// measurable element for the ResizeObserver. Only the loaded canvas takes
+// pointer input (drag to turn).
 :host {
   position: absolute;
   inset: 0;
@@ -22,6 +23,13 @@
 
   &.is-ready {
     opacity: 1;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  &.is-dragging {
+    cursor: grabbing;
   }
 }
 

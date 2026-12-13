@@ -59,7 +59,7 @@ AppComponent (skip link + <router-outlet />)
 - Type scale tokens `--text-xs` … `--text-2xl` (ratio 1.25) and `--text-display` (the hero name only). Monospace (`--font-mono`) only for dates; no uppercase tracked labels, no eyebrows above titles
 - Content sits on the page background: no cards, chips, shadows or decorative washes. Shared primitives in `styles.scss`: `.btn-primary` / `.btn-outline`, `.section-title` / `.section-body`. Third-party logos sit on `--color-logo-plate` so they stay visible in dark mode
 - `src/index.html` carries a pre-paint theme script (sets `data-theme` before hydration to avoid a flash) — keep it in sync with `ThemeService`. No preloader: content is prerendered and must be visible on first paint
-- Motion is restrained on purpose: one short scroll-reveal per section, hover feedback, and the 3D hero portrait. No pointer-following effects, infinite loops, typing/letter animations, or animation libraries
+- Motion is restrained on purpose: one short scroll-reveal per section, hover feedback, and the 3D hero portrait (still at rest, turns only while dragged, rendered on demand). No pointer-following effects, infinite loops, typing/letter animations, or animation libraries
 
 ### 3D assets
 
