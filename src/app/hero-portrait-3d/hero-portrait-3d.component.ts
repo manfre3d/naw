@@ -35,11 +35,11 @@ export class HeroPortrait3dComponent implements OnDestroy {
   showFraction = input(0.5);
 
   // Emitted only when the 3D portrait cannot be shown (reduced motion, no
-  // WebGL, or the model failed to load) so the hero can reveal the <img>
-  // fallback. On success nothing is emitted and the photo is never rendered.
+  // WebGL, or the model failed to load), so the hero keeps the <img> fallback.
   readonly fallback = output<void>();
 
-  // Emitted once the model is on screen and can be dragged.
+  // Emitted once the model is on screen and can be dragged; the hero then
+  // fades its placeholder photo out under the canvas.
   readonly ready = output<void>();
 
   private canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');

@@ -23,11 +23,10 @@
       }
     </div>
 
-    <!-- Hosts the interactive 3D portrait; the photo is the fallback -->
+    <!-- The photo holds the place until the 3D portrait is ready, and is the fallback -->
     <div class="hero-portrait">
-      @if (showPhoto()) {
-        <img [src]="subDescriptor().imgPath" alt="Manfredi Piraino" class="hero-photo" width="800" height="1000" fetchpriority="high" />
-      }
+      <img [src]="subDescriptor().imgPath" alt="Manfredi Piraino" class="hero-photo" width="800" height="1000" fetchpriority="high"
+           [class.is-hidden]="photoHidden()" [attr.aria-hidden]="photoHidden() || null" />
       @if (subDescriptor().portraitModelPath; as modelPath) {
         <app-hero-portrait-3d [modelPath]="modelPath" (ready)="portraitReady.set(true)" (fallback)="onPortraitFallback()" />
       }

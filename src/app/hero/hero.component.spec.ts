@@ -91,12 +91,24 @@ describe('HeroComponent', () => {
     expect(hint?.textContent).toContain('Swipe to turn');
   });
 
+  it('shows the photo while the model loads, then hides it from view and assistive tech', () => {
+    const portrait = withModel();
+    const photo = () => el.querySelector('img.hero-photo')!;
+    expect(photo().classList).not.toContain('is-hidden');
+    expect(photo().getAttribute('aria-hidden')).toBeNull();
+
+    portrait.triggerEventHandler('ready');
+    fixture.detectChanges();
+    expect(photo().classList).toContain('is-hidden');
+    expect(photo().getAttribute('aria-hidden')).toBe('true');
+  });
+
   it('never shows the turn hint with the photo fallback', () => {
     const portrait = withModel();
     portrait.triggerEventHandler('fallback');
     portrait.triggerEventHandler('ready');
     fixture.detectChanges();
-    expect(el.querySelector('img.hero-photo')).not.toBeNull();
+    expect(el.querySelector('img.hero-photo')?.classList).not.toContain('is-hidden');
     expect(el.querySelector('.hero-hint')).toBeNull();
   });
 });
