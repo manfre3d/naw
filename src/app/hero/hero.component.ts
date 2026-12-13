@@ -21,13 +21,16 @@ export class HeroComponent {
     return cut < 0 ? { first: '', last: full } : { first: full.slice(0, cut), last: full.slice(cut + 1) };
   });
 
-  // The photo is a fallback: shown only when there's no 3D model configured or
-  // the 3D portrait reports it can't render (reduced motion / no WebGL / load
-  // error). It is never fetched or shown during a successful 3D render.
+  // The photo is a still of the same render (same framing and fade): it paints
+  // with the prerendered page and holds the place while the model loads, then
+  // fades out under the canvas once the 3D portrait is on screen. It stays as
+  // the fallback when there is no model or the 3D portrait can't render
+  // (reduced motion / no WebGL / load error).
   private portraitFailed = signal(false);
   portraitReady = signal(false);
-  showPhoto = computed(() => this.portraitFailed() || !this.subDescriptor().portraitModelPath);
-  showTurnHint = computed(() => this.portraitReady() && !this.showPhoto());
+  photoHidden = computed(() =>
+    !!this.subDescriptor().portraitModelPath && this.portraitReady() && !this.portraitFailed());
+  showTurnHint = this.photoHidden;
 
   onPortraitFallback(): void {
     this.portraitFailed.set(true);

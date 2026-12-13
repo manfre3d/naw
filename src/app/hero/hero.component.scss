@@ -192,6 +192,10 @@
   // fade), so it sits on the band without a backdrop.
   object-fit: contain;
   object-position: center top;
+  // Cross-fades with the canvas (same 0.8s), so the figure never blinks.
+  transition: opacity 0.8s var(--ease-out);
+
+  &.is-hidden { opacity: 0; }
 }
 
 .hero-hint {
