@@ -79,10 +79,8 @@ export class ExperienceComponent {
     });
   }
 
-  // Find-in-page matched text in a hidden engagement. The stage's panel, an
-  // ancestor, gets its beforematch after this one and sets #experience: go
-  // to the client once that has run, or the client would be lost.
+  // Find-in-page matched text in a hidden engagement: open it, through the hash.
   reveal(slug: string): void {
-    setTimeout(() => this.nav.go(this.subDescriptor().id, slug));
+    this.nav.go(this.subDescriptor().id, slug);
   }
 }
