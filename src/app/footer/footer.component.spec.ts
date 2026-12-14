@@ -44,7 +44,7 @@ describe('FooterComponent', () => {
     expect(links[3].target).toBe('');
   });
 
-  it('shares the closing band with Contacts', () => {
+  it('sits on the band', () => {
     expect(fixture.nativeElement.classList).toContain('band');
   });
 });

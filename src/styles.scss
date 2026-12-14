@@ -134,7 +134,6 @@ hr {
   --gutter: clamp(1.25rem, 4vw, 2rem);
   --grid-gap: 2rem;
   --page-max: calc(var(--content-max) + 2 * var(--gutter));
-  --section-space: clamp(4rem, 9vw, 7rem);  // distance between two section titles' tops
   --header-h: 56px;
 
   // Solid accent band: the whole home page (header, stage, footer) and the
@@ -148,7 +147,6 @@ hr {
   --color-band-status:     #4ADE80;  // "available" dot on the band, 3.1:1 (UI contrast)
 
   // Header backdrop (frosted glass — overridden in dark theme)
-  --color-header-bg: rgba(245, 248, 250, 0.82);
 
   color-scheme: light;
 }
@@ -162,7 +160,6 @@ hr {
   --color-text:         #E7F0F3;
   --color-muted:        #869AA1;  // AA (≥6:1) on every dark surface
   --color-status-available: #4ADE80;  // brighter green reads better on dark (11:1)
-  --color-header-bg:    rgba(8, 19, 26, 0.82);
 
   --color-accent:               #2CC0DE;
   --color-accent-hover:         #63DEF2;

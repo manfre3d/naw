@@ -51,11 +51,16 @@
 }
 
 // Framing per topic: the figure gives the content room and looks on.
-:host([data-topic='projects']) .figure   { transform: translateX(18%) scale(0.78); }
-:host([data-topic='experience']) .figure { transform: translateX(10%) scale(0.88); }
-:host([data-topic='skills']) .figure     { transform: translateX(14%) scale(0.84); }
-:host([data-topic='education']) .figure  { transform: translateX(16%) scale(0.8); }
-:host([data-topic='contacts']) .figure   { transform: translate(6%, 14%) scale(1.18); }
+:host([data-topic='projects']) .figure   { transform: translateX(6%) scale(0.8); }
+:host([data-topic='experience']) .figure { transform: translateX(2%) scale(0.88); }
+:host([data-topic='skills']) .figure     { transform: translateX(4%) scale(0.84); }
+:host([data-topic='education']) .figure  { transform: translateX(5%) scale(0.82); }
+:host([data-topic='contacts']) .figure   { transform: translateY(14%) scale(1.16); }
+
+// Stacked: no framing, the figure only shows on Profile.
+@media #{$stacked} {
+  :host([data-topic]) .figure { transform: none; }
+}
 
 .figure-photo {
   display: block;

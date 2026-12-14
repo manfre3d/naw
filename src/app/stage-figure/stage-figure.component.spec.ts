@@ -9,6 +9,7 @@ import { HeroPortrait3dComponent } from '../hero-portrait-3d/hero-portrait-3d.co
 @Component({ selector: 'app-hero-portrait-3d', standalone: true, template: '' })
 class PortraitStubComponent {
   modelPath = input.required<string>();
+  yaw = input(0);
   readonly fallback = output<void>();
   readonly ready = output<void>();
 }
@@ -90,6 +91,24 @@ describe('StageFigureComponent', () => {
     fixture.componentRef.setInput('topic', 'projects');
     fixture.detectChanges();
     expect(el.getAttribute('data-topic')).toBe('projects');
+  });
+
+  it('turns the portrait to a pose for each topic, the resting one for Profile and unknown topics', () => {
+    const portrait = withModel().componentInstance as PortraitStubComponent;
+    expect(portrait.yaw()).toBe(0);
+
+    fixture.componentRef.setInput('topic', 'projects');
+    fixture.detectChanges();
+    const projects = portrait.yaw();
+    expect(projects).not.toBe(0);
+
+    fixture.componentRef.setInput('topic', 'contacts');
+    fixture.detectChanges();
+    expect(portrait.yaw()).not.toBe(projects);
+
+    fixture.componentRef.setInput('topic', 'unknown');
+    fixture.detectChanges();
+    expect(portrait.yaw()).toBe(0);
   });
 
   it('never shows the turn hint with the photo fallback', () => {

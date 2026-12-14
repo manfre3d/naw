@@ -1,4 +1,8 @@
-:host { display: block; }
+:host {
+  display: block;
+  // The topic column is narrow and its width depends on the stage, not the viewport.
+  container-type: inline-size;
+}
 
 .tier-label {
   font-family: var(--font-body);
@@ -13,10 +17,10 @@
   padding: 0;
   margin: 0 0 var(--space-7);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6) var(--grid-gap);
 
-  @media (max-width: 640px) { grid-template-columns: 1fr; }
+  @container (min-width: 30rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .core-item { max-width: 42ch; }
@@ -48,6 +52,7 @@
 
 .core-proof {
   font-size: var(--text-sm);
+  font-weight: 500;
   color: var(--color-accent-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -60,14 +65,12 @@
 
 .stack-row {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
   padding: var(--space-2) 0;
 
-  @media (max-width: 640px) {
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding: var(--space-2) 0;
+  @container (min-width: 26rem) {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--space-4);
   }
 }
 

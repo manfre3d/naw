@@ -3,6 +3,18 @@ import { HeroSection } from '../models/descriptor.model';
 import { HeroPortrait3dComponent } from '../hero-portrait-3d/hero-portrait-3d.component';
 import { IconComponent } from '../icon/icon.component';
 
+// Turn of the 3D portrait per topic, in radians from its resting 3/4 view
+// (Profile). The content sits on the figure's left on screen, so the figure
+// turns his body that way (negative) and his face to the reader; Contacts is
+// a close-up facing the viewer.
+const POSE_YAW: Readonly<Record<string, number>> = {
+  projects: -0.5,
+  experience: -0.75,
+  skills: -0.35,
+  education: -0.6,
+  contacts: -0.24,
+};
+
 // The figure beside every topic of the stage. It stays mounted while the
 // topic changes, so the 3D portrait loads once and only moves.
 @Component({
@@ -18,6 +30,7 @@ export class StageFigureComponent {
   hero = input.required<HeroSection>();
   // Id of the active topic (the section id): sets the figure's framing.
   topic = input.required<string>();
+  poseYaw = computed(() => POSE_YAW[this.topic()] ?? 0);
 
   // The photo is a still of the same render (same framing and fade): it paints
   // with the prerendered page and holds the place while the model loads, then
