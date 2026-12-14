@@ -1,12 +1,28 @@
+@let section = subDescriptor();
 <div class="section-wrapper">
-  <h2 class="section-title">{{ subDescriptor().title }}</h2>
-  <ul class="project-list">
-    @for (project of projects(); track project.name; let i = $index) {
-      @let nameId = 'project-' + i;
+  <h2 class="section-title">{{ section.title }}</h2>
+  <nav class="project-nav" [attr.aria-label]="section.navLabel">
+    <ul class="project-nav-list" role="list">
+      @for (project of projects(); track project.slug) {
+        <li>
+          <a class="project-nav-link" [href]="stageHref(section.id, project.slug)"
+            [attr.aria-current]="project.slug === active() ? 'page' : null">{{ project.name }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <div class="projects">
+    @for (project of projects(); track project.slug; let i = $index, last = $last) {
+      @let nameId = 'project-' + project.slug;
       @let mainUrl = project.liveUrl ?? project.link;
-      <li class="project">
-        <img class="project-image" [src]="project.img" [alt]="project.name"
-          [width]="project.imgWidth" [height]="project.imgHeight" loading="lazy" decoding="async" />
+      @let next = projects()[last ? 0 : i + 1];
+      <article class="project" [attr.hidden]="project.slug === active() ? null : 'until-found'"
+        (beforematch)="reveal($event, project.slug)">
+        <div class="section-aside">
+          <img class="project-image" [src]="project.img" [alt]="project.name"
+            [width]="project.imgWidth" [height]="project.imgHeight"
+            [attr.loading]="i === 0 ? null : 'lazy'" decoding="async" />
+        </div>
         <div class="project-info">
           <h3 class="project-name" [id]="nameId">
             @if (mainUrl) {
@@ -26,16 +42,21 @@
             <p class="project-links">
               @if (project.liveUrl) {
                 <a class="project-link project-link--primary" [href]="project.liveUrl" target="_blank"
-                  rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ subDescriptor().liveDemoLabel }}</a>
+                  rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ section.liveDemoLabel }}</a>
               }
               @if (project.link) {
                 <a class="project-link" [href]="project.link" target="_blank"
-                  rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ subDescriptor().linkLabel }}</a>
+                  rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ section.linkLabel }}</a>
               }
             </p>
           }
+          @if (next !== project) {
+            <p class="project-next">
+              <a [href]="stageHref(section.id, next.slug)">{{ section.nextLabel }}: {{ next.name }}</a>
+            </p>
+          }
         </div>
-      </li>
+      </article>
     }
-  </ul>
+  </div>
 </div>

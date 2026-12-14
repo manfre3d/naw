@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProjectsComponent } from './projects.component';
 import { ProjectsSection } from '../models/descriptor.model';
+import { StageNav } from '../stage/stage-nav.service';
 
 const mockSection: ProjectsSection = {
   id: 'projects',
@@ -22,6 +23,7 @@ const mockSection: ProjectsSection = {
 describe('ProjectsComponent', () => {
   let fixture: ComponentFixture<ProjectsComponent>;
   let el: HTMLElement;
+  let nav: StageNav;
 
   const texts = (selector: string) =>
     Array.from(el.querySelectorAll(selector)).map((n) => n.textContent!.trim());
@@ -30,7 +32,8 @@ describe('ProjectsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProjectsComponent]
+      imports: [ProjectsComponent],
+      providers: [StageNav]
     })
     .compileComponents();
 
@@ -38,10 +41,20 @@ describe('ProjectsComponent', () => {
     fixture.componentRef.setInput('subDescriptor', mockSection);
     fixture.detectChanges();
     el = fixture.nativeElement;
+    nav = TestBed.inject(StageNav);
   });
 
-  it('renders every project in descriptor order as one list under a full-width title', () => {
-    expect(el.querySelectorAll('.project-list').length).toBe(1);
+  const go = (hash: string) => {
+    nav.setFromHash(hash);
+    fixture.detectChanges();
+  };
+  const shown = () =>
+    Array.from(el.querySelectorAll<HTMLElement>('.project'))
+      .filter((p) => !p.hasAttribute('hidden'))
+      .map((p) => p.querySelector('.project-name')!.textContent!.trim());
+
+  it('renders every project in descriptor order under one title', () => {
+    expect(el.querySelectorAll('h2').length).toBe(1);
     expect(el.querySelector('h2.section-title')!.textContent!.trim()).toBe('Projects');
     expect(el.querySelector('.section-body')).toBeNull();
     expect(texts('.project-name')).toEqual(['Alpha', 'Gamma', 'Delta']);
@@ -49,11 +62,53 @@ describe('ProjectsComponent', () => {
     expect(el.querySelector('button')).toBeNull();
   });
 
-  it('reserves image space with intrinsic width and height', () => {
-    const img = project('Alpha').querySelector('img')!;
+  it('reserves image space with intrinsic width and height, eager for the first only', () => {
+    const img = project('Alpha').querySelector<HTMLImageElement>('.section-aside img')!;
     expect(img.getAttribute('width')).toBe('1100');
     expect(img.getAttribute('height')).toBe('529');
     expect(img.alt).toBe('Alpha');
+    expect(img.getAttribute('loading')).toBeNull();
+    expect(project('Gamma').querySelector('img')!.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('shows the first project when the address names none of them', () => {
+    expect(shown()).toEqual(['Alpha']);
+    go('#projects/nope');
+    expect(shown()).toEqual(['Alpha']);
+    go('#skills/gamma');
+    expect(shown()).toEqual(['Alpha']);
+  });
+
+  it('shows the project the address names and keeps the others findable', () => {
+    go('#projects/gamma');
+    expect(shown()).toEqual(['Gamma']);
+    expect(project('Alpha').getAttribute('hidden')).toBe('until-found');
+    expect(project('Delta').getAttribute('hidden')).toBe('until-found');
+    expect(project('Gamma').querySelector('.section-aside img')).not.toBeNull();
+  });
+
+  it('links each project by name, marking the one shown', () => {
+    go('#projects/delta');
+    const nav = el.querySelector('nav')!;
+    expect(nav.getAttribute('aria-label')).toBe('Projects');
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a'));
+    expect(links.map((a) => a.textContent!.trim())).toEqual(['Alpha', 'Gamma', 'Delta']);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#projects/alpha', '#projects/gamma', '#projects/delta']);
+    expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, null, 'page']);
+  });
+
+  it('links to the next project, from the last back to the first', () => {
+    const next = (name: string) => project(name).querySelector<HTMLAnchorElement>('.project-next a')!;
+    expect(next('Alpha').textContent!.trim()).toBe('Next project: Gamma');
+    expect(next('Alpha').getAttribute('href')).toBe('#projects/gamma');
+    expect(next('Delta').textContent!.trim()).toBe('Next project: Alpha');
+    expect(next('Delta').getAttribute('href')).toBe('#projects/alpha');
+  });
+
+  it('opens a hidden project that find-in-page matched', () => {
+    const goSpy = spyOn(nav, 'go');
+    project('Delta').dispatchEvent(new Event('beforematch', { bubbles: true }));
+    expect(goSpy).toHaveBeenCalledWith('projects', 'delta');
   });
 
   it('sets the first sentence of the description apart from the rest', () => {

@@ -1,17 +1,49 @@
-// Each project is one unit down the topic column: screenshot, then the text.
-.project-list {
+// The projects by name, a row of links under the title: the address picks
+// the one shown. A row too narrow for them scrolls sideways.
+.project-nav {
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--color-border);
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.project-nav-list {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+  column-gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
-
-  @media (max-width: 860px) {
-    gap: var(--space-7);
-  }
 }
 
+.project-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+
+  &:hover { color: var(--color-text); }
+
+  &[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration-color: currentColor;
+  }
+
+  // Inside the row: the scroller would clip a ring drawn outside the link.
+  &:focus-visible { outline-offset: -2px; }
+}
+
+// Not positioned: the aside places itself against .section-wrapper.
 .project {
   display: flex;
   flex-direction: column;
@@ -36,7 +68,7 @@
 .project-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -57,7 +89,8 @@
 .project-lead,
 .project-more,
 .project-tags,
-.project-links {
+.project-links,
+.project-next {
   margin: 0;
 }
 
@@ -99,5 +132,18 @@
 
   &--primary {
     font-weight: 600;
+  }
+}
+
+.project-next {
+  font-size: var(--text-sm);
+
+  a {
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+
+    &:hover { color: var(--color-text); }
   }
 }
