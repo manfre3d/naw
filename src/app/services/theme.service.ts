@@ -17,7 +17,7 @@ export class ThemeService {
       if (!isPlatformBrowser(this.platformId)) return;
       this.doc.documentElement.setAttribute('data-theme', theme);
       this.doc.querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', theme === 'dark' ? '#08131A' : '#F5F8FA');
+        ?.setAttribute('content', theme === 'dark' ? '#0B2A36' : '#0C7295');
       localStorage.setItem('theme', theme);
     });
   }

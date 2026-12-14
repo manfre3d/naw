@@ -1,0 +1,144 @@
+@use 'layout' as *;
+
+// Wide: one 12-column row the height of the visible screen under the header:
+// topics in columns 1-2 (sticky), the active topic in 3-7, the figure in 8-12
+// (sticky, StageFigureComponent). A long topic scrolls the page; the topics
+// and the figure stay in view. The footer closes the band below.
+// Stacked: topics as a sticky bar under the header, then the figure (Profile
+// only) and the topic, full width.
+:host {
+  display: block;
+  --stage-h: calc(100vh - var(--header-h));
+  --hero-h: clamp(18rem, 100vh - var(--header-h), 52rem);
+
+  @supports (height: 100svh) {
+    --stage-h: calc(100svh - var(--header-h));
+    --hero-h: clamp(18rem, 100svh - var(--header-h), 52rem);
+  }
+}
+
+.stage-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+}
+
+.stage {
+  overflow-x: clip;
+}
+
+.stage-main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  min-height: var(--stage-h);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+
+  @media #{$stacked} {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+
+// --- Topics ---
+.rail {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: var(--header-h);
+  z-index: 3;
+  padding-top: clamp(var(--space-6), 8vh, var(--space-8));
+
+  @media #{$stacked} {
+    grid-column: 1;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    background-color: var(--color-band-bg);
+    border-bottom: 1px solid var(--color-band-rule);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  @media #{$short-landscape} { padding-top: var(--space-4); }
+}
+
+.rail-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media #{$stacked} {
+    flex-direction: row;
+    gap: var(--space-5);
+  }
+}
+
+.rail-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--color-band-text-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+
+  &:hover { color: var(--color-band-text); }
+
+  &[aria-current='page'] {
+    color: var(--color-band-text);
+    font-weight: 700;
+    text-decoration-color: currentColor;
+  }
+
+  @media #{$stacked} {
+    font-size: var(--text-base);
+    white-space: nowrap;
+  }
+
+  @media #{$short-landscape} { min-height: 2.25rem; font-size: var(--text-base); }
+}
+
+// --- Figure ---
+.stage-figure {
+  grid-column: 8 / -1;
+  grid-row: 1;
+  align-self: start;
+  z-index: 1;
+
+  @media #{$stacked} {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: stretch;
+  }
+}
+
+// --- Topic ---
+// Above the figure, so the surname runs in front of it; the figure's own
+// column stays clear of the panel, so the drag still reaches the canvas.
+.panels {
+  grid-column: 3 / span 5;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+
+  @media #{$stacked} {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}
+
+// Stacked, the topics other than Profile take the figure's row too.
+.stage-main:not(.is-profile) .panels {
+  @media #{$stacked} { grid-row: 2 / span 2; }
+}

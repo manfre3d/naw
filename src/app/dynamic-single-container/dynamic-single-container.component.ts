@@ -1,25 +1,22 @@
-import { AfterViewInit, Component, ChangeDetectionStrategy, ElementRef, inject, input, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, computed } from '@angular/core';
 import { HeroComponent } from '../hero/hero.component';
-import { FooterComponent } from '../footer/footer.component';
-import { HeaderComponent } from '../header/header.component';
 import { ContactsComponent } from '../contacts/contacts.component';
 import { ProjectsComponent } from '../projects/projects.component';
 import { SkillsComponent } from '../skills/skills.component';
 import { ExperienceComponent } from '../experience/experience.component';
 import { EducationComponent } from '../education/education.component';
 import {
-  DescriptorSection, HeaderSection, HeroSection, SkillsSection,
-  ExperienceSection, EducationSection, ProjectsSection, ContactsSection, FooterSection
+  DescriptorSection, HeroSection, SkillsSection,
+  ExperienceSection, EducationSection, ProjectsSection, ContactsSection
 } from '../models/descriptor.model';
-import { ScrollAnimationService } from '../services/scroll-animation.service';
 
+// One topic of the stage: renders the section component for its type. The
+// header and the footer are the stage's own, not topics.
 @Component({
   selector: 'app-dynamic-single-container',
   standalone: true,
   imports: [
     HeroComponent,
-    FooterComponent,
-    HeaderComponent,
     ContactsComponent,
     ProjectsComponent,
     SkillsComponent,
@@ -30,7 +27,7 @@ import { ScrollAnimationService } from '../services/scroll-animation.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './dynamic-single-container.component.scss',
 })
-export class DynamicSingleContainerComponent implements AfterViewInit {
+export class DynamicSingleContainerComponent {
   section = input.required<DescriptorSection>();
 
   sectionLabel = computed(() => {
@@ -38,22 +35,10 @@ export class DynamicSingleContainerComponent implements AfterViewInit {
     return t.charAt(0) + t.slice(1).toLowerCase();
   });
 
-  private scrollAnimation = inject(ScrollAnimationService);
-  private host = inject(ElementRef<HTMLElement>);
-
-  ngAfterViewInit(): void {
-    // Each container reveals its own section once it's rendered — robust to
-    // SSR-hydration timing differences between sections.
-    const sectionEl = this.host.nativeElement.querySelector('section');
-    this.scrollAnimation.observe(sectionEl);
-  }
-
-  asHeader(s: DescriptorSection) { return s as HeaderSection; }
   asHero(s: DescriptorSection) { return s as HeroSection; }
   asSkills(s: DescriptorSection) { return s as SkillsSection; }
   asExperience(s: DescriptorSection) { return s as ExperienceSection; }
   asEducation(s: DescriptorSection) { return s as EducationSection; }
   asProjects(s: DescriptorSection) { return s as ProjectsSection; }
   asContacts(s: DescriptorSection) { return s as ContactsSection; }
-  asFooter(s: DescriptorSection) { return s as FooterSection; }
 }

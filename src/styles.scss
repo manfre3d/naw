@@ -137,8 +137,9 @@ hr {
   --section-space: clamp(4rem, 9vw, 7rem);  // distance between two section titles' tops
   --header-h: 56px;
 
-  // Solid accent band: the hero and the closing contacts + footer band, nothing
-  // else. Same in both themes, so these tokens are not overridden in dark.
+  // Solid accent band: the whole home page (header, stage, footer) and the
+  // legal pages' footer. Its text tokens hold in both themes; the dark theme
+  // only deepens the surface.
   --color-band-bg:         var(--color-accent-solid);
   --color-band-text:       #FFFFFF;  // 5.45:1 on the band
   --color-band-text-muted: #E6F4F8;  // 4.84:1, body text only (≥14px)
@@ -170,6 +171,7 @@ hr {
   --color-accent-border-strong: rgba(44, 192, 222, 0.50);
   --color-accent-text:          #63DEF2;  // light petrol/cyan on dark surfaces clears AA (≥8:1)
   // --color-accent-solid intentionally inherits the light #0C7295 so white text stays AA on it
+  --color-band-bg:              #0B2A36;  // deep petrol: white 14:1, band-text-muted 12:1, band-status 9:1
 
 
   color-scheme: dark;
@@ -207,60 +209,50 @@ a {
 }
 
 // ── Accent band ──────────────────────────────────────────────────────────────
-// The solid petrol surface of the hero and of the closing contacts + footer
-// band. Its own text and focus colours, identical in both themes.
+// The solid petrol surface. It re-points the page tokens to the band palette,
+// so anything inside (sections, site controls, footer) reads its usual tokens
+// and gets band colours, focus ring included.
 .band {
+  --color-bg: var(--color-band-bg);
+  --color-surface: transparent;
+  --color-surface-2: transparent;
+  --color-text: var(--color-band-text);
+  --color-muted: var(--color-band-text-muted);
+  --color-border: var(--color-band-rule);
+  --color-accent: var(--color-band-focus);
+  --color-accent-hover: var(--color-band-text-muted);
+  --color-accent-light: transparent;
+  --color-accent-border: var(--color-band-text-muted);
+  --color-accent-border-strong: var(--color-band-text);
+  --color-accent-text: var(--color-band-text);
+  --color-status-available: var(--color-band-status);
+
   background-color: var(--color-band-bg);
   color: var(--color-band-text);
-
-  :focus-visible { outline-color: var(--color-band-focus); }
 }
 
-// ── Scroll reveal ─────────────────────────────────────────────────────────────
-.hidden {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
-}
-
-.show {
-  opacity: 1;
-  transform: none;
+// The home page is all band: overscroll and the canvas behind it match.
+html:has(app-stage),
+html:has(app-stage) body {
+  background-color: var(--color-band-bg);
 }
 
 // ── Section layout ────────────────────────────────────────────────────────────
-// Title on the left 3 columns, content on the right 9; stacked below 860px.
+// A section is one topic of the stage, in its content column.
 // Markup: .section-wrapper > h2.section-title + .section-body
 .section-wrapper {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  row-gap: var(--space-5);
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: calc(var(--section-space) / 2) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: clamp(var(--space-6), 8vh, var(--space-8)) 0 var(--space-8);
 
-  // The rule that opens a section. Always this pseudo-element, never a border,
-  // so a section can drop it with `.section-wrapper::before { display: none }`.
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    inset-inline: var(--gutter);
-    height: 1px;
-    background-color: var(--color-border);
+  @media (max-width: 860px) {
+    gap: var(--space-5);
+    padding-top: var(--space-5);
   }
 }
 
-// The hero is a coloured band: the section right after it needs no rule.
-app-dynamic-single-container:has(> section > .hero) + app-dynamic-single-container .section-wrapper::before {
-  display: none;
-}
-
 .section-title {
-  grid-column: 1 / span 3;
-  align-self: start;
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-section);
@@ -268,28 +260,10 @@ app-dynamic-single-container:has(> section > .hero) + app-dynamic-single-contain
   letter-spacing: -0.035em;
   line-height: 1;
   color: var(--color-text);
-
-  @media (min-width: 861px) {
-    position: sticky;
-    top: calc(var(--header-h) + var(--space-5));
-  }
 }
 
 .section-body {
-  grid-column: 4 / -1;
   min-width: 0;
-}
-
-@media (max-width: 860px) {
-  // One track: eleven 2rem gaps alone would overflow a 320px viewport.
-  .section-wrapper {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .section-title,
-  .section-body {
-    grid-column: 1 / -1;
-  }
 }
 
 // ── CTA buttons ──────────────────────────────────────────────────────────────
@@ -344,7 +318,4 @@ hr {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-
-  // Never leave revealed content stuck invisible
-  .hidden { opacity: 1 !important; transform: none !important; }
 }
