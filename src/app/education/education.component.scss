@@ -1,5 +1,6 @@
 :host {
   display: block;
+  container-type: inline-size;
 }
 
 .edu {
@@ -8,13 +9,28 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
+  gap: var(--space-4);
 }
 
-.edu__entry {
+.edu__head {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: var(--space-4);
+
+  // Narrow, the date would sit beside some degrees and under others.
+  @container (max-width: 26rem) { flex-direction: column; }
+}
+
+.edu__degree {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--color-text);
 }
 
 .edu__date {
@@ -22,29 +38,21 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--color-muted);
-}
-
-.edu__degree {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  color: var(--color-text);
 }
 
 .edu__meta {
   margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
+  line-height: 1.5;
   color: var(--color-text);
 }
 
 .edu__desc {
   max-width: 65ch;
-  margin: var(--space-1) 0 0;
+  margin: 0;
   font-size: var(--text-sm);
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--color-muted);
 }
