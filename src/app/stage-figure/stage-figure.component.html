@@ -3,7 +3,7 @@
   <img [src]="hero().imgPath" alt="Manfredi Piraino" class="figure-photo" width="800" height="1000" fetchpriority="high"
        [class.is-hidden]="photoHidden()" [attr.aria-hidden]="photoHidden() || null" />
   @if (hero().portraitModelPath; as modelPath) {
-    <app-hero-portrait-3d [modelPath]="modelPath" (ready)="portraitReady.set(true)" (fallback)="onPortraitFallback()" />
+    <app-hero-portrait-3d [modelPath]="modelPath" [yaw]="poseYaw()" (ready)="portraitReady.set(true)" (fallback)="onPortraitFallback()" />
   }
   @if (showTurnHint()) {
     <p class="figure-hint" aria-hidden="true">
