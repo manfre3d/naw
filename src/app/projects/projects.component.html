@@ -1,5 +1,5 @@
 <div class="section-wrapper">
-  <h2 class="section-title projects-title">{{ subDescriptor().title }}</h2>
+  <h2 class="section-title">{{ subDescriptor().title }}</h2>
   <ul class="project-list">
     @for (project of projects(); track project.name; let i = $index) {
       @let nameId = 'project-' + i;

@@ -1,4 +1,4 @@
-// Bottom half of the closing band (.band on the host), directly under Contacts.
+// Closes the band under the stage, full width, on the page grid.
 :host {
   display: block;
 }
@@ -6,18 +6,18 @@
 .footer-inner {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: 0 var(--gutter) var(--space-6);
+  padding: 0 var(--gutter);
 }
 
-// The rule sits inside the grid, not across the gutters.
+// The rule spans the content box, not the gutters.
 .footer-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-4) var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-band-rule);
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-border);
   font-size: var(--text-sm);
 
   @media (max-width: 560px) {
@@ -27,7 +27,7 @@
 
 .footer-copy {
   margin: 0;
-  color: var(--color-band-text-muted);
+  color: var(--color-muted);
 }
 
 .footer-links {
@@ -42,13 +42,13 @@
   gap: var(--space-2) var(--space-5);
 
   a {
-    color: var(--color-band-text);
+    color: var(--color-text);
     text-decoration: underline;
-    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
 
     &:hover {
-      text-decoration-color: currentColor;
+      text-decoration-thickness: 2px;
     }
   }
 }

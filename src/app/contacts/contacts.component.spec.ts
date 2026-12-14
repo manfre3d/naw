@@ -32,8 +32,4 @@ describe('ContactsComponent', () => {
     expect(link.textContent?.trim()).toBe('someone@example.com');
     expect(link.querySelector('app-icon')).toBeNull();
   });
-
-  it('sits on the closing band', () => {
-    expect(fixture.nativeElement.classList).toContain('band');
-  });
 });
