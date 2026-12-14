@@ -1,27 +1,68 @@
+@use '../stage/layout' as *;
+
 :host {
   display: block;
 }
 
-.chrono {
-  list-style: none;
+p {
   margin: 0;
-  padding: 0;
 }
 
-.chrono__entry {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+// --- Clients bar (stacked only; wide, the timeline is the navigation) ---
+.client-bar {
+  display: none;
 
-  & + & {
-    margin-top: var(--space-6);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--color-border);
+  @media #{$stacked} {
+    display: block;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--color-border);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
   }
 }
 
-.chrono__date {
+.client-bar__list {
+  display: flex;
+  gap: var(--space-5);
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.client-bar__link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+
+  &:hover { color: var(--color-text); }
+
+  &[aria-current='page'] {
+    color: var(--color-text);
+    text-decoration-color: currentColor;
+  }
+}
+
+// --- The active engagement ---
+// No box on .engagement itself: the hidden ones keep a box (until-found).
+.employer {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.employer__period {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
@@ -29,7 +70,7 @@
 }
 
 .employer__name {
-  margin: 0;
+  margin-top: var(--space-1);
   font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: 600;
@@ -39,27 +80,19 @@
 }
 
 .employer__role {
-  margin: var(--space-1) 0 0;
-  color: var(--color-text);
-}
-
-.clients {
-  list-style: none;
-  margin: var(--space-5) 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
 .client__heading {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-2);
-  margin: 0;
+  margin: var(--space-4) 0 0;
   font-family: var(--font-display);
-  font-size: var(--text-base);
-  font-weight: 400;
+  font-size: var(--text-md);
+  font-weight: 600;
   line-height: 1.3;
   color: var(--color-text);
 }
@@ -68,21 +101,163 @@
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  margin-top: 0.05em;
   object-fit: contain;
   padding: 1px;
   background-color: var(--color-logo-plate);
   border-radius: calc(var(--radius-sm) / 2);
 }
 
-.client__name {
-  font-weight: 600;
+.client__project {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
 .client__desc {
   max-width: 65ch;
-  margin: var(--space-1) 0 0;
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
-  line-height: 1.65;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.step {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding-block: var(--space-3);
+  font-size: var(--text-sm);
   color: var(--color-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+
+  &:hover { color: var(--color-text); }
+}
+
+.step__client {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+// --- Career timeline (wide only) ---
+// A list, not a picture: it starts level with the panel's title instead of
+// sitting in the middle of the screen.
+.timeline {
+  display: none;
+
+  @media #{$wide} {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: clamp(var(--space-6), 8vh, var(--space-8));
+  }
+
+  @media #{$short-landscape} { padding-top: var(--space-4); }
+}
+
+.timeline__employer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-bottom: var(--space-2);
+
+  .timeline__list + & { margin-top: var(--space-5); }
+}
+
+.timeline__company {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.timeline__period {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+.timeline__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Stop centre: level with the client name's first line.
+.timeline__stop {
+  --stop: 11px;
+  --stop-y: calc(var(--space-2) + 0.65em);
+
+  position: relative;
+
+  // The line runs from this stop to the next one.
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: var(--stop-y);
+    left: calc(var(--stop) / 2 - 0.5px);
+    width: 1px;
+    height: 100%;
+    background-color: var(--color-border);
+  }
+}
+
+.timeline__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) 0 var(--space-2) calc(var(--stop) + var(--space-4));
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--stop-y) - var(--stop) / 2);
+    left: 0;
+    width: var(--stop);
+    height: var(--stop);
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    transition: background-color var(--transition-fast);
+  }
+
+  &:hover { color: var(--color-text); }
+
+  &[aria-current='page'] {
+    color: var(--color-text);
+
+    &::before { background-color: currentColor; }
+
+    .timeline__client {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.timeline__client {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--transition-fast);
+}
+
+.timeline__project {
+  font-size: var(--text-xs);
+  line-height: 1.4;
 }
