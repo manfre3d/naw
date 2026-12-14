@@ -58,7 +58,7 @@ export class StageComponent {
   // These topics show their own picture in the figure's column.
   figureAway = computed(() => {
     const type = this.panels().find((s) => s.id === this.active())?.type;
-    return type === 'PROJECTS' || type === 'EXPERIENCE';
+    return type === 'PROJECTS' || type === 'EXPERIENCE' || type === 'SKILLS';
   });
 
   constructor() {

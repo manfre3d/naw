@@ -251,6 +251,9 @@ html:has(app-stage) body {
   gap: var(--space-6);
   padding: clamp(var(--space-6), 8vh, var(--space-8)) 0 var(--space-8);
 
+  // Wide, nothing follows the panel in its column: the footer is in the rail.
+  @media #{$wide} { padding-bottom: var(--space-5); }
+
   @media (max-width: 860px) {
     gap: var(--space-5);
     padding-top: var(--space-5);
