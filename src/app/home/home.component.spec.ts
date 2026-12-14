@@ -22,11 +22,12 @@ describe('HomeComponent', () => {
     expect(sections.map((s) => s.type)).toContain('HERO');
   });
 
-  it('should render the main landmark with the dynamic container', () => {
+  it('should render the main landmark with the stage', () => {
     const fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('main').length).toBe(1);
     expect(compiled.querySelector('main#main-content')).toBeTruthy();
-    expect(compiled.querySelector('app-dynamic-container')).toBeTruthy();
+    expect(compiled.querySelector('app-stage')).toBeTruthy();
   });
 });

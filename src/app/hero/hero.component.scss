@@ -1,84 +1,61 @@
-// Full-width petrol band; content on the shared 12-column grid.
-// The band fills the visible viewport under the sticky header, so name,
-// intro, CTAs and figure are all on screen without scrolling; the portrait and
-// the surname scale with that height. Floor for short landscape screens,
-// ceiling so very tall screens don't turn the figure into a poster.
-// Desktop: intro top-left, portrait on the right, the name bottom-left with
-// the surname running in front of the bust.
-// Mobile: portrait first with the name over its bottom edge, then the intro.
-// Short landscape (phone on its side, low windows): name and intro on the
-// left, portrait on the right, everything sized down to the band.
-$stacked: '(max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 541px)';
-$short-landscape: '(orientation: landscape) and (max-height: 540px)';
+@use '../stage/layout' as *;
 
-.hero-band {
-  --hero-h: clamp(18rem, 100vh - var(--header-h), 52rem);
-  overflow-x: clip;
-
-  @supports (height: 100svh) {
-    --hero-h: clamp(18rem, 100svh - var(--header-h), 52rem);
-  }
-}
-
+// Profile, the first topic of the stage. Wide: intro at the top of the content
+// column, the name at the bottom of the screen with the surname running out of
+// the column in front of the figure. Stacked: the name sits over the bottom
+// edge of the figure (the row above, in the stage), then the intro.
+// --hero-h (stage) is the visible height under the header, clamped.
 .hero {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: auto 1fr auto;
-  column-gap: var(--grid-gap);
-  isolation: isolate;
-  height: var(--hero-h);
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding-inline: var(--gutter);
+  --surname: min(var(--text-display), calc(var(--hero-h) * 0.38), 19vw);
+
+  display: flex;
+  flex-direction: column;
+  min-height: var(--stage-h);
+  padding-top: clamp(var(--space-6), 8vh, var(--space-8));
 
   @media #{$stacked} {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    --surname: min(var(--text-display), calc(var(--hero-h) * 0.19));
+
+    min-height: 0;
+    padding-top: 0;
     padding-bottom: var(--space-6);
   }
 }
 
-// Above the portrait's box (it never overlaps it on desktop), so it stays clickable.
+// After the intro in wide layouts, before it when stacked (DOM order: name first,
+// so assistive tech reads the h1 first in both).
 .hero-intro {
-  position: relative;
-  z-index: 3;
-  grid-column: 1 / span 5;
-  grid-row: 1;
+  order: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding-top: clamp(var(--space-6), 8vh, var(--space-8));
-
-  @media (max-width: 1100px) { grid-column: 1 / span 6; }
+  max-width: 34rem;
 
   @media #{$stacked} {
-    grid-column: 1;
-    grid-row: 2;
+    order: 0;
     gap: var(--space-3);
     padding-top: var(--space-5);
   }
 }
 
-// In front of the portrait but transparent to the pointer, so a drag that
-// starts on the surname still turns the figure.
+// In front of the figure but transparent to the pointer, so a drag that
+// starts on the surname still turns it.
 .hero-name {
   position: relative;
   z-index: 2;
-  grid-column: 1 / -1;
-  grid-row: 3;
-  align-self: end;
-  margin: 0;
-  padding-bottom: var(--space-5);
+  order: 2;
+  margin: auto 0 0;
+  padding: var(--space-6) 0 var(--space-5);
   font-family: var(--font-display);
   font-weight: 700;
   white-space: nowrap;
   pointer-events: none;
 
+  // Pulled up over the bottom of the figure row by its own height.
   @media #{$stacked} {
-    grid-column: 1;
-    grid-row: 1;
-    margin-bottom: -0.4rem;
-    padding-bottom: 0;
+    order: -1;
+    margin: calc(-0.8 * var(--surname) - var(--text-lg) - var(--space-1) + 0.4rem) 0 0;
+    padding: 0;
   }
 }
 
@@ -95,13 +72,9 @@ $short-landscape: '(orientation: landscape) and (max-height: 540px)';
 .hero-last {
   display: block;
   margin-left: -0.04em;
-  // Bounded by the band's height too, so it never climbs into the intro.
-  font-size: min(var(--text-display), calc(var(--hero-h) * 0.38));
+  font-size: var(--surname);
   line-height: 0.8;
   letter-spacing: -0.06em;
-
-  // Stacked it shares the band with the intro: on short phones it gives way to the figure.
-  @media #{$stacked} { font-size: min(var(--text-display), calc(var(--hero-h) * 0.19)); }
 }
 
 .hero-role {
@@ -140,13 +113,13 @@ $short-landscape: '(orientation: landscape) and (max-height: 540px)';
   padding: 0 var(--space-5);
   border-radius: var(--radius-sm);
   background-color: var(--color-band-text);
-  color: var(--color-accent-solid);
+  color: var(--color-band-bg);
   font-weight: 600;
   transition: background-color var(--transition-fast);
 
   &:hover {
     background-color: var(--color-band-text-muted);
-    color: var(--color-accent-solid);
+    color: var(--color-band-bg);
   }
 }
 
@@ -176,104 +149,13 @@ $short-landscape: '(orientation: landscape) and (max-height: 540px)';
   background-color: var(--color-band-status);
 }
 
-// Unframed: the transparent render sits straight on the band. Its height
-// comes from the band (62vw keeps it inside its 7 columns, about 4:5), and
-// the box is sized before the canvas or the photo arrive (no CLS).
-.hero-portrait {
-  position: relative;
-  z-index: 1;
-  grid-column: 6 / -1;
-  grid-row: 1 / -1;
-  align-self: end;
-  justify-self: center;
-  height: min(100% - var(--space-4), 62vw);
-  aspect-ratio: 4 / 5;
-  max-width: 100%;
-
-  @media #{$stacked} {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: stretch;
-    height: auto;
-    min-height: 0;
-    margin-top: var(--space-1);
-  }
-
-  app-hero-portrait-3d {
-    position: absolute;
-    inset: 0;
-    display: block;
-  }
-}
-
-.hero-photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  // Transparent cut-out rendered from the 3D model (same framing and bottom
-  // fade), so it sits on the band without a backdrop.
-  object-fit: contain;
-  object-position: center top;
-  // Cross-fades with the canvas (same 0.8s), so the figure never blinks.
-  transition: opacity 0.8s var(--ease-out);
-
-  &.is-hidden { opacity: 0; }
-}
-
-.hero-hint {
-  position: absolute;
-  z-index: 3;
-  top: 52%;
-  right: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-band-text-muted);
-  pointer-events: none;
-
-  app-icon { font-size: 1.15em; }
-
-  @media #{$stacked} {
-    top: var(--space-1);
-    font-size: var(--text-xs);
-  }
-}
-
-.hero-hint-touch { display: none; }
-
-@media (pointer: coarse) {
-  .hero-hint-pointer { display: none; }
-  .hero-hint-touch { display: inline; }
-}
-
 @media #{$short-landscape} {
-  .hero { grid-template-rows: auto auto 1fr; }
-
-  .hero-name {
-    grid-column: 1 / span 7;
-    grid-row: 1;
-    align-self: start;
-    padding: var(--space-4) 0 0;
-  }
-
+  .hero { padding-top: var(--space-4); }
+  .hero-name { order: -1; margin: 0; padding: 0 0 var(--space-3); }
+  .hero { --surname: calc(var(--hero-h) * 0.2); }
   .hero-first { font-size: var(--text-lg); }
-  .hero-last { font-size: calc(var(--hero-h) * 0.2); }
-
-  .hero-intro {
-    grid-column: 1 / span 7;
-    grid-row: 2;
-    gap: var(--space-2);
-    padding-top: var(--space-3);
-  }
-
+  .hero-intro { gap: var(--space-2); }
   .hero-role { font-size: var(--text-md); }
   .hero-bio { font-size: var(--text-sm); }
   .hero-actions { margin-top: 0; }
-
-  .hero-portrait {
-    grid-column: 8 / -1;
-    height: calc(100% - var(--space-2));
-  }
 }

@@ -6,7 +6,7 @@
       "animation": false,
       "nav": {
         "navigationList": [
-          { "description": "Home",       "link": "#home" },
+          { "description": "Profile",       "link": "#home" },
           { "description": "Projects",   "link": "#projects" },
           { "description": "Experience", "link": "#experience" },
           { "description": "Skills",     "link": "#skills" },

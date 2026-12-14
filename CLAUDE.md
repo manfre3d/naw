@@ -15,7 +15,7 @@ Deployment is automatic: push to `master` triggers the GitHub Actions workflow, 
 
 ## Architecture
 
-This is an Angular 22 SSR portfolio site: the portfolio is one scroll-based page (`/`), plus two prerendered legal pages (`/privacy/`, `/terms/`). Links between these pages are plain `<a href>` (full page loads of prerendered HTML), not `routerLink`; in-page navigation is plain `#section` anchors. The router uses no scroll options on purpose: with `scrollPositionRestoration` on, a hash click (a `popstate` for the router) would jump to the top.
+This is an Angular 22 SSR portfolio site: the portfolio is one page (`/`), a single screen whose topics switch in place (see Stage below), plus two prerendered legal pages (`/privacy/`, `/terms/`). Links between these pages are plain `<a href>` (full page loads of prerendered HTML), not `routerLink`; in-page navigation is plain `#section` anchors: the hash is the active topic. The router uses no scroll options on purpose: with `scrollPositionRestoration` on, a hash click (a `popstate` for the router) would jump to the top.
 
 ### Data-driven rendering
 
@@ -23,7 +23,7 @@ All content lives in two JSON descriptor files at `src/`:
 - `descriptor.en.json` — English content
 - `descriptor.it.json` — Italian content
 
-Each file contains a `sections` array. Every section has a `type` field (`HERO`, `SKILLS`, `EXPERIENCE`, `EDUCATION`, `PROJECTS`, `CONTACTS`, `HEADER`, `FOOTER`) that maps to a section component. To add, remove, or reorder sections, edit these JSON files — no component wiring required.
+Each file contains a `sections` array. Every section has a `type` field (`HERO`, `SKILLS`, `EXPERIENCE`, `EDUCATION`, `PROJECTS`, `CONTACTS`, `HEADER`, `FOOTER`) that maps to a section component. To add, remove, or reorder sections, edit these JSON files — no component wiring required. The topics on the stage are the HEADER's `nav.navigationList` (label + `#id`), filtered to sections that exist; their order is the nav order.
 
 The TypeScript interfaces for each section type live in `src/app/models/descriptor.model.ts`.
 
@@ -32,12 +32,15 @@ The TypeScript interfaces for each section type live in `src/app/models/descript
 ```
 AppComponent (skip link + <router-outlet />)
   → HomeComponent ('' route): reads descriptor JSON via computed() from LanguageService, sets title/meta
-  → DynamicContainerComponent (loops over sections[])
-      → DynamicSingleContainerComponent (per section)
+  → StageComponent: header, <main> with topics + figure + one panel per section, footer
+      → StageFigureComponent (photo placeholder + HeroPortrait3dComponent, framed per topic)
+      → DynamicSingleContainerComponent (per panel)
           → renders the matching section component via @switch on section.type
 ```
 
-`DynamicSingleContainerComponent` also registers each section with `ScrollAnimationService` for scroll-reveal via `IntersectionObserver`.
+### Stage
+
+The home page is one band the height of the visible screen under the header: topics in grid columns 1-2 (sticky), the active topic's section in 3-7, the figure in 8-12 (sticky). A long topic scrolls the page. Every section stays in the prerendered HTML; inactive panels are `hidden="until-found"` (find-in-page reaches them; `beforematch` switches to that topic). The active topic is the URL hash (`hashchange`; unknown hashes fall back to the first topic), and a switch scrolls to the top. The figure stays mounted, so the 3D model loads once; its framing (and the model's turn) follows the topic. Stacked (`$stacked` in `src/app/stage/_layout.scss`: narrow portrait windows): topics become a sticky horizontal bar, the figure shows on Profile only, and Profile fits the screen. Short landscape (`$short-landscape`) keeps the wide layout, sized down.
 
 ### Legal pages
 
@@ -47,7 +50,6 @@ AppComponent (skip link + <router-outlet />)
 
 - **`LanguageService`** (`src/app/services/language.service.ts`) — signal-based `en`/`it` language switch, persisted to `localStorage`. Initial lang auto-detected from `navigator.language`.
 - **`ThemeService`** (`src/app/services/theme.service.ts`) — signal-based `light`/`dark` theme toggle, persisted to `localStorage`. Initial theme resolved from `localStorage` → `prefers-color-scheme`. Applies theme via `data-theme` attribute on `<html>` and updates the `theme-color` meta tag.
-- **`ScrollAnimationService`** (`src/app/services/scroll-animation.service.ts`) — registers sections with `IntersectionObserver`; respects `prefers-reduced-motion`.
 
 ### Styling
 
@@ -55,12 +57,12 @@ AppComponent (skip link + <router-outlet />)
 - No CSS framework — `styles.scss` opens with a minimal reset (Bootstrap-reboot essentials); layout is plain flex/grid
 - No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`), inline SVG paths from Font Awesome Free; add a new icon to `icons.ts` from the FA package rather than loading a kit. Fonts: self-hosted via `@fontsource/*` (latin subset, only the weights in use), registered in `angular.json` → `styles`, exposed as `--font-display` / `--font-body` / `--font-mono`
 - Accent used as text must be `--color-accent-text` (AA contrast), never raw `--color-accent`
-- Layout: one 12-column grid. Every row (header, hero, sections, footer) is `max-width: var(--page-max)` with `padding-inline: var(--gutter)`. Sections are `.section-wrapper > h2.section-title + .section-body` (title in 3 columns, sticky under the header while its section scrolls, content in 9, stacked below 860px); vertical rhythm comes from `--section-space`. Projects is the one exception: title on its own row, then each project as screenshot in 7 columns and text in 5
+- Layout: one 12-column grid. Every row (header, stage, footer) is `max-width: var(--page-max)` with `padding-inline: var(--gutter)`. A section is one topic panel: `.section-wrapper > h2.section-title + .section-body`, a single column in the stage's content column
 - Type scale tokens `--text-xs` … `--text-2xl` (ratio 1.25), `--text-section` (section titles) and `--text-display` (the hero surname only). Monospace (`--font-mono`) only for dates; no uppercase tracked labels, no eyebrows above titles
-- Content sits on the page background, with two exceptions: the hero and the closing contacts + footer band sit on the solid petrol `.band` (`--color-band-*` tokens, same in both themes; white focus ring). No other bands, and no cards, chips, shadows, gradients or decorative washes. Shared primitives in `styles.scss`: `.btn-primary` / `.btn-outline`, `.section-title` / `.section-body`. Third-party logos sit on `--color-logo-plate` so they stay visible in dark mode
-- The sticky header takes the band surface (`--color-band-bg`, band text and focus) while the hero band is under it, and switches to the frosted `--color-header-bg` glass once the page scrolls past the hero (`HeaderComponent`, IntersectionObserver on `#home`)
+- The whole home page (header, stage, footer) sits on the solid petrol `.band`; the legal pages use the page background with a band footer. `.band` re-points the page tokens (`--color-text`, `--color-muted`, `--color-border`, `--color-accent*`, surfaces) to the `--color-band-*` palette, so components inside keep using the usual tokens. The band text tokens hold in both themes; the dark theme only deepens `--color-band-bg`. No cards, chips, shadows, gradients or decorative washes. Shared primitives in `styles.scss`: `.btn-primary` / `.btn-outline`, `.section-title` / `.section-body`. Third-party logos sit on `--color-logo-plate` so they stay visible in dark mode
+- The sticky header holds brand and site controls only, on the band; the topics are the stage's
 - `src/index.html` carries a pre-paint theme script (sets `data-theme` before hydration to avoid a flash) — keep it in sync with `ThemeService`. No preloader: content is prerendered and must be visible on first paint
-- Motion is restrained on purpose: one short scroll-reveal per section, hover feedback, and the 3D hero portrait (still at rest, turns only while dragged, rendered on demand). No pointer-following effects, infinite loops, typing/letter animations, or animation libraries
+- Motion is restrained on purpose: hover feedback, and the figure, which moves only in answer to the user (a topic switch reframes and turns it, a drag turns it; rendered on demand, still otherwise). No scroll reveals. No pointer-following effects, infinite loops, typing/letter animations, or animation libraries
 
 ### 3D assets
 

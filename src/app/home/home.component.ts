@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, computed, effect, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
-import { DynamicContainerComponent } from '../dynamic-container/dynamic-container.component';
+import { StageComponent } from '../stage/stage.component';
 import { DescriptorSection } from '../models/descriptor.model';
 import { LanguageService } from '../services/language.service';
 import descriptorEn from '../../descriptor.en.json';
@@ -25,7 +25,7 @@ const META = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [DynamicContainerComponent],
+  imports: [StageComponent],
   templateUrl: './home.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

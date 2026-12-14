@@ -1,0 +1,33 @@
+@if (header()) {
+  <app-header class="stage-header band" />
+}
+
+<main id="main-content" class="stage band">
+  <div class="stage-main" [class.is-profile]="isProfile()">
+    <nav class="rail" [attr.aria-label]="railLabel()">
+      <ul class="rail-list" role="list">
+        @for (topic of topics(); track topic.id) {
+          <li>
+            <a class="rail-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    @if (hero(); as heroSection) {
+      <app-stage-figure class="stage-figure" [hero]="heroSection" [topic]="active()" [class.is-profile]="isProfile()" />
+    }
+
+    <div class="panels">
+      @for (section of panels(); track section.id) {
+        <div class="panel" [id]="section.id" [attr.hidden]="section.id === active() ? null : 'until-found'" (beforematch)="reveal(section.id)">
+          <app-dynamic-single-container [section]="section" />
+        </div>
+      }
+    </div>
+  </div>
+</main>
+
+@if (footer(); as f) {
+  <app-footer [subDescriptor]="f" />
+}

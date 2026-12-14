@@ -1,17 +1,7 @@
-import { Component, input, output } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
 
 import { HeroComponent } from './hero.component';
 import { HeroSection } from '../models/descriptor.model';
-import { HeroPortrait3dComponent } from '../hero-portrait-3d/hero-portrait-3d.component';
-
-@Component({ selector: 'app-hero-portrait-3d', standalone: true, template: '' })
-class PortraitStubComponent {
-  modelPath = input.required<string>();
-  readonly fallback = output<void>();
-  readonly ready = output<void>();
-}
 
 const HERO: HeroSection = {
   id: 'home',
@@ -36,26 +26,12 @@ describe('HeroComponent', () => {
   let el: HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [HeroComponent]
-    })
-    .overrideComponent(HeroComponent, {
-      remove: { imports: [HeroPortrait3dComponent] },
-      add: { imports: [PortraitStubComponent] },
-    })
-    .compileComponents();
-
+    await TestBed.configureTestingModule({ imports: [HeroComponent] }).compileComponents();
     fixture = TestBed.createComponent(HeroComponent);
     fixture.componentRef.setInput('subDescriptor', HERO);
     fixture.detectChanges();
     el = fixture.nativeElement;
   });
-
-  const withModel = () => {
-    fixture.componentRef.setInput('subDescriptor', { ...HERO, portraitModelPath: 'assets/models/p.glb' });
-    fixture.detectChanges();
-    return fixture.debugElement.query(By.directive(PortraitStubComponent));
-  };
 
   it('renders the full name as the h1, split into first name and surname', () => {
     const h1 = el.querySelector('h1')!;
@@ -69,46 +45,9 @@ describe('HeroComponent', () => {
     expect(el.querySelector('.hero-email')?.getAttribute('href')).toBe('mailto:me@example.com');
   });
 
-  it('shows the photo when no 3D model is configured', () => {
-    expect(el.querySelector('img.hero-photo')).not.toBeNull();
-  });
-
   it('hides the availability line when not available', () => {
     fixture.componentRef.setInput('subDescriptor', { ...HERO, availableForWork: false });
     fixture.detectChanges();
     expect(el.querySelector('.hero-status')).toBeNull();
-  });
-
-  it('shows the turn hint, hidden from assistive tech, only once the 3D model is ready', () => {
-    const portrait = withModel();
-    expect(el.querySelector('.hero-hint')).toBeNull();
-
-    portrait.triggerEventHandler('ready');
-    fixture.detectChanges();
-    const hint = el.querySelector('.hero-hint');
-    expect(hint?.getAttribute('aria-hidden')).toBe('true');
-    expect(hint?.textContent).toContain('Drag to turn');
-    expect(hint?.textContent).toContain('Swipe to turn');
-  });
-
-  it('shows the photo while the model loads, then hides it from view and assistive tech', () => {
-    const portrait = withModel();
-    const photo = () => el.querySelector('img.hero-photo')!;
-    expect(photo().classList).not.toContain('is-hidden');
-    expect(photo().getAttribute('aria-hidden')).toBeNull();
-
-    portrait.triggerEventHandler('ready');
-    fixture.detectChanges();
-    expect(photo().classList).toContain('is-hidden');
-    expect(photo().getAttribute('aria-hidden')).toBe('true');
-  });
-
-  it('never shows the turn hint with the photo fallback', () => {
-    const portrait = withModel();
-    portrait.triggerEventHandler('fallback');
-    portrait.triggerEventHandler('ready');
-    fixture.detectChanges();
-    expect(el.querySelector('img.hero-photo')?.classList).not.toContain('is-hidden');
-    expect(el.querySelector('.hero-hint')).toBeNull();
   });
 });
