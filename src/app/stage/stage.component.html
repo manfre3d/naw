@@ -2,7 +2,7 @@
   <app-header class="stage-header band" />
 }
 
-<main id="main-content" class="stage band">
+<div class="stage band">
   <div class="stage-main" [class.is-profile]="isProfile()">
     <nav class="rail" [attr.aria-label]="railLabel()">
       <ul class="rail-list" role="list">
@@ -14,20 +14,22 @@
       </ul>
     </nav>
 
-    @if (hero(); as heroSection) {
-      <app-stage-figure class="stage-figure" [hero]="heroSection" [topic]="active()" [class.is-profile]="isProfile()" />
-    }
-
-    <div class="panels">
-      @for (section of panels(); track section.id) {
-        <div class="panel" [id]="section.id" [attr.hidden]="section.id === active() ? null : 'until-found'" (beforematch)="reveal(section.id)">
-          <app-dynamic-single-container [section]="section" />
-        </div>
+    <main id="main-content" class="stage-content">
+      @if (hero(); as heroSection) {
+        <app-stage-figure class="stage-figure" [hero]="heroSection" [topic]="active()" [class.is-profile]="isProfile()" [class.is-away]="figureAway()" />
       }
-    </div>
-  </div>
-</main>
 
-@if (footer(); as f) {
-  <app-footer [subDescriptor]="f" />
-}
+      <div class="panels">
+        @for (section of panels(); track section.id) {
+          <div class="panel" [id]="section.id" [attr.hidden]="section.id === active() ? null : 'until-found'" (beforematch)="reveal(section.id)">
+            <app-dynamic-single-container [section]="section" />
+          </div>
+        }
+      </div>
+    </main>
+
+    @if (footer(); as f) {
+      <app-footer class="stage-footer" [subDescriptor]="f" />
+    }
+  </div>
+</div>

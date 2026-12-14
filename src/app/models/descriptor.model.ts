@@ -78,6 +78,12 @@ export interface ExperienceSection {
   type: 'EXPERIENCE';
   style: string;
   title: string;
+  // Name of the list of clients (the timeline and the stacked bar).
+  navLabel: string;
+  // Link to the next, older client ("Earlier: BPER Banca"), and from the
+  // oldest back to the latest.
+  earlierLabel: string;
+  latestLabel: string;
   elements: ExperienceElement[];
 }
 
@@ -118,6 +124,9 @@ export interface ProjectsSection {
   title: string;
   linkLabel: string;
   liveDemoLabel: string;
+  // Name of the list of projects, and the link to the next one.
+  navLabel: string;
+  nextLabel: string;
   elements: ProjectElement[];
 }
 
