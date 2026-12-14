@@ -76,6 +76,8 @@ export class StageComponent {
 
   // Find-in-page matched text in a hidden topic: open it, through the hash.
   reveal(id: string): void {
-    this.nav.go(id);
+    // A find-in-page match inside an item fires beforematch on the item first;
+    // keep the item address it set instead of falling back to the bare topic.
+    if (this.nav.topic() !== id) this.nav.go(id);
   }
 }

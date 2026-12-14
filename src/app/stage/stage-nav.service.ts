@@ -15,8 +15,12 @@ export class StageNav {
     this.path.set(decodeURIComponent(hash.replace(/^#/, '')).split('/').filter(Boolean));
   }
 
+  // Updates the state now as well: hashchange arrives later, and a second
+  // beforematch in the same find-in-page step must see the new address.
   go(topic: string, item?: string): void {
-    location.hash = stageHref(topic, item).slice(1);
+    const href = stageHref(topic, item);
+    this.setFromHash(href);
+    location.hash = href.slice(1);
   }
 }
 

@@ -15,6 +15,15 @@ describe('StageNav', () => {
     expect(nav.topic()).toBe('');
   });
 
+  it('updates the address before hashchange arrives', () => {
+    const nav = new StageNav();
+    nav.go('projects', 'py-tts');
+    expect(nav.topic()).toBe('projects');
+    expect(nav.item()).toBe('py-tts');
+    expect(location.hash).toBe('#projects/py-tts');
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+
   it('writes addresses and slugs', () => {
     expect(stageHref('projects')).toBe('#projects');
     expect(stageHref('projects', 'py-tts')).toBe('#projects/py-tts');
