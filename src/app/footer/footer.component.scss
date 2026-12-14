@@ -1,3 +1,5 @@
+@use '../stage/layout' as *;
+
 // Closes the band under the stage, full width, on the page grid.
 :host {
   display: block;
@@ -49,6 +51,31 @@
 
     &:hover {
       text-decoration-thickness: 2px;
+    }
+  }
+}
+
+// On the stage (StageComponent): a small column at the foot of the topics
+// when it fits there ($rail-footer); otherwise a row after the topic. The stage already sets the gutter.
+:host(.stage-footer) {
+  .footer-inner {
+    max-width: none;
+    padding: 0;
+  }
+
+  @media #{$rail-footer} {
+    .footer-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding-block: var(--space-4) var(--space-5);
+      font-size: var(--text-xs);
+    }
+
+    .footer-links,
+    .footer-group {
+      flex-direction: column;
+      gap: var(--space-2);
     }
   }
 }

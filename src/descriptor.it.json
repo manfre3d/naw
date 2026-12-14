@@ -38,6 +38,8 @@
       "type": "PROJECTS",
       "style": "SECTION",
       "title": "Progetti",
+      "navLabel": "Progetti",
+      "nextLabel": "Progetto successivo",
       "linkLabel": "Codice su GitHub",
       "liveDemoLabel": "Demo live",
       "elements": [
@@ -78,6 +80,9 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Esperienza",
+      "navLabel": "Clienti",
+      "earlierLabel": "Prima",
+      "latestLabel": "Torna al più recente",
       "elements": [
         {
           "company": "Blue Reply",

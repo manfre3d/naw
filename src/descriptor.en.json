@@ -38,6 +38,8 @@
       "type": "PROJECTS",
       "style": "SECTION",
       "title": "Projects",
+      "navLabel": "Projects",
+      "nextLabel": "Next project",
       "linkLabel": "Source on GitHub",
       "liveDemoLabel": "Live demo",
       "elements": [
@@ -78,6 +80,9 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Experience",
+      "navLabel": "Clients",
+      "earlierLabel": "Earlier",
+      "latestLabel": "Back to the latest",
       "elements": [
         {
           "company": "Blue Reply",

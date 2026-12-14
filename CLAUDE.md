@@ -32,7 +32,7 @@ The TypeScript interfaces for each section type live in `src/app/models/descript
 ```
 AppComponent (skip link + <router-outlet />)
   → HomeComponent ('' route): reads descriptor JSON via computed() from LanguageService, sets title/meta
-  → StageComponent: header, <main> with topics + figure + one panel per section, footer
+  → StageComponent: header, topics, <main> with figure + one panel per section, footer (StageNav: the address)
       → StageFigureComponent (photo placeholder + HeroPortrait3dComponent, framed per topic)
       → DynamicSingleContainerComponent (per panel)
           → renders the matching section component via @switch on section.type
@@ -40,7 +40,7 @@ AppComponent (skip link + <router-outlet />)
 
 ### Stage
 
-The home page is one band the height of the visible screen under the header: topics in grid columns 1-2 (sticky), the active topic's section in 3-7, the figure in 8-12 (sticky). A long topic scrolls the page. Every section stays in the prerendered HTML; inactive panels are `hidden="until-found"` (find-in-page reaches them; `beforematch` switches to that topic). The active topic is the URL hash (`hashchange`; unknown hashes fall back to the first topic), and a switch scrolls to the top. The figure stays mounted, so the 3D model loads once; its framing (and the model's turn) follows the topic. Stacked (`$stacked` in `src/app/stage/_layout.scss`: narrow portrait windows): topics become a sticky horizontal bar, the figure shows on Profile only, and Profile fits the screen. Short landscape (`$short-landscape`) keeps the wide layout, sized down.
+The home page is one band the height of the visible screen under the header: topics in grid columns 1-2 (sticky) with the footer at the foot of that column, `<main>` in 3-12: the active topic's section in 3-7, the figure in 8-12 (sticky). On a desktop screen every topic fits without scrolling: write and space a section for that; one that still does not fit scrolls the page. Every section stays in the prerendered HTML; inactive panels are `hidden="until-found"` (find-in-page reaches them; `beforematch` switches to that topic). The address is the state (`StageNav`, `src/app/stage/stage-nav.service.ts`, provided by the stage): `#topic`, or `#topic/item` for a topic that shows one item at a time (Projects: one project; Experience: one client); `hashchange` sets it, unknown topics fall back to the first, unknown items to the topic's first, and any switch scrolls to the top. Such a topic keeps its other items in the HTML as `hidden="until-found"` too, and puts its own picture (a screenshot, the career timeline) in `.section-aside` (`styles.scss`), which wide screens show in the figure's columns while the figure steps aside (`figureAway`). The figure stays mounted, so the 3D model loads once; its framing (and the model's turn) follows the topic. Stacked (`$stacked` in `src/app/stage/_layout.scss`: narrow portrait windows): topics become a sticky horizontal bar, the figure shows on Profile only, Profile fits the screen, and the footer follows the topic; the aside flows in place. Short landscape (`$short-landscape`) keeps the wide layout, sized down, with the footer below the band ($rail-footer).
 
 ### Legal pages
 

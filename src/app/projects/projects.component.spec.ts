@@ -10,6 +10,8 @@ const mockSection: ProjectsSection = {
   title: 'Projects',
   linkLabel: 'Source on GitHub',
   liveDemoLabel: 'Live demo',
+  navLabel: 'Projects',
+  nextLabel: 'Next project',
   elements: [
     { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', description: 'Alpha leads. Then the detail. And more.', tags: ['Angular', 'Java'] },
     { img: 'c.jpg', imgWidth: 1100, imgHeight: 573, name: 'Gamma', description: 'Third', link: 'https://example.com/c-src', liveUrl: 'https://example.com/c' },

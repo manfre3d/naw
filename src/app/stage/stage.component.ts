@@ -1,9 +1,10 @@
-import { Component, ChangeDetectionStrategy, DestroyRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, afterNextRender, computed, inject, input } from '@angular/core';
 import { DynamicSingleContainerComponent } from '../dynamic-single-container/dynamic-single-container.component';
 import { FooterComponent } from '../footer/footer.component';
 import { HeaderComponent } from '../header/header.component';
 import { StageFigureComponent } from '../stage-figure/stage-figure.component';
 import { LanguageService } from '../services/language.service';
+import { StageNav } from './stage-nav.service';
 import { DescriptorSection, FooterSection, HeaderSection, HeroSection } from '../models/descriptor.model';
 
 export interface Topic { id: string; label: string; }
@@ -13,7 +14,9 @@ export interface Topic { id: string; label: string; }
 // the right. Every section stays in the prerendered HTML; the inactive ones
 // are hidden="until-found", so find-in-page still reaches them. Each topic has
 // its own address (#id): the hash is the state, so links, Back and deep links
-// all work.
+// all work. A topic that shows one item at a time (Projects, Experience) adds
+// the item to the address (#projects/py-tts) and puts its own picture in the
+// figure's place: the figure steps aside.
 @Component({
   selector: 'app-stage',
   standalone: true,
@@ -21,12 +24,14 @@ export interface Topic { id: string; label: string; }
   templateUrl: './stage.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './stage.component.scss',
+  providers: [StageNav],
 })
 export class StageComponent {
   sections = input.required<DescriptorSection[]>();
 
   private readonly destroyRef = inject(DestroyRef);
   private readonly lang = inject(LanguageService);
+  private readonly nav = inject(StageNav);
 
   railLabel = computed(() => (this.lang.currentLang() === 'it' ? 'Sezioni' : 'Sections'));
 
@@ -43,19 +48,24 @@ export class StageComponent {
   });
 
   // Prerendered on the first topic; the hash takes over once in the browser.
-  private requested = signal('');
   active = computed(() => {
     const ids = this.panels().map((s) => s.id);
-    return ids.includes(this.requested()) ? this.requested() : (ids[0] ?? '');
+    return ids.includes(this.nav.topic()) ? this.nav.topic() : (ids[0] ?? '');
   });
 
   isProfile = computed(() => this.active() === this.hero()?.id);
 
+  // These topics show their own picture in the figure's column.
+  figureAway = computed(() => {
+    const type = this.panels().find((s) => s.id === this.active())?.type;
+    return type === 'PROJECTS' || type === 'EXPERIENCE';
+  });
+
   constructor() {
     afterNextRender(() => {
       const fromHash = () => {
-        this.requested.set(decodeURIComponent(location.hash.slice(1)));
-        // A new topic starts at its top, not where the last one was scrolled to.
+        this.nav.setFromHash(location.hash);
+        // A new topic or item starts at its top, not where the last one was scrolled to.
         window.scrollTo({ top: 0, behavior: 'instant' });
       };
       if (location.hash) fromHash();
@@ -66,6 +76,6 @@ export class StageComponent {
 
   // Find-in-page matched text in a hidden topic: open it, through the hash.
   reveal(id: string): void {
-    location.hash = id;
+    this.nav.go(id);
   }
 }

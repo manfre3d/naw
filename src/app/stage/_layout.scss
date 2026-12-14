@@ -3,3 +3,7 @@
 // Short landscape (phone on its side, low windows) keeps the wide layout.
 $stacked: '(max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 541px)';
 $short-landscape: '(orientation: landscape) and (max-height: 540px)';
+// Everything that is not stacked: the wide layout.
+$wide: '(min-width: 861px), (orientation: landscape) and (max-height: 540px)';
+// Wide and tall enough for the footer to sit under the topics.
+$rail-footer: '(min-width: 861px) and (min-height: 541px)';

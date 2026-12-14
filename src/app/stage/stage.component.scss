@@ -1,11 +1,13 @@
 @use 'layout' as *;
 
-// Wide: one 12-column row the height of the visible screen under the header:
-// topics in columns 1-2 (sticky), the active topic in 3-7, the figure in 8-12
-// (sticky, StageFigureComponent). A long topic scrolls the page; the topics
-// and the figure stay in view. The footer closes the band below.
+// Wide: one 12-column band at least the height of the visible screen under
+// the header: topics in columns 1-2 (sticky) with the footer at the bottom of
+// that column, <main> in 3-12 on the same 10 columns: the active topic in its
+// first five (3-7), the figure in the last five (8-12, sticky,
+// StageFigureComponent). Every topic is written to fit the screen; one that
+// does not scrolls the page, with the topics and the figure in view.
 // Stacked: topics as a sticky bar under the header, then the figure (Profile
-// only) and the topic, full width.
+// only), the topic, and the footer, full width.
 :host {
   display: block;
   --stage-h: calc(100vh - var(--header-h));
@@ -23,13 +25,17 @@
   z-index: var(--z-header);
 }
 
+// Clip, not hidden: no scroll container, so the sticky parts keep working.
+// Vertically it trims the surname's glyph box, which hangs below its tight
+// line and would otherwise add a scroll to a Profile that fits.
 .stage {
-  overflow-x: clip;
+  overflow: clip;
 }
 
 .stage-main {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto;
   column-gap: var(--grid-gap);
   min-height: var(--stage-h);
   max-width: var(--page-max);
@@ -40,11 +46,28 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
+}
 
-  // Profile fits the screen: the figure row takes what the intro leaves.
-  &.is-profile {
-    @media #{$stacked} { height: var(--stage-h); }
+.stage-content {
+  grid-column: 3 / -1;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  min-width: 0;
+
+  @media #{$stacked} {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
   }
+}
+
+// Stacked Profile fits the screen under the topic bar (its links' height plus
+// the rule): the figure row takes what the intro leaves; the footer follows.
+.stage-main.is-profile .stage-content {
+  @media #{$stacked} { height: calc(var(--stage-h) - 2.75rem - 1px); }
 }
 
 // --- Topics ---
@@ -113,16 +136,40 @@
   @media #{$short-landscape} { min-height: 2.25rem; font-size: var(--text-base); }
 }
 
+// --- Footer ---
+// At the foot of the topics' column when the screen is tall enough for both;
+// otherwise (stacked, short landscape) a row after the topic.
+.stage-footer {
+  grid-column: 1 / -1;
+  grid-row: 3;
+
+  @media #{$rail-footer} {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+    align-self: end;
+  }
+}
+
 // --- Figure ---
+// Steps aside for the topics that bring their own picture (figureAway).
 .stage-figure {
-  grid-column: 8 / -1;
+  grid-column: 6 / -1;
   grid-row: 1;
   align-self: start;
   z-index: 1;
+  transition: opacity 0.3s var(--ease-out), visibility 0s;
+
+  &.is-away {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s var(--ease-out), visibility 0s 0.3s;
+  }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 
   @media #{$stacked} {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 1;
     align-self: stretch;
   }
 }
@@ -131,7 +178,7 @@
 // Above the figure, so the surname runs in front of it; the figure's own
 // column stays clear of the panel, so the drag still reaches the canvas.
 .panels {
-  grid-column: 3 / span 5;
+  grid-column: 1 / span 5;
   grid-row: 1;
   position: relative;
   z-index: 2;
@@ -139,11 +186,11 @@
 
   @media #{$stacked} {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 2;
   }
 }
 
 // Stacked, the topics other than Profile take the figure's row too.
 .stage-main:not(.is-profile) .panels {
-  @media #{$stacked} { grid-row: 2 / span 2; }
+  @media #{$stacked} { grid-row: 1 / span 2; }
 }

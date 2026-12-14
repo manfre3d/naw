@@ -1,3 +1,5 @@
+@use 'app/stage/layout' as *;
+
 // ── Base reset ───────────────────────────────────────────────────────────────
 // Replaces the Bootstrap reboot essentials the site's CSS relies on
 // (border-box sizing, zeroed body/heading/list/dd margins, button
@@ -237,7 +239,13 @@ html:has(app-stage) body {
 // ── Section layout ────────────────────────────────────────────────────────────
 // A section is one topic of the stage, in its content column.
 // Markup: .section-wrapper > h2.section-title + .section-body
+// A topic that shows its own picture (a project's screenshot, the career
+// timeline) puts it in .section-aside: wide, it stands in the figure's
+// column, the five columns right of the panel, centred in the screen's
+// height (the stage steps the figure aside for those topics); stacked, it
+// stays where it is in the flow.
 .section-wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
@@ -246,6 +254,19 @@ html:has(app-stage) body {
   @media (max-width: 860px) {
     gap: var(--space-5);
     padding-top: var(--space-5);
+  }
+}
+
+.section-aside {
+  @media #{$wide} {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--grid-gap));
+    width: 100%;
+    height: var(--stage-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 }
 
