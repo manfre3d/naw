@@ -9,18 +9,18 @@
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--color-muted);
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-2);
 }
 
 .core-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 var(--space-7);
+  margin: 0 0 var(--space-4);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6) var(--grid-gap);
+  gap: var(--space-4);
 
-  @container (min-width: 30rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @container (min-width: 24rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .core-item { max-width: 42ch; }
@@ -31,13 +31,14 @@
   gap: var(--space-2);
   margin: 0 0 var(--space-1);
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
   color: var(--color-text);
 
   app-icon {
+    flex-shrink: 0;
     font-size: 0.8em;
     color: var(--color-muted);
   }
@@ -46,13 +47,14 @@
 .core-note {
   margin: 0 0 var(--space-1);
   font-size: var(--text-sm);
-  line-height: 1.55;
+  line-height: 1.45;
   color: var(--color-text);
 }
 
 .core-proof {
   font-size: var(--text-sm);
   font-weight: 500;
+  line-height: 1.45;
   color: var(--color-accent-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -61,27 +63,26 @@
   &:hover { text-decoration-thickness: 2px; }
 }
 
-.stack-rows { margin: 0; }
-
-.stack-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding: var(--space-2) 0;
-
-  @container (min-width: 26rem) {
-    grid-template-columns: 8rem minmax(0, 1fr);
-    gap: var(--space-4);
-  }
+.stack-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 65ch;
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
 .row-name {
-  font-weight: 500;
+  display: inline;
+  font-weight: 600;
   color: var(--color-text);
+
+  &::after { content: ': '; }
 }
 
 .row-skills {
+  display: inline;
   margin: 0;
-  max-width: 65ch;
-  line-height: 1.6;
   color: var(--color-muted);
 }
