@@ -2,6 +2,7 @@ import {
   Component,
   ChangeDetectionStrategy,
   afterNextRender,
+  effect,
   viewChild,
   ElementRef,
   OnDestroy,
@@ -17,8 +18,9 @@ import type * as THREE from 'three';
 // Browser-only 3D portrait rendered into the hero photo frame. The static
 // <img> sibling stays as the SSR / reduced-motion / load-failure fallback: the
 // canvas is transparent until the model loads, then fades in over the photo.
-// Still at rest: dragging turns the figure, releasing eases it back to its pose.
-// Frames are rendered on demand only (drag, ease-back, resize).
+// Still at rest: the host sets the pose (yaw), dragging turns the figure on top
+// of it, releasing eases it back to the pose. Frames are rendered on demand
+// only (pose change, drag, ease-back, resize).
 @Component({
   selector: 'app-hero-portrait-3d',
   standalone: true,
@@ -34,6 +36,10 @@ export class HeroPortrait3dComponent implements OnDestroy {
   // in on the face. The rest of the body falls out the bottom of the frame.
   showFraction = input(0.5);
 
+  // Turn of the resting pose, in radians from the default 3/4 view (negative
+  // turns the body toward the left of the screen). A change eases over ~0.6s.
+  yaw = input(0);
+
   // Emitted only when the 3D portrait cannot be shown (reduced motion, no
   // WebGL, or the model failed to load), so the hero keeps the <img> fallback.
   readonly fallback = output<void>();
@@ -48,6 +54,8 @@ export class HeroPortrait3dComponent implements OnDestroy {
   private readonly zone = inject(NgZone);
 
   private rafId = 0;
+  private poseYaw = 0;
+  private requestRender: (() => void) | null = null;
 
   private renderer: THREE.WebGLRenderer | null = null;
   private pmrem: THREE.PMREMGenerator | null = null;
@@ -58,6 +66,11 @@ export class HeroPortrait3dComponent implements OnDestroy {
   private readonly listeners = new AbortController();
 
   constructor() {
+    effect(() => {
+      this.poseYaw = this.yaw();
+      this.requestRender?.();
+    });
+
     afterNextRender(() => {
       if (!this.isBrowser) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -137,25 +150,27 @@ export class HeroPortrait3dComponent implements OnDestroy {
     scene.add(group);
 
     // ── Render on demand ─────────────────────────────────────────────────────
-    // Resting 3/4 pose with a slight chin-up. Drag adds a yaw offset (at most
-    // ~57° either way); on release it eases back to the pose.
+    // Resting 3/4 pose with a slight chin-up, turned by the yaw input. Drag adds
+    // a yaw offset (at most ~57° either way); on release it eases back to the pose.
     const BASE_YAW = 0.24;
     const BASE_PITCH = 0.05;
     const MAX_TURN = 1.0;
     // Fixed radians per CSS pixel, so the same hand movement turns the figure
     // the same amount at every frame size (MAX_TURN after ~190px).
     const TURN_PER_PX = Math.PI / 600;
-    group.rotation.set(BASE_PITCH, BASE_YAW, 0);
+    group.rotation.set(BASE_PITCH, BASE_YAW + this.poseYaw, 0);
 
-    let turnTarget = 0;
-    let turn = 0;
+    let dragTurn = 0;
+    let turn = this.poseYaw;
     let dragging = false;
     let lastT = 0;
     const renderFrame = (now: number) => {
       const dt = lastT ? Math.min((now - lastT) / 1000, 0.05) : 1 / 60;
       lastT = now;
       // Exponential ease, frame-rate independent: snappy under the finger,
-      // softer on the way back to rest.
+      // softer on the way back to rest and between poses (~0.6s, like the
+      // CSS framing).
+      const turnTarget = this.poseYaw + dragTurn;
       turn += (turnTarget - turn) * (1 - Math.exp(-dt * (dragging ? 18 : 6)));
       const settled = !dragging && Math.abs(turnTarget - turn) < 1e-4;
       if (settled) turn = turnTarget;
@@ -167,6 +182,8 @@ export class HeroPortrait3dComponent implements OnDestroy {
     const requestRender = () => {
       if (!this.rafId) this.rafId = requestAnimationFrame(renderFrame);
     };
+    // The yaw effect runs inside Angular; keep its frames out of change detection.
+    this.requestRender = () => this.zone.runOutsideAngular(requestRender);
 
     // Horizontal drag turns the figure; vertical swipes still scroll the page
     // (touch-action: pan-y in the stylesheet).
@@ -182,13 +199,13 @@ export class HeroPortrait3dComponent implements OnDestroy {
     canvasEl.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const dx = e.clientX - startX;
-      turnTarget = Math.max(-MAX_TURN, Math.min(MAX_TURN, dx * TURN_PER_PX));
+      dragTurn = Math.max(-MAX_TURN, Math.min(MAX_TURN, dx * TURN_PER_PX));
       requestRender();
     }, { signal });
     const release = () => {
       if (!dragging) return;
       dragging = false;
-      turnTarget = 0;
+      dragTurn = 0;
       canvasEl.classList.remove('is-dragging');
       requestRender();
     };
