@@ -40,6 +40,11 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
+
+  // Profile fits the screen: the figure row takes what the intro leaves.
+  &.is-profile {
+    @media #{$stacked} { height: var(--stage-h); }
+  }
 }
 
 // --- Topics ---
