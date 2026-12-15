@@ -39,9 +39,9 @@
       "style": "SECTION",
       "title": "Projects",
       "navLabel": "Projects",
-      "nextLabel": "Next project",
       "linkLabel": "Source on GitHub",
       "liveDemoLabel": "Live demo",
+      "stackLabel": "Stack",
       "elements": [
         {
           "img": "assets/double_o_agent_en.jpg",
@@ -83,6 +83,7 @@
       "navLabel": "Clients",
       "earlierLabel": "Earlier",
       "latestLabel": "Back to the latest",
+      "stackLabel": "Stack",
       "elements": [
         {
           "company": "Blue Reply",
@@ -93,6 +94,8 @@
               "client": "Avio Aero",
               "name": "Aeronautical Application Development",
               "img": "assets/geavioaero_logo.jpg",
+              "sector": "Aerospace",
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"],
               "description": "Development and maintenance of a critical application for the EJ200 engine of the Eurofighter. Migration from monolithic to microservices architecture and implementation of new features in collaboration with cross-functional teams."
             }
           ]
@@ -106,24 +109,32 @@
               "client": "Reale Mutua Assicurazioni",
               "name": "Project Vites",
               "img": "assets/reale-mutua-logo.png",
+              "sector": "Insurance",
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "Splunk"],
               "description": "Key developer for the digital transformation of enterprise insurance systems. Design of a JSON-configurable interface generator integrated with Spring Boot microservices, reducing frontend implementation time by >50%. Angular frontend."
             },
             {
               "client": "BPER Banca",
               "name": "ESB Middleware Project",
               "img": "assets/bper_logo.png",
+              "sector": "Banking",
+              "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"],
               "description": "Development and maintenance of ESB layer microservices with Apache Camel and Spring Boot. Kafka queue management for message brokering between core banking systems. Monitoring with Kibana and Dynatrace. CI/CD pipeline via Jenkins on OpenShift."
             },
             {
               "client": "Faber",
               "name": "IoT Asset Monitoring Project",
               "img": "assets/Faber_logo_darkforest_P3435C.png",
+              "sector": "Industrial IoT",
+              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"],
               "description": "Real-time monitoring of industrial IoT sensors. Angular frontend, Express.js backend, sensor data managed with Cassandra (distributed NoSQL database)."
             },
             {
               "client": "Leonardo Velivoli",
               "name": "Project INESS",
               "img": "assets/leonardo-logo.png",
+              "sector": "Aerospace logistics",
+              "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"],
               "description": "Development and maintenance of the INESS application (WPF/.NET, MVVM) for aeronautical logistics. Creation of automated tests with Telerik Test Studio and Eggplant, reducing QA effort significantly."
             }
           ]
@@ -255,7 +266,12 @@
       "style": "SECTION",
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Contact",
-      "secondaryTitleText": "Open to new roles and collaborations."
+      "secondaryTitleText": "Open to new roles and collaborations.",
+      "channels": [
+        { "label": "LinkedIn", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
+        { "label": "GitHub", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
+        { "label": "CV", "text": "Download the PDF", "href": "assets/cv_manfredi_piraino_eng_2026.pdf", "download": true }
+      ]
     },
     {
       "id": "footer",

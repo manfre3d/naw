@@ -13,6 +13,10 @@ describe('ContactsComponent', () => {
     mail: 'someone@example.com',
     primaryTitleText: 'Contact',
     secondaryTitleText: 'Open to new roles and collaborations.',
+    channels: [
+      { label: 'GitHub', text: 'github.com/someone', href: 'https://github.com/someone' },
+      { label: 'CV', text: 'Download the PDF', href: 'assets/cv.pdf', download: true }
+    ],
   };
 
   beforeEach(async () => {
@@ -31,5 +35,15 @@ describe('ContactsComponent', () => {
     expect(link.getAttribute('href')).toBe('mailto:someone@example.com');
     expect(link.textContent?.trim()).toBe('someone@example.com');
     expect(link.querySelector('app-icon')).toBeNull();
+  });
+
+  it('lists the other channels: profiles in a new tab, the CV as a download', () => {
+    const el: HTMLElement = fixture.nativeElement;
+    expect(Array.from(el.querySelectorAll('.channel dt')).map((n) => n.textContent!.trim())).toEqual(['GitHub', 'CV']);
+    const [profile, cv] = Array.from(el.querySelectorAll<HTMLAnchorElement>('.channel a'));
+    expect(profile.getAttribute('target')).toBe('_blank');
+    expect(profile.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(cv.hasAttribute('download')).toBeTrue();
+    expect(cv.getAttribute('target')).toBeNull();
   });
 });

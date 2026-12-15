@@ -4,12 +4,12 @@
     <ol class="edu">
       @for (item of subDescriptor().elements; track item.degree) {
         <li class="edu__entry">
-          <div class="edu__head">
+          <p class="edu__date">{{ item.period }}</p>
+          <div class="edu__body">
             <h3 class="edu__degree">{{ item.degree }}</h3>
-            <p class="edu__date">{{ item.period }}</p>
+            <p class="edu__meta">{{ item.institution }}, {{ item.location }}@if (item.grade) {, {{ item.grade }}}</p>
+            <p class="edu__desc">{{ item.description }}</p>
           </div>
-          <p class="edu__meta">{{ item.institution }}, {{ item.location }}@if (item.grade) {, {{ item.grade }}}</p>
-          <p class="edu__desc">{{ item.description }}</p>
         </li>
       }
     </ol>

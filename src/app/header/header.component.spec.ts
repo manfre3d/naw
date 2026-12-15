@@ -12,6 +12,7 @@ describe('HeaderComponent', () => {
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('.nav-brand')?.getAttribute('href')).toBe('#home');
+    expect(el.querySelector('.nav-brand')?.textContent?.trim()).toBe('Manfredi Piraino');
     expect(el.querySelector('app-site-controls')).toBeTruthy();
   });
 });

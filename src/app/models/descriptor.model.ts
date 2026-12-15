@@ -63,6 +63,10 @@ export interface ExperienceProject {
   client: string;
   name: string;
   img?: string;
+  // Industry, shown under the client in the timeline.
+  sector: string;
+  // Technologies used on the engagement: the Skills section reads them too.
+  stack: string[];
   description: string;
 }
 
@@ -84,6 +88,7 @@ export interface ExperienceSection {
   // oldest back to the latest.
   earlierLabel: string;
   latestLabel: string;
+  stackLabel: string;
   elements: ExperienceElement[];
 }
 
@@ -124,13 +129,21 @@ export interface ProjectsSection {
   title: string;
   linkLabel: string;
   liveDemoLabel: string;
-  // Name of the list of projects, and the link to the next one.
+  stackLabel: string;
+  // Name of the row of thumbnails that picks the project.
   navLabel: string;
-  nextLabel: string;
   elements: ProjectElement[];
 }
 
 // --- Contacts ---
+// Another way to reach me, under the email: a profile, or the CV to download.
+export interface ContactChannel {
+  label: string;
+  text: string;
+  href: string;
+  download?: boolean;
+}
+
 export interface ContactsSection {
   id: string;
   type: 'CONTACTS';
@@ -138,6 +151,7 @@ export interface ContactsSection {
   mail: string;
   primaryTitleText: string;
   secondaryTitleText: string;
+  channels: ContactChannel[];
 }
 
 // --- Header ---

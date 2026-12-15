@@ -3,9 +3,10 @@ import { ProjectsSection } from '../models/descriptor.model';
 import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
 import { splitLead } from './split-lead';
 
-// One project at a time, addressed as #projects/<slug>. Every project stays
-// in the HTML; the inactive ones are hidden="until-found" with their
-// screenshot, which sits in the figure's place (.section-aside).
+// One project at a time, addressed as #projects/<slug>. Every project's text
+// stays in the HTML; the inactive ones are hidden="until-found". The active
+// screenshot and the row of thumbnails that picks the project sit in the
+// figure's place (.section-aside).
 @Component({
   selector: 'app-projects',
   standalone: true,

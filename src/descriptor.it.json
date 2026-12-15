@@ -39,9 +39,9 @@
       "style": "SECTION",
       "title": "Progetti",
       "navLabel": "Progetti",
-      "nextLabel": "Progetto successivo",
       "linkLabel": "Codice su GitHub",
       "liveDemoLabel": "Demo live",
+      "stackLabel": "Stack",
       "elements": [
         {
           "img": "assets/double_o_agent_it.jpg",
@@ -83,6 +83,7 @@
       "navLabel": "Clienti",
       "earlierLabel": "Prima",
       "latestLabel": "Torna al più recente",
+      "stackLabel": "Stack",
       "elements": [
         {
           "company": "Blue Reply",
@@ -93,6 +94,8 @@
               "client": "Avio Aero",
               "name": "Sviluppo Applicativo Aeronautico",
               "img": "assets/geavioaero_logo.jpg",
+              "sector": "Aerospaziale",
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"],
               "description": "Sviluppo e manutenzione di un applicativo critico per il motore EJ200 dell'Eurofighter. Migrazione da architettura monolitica a microservizi e implementazione di nuove funzionalità in collaborazione con team cross-funzionali."
             }
           ]
@@ -106,24 +109,32 @@
               "client": "Reale Mutua Assicurazioni",
               "name": "Progetto Vites",
               "img": "assets/reale-mutua-logo.png",
+              "sector": "Assicurazioni",
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "Splunk"],
               "description": "Sviluppatore chiave per la trasformazione digitale dei sistemi assicurativi enterprise. Progettazione di un generatore di interfacce JSON-configurable integrato con microservizi Spring Boot, con riduzione >50% dei tempi di implementazione frontend. Frontend Angular."
             },
             {
               "client": "BPER Banca",
               "name": "Progetto Middleware ESB",
               "img": "assets/bper_logo.png",
+              "sector": "Bancario",
+              "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"],
               "description": "Sviluppo e manutenzione microservizi layer ESB con Apache Camel e Spring Boot. Gestione code Kafka per message brokering tra sistemi core bancari. Monitoring con Kibana e Dynatrace. Pipeline CI/CD tramite Jenkins su OpenShift."
             },
             {
               "client": "Faber",
               "name": "Progetto IoT Asset Monitoring",
               "img": "assets/Faber_logo_darkforest_P3435C.png",
+              "sector": "IoT industriale",
+              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"],
               "description": "Monitoraggio real-time sensori industriali IoT. Frontend Angular, backend Express.js, dati sensori gestiti con Cassandra (DB distribuito NoSQL)."
             },
             {
               "client": "Leonardo Velivoli",
               "name": "Progetto INESS",
               "img": "assets/leonardo-logo.png",
+              "sector": "Logistica aeronautica",
+              "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"],
               "description": "Sviluppo e manutenzione dell'applicazione INESS (WPF/.NET, MVVM) per logistica aeronautica. Creazione test automatici con Telerik Test Studio e Eggplant, riducendo l'effort QA."
             }
           ]
@@ -255,7 +266,12 @@
       "style": "SECTION",
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Contatti",
-      "secondaryTitleText": "Aperto a nuove opportunità e collaborazioni."
+      "secondaryTitleText": "Aperto a nuove opportunità e collaborazioni.",
+      "channels": [
+        { "label": "LinkedIn", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
+        { "label": "GitHub", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
+        { "label": "CV", "text": "Scarica il PDF", "href": "assets/cv_manfredi_piraino_ita_2026.pdf", "download": true }
+      ]
     },
     {
       "id": "footer",

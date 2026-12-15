@@ -12,15 +12,14 @@
   gap: var(--space-4);
 }
 
-.edu__head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
+.edu__entry {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
   column-gap: var(--space-4);
+  align-items: baseline;
 
-  // Narrow, the date would sit beside some degrees and under others.
-  @container (max-width: 26rem) { flex-direction: column; }
+  // Narrow, the years go above the degree.
+  @container (max-width: 26rem) { grid-template-columns: minmax(0, 1fr); }
 }
 
 .edu__degree {
@@ -35,11 +34,11 @@
 
 .edu__date {
   margin: 0;
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--color-muted);
+  color: var(--color-text);
 }
 
 .edu__meta {

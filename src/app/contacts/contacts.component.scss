@@ -40,3 +40,30 @@
     font-size: var(--text-md);
   }
 }
+
+// Label and link on one line each, the labels in a column of their own.
+.channels {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-base);
+}
+
+.channel { display: contents; }
+
+.channel dt { color: var(--color-muted); }
+
+.channel dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+
+  a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+
+    &:hover { text-decoration-thickness: 2px; }
+  }
+}
