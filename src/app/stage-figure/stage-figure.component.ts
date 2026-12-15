@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, signal, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, effect, input, signal, computed } from '@angular/core';
 import { HeroSection } from '../models/descriptor.model';
 import { HeroPortrait3dComponent } from '../hero-portrait-3d/hero-portrait-3d.component';
 import { IconComponent } from '../icon/icon.component';
@@ -31,6 +31,20 @@ export class StageFigureComponent {
   // Id of the active topic (the section id): sets the figure's framing.
   topic = input.required<string>();
   poseYaw = computed(() => POSE_YAW[this.topic()] ?? 0);
+
+  // The entrance plays once per load. Stacked layouts hide the figure outside
+  // Profile, and showing it again would replay the CSS animation, so the first
+  // topic switch retires it.
+  entered = signal(false);
+  private firstTopic: string | null = null;
+
+  constructor() {
+    effect(() => {
+      const topic = this.topic();
+      this.firstTopic ??= topic;
+      if (topic !== this.firstTopic) this.entered.set(true);
+    });
+  }
 
   // The photo is a still of the same render (same framing and fade): it paints
   // with the prerendered page and holds the place while the model loads, then

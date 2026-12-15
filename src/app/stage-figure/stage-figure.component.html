@@ -1,5 +1,5 @@
 <!-- The photo holds the place until the 3D portrait is ready, and is the fallback -->
-<div class="figure">
+<div class="figure" [class.has-entered]="entered()">
   <img [src]="hero().imgPath" alt="Manfredi Piraino" class="figure-photo" width="800" height="1000" fetchpriority="high"
        [class.is-hidden]="photoHidden()" [attr.aria-hidden]="photoHidden() || null" />
   @if (hero().portraitModelPath; as modelPath) {

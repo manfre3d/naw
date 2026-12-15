@@ -93,6 +93,19 @@ describe('StageFigureComponent', () => {
     expect(el.getAttribute('data-topic')).toBe('projects');
   });
 
+  it('retires the entrance at the first topic switch, also back on Profile', () => {
+    const entered = () => el.querySelector('.figure')!.classList.contains('has-entered');
+    expect(entered()).toBeFalse();
+
+    fixture.componentRef.setInput('topic', 'projects');
+    fixture.detectChanges();
+    expect(entered()).toBeTrue();
+
+    fixture.componentRef.setInput('topic', 'home');
+    fixture.detectChanges();
+    expect(entered()).toBeTrue();
+  });
+
   it('turns the portrait to a pose for each topic, the resting one for Profile and unknown topics', () => {
     const portrait = withModel().componentInstance as PortraitStubComponent;
     expect(portrait.yaw()).toBe(0);
