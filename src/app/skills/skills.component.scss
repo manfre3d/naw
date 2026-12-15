@@ -2,100 +2,169 @@
 
 :host {
   display: block;
-  // The topic column is narrow and its width depends on the stage, not the viewport.
-  container-type: inline-size;
 }
 
-.tier-label {
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  font-weight: 500;
-  color: var(--color-muted);
-  margin: 0 0 var(--space-2);
+// Wide, the section has the figure's columns too (the figure steps aside):
+// the core skills in one row, the table of areas under them.
+.skills-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  @media #{$wide} { width: calc(200% + var(--grid-gap)); }
 }
 
 .core-list {
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: 0 0 var(--space-4);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 
-  @container (min-width: 24rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-.core-item { max-width: 42ch; }
-
-.core-name {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  color: var(--color-text);
-
-  app-icon {
-    flex-shrink: 0;
-    font-size: 0.8em;
-    color: var(--color-muted);
+  @media #{$wide} {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
   }
 }
 
-.core-note {
-  margin: 0 0 var(--space-1);
-  font-size: var(--text-sm);
-  line-height: 1.45;
+.core-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   color: var(--color-text);
 }
 
 .core-proof {
+  margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  line-height: 1.55;
+  color: var(--color-muted);
 
-  &:hover { text-decoration-thickness: 2px; }
-}
+  a {
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 
-// Wide, the secondary stack stands in the figure's column, level with the
-// panel's title, and the panel keeps only the core stack.
-.stack-aside {
-  @media #{$wide} {
-    justify-content: flex-start;
-    padding-top: calc(clamp(var(--space-6), 8vh, var(--space-8)) + var(--text-section) + var(--space-6));
-
-    .stack-rows { font-size: var(--text-base); gap: var(--space-2); }
+    &:hover { text-decoration-thickness: 2px; }
   }
 }
 
-.stack-rows {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  max-width: 65ch;
-  font-size: var(--text-sm);
+// A skill used at a client is filled; the rest are outlined. Wide, the
+// table's column headers say so; stacked, this key does.
+.tag {
+  display: inline-block;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-muted);
+  border-radius: calc(var(--radius-sm) / 2);
+  font-size: var(--text-xs);
   line-height: 1.5;
+  color: var(--color-text);
+  white-space: nowrap;
+
+  &--production {
+    border-color: var(--color-text);
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-weight: 600;
+  }
 }
 
-.row-name {
-  display: inline;
-  font-weight: 600;
+.stack-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  font-size: var(--text-sm);
   color: var(--color-text);
 
-  &::after { content: ': '; }
+  @media #{$wide} { display: none; }
 }
 
-.row-skills {
-  display: inline;
+.stack-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  .tag {
+    width: 1.1em;
+    height: 1.1em;
+    padding: 0;
+  }
+}
+
+.stack-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stack-table {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  text-align: left;
+
+  th, td {
+    padding: var(--space-1) var(--space-4) var(--space-1) 0;
+    vertical-align: top;
+  }
+
+  thead th {
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  tbody tr:first-child > * { padding-top: var(--space-3); }
+
+  tbody th {
+    width: 11rem;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  td:nth-child(2) { width: 55%; }
+  td:last-child { padding-right: 0; }
+
+  // Stacked: each area is a heading over its skills, production first.
+  @media #{$stacked} {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tbody, tr, th, td { display: block; width: auto; }
+
+    tr + tr { margin-top: var(--space-3); }
+
+    th, td, tbody tr:first-child > * { padding: 0; }
+
+    tbody th { margin-bottom: var(--space-1); }
+
+    td + td { margin-top: var(--space-1); }
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
   margin: 0;
-  color: var(--color-muted);
+  padding: 0;
+  list-style: none;
 }

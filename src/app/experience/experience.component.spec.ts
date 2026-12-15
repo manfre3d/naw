@@ -72,7 +72,9 @@ describe('ExperienceComponent', () => {
     expect(visible()[0].querySelector('.employer__name')!.textContent!.trim()).toBe('Then Co');
     expect(visible()[0].querySelector('.employer__period')!.textContent!.trim()).toBe('2022 – 2025');
     expect(el.querySelector('.timeline__link[aria-current="page"]')!.getAttribute('href')).toBe('#experience/bper-banca');
-    expect(el.querySelector('.client-bar__link[aria-current="page"]')!.textContent!.trim()).toBe('BPER Banca');
+    const current = el.querySelector('.client-bar__link[aria-current="page"]')!;
+    expect(current.querySelector('.client-bar__client')!.textContent!.trim()).toBe('BPER Banca');
+    expect(current.querySelector('.client-bar__sector')!.textContent!.trim()).toBe('Banking');
   });
 
   it('falls back to the latest for an unknown client or another topic', () => {

@@ -4,7 +4,7 @@
       <app-hero [subDescriptor]="asHero(section())" />
     }
     @case ('SKILLS') {
-      <app-skills [subDescriptor]="asSkills(section())" />
+      <app-skills [subDescriptor]="asSkills(section())" [related]="related()" />
     }
     @case ('EXPERIENCE') {
       <app-experience [subDescriptor]="asExperience(section())" />

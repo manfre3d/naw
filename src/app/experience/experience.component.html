@@ -5,7 +5,10 @@
     <ul class="client-bar__list" role="list">
       @for (e of engagements(); track e.slug) {
         <li>
-          <a class="client-bar__link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">{{ e.client }}</a>
+          <a class="client-bar__link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">
+            <span class="client-bar__client">{{ e.client }}</span>
+            <span class="client-bar__sector">{{ e.sector }}</span>
+          </a>
         </li>
       }
     </ul>
