@@ -17,11 +17,11 @@
 
 .legal-brand {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   color: var(--color-text);
-
-  .accent { color: var(--color-accent-text); }
 }
 
 .legal {
@@ -35,8 +35,8 @@
 .legal-title { margin-bottom: var(--space-2); }
 
 .legal-updated {
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
   color: var(--color-muted);
   margin-bottom: var(--space-7);
 }

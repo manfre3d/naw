@@ -29,6 +29,9 @@ import {
 })
 export class DynamicSingleContainerComponent {
   section = input.required<DescriptorSection>();
+  // Every topic of the page: a section may read another's data (Skills reads
+  // the clients' stacks and the projects' tags).
+  related = input<DescriptorSection[]>([]);
 
   sectionLabel = computed(() => {
     const t = this.section().type;

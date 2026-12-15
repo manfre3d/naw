@@ -39,9 +39,9 @@
       "style": "SECTION",
       "title": "Projects",
       "navLabel": "Projects",
-      "nextLabel": "Next project",
       "linkLabel": "Source on GitHub",
       "liveDemoLabel": "Live demo",
+      "stackLabel": "Stack",
       "elements": [
         {
           "img": "assets/double_o_agent_en.jpg",
@@ -83,6 +83,7 @@
       "navLabel": "Clients",
       "earlierLabel": "Earlier",
       "latestLabel": "Back to the latest",
+      "stackLabel": "Stack",
       "elements": [
         {
           "company": "Blue Reply",
@@ -93,6 +94,8 @@
               "client": "Avio Aero",
               "name": "Aeronautical Application Development",
               "img": "assets/geavioaero_logo.jpg",
+              "sector": "Aerospace",
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"],
               "description": "Development and maintenance of a critical application for the EJ200 engine of the Eurofighter. Migration from monolithic to microservices architecture and implementation of new features in collaboration with cross-functional teams."
             }
           ]
@@ -106,24 +109,32 @@
               "client": "Reale Mutua Assicurazioni",
               "name": "Project Vites",
               "img": "assets/reale-mutua-logo.png",
+              "sector": "Insurance",
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"],
               "description": "Key developer for the digital transformation of enterprise insurance systems. Design of a JSON-configurable interface generator integrated with Spring Boot microservices, reducing frontend implementation time by >50%. Angular frontend."
             },
             {
               "client": "BPER Banca",
               "name": "ESB Middleware Project",
               "img": "assets/bper_logo.png",
+              "sector": "Banking",
+              "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"],
               "description": "Development and maintenance of ESB layer microservices with Apache Camel and Spring Boot. Kafka queue management for message brokering between core banking systems. Monitoring with Kibana and Dynatrace. CI/CD pipeline via Jenkins on OpenShift."
             },
             {
               "client": "Faber",
               "name": "IoT Asset Monitoring Project",
               "img": "assets/Faber_logo_darkforest_P3435C.png",
+              "sector": "Industrial IoT",
+              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"],
               "description": "Real-time monitoring of industrial IoT sensors. Angular frontend, Express.js backend, sensor data managed with Cassandra (distributed NoSQL database)."
             },
             {
               "client": "Leonardo Velivoli",
               "name": "Project INESS",
               "img": "assets/leonardo-logo.png",
+              "sector": "Aerospace logistics",
+              "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"],
               "description": "Development and maintenance of the INESS application (WPF/.NET, MVVM) for aeronautical logistics. Creation of automated tests with Telerik Test Studio and Eggplant, reducing QA effort significantly."
             }
           ]
@@ -135,79 +146,25 @@
       "type": "SKILLS",
       "style": "SECTION",
       "title": "Skills",
-      "coreLabel": "Core stack",
       "core": [
-        {
-          "name": "Angular",
-          "icon": "angular",
-          "note": "This site: SSR, signals, standalone components",
-          "proof": { "label": "EJ200, Vites", "href": "#experience" }
-        },
-        {
-          "name": "TypeScript",
-          "icon": "code",
-          "note": "Angular frontends and Node backends",
-          "proof": { "label": "AiPocondriaco", "href": "#projects" }
-        },
-        {
-          "name": "Java and Spring Boot",
-          "icon": "java",
-          "note": "Enterprise backends and microservices in production",
-          "proof": { "label": "Core banking ESB", "href": "#experience" }
-        },
-        {
-          "name": "AI Engineering",
-          "icon": "wand",
-          "note": "Side projects with OpenAI and Gemini APIs, tool-calling agents and embeddings",
-          "proof": { "label": "Double-O Agent, AiPocondriaco, py-tts", "href": "#projects" }
-        }
+        { "name": "Angular", "uses": ["Angular"] },
+        { "name": "TypeScript", "uses": ["TypeScript"] },
+        { "name": "Java and Spring Boot", "uses": ["Spring Boot"] },
+        { "name": "LLM APIs and agents", "uses": ["AI Agents", "OpenAI", "Google Gemini"] }
       ],
-      "secondaryLabel": "Also working with",
-      "categories": [
-        {
-          "name": "Frontend",
-          "skills": [
-            { "name": "Vue.js" },
-            { "name": "HTML / CSS" }
-          ]
-        },
-        {
-          "name": "Backend",
-          "skills": [
-            { "name": "Apache Kafka" },
-            { "name": "Apache Camel" },
-            { "name": "REST APIs" },
-            { "name": "Python" },
-            { "name": "Express.js" },
-            { "name": "Flask" },
-            { "name": ".NET / WPF" }
-          ]
-        },
-        {
-          "name": "Databases",
-          "skills": [
-            { "name": "Oracle" },
-            { "name": "SQL Server" },
-            { "name": "PostgreSQL" },
-            { "name": "Cassandra" },
-            { "name": "Vector Databases" }
-          ]
-        },
-        {
-          "name": "Platform & Ops",
-          "skills": [
-            { "name": "Docker" },
-            { "name": "OpenShift" },
-            { "name": "AWS" },
-            { "name": "Azure" },
-            { "name": "Jenkins" },
-            { "name": "CI/CD" },
-            { "name": "Git" },
-            { "name": "Kibana" },
-            { "name": "Dynatrace" },
-            { "name": "Splunk" }
-          ]
-        }
+      "productionAtLabel": "In production at",
+      "sideProjectsLabel": "In side projects",
+      "tableLabel": "Stack by area",
+      "areaHeader": "Area",
+      "productionHeader": "In production",
+      "sideHeader": "Side projects and other",
+      "areas": [
+        { "name": "Frontend", "skills": ["Angular", "TypeScript", "Vue.js"] },
+        { "name": "Backend", "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", ".NET", "WPF", "Node.js", "NestJS", "Python", "Flask"] },
+        { "name": "Data", "skills": ["Oracle", "Cassandra", "PostgreSQL", "SQL Server", "Vector databases"] },
+        { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "Azure", "AWS"] },
+        { "name": "Monitoring and testing", "skills": ["Kibana", "Dynatrace", "Splunk", "Eggplant", "Telerik Test Studio"] },
+        { "name": "AI", "skills": ["AI Agents", "OpenAI", "Google Gemini"] }
       ]
     },
     {
@@ -255,7 +212,12 @@
       "style": "SECTION",
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Contact",
-      "secondaryTitleText": "Open to new roles and collaborations."
+      "secondaryTitleText": "Open to new roles and collaborations.",
+      "channels": [
+        { "label": "LinkedIn", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
+        { "label": "GitHub", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
+        { "label": "CV", "text": "Download the PDF", "href": "assets/cv_manfredi_piraino_eng_2026.pdf", "download": true }
+      ]
     },
     {
       "id": "footer",

@@ -22,7 +22,7 @@
       <div class="panels">
         @for (section of panels(); track section.id) {
           <div class="panel" [id]="section.id" [attr.hidden]="section.id === active() ? null : 'until-found'" (beforematch)="reveal(section.id)">
-            <app-dynamic-single-container [section]="section" />
+            <app-dynamic-single-container [section]="section" [related]="panels()" />
           </div>
         }
       </div>

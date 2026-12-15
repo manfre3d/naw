@@ -12,7 +12,7 @@ const mockSection: ProjectsSection = {
   linkLabel: 'Source on GitHub',
   liveDemoLabel: 'Live demo',
   navLabel: 'Projects',
-  nextLabel: 'Next project',
+  stackLabel: 'Stack',
   elements: [
     { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', description: 'Alpha leads. Then the detail. And more.', tags: ['Angular', 'Java'] },
     { img: 'c.jpg', imgWidth: 1100, imgHeight: 573, name: 'Gamma', description: 'Third', link: 'https://example.com/c-src', liveUrl: 'https://example.com/c' },
@@ -62,13 +62,15 @@ describe('ProjectsComponent', () => {
     expect(el.querySelector('button')).toBeNull();
   });
 
+  const screenshots = () => Array.from(el.querySelectorAll<HTMLImageElement>('.section-aside .project-image'));
+
   it('reserves image space with intrinsic width and height, eager for the first only', () => {
-    const img = project('Alpha').querySelector<HTMLImageElement>('.section-aside img')!;
-    expect(img.getAttribute('width')).toBe('1100');
-    expect(img.getAttribute('height')).toBe('529');
-    expect(img.alt).toBe('Alpha');
-    expect(img.getAttribute('loading')).toBeNull();
-    expect(project('Gamma').querySelector('img')!.getAttribute('loading')).toBe('lazy');
+    const [alpha, gamma] = screenshots();
+    expect(alpha.getAttribute('width')).toBe('1100');
+    expect(alpha.getAttribute('height')).toBe('529');
+    expect(alpha.alt).toBe('Alpha');
+    expect(alpha.getAttribute('loading')).toBeNull();
+    expect(gamma.getAttribute('loading')).toBe('lazy');
   });
 
   it('shows the first project when the address names none of them', () => {
@@ -84,10 +86,10 @@ describe('ProjectsComponent', () => {
     expect(shown()).toEqual(['Gamma']);
     expect(project('Alpha').getAttribute('hidden')).toBe('until-found');
     expect(project('Delta').getAttribute('hidden')).toBe('until-found');
-    expect(project('Gamma').querySelector('.section-aside img')).not.toBeNull();
+    expect(screenshots().filter((img) => !img.hidden).map((img) => img.alt)).toEqual(['Gamma']);
   });
 
-  it('links each project by name, marking the one shown', () => {
+  it('links each project by its thumbnail and name, marking the one shown', () => {
     go('#projects/delta');
     const nav = el.querySelector('nav')!;
     expect(nav.getAttribute('aria-label')).toBe('Projects');
@@ -95,14 +97,7 @@ describe('ProjectsComponent', () => {
     expect(links.map((a) => a.textContent!.trim())).toEqual(['Alpha', 'Gamma', 'Delta']);
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['#projects/alpha', '#projects/gamma', '#projects/delta']);
     expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, null, 'page']);
-  });
-
-  it('links to the next project, from the last back to the first', () => {
-    const next = (name: string) => project(name).querySelector<HTMLAnchorElement>('.project-next a')!;
-    expect(next('Alpha').textContent!.trim()).toBe('Next project: Gamma');
-    expect(next('Alpha').getAttribute('href')).toBe('#projects/gamma');
-    expect(next('Delta').textContent!.trim()).toBe('Next project: Alpha');
-    expect(next('Delta').getAttribute('href')).toBe('#projects/alpha');
+    links.forEach((a) => expect(a.querySelector('img')!.getAttribute('alt')).toBe(''));
   });
 
   it('opens a hidden project that find-in-page matched', () => {
@@ -122,7 +117,7 @@ describe('ProjectsComponent', () => {
 
   it('shows tags as plain text and no links when the project has none', () => {
     const alpha = project('Alpha');
-    expect(alpha.querySelector('.project-tags')?.textContent?.trim()).toBe('Angular, Java');
+    expect(alpha.querySelector('.project-tags')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Stack: Angular, Java');
     expect(alpha.querySelector('.project-name a')).toBeNull();
     expect(alpha.querySelector('.project-links')).toBeNull();
   });

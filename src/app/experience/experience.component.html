@@ -5,7 +5,10 @@
     <ul class="client-bar__list" role="list">
       @for (e of engagements(); track e.slug) {
         <li>
-          <a class="client-bar__link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">{{ e.client }}</a>
+          <a class="client-bar__link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">
+            <span class="client-bar__client">{{ e.client }}</span>
+            <span class="client-bar__sector">{{ e.sector }}</span>
+          </a>
         </li>
       }
     </ul>
@@ -27,6 +30,9 @@
         </h3>
         <p class="client__project">{{ e.name }}</p>
         <p class="client__desc">{{ e.description }}</p>
+        @if (e.stack.length) {
+          <p class="client__stack"><span class="client__stack-label">{{ subDescriptor().stackLabel }}:</span> {{ e.stack.join(', ') }}</p>
+        }
         @if (e.step; as step) {
           <a class="step" [href]="step.href">{{ step.label }}: <span class="step__client">{{ step.client }}</span></a>
         }
@@ -40,12 +46,13 @@
         <p class="timeline__company">{{ employer.company }}</p>
         <p class="timeline__period">{{ employer.period }}</p>
       </div>
+      <p class="timeline__role">{{ employer.role }}</p>
       <ol class="timeline__list" role="list">
         @for (e of employer.engagements; track e.slug) {
           <li class="timeline__stop">
             <a class="timeline__link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">
               <span class="timeline__client">{{ e.client }}</span>
-              <span class="timeline__project">{{ e.name }}</span>
+              <span class="timeline__project">{{ e.sector }}</span>
             </a>
           </li>
         }

@@ -1,34 +1,52 @@
+@let section = subDescriptor();
 <div class="section-wrapper">
-  <h2 class="section-title">{{ subDescriptor().title }}</h2>
-  <div class="section-body">
-    <h3 class="tier-label">{{ subDescriptor().coreLabel }}</h3>
+  <h2 class="section-title">{{ section.title }}</h2>
+  <div class="section-body skills-body">
     <ul class="core-list" role="list">
-      @for (skill of subDescriptor().core; track skill.name) {
+      @for (skill of core(); track skill.name) {
         <li class="core-item">
-          <h4 class="core-name">
-            @if (skill.icon) {
-              <app-icon [name]="skill.icon" />
-            }
-            {{ skill.name }}
-          </h4>
-          <p class="core-note">{{ skill.note }}</p>
-          @if (skill.proof; as proof) {
-            <a class="core-proof" [href]="proof.href">{{ proof.label }}</a>
+          <h3 class="core-name">{{ skill.name }}</h3>
+          @if (skill.links.length) {
+            <p class="core-proof">{{ skill.label + ' ' }}@for (link of skill.links; track link.href; let last = $last) {<a [href]="link.href">{{ link.label }}</a>@if (!last) {<span>{{ ', ' }}</span>}}</p>
           }
         </li>
       }
     </ul>
 
-  </div>
-  <div class="section-aside stack-aside">
-    <h3 class="tier-label">{{ subDescriptor().secondaryLabel }}</h3>
-    <dl class="stack-rows">
-      @for (row of categoryRows(); track row.name) {
-        <div class="stack-row">
-          <dt class="row-name">{{ row.name }}</dt>
-          <dd class="row-skills">{{ row.skills }}</dd>
-        </div>
-      }
-    </dl>
+    <p class="stack-key" aria-hidden="true">
+      <span class="stack-key-item"><span class="tag tag--production"></span>{{ section.productionHeader }}</span>
+      <span class="stack-key-item"><span class="tag"></span>{{ section.sideHeader }}</span>
+    </p>
+    <table class="stack-table">
+      <caption class="stack-caption">{{ section.tableLabel }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ section.areaHeader }}</th>
+          <th scope="col">{{ section.productionHeader }}</th>
+          <th scope="col">{{ section.sideHeader }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.name) {
+          <tr>
+            <th scope="row">{{ row.name }}</th>
+            <td>
+              <ul class="tags" role="list">
+                @for (skill of row.production; track skill) {
+                  <li class="tag tag--production">{{ skill }}</li>
+                }
+              </ul>
+            </td>
+            <td>
+              <ul class="tags" role="list">
+                @for (skill of row.side; track skill) {
+                  <li class="tag">{{ skill }}</li>
+                }
+              </ul>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
   </div>
 </div>

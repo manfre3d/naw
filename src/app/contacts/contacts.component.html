@@ -3,5 +3,21 @@
   <div class="section-body">
     <p class="contacts-sub">{{ subDescriptor().secondaryTitleText }}</p>
     <a href="mailto:{{ subDescriptor().mail }}" class="contacts-email">{{ subDescriptor().mail }}</a>
+    @if (subDescriptor().channels.length) {
+      <dl class="channels">
+        @for (c of subDescriptor().channels; track c.label) {
+          <div class="channel">
+            <dt>{{ c.label }}</dt>
+            <dd>
+              @if (c.download) {
+                <a [href]="c.href" download>{{ c.text }}</a>
+              } @else {
+                <a [href]="c.href" target="_blank" rel="noopener noreferrer">{{ c.text }}</a>
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    }
   </div>
 </div>

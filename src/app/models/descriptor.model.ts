@@ -1,5 +1,3 @@
-import type { IconName } from '../icon/icons';
-
 export interface LinkElement {
   link: string;
   label: string;
@@ -31,20 +29,17 @@ export interface HeroSection {
 }
 
 // --- Skills ---
-export interface Skill {
-  name: string;
-}
-
-export interface SkillCategory {
-  name: string;
-  skills: Skill[];
-}
-
+// Where a skill was used is not written here: it is read from the clients'
+// stacks (Experience) and the projects' tags (Projects), by name.
 export interface CoreSkill {
   name: string;
-  icon?: IconName;
-  note: string;
-  proof?: { label: string; href: string };
+  // The stack and tag names that count as using it.
+  uses: string[];
+}
+
+export interface SkillArea {
+  name: string;
+  skills: string[];
 }
 
 export interface SkillsSection {
@@ -52,10 +47,16 @@ export interface SkillsSection {
   type: 'SKILLS';
   style: string;
   title: string;
-  coreLabel: string;
   core: CoreSkill[];
-  secondaryLabel: string;
-  categories: SkillCategory[];
+  // "In production at" Avio Aero, ...; "In side projects" Double-O Agent, ...
+  productionAtLabel: string;
+  sideProjectsLabel: string;
+  // The table of areas: its name and its column headers.
+  tableLabel: string;
+  areaHeader: string;
+  productionHeader: string;
+  sideHeader: string;
+  areas: SkillArea[];
 }
 
 // --- Experience ---
@@ -63,6 +64,10 @@ export interface ExperienceProject {
   client: string;
   name: string;
   img?: string;
+  // Industry, shown under the client in the timeline.
+  sector: string;
+  // Technologies used on the engagement: the Skills section reads them too.
+  stack: string[];
   description: string;
 }
 
@@ -84,6 +89,7 @@ export interface ExperienceSection {
   // oldest back to the latest.
   earlierLabel: string;
   latestLabel: string;
+  stackLabel: string;
   elements: ExperienceElement[];
 }
 
@@ -124,13 +130,21 @@ export interface ProjectsSection {
   title: string;
   linkLabel: string;
   liveDemoLabel: string;
-  // Name of the list of projects, and the link to the next one.
+  stackLabel: string;
+  // Name of the row of thumbnails that picks the project.
   navLabel: string;
-  nextLabel: string;
   elements: ProjectElement[];
 }
 
 // --- Contacts ---
+// Another way to reach me, under the email: a profile, or the CV to download.
+export interface ContactChannel {
+  label: string;
+  text: string;
+  href: string;
+  download?: boolean;
+}
+
 export interface ContactsSection {
   id: string;
   type: 'CONTACTS';
@@ -138,6 +152,7 @@ export interface ContactsSection {
   mail: string;
   primaryTitleText: string;
   secondaryTitleText: string;
+  channels: ContactChannel[];
 }
 
 // --- Header ---
