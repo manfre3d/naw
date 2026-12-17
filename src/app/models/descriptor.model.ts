@@ -51,9 +51,17 @@ export interface SkillsSection {
   // "In production at" Avio Aero, ...; "In side projects" Double-O Agent, ...
   productionAtLabel: string;
   sideProjectsLabel: string;
-  // The table of areas: its name and its column headers.
+  // The list of areas, and the lists a skill is linked to.
   tableLabel: string;
-  areaHeader: string;
+  clientsLabel: string;
+  projectsLabel: string;
+  // The status line: how to use the links (mouse, touch), then what is linked.
+  hintPointer: string;
+  hintTouch: string;
+  elsewhereLabel: string;   // a skill no client or project shows
+  openLabel: string;        // link to the picked client or project
+  clearLabel: string;
+  // Key: filled and outlined skills.
   productionHeader: string;
   sideHeader: string;
   areas: SkillArea[];

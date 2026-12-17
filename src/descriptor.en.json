@@ -59,7 +59,7 @@
           "imgHeight": 501,
           "name": "AiPocondriaco",
           "description": "Satirical AI health-anxiety companion. Users describe their symptoms in a streaming chat with Google Gemini, receive a theatrical health assessment and an AI-generated portrait of their imaginary condition. The live demo runs without an API key, with scripted replies.",
-          "tags": ["Angular", "Node.js", "Express", "Google Gemini", "PostgreSQL", "TypeScript"],
+          "tags": ["Angular", "Node.js", "Express.js", "Google Gemini", "PostgreSQL", "TypeScript"],
           "link": "https://github.com/manfre3d/AiPocondriaco",
           "liveUrl": "https://aipocondriaco.onrender.com"
         },
@@ -155,7 +155,13 @@
       "productionAtLabel": "In production at",
       "sideProjectsLabel": "In side projects",
       "tableLabel": "Stack by area",
-      "areaHeader": "Area",
+      "clientsLabel": "Clients",
+      "projectsLabel": "Side projects",
+      "hintPointer": "Point at a skill, a client or a project to see what it links to; click to keep it.",
+      "hintTouch": "Tap a skill, a client or a project to see what it links to.",
+      "elsewhereLabel": "outside the work shown here",
+      "openLabel": "See the details",
+      "clearLabel": "Clear",
       "productionHeader": "In production",
       "sideHeader": "Side projects and other",
       "areas": [

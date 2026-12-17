@@ -1,52 +1,86 @@
 @let section = subDescriptor();
 <div class="section-wrapper">
   <h2 class="section-title">{{ section.title }}</h2>
-  <div class="section-body skills-body">
+  <div class="section-body skills-body" (pointerover)="preview($event)" (pointerleave)="endPreview()"
+       (focusin)="preview($event)" (focusout)="endPreview()" (click)="pick($event)">
     <ul class="core-list" role="list">
       @for (skill of core(); track skill.name) {
-        <li class="core-item">
-          <h3 class="core-name">{{ skill.name }}</h3>
+        <li class="core-item linked" [class.is-dim]="dimsSkills(skill.uses)">
+          <h3 class="core-name">
+            <button type="button" class="core-button" [attr.data-link]="skill.key" [attr.aria-pressed]="pinned() === skill.key">{{ skill.name }}</button>
+          </h3>
           @if (skill.links.length) {
-            <p class="core-proof">{{ skill.label + ' ' }}@for (link of skill.links; track link.href; let last = $last) {<a [href]="link.href">{{ link.label }}</a>@if (!last) {<span>{{ ', ' }}</span>}}</p>
+            <p class="core-proof">{{ skill.label + ' ' }}@for (link of skill.links; track link.href; let last = $last) {<a [href]="link.href" [attr.data-link]="link.key">{{ link.label }}</a>@if (!last) {<span>{{ ', ' }}</span>}}</p>
           }
         </li>
       }
     </ul>
 
-    <p class="stack-key" aria-hidden="true">
-      <span class="stack-key-item"><span class="tag tag--production"></span>{{ section.productionHeader }}</span>
-      <span class="stack-key-item"><span class="tag"></span>{{ section.sideHeader }}</span>
-    </p>
-    <table class="stack-table">
-      <caption class="stack-caption">{{ section.tableLabel }}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{{ section.areaHeader }}</th>
-          <th scope="col">{{ section.productionHeader }}</th>
-          <th scope="col">{{ section.sideHeader }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of rows(); track row.name) {
-          <tr>
-            <th scope="row">{{ row.name }}</th>
-            <td>
-              <ul class="tags" role="list">
-                @for (skill of row.production; track skill) {
-                  <li class="tag tag--production">{{ skill }}</li>
+    <div class="links">
+      <div class="sources">
+        @for (group of [{ label: section.clientsLabel, sources: clients() }, { label: section.projectsLabel, sources: projects() }]; track $index) {
+          @if (group.sources.length) {
+            <div class="source-group">
+              <h3 class="source-title">{{ group.label }}</h3>
+              <ul class="source-list" role="list">
+                @for (source of group.sources; track source.key) {
+                  <li>
+                    <button type="button" class="source linked" [class.is-dim]="dimsSource(source.key)"
+                            [attr.data-link]="source.key" [attr.aria-pressed]="pinned() === source.key">
+                      <span class="source-name">{{ source.label }}</span>
+                      @if (source.detail) { <span class="source-detail">{{ ' ' + source.detail }}</span> }
+                    </button>
+                  </li>
                 }
               </ul>
-            </td>
-            <td>
-              <ul class="tags" role="list">
-                @for (skill of row.side; track skill) {
-                  <li class="tag">{{ skill }}</li>
-                }
-              </ul>
-            </td>
-          </tr>
+            </div>
+          }
         }
-      </tbody>
-    </table>
+      </div>
+
+      <!-- Stacked, a picked skill is explained under its area instead -->
+      <div class="status" [class.status--inline]="pinned()?.startsWith('skill:')">
+        <p class="status-text" role="status">
+          @if (active(); as links) {
+            {{ links.text }}
+          } @else {
+            <span class="hint-pointer">{{ section.hintPointer }}</span>
+            <span class="hint-touch">{{ section.hintTouch }}</span>
+          }
+        </p>
+        @if (pinnedLinks(); as links) {
+          <p class="status-actions">
+            @if (links.href) { <a [href]="links.href">{{ section.openLabel }}</a> }
+            <button type="button" class="status-clear" (click)="clear()">{{ section.clearLabel }}</button>
+          </p>
+        }
+      </div>
+
+      <div class="areas">
+        <dl class="area-list" [attr.aria-label]="section.tableLabel">
+          @for (area of areas(); track area.name) {
+            <div class="area">
+              <dt class="area-name">{{ area.name }}</dt>
+              <dd class="tags">
+                @for (skill of area.skills; track skill.key) {
+                  <button type="button" class="tag linked" [class.tag--production]="skill.production" [class.is-dim]="dimsSkills([skill.name])"
+                          [attr.data-link]="skill.key" [attr.aria-pressed]="pinned() === skill.key">{{ skill.name }}</button>
+                }
+              </dd>
+              @for (skill of area.skills; track skill.key) {
+                @if (pinned() === skill.key) {
+                  <dd class="area-detail" aria-hidden="true">{{ pinnedLinks()?.text }}</dd>
+                }
+              }
+            </div>
+          }
+        </dl>
+      </div>
+
+      <p class="stack-key">
+        <span class="stack-key-item"><span class="swatch swatch--production"></span>{{ section.productionHeader }}</span>
+        <span class="stack-key-item"><span class="swatch"></span>{{ section.sideHeader }}</span>
+      </p>
+    </div>
   </div>
 </div>

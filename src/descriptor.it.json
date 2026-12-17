@@ -59,7 +59,7 @@
           "imgHeight": 501,
           "name": "AiPocondriaco",
           "description": "AI companion ipocondriaco satirico. L'utente descrive i sintomi in una chat in streaming con Google Gemini, riceve una valutazione teatrale del proprio stato di salute e un ritratto AI della condizione immaginaria. La demo online gira senza API key, con risposte preimpostate.",
-          "tags": ["Angular", "Node.js", "Express", "Google Gemini", "PostgreSQL", "TypeScript"],
+          "tags": ["Angular", "Node.js", "Express.js", "Google Gemini", "PostgreSQL", "TypeScript"],
           "link": "https://github.com/manfre3d/AiPocondriaco",
           "liveUrl": "https://aipocondriaco.onrender.com"
         },
@@ -150,12 +150,18 @@
         { "name": "Angular", "uses": ["Angular"] },
         { "name": "TypeScript", "uses": ["TypeScript"] },
         { "name": "Java e Spring Boot", "uses": ["Spring Boot"] },
-        { "name": "API LLM e agenti", "uses": ["AI Agents", "OpenAI", "Google Gemini"] }
+        { "name": "API LLM e agenti", "uses": ["Agenti IA", "OpenAI", "Google Gemini"] }
       ],
       "productionAtLabel": "In produzione presso",
       "sideProjectsLabel": "Nei progetti personali",
       "tableLabel": "Stack per area",
-      "areaHeader": "Area",
+      "clientsLabel": "Clienti",
+      "projectsLabel": "Progetti personali",
+      "hintPointer": "Passa su una competenza, un cliente o un progetto per vedere i collegamenti; clic per fissarli.",
+      "hintTouch": "Tocca una competenza, un cliente o un progetto per vedere i collegamenti.",
+      "elsewhereLabel": "fuori dai lavori mostrati qui",
+      "openLabel": "Apri la scheda",
+      "clearLabel": "Azzera",
       "productionHeader": "In produzione",
       "sideHeader": "Progetti personali e altro",
       "areas": [
@@ -164,7 +170,7 @@
         { "name": "Dati", "skills": ["Oracle", "Cassandra", "PostgreSQL", "SQL Server", "Vector databases"] },
         { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "Azure", "AWS"] },
         { "name": "Monitoraggio e test", "skills": ["Kibana", "Dynatrace", "Splunk", "Eggplant", "Telerik Test Studio"] },
-        { "name": "AI", "skills": ["AI Agents", "OpenAI", "Google Gemini"] }
+        { "name": "AI", "skills": ["Agenti IA", "OpenAI", "Google Gemini"] }
       ]
     },
     {

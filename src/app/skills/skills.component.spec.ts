@@ -14,7 +14,13 @@ const SECTION: SkillsSection = {
   productionAtLabel: 'In production at',
   sideProjectsLabel: 'In side projects',
   tableLabel: 'Stack by area',
-  areaHeader: 'Area',
+  clientsLabel: 'Clients',
+  projectsLabel: 'Side projects',
+  hintPointer: 'Point at a skill',
+  hintTouch: 'Tap a skill',
+  elsewhereLabel: 'outside the work shown here',
+  openLabel: 'See the details',
+  clearLabel: 'Clear',
   productionHeader: 'In production',
   sideHeader: 'Side projects and other',
   areas: [
@@ -75,20 +81,80 @@ describe('SkillsComponent', () => {
     expect(llm.querySelector('a')!.getAttribute('href')).toBe('#projects/double-o-agent');
   });
 
-  it('splits every area into skills used in production and the rest', () => {
-    const rows = Array.from(el.querySelectorAll('tbody tr'));
-    expect(rows.map((r) => text(r.querySelector('th')!))).toEqual(['Frontend', 'AI']);
-    const [production, side] = Array.from(rows[0].querySelectorAll('td'));
-    expect(Array.from(production.querySelectorAll('.tag--production')).map(text)).toEqual(['Angular']);
-    expect(Array.from(side.querySelectorAll('.tag')).map(text)).toEqual(['Vue.js']);
-    expect(rows[1].querySelectorAll('.tag--production').length).toBe(0);
-    expect(Array.from(el.querySelectorAll('thead th')).map(text)).toEqual(['Area', 'In production', 'Side projects and other']);
+  const item = (name: string) => Array.from(el.querySelectorAll<HTMLButtonElement>('button[data-link]'))
+    .find((b) => text(b).startsWith(name) && !b.classList.contains('core-button'))!;
+  const lit = (selector: string) => Array.from(el.querySelectorAll(`${selector}:not(.is-dim)`)).map(text);
+  const status = () => text(el.querySelector('.status-text')!);
+  const send = (target: Element, event: Event) => { target.dispatchEvent(event); fixture.detectChanges(); };
+  const over = (target: Element, pointerType = 'mouse') =>
+    send(target, new PointerEvent('pointerover', { bubbles: true, pointerType }));
+  const leave = () => send(el.querySelector('.skills-body')!, new PointerEvent('pointerleave'));
+  const click = (target: HTMLElement) => { target.click(); fixture.detectChanges(); };
+
+  it('lists every area, the skills used in production first and filled', () => {
+    fixture.componentRef.setInput('subDescriptor', { ...SECTION, areas: [{ name: 'Frontend', skills: ['Vue.js', 'Angular'] }] });
+    fixture.detectChanges();
+    expect(Array.from(el.querySelectorAll('.area .tag')).map(text)).toEqual(['Angular', 'Vue.js']);
+    expect(Array.from(el.querySelectorAll('.tag--production')).map(text)).toEqual(['Angular']);
   });
 
-  it('shows no proof when nothing names the skill', () => {
+  it('lights what a skill is linked to while it is pointed at, and says it', () => {
+    over(item('Angular'));
+    expect(lit('.source-list .source')).toEqual(['Avio Aero Aerospace', 'Faber IoT', 'Double-O Agent']);
+    expect(lit('.tag')).toEqual(['Angular']);
+    expect(status()).toBe('Angular: in production at Avio Aero and Faber; in side projects Double-O Agent.');
+
+    leave();
+    expect(el.querySelectorAll('.is-dim').length).toBe(0);
+    expect(status()).toContain('Point at a skill');
+  });
+
+  it('lights the stack of a client, and the core skills in it', () => {
+    over(item('Avio Aero'));
+    expect(lit('.tag')).toEqual(['Angular']);
+    expect(lit('.source')).toEqual(['Avio Aero Aerospace']);
+    expect(Array.from(el.querySelectorAll('.core-item:not(.is-dim) .core-name')).map(text)).toEqual(['Angular']);
+  });
+
+  it('previews on keyboard focus, not on a tap', () => {
+    over(item('Angular'), 'touch');
+    expect(el.querySelectorAll('.is-dim').length).toBe(0);
+
+    const angular = item('Angular');
+    const focusVisible = spyOn(angular, 'matches').and.returnValue(false);
+    send(angular, new FocusEvent('focusin', { bubbles: true }));
+    expect(el.querySelectorAll('.is-dim').length).toBe(0);
+
+    focusVisible.and.returnValue(true);
+    send(angular, new FocusEvent('focusin', { bubbles: true }));
+    expect(el.querySelectorAll('.is-dim').length).toBeGreaterThan(0);
+  });
+
+  it('keeps a clicked item until it is clicked again or cleared', () => {
+    const client = item('Avio Aero');
+    click(client);
+    leave();
+    expect(client.getAttribute('aria-pressed')).toBe('true');
+    expect(lit('.source')).toEqual(['Avio Aero Aerospace']);
+    expect(el.querySelector('.status-actions a')!.getAttribute('href')).toBe('#experience/avio-aero');
+
+    over(item('OpenAI'));
+    expect(lit('.source')).toEqual(['Double-O Agent', 'py-tts']);
+    leave();
+    expect(lit('.source')).toEqual(['Avio Aero Aerospace']);
+
+    click(client);
+    expect(el.querySelectorAll('.is-dim').length).toBe(0);
+
+    click(item('Vue.js'));
+    expect(status()).toBe('Vue.js: outside the work shown here.');
+    click(el.querySelector<HTMLElement>('.status-clear')!);
+    expect(el.querySelectorAll('.is-dim, [aria-pressed="true"]').length).toBe(0);
+  });
+
+  it('shows no proof and no sources when there is no evidence', () => {
     fixture.componentRef.setInput('related', []);
     fixture.detectChanges();
-    expect(el.querySelectorAll('.core-proof').length).toBe(0);
-    expect(el.querySelectorAll('tbody .tag--production').length).toBe(0);
+    expect(el.querySelectorAll('.core-proof, .source, .tag--production').length).toBe(0);
   });
 });
