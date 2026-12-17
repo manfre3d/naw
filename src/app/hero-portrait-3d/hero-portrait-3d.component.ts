@@ -14,13 +14,14 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import type * as THREE from 'three';
+import { PortraitTurn } from './portrait-turn';
 
 // Browser-only 3D portrait rendered into the hero photo frame. The static
 // <img> sibling stays as the SSR / reduced-motion / load-failure fallback: the
 // canvas is transparent until the model loads, then fades in over the photo.
 // Still at rest: the host sets the pose (yaw), dragging turns the figure on top
-// of it, releasing eases it back to the pose. Frames are rendered on demand
-// only (pose change, drag, ease-back, resize).
+// of it, letting go swings it back to the pose (PortraitTurn). Frames are
+// rendered on demand only (pose change, drag, swing, resize).
 @Component({
   selector: 'app-hero-portrait-3d',
   standalone: true,
@@ -150,31 +151,25 @@ export class HeroPortrait3dComponent implements OnDestroy {
     scene.add(group);
 
     // ── Render on demand ─────────────────────────────────────────────────────
-    // Resting 3/4 pose with a slight chin-up, turned by the yaw input. Drag adds
-    // a yaw offset (at most ~57° either way); on release it eases back to the pose.
+    // Resting 3/4 pose with a slight chin-up, turned by the yaw input and the drag.
     const BASE_YAW = 0.24;
     const BASE_PITCH = 0.05;
-    const MAX_TURN = 1.0;
     // Fixed radians per CSS pixel, so the same hand movement turns the figure
-    // the same amount at every frame size (MAX_TURN after ~190px).
+    // the same amount at every frame size (its ~57° limit after ~190px).
     const TURN_PER_PX = Math.PI / 600;
-    group.rotation.set(BASE_PITCH, BASE_YAW + this.poseYaw, 0);
+    // Speed of the one small swing that greets on load (~12°).
+    const GREETING_SPEED = -2.5;
+    const turn = new PortraitTurn(this.poseYaw);
+    group.rotation.set(BASE_PITCH, BASE_YAW + turn.angle, 0);
 
-    let dragTurn = 0;
-    let turn = this.poseYaw;
     let dragging = false;
     let lastT = 0;
     const renderFrame = (now: number) => {
-      const dt = lastT ? Math.min((now - lastT) / 1000, 0.05) : 1 / 60;
+      const dt = lastT ? Math.min(Math.max(now - lastT, 1) / 1000, 0.05) : 1 / 60;
       lastT = now;
-      // Exponential ease, frame-rate independent: snappy under the finger,
-      // softer on the way back to rest and between poses (~0.6s, like the
-      // CSS framing).
-      const turnTarget = this.poseYaw + dragTurn;
-      turn += (turnTarget - turn) * (1 - Math.exp(-dt * (dragging ? 18 : 6)));
-      const settled = !dragging && Math.abs(turnTarget - turn) < 1e-4;
-      if (settled) turn = turnTarget;
-      group.rotation.y = BASE_YAW + turn;
+      turn.setPose(this.poseYaw);
+      const settled = turn.step(dt);
+      group.rotation.y = BASE_YAW + turn.angle;
       renderer.render(scene, camera);
       this.rafId = settled ? 0 : requestAnimationFrame(renderFrame);
       if (settled) lastT = 0;
@@ -192,26 +187,34 @@ export class HeroPortrait3dComponent implements OnDestroy {
     canvasEl.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       dragging = true;
+      turn.grab();
       startX = e.clientX;
       canvasEl.setPointerCapture(e.pointerId);
       canvasEl.classList.add('is-dragging');
     }, { signal });
     canvasEl.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      const dx = e.clientX - startX;
-      dragTurn = Math.max(-MAX_TURN, Math.min(MAX_TURN, dx * TURN_PER_PX));
+      turn.drag((e.clientX - startX) * TURN_PER_PX);
       requestRender();
     }, { signal });
     const release = () => {
       if (!dragging) return;
       dragging = false;
-      dragTurn = 0;
+      turn.release();
       canvasEl.classList.remove('is-dragging');
       requestRender();
     };
     canvasEl.addEventListener('pointerup', release, { signal });
     canvasEl.addEventListener('pointercancel', release, { signal });
     canvasEl.addEventListener('lostpointercapture', release, { signal });
+
+    // Waits for the cross-fade to end: the photo under it is a still of the
+    // resting pose, so turning earlier would show two figures.
+    canvasEl.addEventListener('transitionend', () => {
+      if (this.poseYaw !== 0) return;
+      turn.nudge(GREETING_SPEED);
+      requestRender();
+    }, { signal, once: true });
 
     this.resizeObs = new ResizeObserver(() => {
       W = frame.clientWidth || W;
