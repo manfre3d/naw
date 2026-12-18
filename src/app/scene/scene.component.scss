@@ -9,7 +9,6 @@
 :host {
   --scene-h: 100%;
   --scene-pos: 50% 50%;
-  --scene-zoom: 1;
 
   display: block;
   position: relative;
@@ -19,12 +18,6 @@
   @media #{$stacked} {
     --scene-h: var(--scene-photo-h);
     --scene-pos: 88% 50%;
-  }
-
-  // Wide, the film is closed in on the subject: uncropped, the subject sits small
-  // in the frame and the tower takes the screen.
-  @media #{$wide} {
-    --scene-zoom: 1.6;
   }
 }
 
@@ -49,8 +42,6 @@
   height: 100%;
   object-fit: cover;
   object-position: var(--scene-pos);
-  transform: scale(var(--scene-zoom));
-  transform-origin: 78% 30%;
   opacity: 0;
   pointer-events: none;
 
@@ -67,15 +58,23 @@
 // under the controls.
 .scene-shade {
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 78%, transparent), color-mix(in srgb, var(--color-bg) 62%, transparent) 42%, color-mix(in srgb, var(--color-bg) 20%, transparent) 56%, transparent 66%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 70%, transparent), color-mix(in srgb, var(--color-bg) 45%, transparent) 40%, color-mix(in srgb, var(--color-bg) 10%, transparent) 52%, transparent 60%),
     linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 14%),
     linear-gradient(0deg, color-mix(in srgb, var(--color-bg) 80%, transparent), transparent 28%);
 
-  // The bottom ramp spans the lower 38% of the photo, under the name.
+  // Short screens set the text over the beam: the fade holds longer.
+  @media #{$short-landscape} {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 86%, transparent), color-mix(in srgb, var(--color-bg) 74%, transparent) 42%, color-mix(in srgb, var(--color-bg) 20%, transparent) 56%, transparent 66%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 14%);
+  }
+
+  // The bottom ramp spans the lower half of the photo, where the name sits
+  // over the beam.
   @media #{$stacked} {
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 85%, transparent), color-mix(in srgb, var(--color-bg) 72%, transparent) var(--header-h), transparent calc(var(--header-h) * 2.2)),
-      linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 70%, transparent) 13%, transparent 38%);
+      linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 90%, transparent) 20%, color-mix(in srgb, var(--color-bg) 55%, transparent) 34%, transparent 50%);
   }
 }
 
@@ -140,7 +139,7 @@
   gap: 2px;
   padding: 0 var(--space-1) 0 var(--space-2);
   border: 1px solid var(--color-border);
-  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
   backdrop-filter: blur(8px);
 
   @media #{$stacked} { padding: 0 2px 0 var(--space-1); }
@@ -178,7 +177,7 @@
     inset: 7px 0;
     border: 1.5px solid color-mix(in srgb, var(--color-text) 70%, transparent);
     border-radius: var(--radius-sm);
-    background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+    background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
   }
 
   &[aria-checked='true']::before {
