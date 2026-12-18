@@ -1,8 +1,3 @@
-export interface LinkElement {
-  link: string;
-  label: string;
-}
-
 export interface NavItem {
   description: string;
   link: string;

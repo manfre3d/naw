@@ -159,6 +159,8 @@ hr {
   @media #{$stacked} {
     --header-h: 56px;
     --tabbar-h: calc(64px + env(safe-area-inset-bottom));
+    // Compact Profile: the photo band the hero text starts under.
+    --scene-photo-h: 51svh;
   }
 
   @media #{$short-landscape} { --header-h: 52px; }

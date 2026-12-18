@@ -16,7 +16,7 @@
   background-color: var(--color-bg);
 
   @media #{$stacked} {
-    --scene-h: 51svh;
+    --scene-h: var(--scene-photo-h);
     --scene-pos: 88% 50%;
   }
 }
