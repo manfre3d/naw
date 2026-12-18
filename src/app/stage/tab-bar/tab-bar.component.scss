@@ -1,0 +1,72 @@
+:host {
+  display: block;
+}
+
+.tabs {
+  height: var(--tabbar-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: color-mix(in srgb, var(--color-bg) 96%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.tabs-list {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 100%;
+  color: color-mix(in srgb, var(--color-text) 68%, transparent);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  line-height: 1.2;
+
+  &:hover { color: var(--color-text); }
+
+  &:focus-visible { outline-offset: -4px; }
+
+  &[aria-current='page'] {
+    color: var(--color-accent-text);
+    font-weight: 600;
+
+    // The 2px mark on top of the active tab, over the bar's edge.
+    &::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 28%;
+      right: 28%;
+      height: 2px;
+      border-radius: 0 0 2px 2px;
+      background-color: var(--color-accent);
+    }
+  }
+
+  // Five labels down to 320px: the longest ("Competenze") still fits whole.
+  @media (max-width: 370px) {
+    font-size: 0.625rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+.tab-icon {
+  font-size: 1.375rem;
+}
+
+.tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -100,13 +100,8 @@ hr {
   --color-status-available: #4ADE80;
   --color-logo-plate:       #FFFFFF;  // behind third-party logos
 
-  // Deprecated v1 band tokens: aliases until every component drops them.
-  --color-band-bg:         var(--color-bg);
-  --color-band-text:       var(--color-text);
-  --color-band-text-muted: var(--color-muted);
-  --color-band-rule:       var(--color-border);
-  --color-band-focus:      var(--color-accent);
-  --color-band-status:     var(--color-status-available);
+  // Text over the scene keeps a soft shade under it.
+  --shadow-text: 0 1px 2px rgb(0 0 0 / 0.45);
 
   // Radii
   --radius-sm: 8px;
@@ -156,17 +151,17 @@ hr {
   --gutter: clamp(1.25rem, 4vw, 2rem);
   --grid-gap: 2rem;
   --page-max: calc(var(--content-max) + 2 * var(--gutter));
-  --header-h: 56px;
+  // The home page's bars: the top bar, and (compact only) the tab bar at the
+  // foot of the screen, which also clears the phone's home indicator.
+  --header-h: 64px;
+  --tabbar-h: 0px;
 
-  // Solid accent band: the whole home page (header, stage, footer) and the
-  // legal pages' footer. Its text tokens hold in both themes; the dark theme
-  // only deepens the surface.
-  --color-band-bg:         var(--color-accent-solid);
-  --color-band-text:       #FFFFFF;  // 5.45:1 on the band
-  --color-band-text-muted: #E6F4F8;  // 4.84:1, body text only (≥14px)
-  --color-band-rule:       rgba(255, 255, 255, 0.28);
-  --color-band-focus:      #FFFFFF;  // focus ring on the band (accent ring is 1.25:1 there)
-  --color-band-status:     #4ADE80;  // "available" dot on the band, 3.1:1 (UI contrast)
+  @media #{$stacked} {
+    --header-h: 56px;
+    --tabbar-h: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  @media #{$short-landscape} { --header-h: 52px; }
 
   color-scheme: dark;
 }
@@ -178,7 +173,6 @@ html, body {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 a {
@@ -188,8 +182,8 @@ a {
 }
 
 ::selection {
-  background-color: var(--color-accent-solid);  // raw accent left white text below AA (2.9:1 dark)
-  color: #fff;
+  background-color: var(--color-accent-solid);
+  color: var(--color-on-accent);
 }
 
 // Keyboard-only focus ring — invisible to mouse users, clear for keyboard nav
@@ -202,40 +196,30 @@ a {
   outline: none;
 }
 
+// Targets of a focus move (a topic's heading, <main> after the skip link):
+// focus lands there for the next Tab, with no ring around text.
+[tabindex='-1']:focus {
+  outline: none;
+}
+
 // ── Section layout ────────────────────────────────────────────────────────────
-// A section is one topic of the stage, in its content column.
-// Markup: .section-wrapper > h2.section-title + .section-body
-// A topic that shows its own picture (a project's screenshot, the career
-// timeline) puts it in .section-aside: wide, it stands in the figure's
-// column, the five columns right of the panel, centred in the screen's
-// height (the stage steps the figure aside for those topics); stacked, it
-// stays where it is in the flow.
+// A section is one topic of the stage, in its column (the stage spaces the
+// column from the bars and the screen's edges).
+// Markup: .section-wrapper > app-section-title + .section-body
 .section-wrapper {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  padding: clamp(var(--space-6), 8vh, var(--space-8)) 0 var(--space-8);
-
-  // Wide, nothing follows the panel in its column: the footer is in the rail.
-  @media #{$wide} { padding-bottom: var(--space-5); }
-
-  @media (max-width: 860px) {
-    gap: var(--space-5);
-    padding-top: var(--space-5);
-  }
+  gap: var(--space-5);
 }
 
-.section-aside {
-  @media #{$wide} {
-    position: absolute;
-    top: 0;
-    left: calc(100% + var(--grid-gap));
-    width: 100%;
-    height: var(--stage-h);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+// Profile covers the whole screen over the scene: only its own controls take
+// the pointer, the rest of it lets clicks through to the scene's (pause, outfit).
+.panel.is-hero {
+  pointer-events: none;
+
+  :is(a, button, input, label, select, textarea, summary, [tabindex]) {
+    pointer-events: auto;
   }
 }
 

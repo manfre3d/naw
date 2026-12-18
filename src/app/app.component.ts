@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -9,4 +10,15 @@ import { RouterOutlet } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.component.scss'
 })
-export class AppComponent {}
+export class AppComponent {
+  private readonly doc = inject(DOCUMENT);
+
+  // Focus <main> without touching the hash: on the home page the hash is the
+  // open topic, and #main-content is not one.
+  skipToMain(event: Event): void {
+    const main = this.doc.getElementById('main-content');
+    if (!main) return;
+    event.preventDefault();
+    main.focus();
+  }
+}
