@@ -1,24 +1,119 @@
-// On the band, like the stage under it. The site controls read the global
-// tokens, which the .band primitive re-points to the band palette.
+@use '../stage/layout' as *;
+
+// Wide: over the scene, on a soft shade of the ground that fades into it.
+// Compact: the name and the language only, on the ground (clear on Profile,
+// where the scene shows through).
 :host {
   display: block;
 }
 
-.nav-inner {
+.bar {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: var(--header-h);
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding-inline: var(--stage-x);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: calc(var(--header-h) * 2.2);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg) 85%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 55%, transparent) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  @media #{$stacked} {
+    justify-content: space-between;
+    background-color: var(--color-bg);
+
+    &::before { content: none; }
+
+    :host(.is-profile) & { background-color: transparent; }
+  }
 }
 
-.nav-brand {
+.bar-brand {
   font-family: var(--font-display);
   font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 600;
   white-space: nowrap;
   color: var(--color-text);
+  text-shadow: var(--shadow-text);
+  margin-right: clamp(var(--space-4), 2.8vw, 2.5rem);
+
+  @media #{$stacked} { font-size: var(--text-base); }
+}
+
+.bar-brand-full {
+  @media #{$stacked} { display: none; }
+}
+
+.bar-brand-short {
+  display: none;
+
+  @media #{$stacked} { display: inline; }
+}
+
+.bar-nav {
+  @media #{$stacked} { display: none; }
+}
+
+.bar-nav-list {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-link {
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  padding-inline: clamp(0.375rem, 0.85vw, 0.75rem);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  text-shadow: var(--shadow-text);
+  transition: color var(--transition-fast);
+
+  &:hover { color: var(--color-text); }
+
+  &[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--color-accent);
+  }
+
+  @media #{$short-landscape} { font-size: var(--text-sm); }
+}
+
+// The language, after the topics behind a thin rule.
+.bar-lang {
+  position: relative;
+  margin-left: var(--space-2);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 0.5rem);
+    height: 1rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  }
+
+  // The buttons' 44px targets reach past the text: line the text up with the gutter.
+  @media #{$stacked} {
+    margin: 0 -0.75rem 0 0;
+
+    &::before { content: none; }
+  }
 }

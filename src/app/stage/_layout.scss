@@ -1,9 +1,8 @@
 // Breakpoints of the stage, shared by its parts.
-// Stacked: phones and narrow windows in portrait, or tall enough to stack.
-// Short landscape (phone on its side, low windows) keeps the wide layout.
+// Stacked (compact): phones and narrow windows in portrait, or tall enough to
+// stack. A top bar with the name and the language, a tab bar at the foot.
 $stacked: '(max-width: 860px) and (orientation: portrait), (max-width: 860px) and (min-height: 541px)';
+// Short landscape (phone on its side, low windows) keeps the wide layout, sized down.
 $short-landscape: '(orientation: landscape) and (max-height: 540px)';
-// Everything that is not stacked: the wide layout.
+// Everything that is not stacked: the wide layout (top nav, no tab bar).
 $wide: '(min-width: 861px), (orientation: landscape) and (max-height: 540px)';
-// Wide and tall enough for the footer to sit under the topics.
-$rail-footer: '(min-width: 861px) and (min-height: 541px)';

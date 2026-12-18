@@ -1,6 +1,18 @@
-<header role="banner">
-  <div class="nav-inner">
-    <a href="#home" class="nav-brand">Manfredi Piraino</a>
-    <app-site-controls />
-  </div>
+<header class="bar" role="banner">
+  <a class="bar-brand" [href]="home()">
+    <span class="bar-brand-full">Manfredi Piraino</span>
+    <span class="bar-brand-short">M. Piraino</span>
+  </a>
+
+  <nav class="bar-nav" [attr.aria-label]="navLabel()">
+    <ul class="bar-nav-list" role="list">
+      @for (topic of topics(); track topic.id) {
+        <li>
+          <a class="bar-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <app-site-controls class="bar-lang" />
 </header>

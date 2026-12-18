@@ -3,7 +3,7 @@
   <app-site-controls />
 </header>
 
-<main id="main-content" class="legal">
+<main id="main-content" class="legal" tabindex="-1">
   <h1 class="section-title legal-title">{{ document().title }}</h1>
   <p class="legal-updated">{{ content().ui.updatedLabel }}: {{ document().updated }}</p>
 
@@ -32,7 +32,7 @@
   <a href="./" class="btn-outline legal-back">{{ content().ui.home }}</a>
 </main>
 
-<footer class="legal-footer band">
+<footer class="legal-footer">
   <span class="legal-footer-copy">© {{ year }} Manfredi Piraino</span>
   <nav class="legal-footer-links">
     <a href="privacy/" [attr.aria-current]="docKey === 'privacy' ? 'page' : null">{{ content().ui.privacy }}</a>

@@ -59,22 +59,11 @@ export interface SkillsSection {
   title: string;
   lead: string;  // one line under the title
   core: CoreSkill[];
-  // "In production at" Avio Aero, ...; "In side projects" Double-O Agent, ...
-  productionAtLabel: string;
+  // Evidence under each core skill: "In production" Avio Aero, ...; "Side projects" Double-O Agent, ...
+  productionLabel: string;
   sideProjectsLabel: string;
-  // The list of areas, and the lists a skill is linked to.
+  // Title of the card with the areas.
   tableLabel: string;
-  clientsLabel: string;
-  projectsLabel: string;
-  // The status line: how to use the links (mouse, touch), then what is linked.
-  hintPointer: string;
-  hintTouch: string;
-  elsewhereLabel: string;   // a skill no client or project shows
-  openLabel: string;        // link to the picked client or project
-  clearLabel: string;
-  // Key: filled and outlined skills.
-  productionHeader: string;
-  sideHeader: string;
   areas: SkillArea[];
 }
 
@@ -82,8 +71,7 @@ export interface SkillsSection {
 export interface ExperienceProject {
   client: string;
   name: string;
-  img?: string;
-  // Industry, shown under the client in the timeline.
+  // Industry, shown under the client in the list.
   sector: string;
   // Technologies used on the engagement: the Skills section reads them too.
   stack: string[];
@@ -103,12 +91,9 @@ export interface ExperienceSection {
   style: string;
   title: string;
   lead: string;  // one line under the title
-  // Name of the list of clients (the timeline and the stacked bar).
+  // Name of the list of clients.
   navLabel: string;
-  // Link to the next, older client ("Earlier: BPER Banca"), and from the
-  // oldest back to the latest.
-  earlierLabel: string;
-  latestLabel: string;
+  roleLabel: string;
   stackLabel: string;
   elements: ExperienceElement[];
 }
@@ -203,7 +188,6 @@ export interface FooterSection {
   type: 'FOOTER';
   style: string;
   footerText: string;
-  linkElements: LinkElement[];
   legalLinks: NavItem[];
 }
 

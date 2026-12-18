@@ -53,16 +53,19 @@ describe('ProjectsComponent', () => {
       .filter((p) => !p.hasAttribute('hidden'))
       .map((p) => p.querySelector('.project-name')!.textContent!.trim());
 
-  it('renders every project in descriptor order under one title', () => {
+  it('renders every project in descriptor order under one titled heading', () => {
     expect(el.querySelectorAll('h2').length).toBe(1);
-    expect(el.querySelector('h2.section-title')!.textContent!.trim()).toBe('Projects');
-    expect(el.querySelector('.section-body')).toBeNull();
+    const title = el.querySelector('h2')!;
+    expect(title.id).toBe('projects-title');
+    expect(title.textContent!.trim()).toBe('Projects');
+    expect(el.querySelector('.section-lead')!.textContent!.trim()).toBe('Lead');
+    expect(el.querySelector('.section-wrapper')!.classList).toContain('enter');
+    expect(el.querySelector('.section-aside')).toBeNull();
     expect(texts('.project-name')).toEqual(['Alpha', 'Gamma', 'Delta']);
-    expect(el.querySelector('h3.project-name')).not.toBeNull();
     expect(el.querySelector('button')).toBeNull();
   });
 
-  const screenshots = () => Array.from(el.querySelectorAll<HTMLImageElement>('.section-aside .project-image'));
+  const screenshots = () => Array.from(el.querySelectorAll<HTMLImageElement>('.project-image'));
 
   it('reserves image space with intrinsic width and height, eager for the first only', () => {
     const [alpha, gamma] = screenshots();
@@ -86,15 +89,25 @@ describe('ProjectsComponent', () => {
     expect(shown()).toEqual(['Gamma']);
     expect(project('Alpha').getAttribute('hidden')).toBe('until-found');
     expect(project('Delta').getAttribute('hidden')).toBe('until-found');
-    expect(screenshots().filter((img) => !img.hidden).map((img) => img.alt)).toEqual(['Gamma']);
   });
 
-  it('links each project by its thumbnail and name, marking the one shown', () => {
+  it('fades in the project picked, on every switch', () => {
+    const fading = () => Array.from(el.querySelectorAll('.project.swap-in')).map((p) => p.querySelector('.project-name')!.textContent!.trim());
+    expect(fading()).toEqual(['Alpha']);
+    go('#projects/gamma');
+    expect(fading()).toEqual(['Gamma']);
+    go('#projects/alpha');
+    expect(fading()).toEqual(['Alpha']);
+  });
+
+  it('links each project by its thumbnail, name and first two tags, marking the one shown', () => {
     go('#projects/delta');
     const nav = el.querySelector('nav')!;
     expect(nav.getAttribute('aria-label')).toBe('Projects');
     const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a'));
-    expect(links.map((a) => a.textContent!.trim())).toEqual(['Alpha', 'Gamma', 'Delta']);
+    expect(links.map((a) => a.querySelector('.thumb-name')!.textContent!.trim())).toEqual(['Alpha', 'Gamma', 'Delta']);
+    expect(links[0].querySelector('.thumb-tags')!.textContent!.trim()).toBe('Angular · Java');
+    expect(links[1].querySelector('.thumb-tags')).toBeNull();
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['#projects/alpha', '#projects/gamma', '#projects/delta']);
     expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, null, 'page']);
     links.forEach((a) => expect(a.querySelector('img')!.getAttribute('alt')).toBe(''));
@@ -115,26 +128,31 @@ describe('ProjectsComponent', () => {
     expect(gamma.querySelector('.project-more')).toBeNull();
   });
 
-  it('shows tags as plain text and no links when the project has none', () => {
+  it('lists the tags as a named list, and no links when the project has none', () => {
     const alpha = project('Alpha');
-    expect(alpha.querySelector('.project-tags')?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Stack: Angular, Java');
-    expect(alpha.querySelector('.project-name a')).toBeNull();
+    const tags = alpha.querySelector('ul.tags')!;
+    expect(tags.getAttribute('aria-label')).toBe('Stack');
+    expect(Array.from(tags.querySelectorAll('li')).map((li) => li.textContent!.trim())).toEqual(['Angular', 'Java']);
     expect(alpha.querySelector('.project-links')).toBeNull();
+    expect(project('Gamma').querySelector('ul.tags')).toBeNull();
   });
 
-  it('links the name to the live demo and offers demo plus source links', () => {
+  it('offers the live demo and the source in a new tab, each with its icon', () => {
     const gamma = project('Gamma');
-    expect(gamma.querySelector<HTMLAnchorElement>('.project-name a')!.href).toBe('https://example.com/c');
     const links = Array.from(gamma.querySelectorAll<HTMLAnchorElement>('.project-link'));
     expect(links.map((a) => a.textContent!.trim())).toEqual(['Live demo', 'Source on GitHub']);
+    expect(links.map((a) => a.href)).toEqual(['https://example.com/c', 'https://example.com/c-src']);
     expect(links[0].classList).toContain('project-link--primary');
+    expect(links.map((a) => a.querySelector('app-icon')!.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
     const nameId = gamma.querySelector('.project-name')!.id;
-    links.forEach((a) => expect(a.getAttribute('aria-describedby')).toBe(nameId));
+    links.forEach((a) => {
+      expect(a.getAttribute('aria-describedby')).toBe(nameId);
+      expect(a.target).toBe('_blank');
+      expect(a.rel).toBe('noopener noreferrer');
+    });
   });
 
-  it('falls back to the repository when there is no live demo', () => {
-    const delta = project('Delta');
-    expect(delta.querySelector<HTMLAnchorElement>('.project-name a')!.href).toBe('https://example.com/d');
-    expect(texts('.project-link').filter((t) => t === 'Live demo').length).toBe(1);
+  it('offers only the source when there is no live demo', () => {
+    expect(Array.from(project('Delta').querySelectorAll('.project-link')).map((a) => a.textContent!.trim())).toEqual(['Source on GitHub']);
   });
 });

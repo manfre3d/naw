@@ -1,308 +1,194 @@
-@use '../stage/layout' as *;
-
+// Wide (the panel, not the window): clients beside the card. Narrow: one
+// card whose clients open like an accordion.
 :host {
   display: block;
+  container-type: inline-size;
 }
 
-p {
-  margin: 0;
+p { margin: 0; }
+
+.experience {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+
+  @container (min-width: 40rem) {
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+  }
 }
 
-// --- Clients bar (stacked only; wide, the timeline is the navigation) ---
-.client-bar {
+// --- Clients, grouped by employer (wide) ---
+.clients {
   display: none;
 
-  @media #{$stacked} {
-    display: block;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    border-bottom: 1px solid var(--color-border);
-    overflow-x: auto;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar { display: none; }
+  @container (min-width: 40rem) {
+    display: grid;
+    gap: var(--space-5);
   }
 }
 
-.client-bar__list {
-  display: flex;
-  gap: var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-// Client over sector, as in the timeline.
-.client-bar__link {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding-block: var(--space-2);
-  white-space: nowrap;
-  color: var(--color-muted);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-
-  &:hover { color: var(--color-text); }
-
-  &[aria-current='page'] {
-    color: var(--color-text);
-
-    .client-bar__client { text-decoration-color: currentColor; }
-  }
-}
-
-.client-bar__client {
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.3;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color var(--transition-fast);
-}
-
-.client-bar__sector {
-  font-size: var(--text-xs);
-  line-height: 1.4;
-}
-
-// --- The active engagement ---
-// No box on .engagement itself: the hidden ones keep a box (until-found).
-// Wide, the timeline names the employer and the role: stacked, this does.
-.employer {
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--color-border);
-
-  @media #{$wide} { display: none; }
-}
-
-.employer__period {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text);
-}
-
-.employer__name {
-  margin-top: var(--space-1);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  color: var(--color-text);
-}
-
-.employer__role {
-  margin-top: var(--space-1);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.client__heading {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: var(--space-4) 0 0;
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--color-text);
-
-  // Wide, it opens the panel: the employer above it is hidden.
-  @media #{$wide} {
-    margin-top: 0;
-    font-size: var(--text-lg);
-    letter-spacing: -0.01em;
-  }
-}
-
-.client__logo {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  padding: 1px;
-  background-color: var(--color-logo-plate);
-  border-radius: calc(var(--radius-sm) / 2);
-}
-
-.client__project {
-  margin-top: var(--space-1);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.client__desc {
-  max-width: 65ch;
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--color-text);
-}
-
-.step {
-  display: inline-block;
-  margin-top: var(--space-1);
-  padding-block: var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-
-  &:hover { color: var(--color-text); }
-}
-
-.step__client {
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
-// The same line as a project's stack.
-.client__stack {
-  max-width: 65ch;
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--color-muted);
-}
-
-.client__stack-label {
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-// --- Career timeline (wide only) ---
-// A list, not a picture: it starts level with the panel's title instead of
-// sitting in the middle of the screen.
-.timeline {
-  display: none;
-
-  @media #{$wide} {
-    display: flex;
-    justify-content: flex-start;
-    padding-top: clamp(var(--space-6), 8vh, var(--space-8));
-  }
-
-  @media #{$short-landscape} { padding-top: var(--space-4); }
-}
-
-.timeline__employer {
+.employer-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: var(--space-4);
-
-  .timeline__list + & { margin-top: var(--space-5); }
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
 }
 
-.timeline__role {
-  padding-bottom: var(--space-2);
-  font-size: var(--text-sm);
-  line-height: 1.4;
+.employer-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.employer-period {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--color-muted);
 }
 
-.timeline__company {
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--color-text);
-}
-
-.timeline__period {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--color-text);
-}
-
-.timeline__list {
+.client-list {
+  display: grid;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-// Stop centre: level with the client name's first line.
-.timeline__stop {
-  --stop: 11px;
-  --stop-y: calc(var(--space-2) + 0.65em);
+.client-link {
+  display: grid;
+  gap: 2px;
+  min-height: 3.375rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
 
-  position: relative;
-
-  // The line runs from this stop to the next one.
-  &:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    top: var(--stop-y);
-    left: calc(var(--stop) / 2 - 0.5px);
-    width: 1px;
-    height: 100%;
-    background-color: var(--color-border);
-  }
-}
-
-.timeline__link {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: var(--space-2) 0 var(--space-2) calc(var(--stop) + var(--space-4));
-  color: var(--color-muted);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: calc(var(--stop-y) - var(--stop) / 2);
-    left: 0;
-    width: var(--stop);
-    height: var(--stop);
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    background-color: var(--color-bg);
-    transition: background-color var(--transition-fast);
-  }
-
-  &:hover { color: var(--color-text); }
+  &:hover { background-color: color-mix(in srgb, var(--color-text) 5%, transparent); }
 
   &[aria-current='page'] {
-    color: var(--color-text);
-
-    &::before { background-color: currentColor; }
-
-    .timeline__client {
-      text-decoration-color: currentColor;
-    }
+    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+    box-shadow: inset 0 0 0 1px var(--color-gold-glow);
   }
 }
 
-.timeline__client {
-  font-family: var(--font-display);
-  font-size: var(--text-base);
-  font-weight: 600;
-  line-height: 1.3;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color var(--transition-fast);
+.client-name { line-height: 1.3; }
+
+.client-sector,
+.toggle-meta {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-muted);
 }
 
-.timeline__project {
-  font-size: var(--text-xs);
-  line-height: 1.4;
+// --- The card ---
+.details {
+  padding-block: 0;
+
+  @container (min-width: 40rem) { padding-block: var(--space-5); }
+}
+
+// Narrow, each client is a fold of the card.
+.client + .client { border-top: 1px solid var(--color-border); }
+
+.toggle-heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 3.75rem;
+  padding: var(--space-3) 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-text);
+
+  &[aria-expanded='true'] {
+    color: var(--color-accent-text);
+
+    .toggle-icon { transform: rotate(180deg); }
+  }
+}
+
+.toggle-text {
+  display: grid;
+  gap: 2px;
+}
+
+.toggle-icon {
+  flex: none;
+  transition: transform var(--transition-fast);
+}
+
+.detail {
+  display: grid;
+  gap: var(--space-3);
+}
+
+// Narrow, the client and its employer are in the toggle above.
+.detail-period,
+.detail-client { display: none; }
+
+.is-folded .detail { display: none; }
+
+.detail:not([hidden]) { padding-bottom: var(--space-5); }
+
+@container (min-width: 40rem) {
+  .toggle-heading { display: none; }
+
+  .client + .client { border-top: 0; }
+
+  .detail-period,
+  .detail-client { display: block; }
+
+  .is-folded .detail { display: grid; }
+
+  .detail:not([hidden]) { padding-bottom: 0; }
+
+  .detail { gap: var(--space-2); }
+}
+
+.detail-period {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-text);
+}
+
+.detail-client {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+.detail-meta {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.detail-label {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.detail-desc {
+  margin-block: var(--space-1);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-muted);
 }
