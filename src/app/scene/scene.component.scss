@@ -24,7 +24,7 @@
   // Wide, the film is closed in on the subject: uncropped, the subject sits small
   // in the frame and the tower takes the screen.
   @media #{$wide} {
-    --scene-zoom: 1.28;
+    --scene-zoom: 1.6;
   }
 }
 
@@ -50,7 +50,7 @@
   object-fit: cover;
   object-position: var(--scene-pos);
   transform: scale(var(--scene-zoom));
-  transform-origin: 76% 42%;
+  transform-origin: 78% 30%;
   opacity: 0;
   pointer-events: none;
 
