@@ -65,8 +65,8 @@ hr {
   border-top: 1px solid;
 }
 
-// ── Design tokens — Rome at sunset (v2) ──────────────────────────────────────
-// One dark, warm palette taken from the scene: no light theme. Components
+// ── Design tokens — Rome in daylight (v2) ────────────────────────────────────
+// One light, warm palette taken from the scene's pale sky and stone. Components
 // never hard-code colours; the scene's own overlays read these tokens too.
 :root {
   // Typefaces
@@ -74,32 +74,31 @@ hr {
   --font-body:    'Inter', system-ui, -apple-system, sans-serif;
 
   // Surfaces & text
-  --color-bg:           #14100D;  // the ground under the scene
-  --color-surface:      rgb(28 22 18 / 0.8);  // cards over the dimmed scene
-  --color-surface-2:    #1C1612;
-  --color-border:       rgb(241 232 223 / 0.14);
-  --color-border-strong: rgb(241 232 223 / 0.4);
-  --color-text:         #F1E8DF;  // 15.6:1 on bg
-  --color-muted:        #B8A99B;  // 8.3:1 on bg, 7.4:1 on a card
+  --color-bg:           #F6F1EA;  // the ground under the scene, ivory
+  --color-surface:      rgb(251 248 243 / 0.88);  // cards over the dimmed scene
+  --color-surface-2:    #EFE8DE;
+  --color-border:       rgb(31 26 22 / 0.12);
+  --color-border-strong: rgb(31 26 22 / 0.38);
+  --color-text:         #1F1A16;  // 15.4:1 on bg
+  --color-muted:        #5E5248;  // 6.7:1 on bg, 7.1:1 on a card
 
-  // Accent — sunset peach: links, actions, the active place
-  --color-accent:               #F2A477;
-  --color-accent-hover:         #F7BC96;
-  --color-accent-light:         rgb(242 164 119 / 0.1);
-  --color-accent-border:        rgb(242 164 119 / 0.35);
-  --color-accent-border-strong: rgb(242 164 119 / 0.6);
-  --color-accent-text:          #F2A477;  // 9.1:1 on bg
-  --color-accent-solid:         #F2A477;  // fill of the primary action
-  --color-on-accent:            #14100D;  // text on the accent fill, 9.1:1
+  // Accent — terracotta: links, actions, the active place
+  --color-accent:               #A8481F;
+  --color-accent-hover:         #8A3A18;
+  --color-accent-light:         rgb(168 72 31 / 0.08);
+  --color-accent-border:        rgb(168 72 31 / 0.3);
+  --color-accent-border-strong: rgb(168 72 31 / 0.55);
+  --color-accent-text:          #A8481F;  // 5.2:1 on bg
+  --color-accent-solid:         #A8481F;  // fill of the primary action
+  --color-on-accent:            #FFFFFF;  // text on the accent fill, 5.8:1
 
   // Gold — the scene's light: glints, the ribbon under titles, the picked item.
   // Never body text, never a fill.
-  --color-gold:      #F7C98B;
-  --color-gold-glow: rgb(247 201 139 / 0.55);
+  --color-gold:      #B07A2A;
+  --color-gold-glow: rgb(176 122 42 / 0.35);
 
-
-  // Text over the scene keeps a soft shade under it.
-  --shadow-text: 0 1px 2px rgb(0 0 0 / 0.45);
+  // Text over the scene keeps a soft light halo under it.
+  --shadow-text: 0 0 12px rgb(246 241 234 / 0.7);
 
   // Radii
   --radius-sm: 8px;
@@ -163,7 +162,7 @@ hr {
 
   @media #{$short-landscape} { --header-h: 52px; }
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 // ── Base ─────────────────────────────────────────────────────────────────────
@@ -284,7 +283,7 @@ a {
   padding: var(--space-5);
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
-  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.7);
+  box-shadow: 0 24px 60px -32px rgb(31 26 22 / 0.28);
 
   &::before,
   &::after {
