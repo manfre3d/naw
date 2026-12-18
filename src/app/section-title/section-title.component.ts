@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 
 // A topic's title with the gold ribbon beside it (the scene's light trail,
-// drawn once on entrance) and the one-line lead under it. The heading takes
+// drawn as the topic opens: styles.scss, Topic entrance) and the one-line lead under it. The heading takes
 // focus when its topic opens, so it is focusable by script only.
 @Component({
   selector: 'app-section-title',
@@ -41,11 +41,6 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
       path:first-child { stroke: var(--color-gold); stroke-width: 1.6; }
       path:last-child { stroke: var(--color-accent); stroke-width: 1; opacity: 0.65; }
 
-      @media (prefers-reduced-motion: no-preference) {
-        path { animation: ribbon-draw 0.9s cubic-bezier(0.3, 0.6, 0.2, 1) 0.18s both; }
-        path:last-child { animation-delay: 0.3s; }
-      }
-
       @media (max-width: 860px) {
         width: 120px;
         height: 32px;
@@ -58,8 +53,6 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
       font-size: var(--text-base);
       line-height: 1.5;
     }
-
-    @keyframes ribbon-draw { from { stroke-dashoffset: 1; } }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

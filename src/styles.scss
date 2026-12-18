@@ -324,14 +324,20 @@ a {
     opacity: 0;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    &::after { animation: card-glint 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.35s; }
-  }
 
   @media (max-width: 860px) {
     padding: var(--space-4);
   }
 }
+
+// The glint and the title ribbon play as the topic opens (see Topic entrance).
+@media (prefers-reduced-motion: no-preference) {
+  .is-active .card::after { animation: card-glint 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.35s; }
+  .is-active .ribbon path { animation: ribbon-draw 0.9s cubic-bezier(0.3, 0.6, 0.2, 1) 0.18s both; }
+  .is-active .ribbon path:last-child { animation-delay: 0.3s; }
+}
+
+@keyframes ribbon-draw { from { stroke-dashoffset: 1; } }
 
 @keyframes card-glint {
   0%   { opacity: 1; background-position: 100% 0; }
@@ -360,9 +366,10 @@ a {
 }
 
 // ── Topic entrance ───────────────────────────────────────────────────────────
-// A topic's children rise one after the other when it becomes active.
+// The stage marks the open topic's panel .is-active; the class is added on
+// every switch, so the entrance replays each time a topic opens.
 // Put .enter on the element whose direct children should stagger in.
-.enter > * {
+.is-active .enter > * {
   @media (prefers-reduced-motion: no-preference) {
     animation: enter-rise var(--enter-duration) var(--ease-enter) both;
 

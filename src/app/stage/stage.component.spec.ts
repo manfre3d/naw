@@ -39,7 +39,8 @@ describe('StageComponent', () => {
     fixture.detectChanges();
     expect(panel('experience').hasAttribute('hidden')).toBeFalse();
     expect(panel('home').getAttribute('hidden')).toBe('until-found');
-    expect(el.querySelector('app-stage-figure')?.getAttribute('data-topic')).toBe('experience');
+    expect(panel('experience').classList).toContain('is-active');
+    expect(panel('home').classList).not.toContain('is-active');
     expect(el.querySelector('.rail-link[aria-current="page"]')?.getAttribute('href')).toBe('#experience');
   });
 

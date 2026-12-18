@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy, DestroyRef, afterNextRender, comput
 import { DynamicSingleContainerComponent } from '../dynamic-single-container/dynamic-single-container.component';
 import { FooterComponent } from '../footer/footer.component';
 import { HeaderComponent } from '../header/header.component';
-import { StageFigureComponent } from '../stage-figure/stage-figure.component';
+import { SceneComponent } from '../scene/scene.component';
 import { LanguageService } from '../services/language.service';
 import { StageNav } from './stage-nav.service';
 import { DescriptorSection, FooterSection, HeaderSection, HeroSection } from '../models/descriptor.model';
@@ -20,7 +20,7 @@ export interface Topic { id: string; label: string; }
 @Component({
   selector: 'app-stage',
   standalone: true,
-  imports: [DynamicSingleContainerComponent, FooterComponent, HeaderComponent, StageFigureComponent],
+  imports: [DynamicSingleContainerComponent, FooterComponent, HeaderComponent, SceneComponent],
   templateUrl: './stage.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './stage.component.scss',
