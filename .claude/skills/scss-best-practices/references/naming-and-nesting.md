@@ -104,7 +104,7 @@ Use `&` to build modifier class names without repeating the block name:
 
 | Belongs in `styles.scss` | Belongs in component `.scss` |
 |---|---|
-| Design tokens (`:root`, `[data-theme]`) | Component-specific layout |
+| Design tokens (`:root`) | Component-specific layout |
 | Base resets (`html`, `body`, `a`) | State classes local to the component |
 | Reusable utility classes (`.section-wrapper`, `.badge-chip`, `.social-icon`) | Responsive overrides for the component |
 | `@keyframes` used across multiple components | `@keyframes` only this component uses |

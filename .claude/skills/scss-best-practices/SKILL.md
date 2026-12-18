@@ -21,7 +21,7 @@ This project uses SCSS throughout, with a design-token system in `src/styles.scs
 ## Design Tokens  [[references/design-tokens.md]]
 
 - **ALWAYS** use CSS custom properties (`var(--color-*)`, `var(--radius-*)`, etc.) for color, spacing tokens, shadows, and transitions — never hard-code raw values in component files
-- All tokens are defined in `src/styles.scss` under `:root` (light) and `[data-theme="dark"]` (dark override)
+- All tokens are defined in `src/styles.scss` under `:root` (one dark palette, no theme variants)
 - **AVOID** duplicating a token value — if you need a new shade, add a new token to `src/styles.scss`
 
 ```scss
@@ -91,11 +91,10 @@ border-radius: 12px;
 @media (max-width: 860px) { .hero-bio { max-width: 100%; } }
 ```
 
-## Dark Mode
+## Colour scheme
 
-- Dark mode is applied via `[data-theme="dark"]` on `<html>` — component styles need **no** dark-mode logic
-- As long as you use token variables, dark mode is automatic
-- **AVOID** `@media (prefers-color-scheme: dark)` in component files — the `ThemeService` controls the active theme via the `data-theme` attribute
+- The site is dark only (v2): `:root` sets `color-scheme: dark` and there is no light theme or theme toggle
+- **AVOID** `@media (prefers-color-scheme: …)` and `[data-theme]` selectors in any file: there is nothing to switch
 
 ## Motion & Accessibility  [[references/responsive-and-motion.md]]
 

@@ -11,7 +11,6 @@
 | three-module (lazy) | 730.02 kB | 153.48 kB |
 
 (Pre-P0 initial was 724.85 kB raw — Bootstrap removal + dep cleanup.)
-Known-overage today: `hero.component.scss` > 6 kB component-style budget.
 Planned fixes live in `.claude/plan.md` (P0/P1) — don't re-report those as new
 findings, report *changes* relative to this table.
 
@@ -66,6 +65,6 @@ npx lighthouse http://localhost:8080 --view --preset=desktop
 ## Zone / animation footguns (until zoneless migration lands)
 
 While `zone.js` is active, any `setTimeout`/`requestAnimationFrame`/`mousemove`
-loop triggers app-wide change detection. New animation code must either use
-three.js inside `NgZone.runOutsideAngular`, or wait for the zoneless
-migration (plan.md P1-7) which removes the issue class entirely.
+loop triggers app-wide change detection. New animation code must run its loops
+inside `NgZone.runOutsideAngular` (as the scene director does), or wait for
+the zoneless migration (plan.md P1-7) which removes the issue class entirely.

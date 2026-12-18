@@ -81,6 +81,7 @@
   @container (min-width: 36rem) {
     grid-template-columns: 11rem minmax(0, 1fr);
     gap: var(--space-5);
+    padding-block: var(--space-1);
   }
 
   dt {
