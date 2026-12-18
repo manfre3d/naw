@@ -248,11 +248,6 @@
       "legalLinks": [
         { "description": "Privacy policy", "link": "privacy/" },
         { "description": "Terms of use", "link": "terms/" }
-      ],
-      "linkElements": [
-        { "link": "https://github.com/manfre3d", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino", "label": "LinkedIn" },
-        { "link": "mailto:manfredipiraino@gmail.com", "label": "Email" }
       ]
     }
   ]

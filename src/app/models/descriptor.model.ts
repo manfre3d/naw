@@ -208,7 +208,6 @@ export interface FooterSection {
   type: 'FOOTER';
   style: string;
   footerText: string;
-  linkElements: LinkElement[];
   legalLinks: NavItem[];
 }
 
