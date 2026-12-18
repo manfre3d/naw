@@ -5,7 +5,7 @@
 .tabs {
   height: var(--tabbar-h);
   padding-bottom: env(safe-area-inset-bottom);
-  background-color: color-mix(in srgb, var(--color-bg) 96%, transparent);
+  background-color: var(--color-bg);
   border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
 }
 
