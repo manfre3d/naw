@@ -1,0 +1,56 @@
+<div class="scene" [class.is-dim]="!active()">
+  <!-- Bottom to top: posters, the two loops, the transitions, the sky, the light trails. -->
+  <div class="scene-frame" style="--sky-mask: url(assets/scene/sky-mask.png)">
+    <img class="scene-layer scene-poster" [class.is-on]="director.shown() === 'work'" [src]="hero().imgPath" [alt]="alt()" width="1920" height="1080" fetchpriority="high" />
+    <img class="scene-layer scene-poster" [class.is-on]="director.shown() === 'off'" src="assets/scene/poster-off.webp" alt="" width="1920" height="1080" fetchpriority="low" />
+
+    <video #loopWork class="scene-layer" [class.is-on]="motion() && director.shown() === 'work' && director.ready().work" [attr.preload]="loopPreload()" (canplaythrough)="warm.set(true)" muted playsinline loop disablepictureinpicture aria-hidden="true">
+      <source src="assets/scene/loop-work.webm" type="video/webm" />
+      <source src="assets/scene/loop-work.mp4" type="video/mp4" />
+    </video>
+    <video #loopOff class="scene-layer" [class.is-on]="motion() && director.shown() === 'off' && director.ready().off" [attr.preload]="loopPreload()" (canplaythrough)="warm.set(true)" muted playsinline loop disablepictureinpicture aria-hidden="true">
+      <source src="assets/scene/loop-off.webm" type="video/webm" />
+      <source src="assets/scene/loop-off.mp4" type="video/mp4" />
+    </video>
+    <video #intoWork class="scene-layer" [class.is-on]="motion() && director.clip() === 'work'" [attr.preload]="clipPreload()" (ended)="director.clipEnded('work')" muted playsinline disablepictureinpicture aria-hidden="true">
+      <source src="assets/scene/to-work.webm" type="video/webm" />
+      <source src="assets/scene/to-work.mp4" type="video/mp4" />
+    </video>
+    <video #intoOff class="scene-layer" [class.is-on]="motion() && director.clip() === 'off'" [attr.preload]="clipPreload()" (ended)="director.clipEnded('off')" muted playsinline disablepictureinpicture aria-hidden="true">
+      <source src="assets/scene/to-off.webm" type="video/webm" />
+      <source src="assets/scene/to-off.mp4" type="video/mp4" />
+    </video>
+    <video #sky class="scene-layer scene-masked" [class.is-on]="motion() && director.ready().sky" [attr.preload]="loopPreload()" muted playsinline loop disablepictureinpicture aria-hidden="true">
+      <source src="assets/scene/sky.webm" type="video/webm" />
+      <source src="assets/scene/sky.mp4" type="video/mp4" />
+    </video>
+    <video #trailWork class="scene-layer scene-masked scene-trail" [class.is-on]="motion() && director.clip() === 'work'" [attr.preload]="clipPreload()" muted playsinline disablepictureinpicture aria-hidden="true">
+      <source src="assets/scene/to-work-trail.webm" type="video/webm" />
+      <source src="assets/scene/to-work-trail.mp4" type="video/mp4" />
+    </video>
+    <video #trailOff class="scene-layer scene-masked scene-trail" [class.is-on]="motion() && director.clip() === 'off'" [attr.preload]="clipPreload()" muted playsinline disablepictureinpicture aria-hidden="true">
+      <source src="assets/scene/to-off-trail.webm" type="video/webm" />
+      <source src="assets/scene/to-off-trail.mp4" type="video/mp4" />
+    </video>
+
+    <div class="scene-shade" aria-hidden="true"></div>
+  </div>
+
+  <div class="scene-dim" aria-hidden="true"></div>
+
+  <div class="scene-controls">
+    <div class="outfit" role="group" [attr.aria-label]="hero().outfit.label" (pointerenter)="warm.set(true)" (focusin)="warm.set(true)">
+      <button type="button" class="outfit-label" [attr.aria-pressed]="outfit() === 'work'" (click)="go('work')">{{ hero().outfit.work }}</button>
+      <button type="button" class="outfit-track" role="switch" [attr.aria-checked]="outfit() === 'off'" [attr.aria-label]="hero().outfit.off" (click)="toggle()"><span class="outfit-knob"></span></button>
+      <button type="button" class="outfit-label" [attr.aria-pressed]="outfit() === 'off'" (click)="go('off')">{{ hero().outfit.off }}</button>
+    </div>
+
+    @if (!reduced()) {
+      <button type="button" class="scene-pause" [attr.aria-pressed]="director.paused()" [attr.aria-label]="hero().pauseLabel" [title]="director.paused() ? hero().playLabel : hero().pauseLabel" (click)="director.togglePause()">
+        <app-icon [name]="director.paused() ? 'play' : 'pause'" />
+      </button>
+    }
+  </div>
+
+  <p class="scene-status" role="status">{{ status() }}</p>
+</div>

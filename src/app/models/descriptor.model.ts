@@ -13,19 +13,14 @@ export interface HeroSection {
   id: string;
   type: 'HERO';
   style: string;
-  imgPath: string;
-  portraitModelPath?: string;
+  imgPath: string;        // the scene's first frame at work: the poster that paints first
   primaryHeaderText: string;
   bio: string;
-  availableForWork: boolean;
-  availableText: string;
   cvPath: string;
   ctaDownload: string;
   ctaEmail: string;
   email: string;
   role: string;
-  turnHintPointer: string;
-  turnHintTouch: string;
   // The scene's two outfits: the switch on the scene, and what the intro says in each.
   outfit: OutfitLabels;
   offBio: string;          // the intro off hours (bio is the one at work)

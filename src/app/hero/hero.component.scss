@@ -1,72 +1,68 @@
 @use '../stage/layout' as *;
 
-// Profile, the first topic of the stage. Wide: intro at the top of the content
-// column, the name at the bottom of the screen with the surname running out of
-// the column in front of the figure. Stacked: the name sits over the bottom
-// edge of the figure (the row above, in the stage), then the intro.
-// --hero-h (stage) is the visible height under the header, clamped.
+// Profile, full screen over the scene (the stage gives the panel the whole
+// viewport, under the fixed bars). Wide: role, intro and actions at the top
+// left, the name at the bottom left. Stacked: the name overlaps the bottom of
+// the photo (the scene's top 51svh), then role, intro and full-width actions.
+// DOM order puts the h1 first, so assistive tech reads the name first in
+// both; .enter staggers the children in that order.
+// The panel lets the pointer through to the scene's controls (pause, outfit);
+// the text blocks take it back, the name never does.
 .hero {
-  --surname: min(var(--text-display), calc(var(--hero-h) * 0.38), 19vw);
+  --surname: min(var(--text-display), 12vw, 20svh);
 
   display: flex;
   flex-direction: column;
   min-height: var(--stage-h);
-  padding-top: clamp(var(--space-6), 8vh, var(--space-8));
+  padding: calc(var(--header-h) + clamp(var(--space-6), 9.5vh, 6rem)) var(--stage-x) var(--space-7);
+
+  > :not(.hero-name) {
+    max-width: 35rem;
+    pointer-events: auto;
+  }
 
   @media #{$stacked} {
-    --surname: min(var(--text-display), calc(var(--hero-h) * 0.19));
+    --surname: clamp(2.75rem, 15vw, 4.5rem);
 
-    min-height: 0;
-    padding-top: 0;
-    padding-bottom: var(--space-6);
+    padding: 0 var(--stage-x) var(--space-6);
+
+    > :not(.hero-name) { max-width: none; }
   }
 }
 
-// After the intro in wide layouts, before it when stacked (DOM order: name first,
-// so assistive tech reads the h1 first in both).
-.hero-intro {
+// Shrunk to its text and deaf to the pointer, so it never covers the controls.
+.hero .hero-name {
   order: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  max-width: 34rem;
-
-  @media #{$stacked} {
-    order: 0;
-    gap: var(--space-3);
-    padding-top: var(--space-5);
-  }
-}
-
-// In front of the figure but transparent to the pointer, so a drag that
-// starts on the surname still turns it.
-.hero-name {
-  position: relative;
-  z-index: 2;
-  order: 2;
+  align-self: flex-start;
   margin: auto 0 0;
-  padding: var(--space-6) 0 var(--space-5);
+  padding-top: var(--space-6);
   font-family: var(--font-display);
   font-weight: 700;
   white-space: nowrap;
   pointer-events: none;
 
-  // Pulled up over the bottom of the figure row by its own height.
+  // From the top of the screen down to the bottom of the photo: the name
+  // sits at the foot of this box, just over the photo's lower edge.
   @media #{$stacked} {
-    order: -1;
-    margin: calc(-0.8 * var(--surname) - var(--text-lg) - var(--space-1) + 0.4rem) 0 0;
+    order: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: calc(51svh - 1.75rem);
+    margin: 0;
     padding: 0;
   }
 }
 
 .hero-first {
   display: block;
-  margin: 0 0 var(--space-1) 0.15em;
-  font-size: var(--text-2xl);
+  margin: 0 0 0.1em 0.12em;
+  font-size: max(var(--text-md), calc(var(--surname) * 0.21));
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 
-  @media #{$stacked} { font-size: var(--text-lg); }
+  @media #{$stacked} { font-size: 1.375rem; }
 }
 
 .hero-last {
@@ -74,88 +70,84 @@
   margin-left: -0.04em;
   font-size: var(--surname);
   line-height: 0.8;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
 }
 
 .hero-role {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: 1.375rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.3;
 
-  @media #{$stacked} { font-size: var(--text-md); }
+  @media #{$stacked} {
+    margin-top: var(--space-5);
+    font-size: 1.125rem;
+  }
 }
 
 .hero-bio {
-  max-width: 60ch;
-  margin: 0;
-  font-size: var(--text-md);
-  line-height: 1.55;
-  color: var(--color-band-text-muted);
+  min-height: 3lh;
+  max-width: 52ch;
+  margin: var(--space-5) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-muted);
 
-  @media #{$stacked} { font-size: var(--text-base); }
+  @media #{$stacked} {
+    margin-top: var(--space-3);
+    font-size: var(--text-base);
+    line-height: 1.55;
+  }
 }
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-  margin-top: var(--space-2);
-}
+  gap: var(--space-3);
+  margin-top: var(--space-5);
 
-.hero-cv {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 3rem;
-  padding: 0 var(--space-5);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-band-text);
-  color: var(--color-band-bg);
-  font-weight: 600;
-  transition: background-color var(--transition-fast);
-
-  &:hover {
-    background-color: var(--color-band-text-muted);
-    color: var(--color-band-bg);
+  @media #{$stacked} {
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
   }
 }
 
+.hero-cta {
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+}
+
 .hero-email {
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-
-  &:hover { text-decoration-thickness: 2px; }
-}
-
-.hero-status {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-band-text-muted);
+  border-color: color-mix(in srgb, var(--color-text) 75%, transparent);
+  background-color: color-mix(in srgb, var(--color-bg) 35%, transparent);
+  font-weight: 500;
 }
 
-.hero-status-dot {
-  flex-shrink: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background-color: var(--color-band-status);
+.hero-cv {
+  min-height: 1.75rem;
+  margin: var(--space-2) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.75rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover { color: var(--color-accent-text); }
+  }
 }
 
 @media #{$short-landscape} {
-  .hero { padding-top: var(--space-4); }
-  .hero-name { order: -1; margin: 0; padding: 0 0 var(--space-3); }
-  .hero { --surname: calc(var(--hero-h) * 0.2); }
-  .hero-first { font-size: var(--text-lg); }
-  .hero-intro { gap: var(--space-2); }
-  .hero-role { font-size: var(--text-md); }
-  .hero-bio { font-size: var(--text-sm); }
-  .hero-actions { margin-top: 0; }
+  .hero { --surname: calc(var(--hero-h) * 0.2); padding-top: calc(var(--header-h) + var(--space-4)); }
+  .hero-first { font-size: var(--text-md); }
+  .hero-bio { min-height: 0; margin-top: var(--space-2); font-size: var(--text-sm); }
+  .hero-actions { margin-top: var(--space-3); }
 }
