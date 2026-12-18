@@ -100,7 +100,7 @@
 // Wide: bottom right, on the beam. Stacked: on the photo, above the name.
 .scene-controls {
   position: absolute;
-  right: var(--space-8);
+  right: var(--stage-x, var(--space-8));
   bottom: var(--space-7);
   display: flex;
   align-items: center;
@@ -115,7 +115,6 @@
 
   @media #{$stacked} {
     top: calc(var(--scene-h) * 0.65);
-    right: var(--gutter);
     bottom: auto;
     gap: var(--space-2);
   }
@@ -218,15 +217,23 @@
   white-space: nowrap;
 }
 
-// The switch rises in with the page and glows once, 3.5s later, as a hint.
-@media (prefers-reduced-motion: no-preference) {
-  .outfit { animation: enter-rise var(--enter-duration) var(--ease-enter) both, outfit-hint 1.8s ease-in-out 3.5s both; }
-  .outfit-knob { transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1), background-color 0.3s; }
-  .outfit-label,
-  .outfit-track::before { transition: color 0.3s, background-color 0.3s, border-color 0.3s; }
-}
-
 @keyframes outfit-hint {
   0%, 100% { box-shadow: 0 0 0 0 transparent; }
   45% { box-shadow: 0 0 0 1px var(--color-gold), 0 0 24px 2px color-mix(in srgb, var(--color-gold) 35%, transparent); }
+}
+
+// The controls rise in with the page and the switch glows once, 3.5s later,
+// as a hint. The hint is set outside the media query: Angular's style scoping
+// renames a local keyframes reference only at the top level.
+.outfit {
+  animation: outfit-hint 1.8s ease-in-out 3.5s both;
+
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-controls { animation: enter-rise var(--enter-duration) var(--ease-enter) both; }
+  .outfit-knob { transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1), background-color 0.3s; }
+  .outfit-label,
+  .outfit-track::before { transition: color 0.3s, background-color 0.3s, border-color 0.3s; }
 }
