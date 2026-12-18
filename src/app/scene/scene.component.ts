@@ -10,7 +10,7 @@ import { Outfit, SceneState } from './scene-state.service';
 type VideoRef = ElementRef<HTMLVideoElement>;
 
 // The filmed scene behind every topic: the subject on a steel beam above Rome
-// at sunset. On Profile (active) the subject breathes and the sky moves, with
+// at sunset. On Profile (active) the subject breathes and the clouds drift, with
 // the outfit switch and the pause button on the scene; elsewhere it holds
 // still, dimmed and blurred behind the content. The posters paint first and
 // stay as the reduced-motion and no-video picture; the videos only load and
@@ -49,9 +49,6 @@ export class SceneComponent {
   private readonly loopOff = viewChild.required<VideoRef>('loopOff');
   private readonly intoWork = viewChild.required<VideoRef>('intoWork');
   private readonly intoOff = viewChild.required<VideoRef>('intoOff');
-  private readonly trailWork = viewChild.required<VideoRef>('trailWork');
-  private readonly trailOff = viewChild.required<VideoRef>('trailOff');
-  private readonly sky = viewChild.required<VideoRef>('sky');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -72,8 +69,6 @@ export class SceneComponent {
       this.director.attach({
         loop: { work: this.loopWork().nativeElement, off: this.loopOff().nativeElement },
         into: { work: this.intoWork().nativeElement, off: this.intoOff().nativeElement },
-        trail: { work: this.trailWork().nativeElement, off: this.trailOff().nativeElement },
-        sky: this.sky().nativeElement,
       }, this.active(), query.matches);
       query.addEventListener('change', onChange);
       destroyRef.onDestroy(() => {

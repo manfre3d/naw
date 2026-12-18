@@ -1,6 +1,6 @@
 <div class="scene" [class.is-dim]="!active()">
-  <!-- Bottom to top: posters, the two loops, the transitions, the sky, the light trails. -->
-  <div class="scene-frame" style="--sky-mask: url(assets/scene/sky-mask.png)">
+  <!-- Bottom to top: posters, the two loops, the transitions. -->
+  <div class="scene-frame">
     <img class="scene-layer scene-poster" [class.is-on]="director.shown() === 'work'" [src]="hero().imgPath" [alt]="alt()" width="1920" height="1080" fetchpriority="high" />
     <img class="scene-layer scene-poster" [class.is-on]="director.shown() === 'off'" src="assets/scene/poster-off.webp" alt="" width="1920" height="1080" fetchpriority="low" />
 
@@ -19,18 +19,6 @@
     <video #intoOff class="scene-layer" [class.is-on]="motion() && director.clip() === 'off'" [attr.preload]="clipPreload()" (ended)="director.clipEnded('off')" muted playsinline disablepictureinpicture aria-hidden="true">
       <source src="assets/scene/to-off.webm" type="video/webm" />
       <source src="assets/scene/to-off.mp4" type="video/mp4" />
-    </video>
-    <video #sky class="scene-layer scene-masked" [class.is-on]="motion() && director.ready().sky" [attr.preload]="loopPreload()" muted playsinline loop disablepictureinpicture aria-hidden="true">
-      <source src="assets/scene/sky.webm" type="video/webm" />
-      <source src="assets/scene/sky.mp4" type="video/mp4" />
-    </video>
-    <video #trailWork class="scene-layer scene-masked scene-trail" [class.is-on]="motion() && director.clip() === 'work'" [attr.preload]="clipPreload()" muted playsinline disablepictureinpicture aria-hidden="true">
-      <source src="assets/scene/to-work-trail.webm" type="video/webm" />
-      <source src="assets/scene/to-work-trail.mp4" type="video/mp4" />
-    </video>
-    <video #trailOff class="scene-layer scene-masked scene-trail" [class.is-on]="motion() && director.clip() === 'off'" [attr.preload]="clipPreload()" muted playsinline disablepictureinpicture aria-hidden="true">
-      <source src="assets/scene/to-off-trail.webm" type="video/webm" />
-      <source src="assets/scene/to-off-trail.mp4" type="video/mp4" />
     </video>
 
     <div class="scene-shade" aria-hidden="true"></div>

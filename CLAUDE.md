@@ -70,14 +70,14 @@ Version 2 (`package.json` 2.0.0) replaces v1's petrol band and 3D portrait with 
 - `src/index.html` carries no theme script. No preloader: content is prerendered and must be visible on first paint (the scene's poster image paints first, the video takes over when it can play)
 
 Motion (v2):
-- The scene loops (the subject breathing, the sky) only on Profile, and always with a visible pause button. Outside Profile the scene is paused, dimmed and blurred behind the content. `prefers-reduced-motion: reduce` shows the poster still and changes outfit instantly
+- The scene loops (the subject breathing, the clouds) only on Profile, and always with a visible pause button. Outside Profile the scene is paused, dimmed and blurred behind the content. `prefers-reduced-motion: reduce` shows the poster still and changes outfit instantly
 - Changing outfit plays a glow transition; the last click wins during a transition
 - A topic's entrance: children rise in sequence (`.enter`, `--stagger` 50ms, ~0.5s in all), the ribbon draws, the cards glint once. Switching item inside a topic only fades (`.swap-in`, `--swap-duration`). The outfit switch glows once, 3.5s after load, as a hint
 - No scroll reveals, no pointer-following effects, no typing/letter animations, no animation libraries. Every animation is off under reduced motion
 
 ### Scene assets
 
-`src/assets/scene/`: 1920x1080, 24fps, each video as WebM + MP4. `loop-work` / `loop-off` (5.5s seamless loops, jacket / hoodie), `to-off` / `to-work` (glow transitions, ~4.4s) with their `*-trail` light layers, `sky` (masked by `sky-mask.png`), and `poster-work` / `poster-off.webp`, which paint first in the prerendered HTML and are the only thing shown under reduced motion. Videos ship `preload="none"` and no autoplay; the browser loads the loops first and the transitions once the loop can play through (or the switch is hovered/focused). Keep new clips on the same size, frame rate and first/last frames, re-encode both formats, and re-export the matching poster.
+`src/assets/scene/`: 1920x1080, 24fps, each video as WebM + MP4. `loop-work` / `loop-off` (4.7s seamless loops, jacket / hoodie, the wrap crossfaded over 8 frames; the clouds drift inside them), `to-off` (5s band of light that changes the outfit) and `to-work` (the same clip reversed), and `poster-work` / `poster-off.webp` (each loop's first frame), which paint first in the prerendered HTML and are the only thing shown under reduced motion. Videos ship `preload="none"` and no autoplay; the browser loads the loops first and the transitions once the loop can play through (or the switch is hovered/focused). Keep new clips on the same size, frame rate and first/last frames, re-encode both formats, and re-export the matching poster.
 
 ### Subagents
 
