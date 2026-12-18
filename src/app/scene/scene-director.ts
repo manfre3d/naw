@@ -16,11 +16,7 @@ export interface SceneVideo {
 export interface SceneVideos {
   loop: Record<Outfit, SceneVideo>;   // the subject breathing, in each outfit
   into: Record<Outfit, SceneVideo>;   // the glow transition that ends in that outfit
-  trail: Record<Outfit, SceneVideo>;  // its light trail across the sky
-  sky: SceneVideo;
 }
-
-type Layer = Outfit | 'sky';
 
 const HAVE_CURRENT_DATA = 2;
 // A layer shows when its first frame is on screen, or after this long anyway.
@@ -36,7 +32,7 @@ export class SceneDirector {
   readonly shown: WritableSignal<Outfit>;
   readonly clip = signal<Outfit | null>(null);
   readonly paused = signal(false);
-  readonly ready = signal<Record<Layer, boolean>>({ work: false, off: false, sky: false });
+  readonly ready = signal<Record<Outfit, boolean>>({ work: false, off: false });
 
   private v?: SceneVideos;
   private busy = false;
@@ -121,8 +117,6 @@ export class SceneDirector {
     const v = this.v!;
     const gen = this.gen;
     this.arriving = o;
-    v.trail[o].currentTime = 0;
-    v.trail[o].play().catch(ignore);
     v.into[o].currentTime = 0;
     v.into[o].play().catch(() => gen === this.gen && this.clipEnded(o));
     this.frame(v.into[o], () => this.clip.set(o));
@@ -141,22 +135,17 @@ export class SceneDirector {
     if (!this.busy) this.apply();
   }
 
-  // Plays or pauses what loops: the shown outfit's breathing and the sky.
+  // Plays or pauses the shown outfit's breathing loop.
   private apply(): void {
     if (!this.v) return;
-    const run = this.active && !this.reduced && !this.paused();
-    const layers: [Layer, SceneVideo][] = [[this.shown(), this.v.loop[this.shown()]], ['sky', this.v.sky]];
-    for (const [layer, el] of layers) {
-      if (!run) {
-        el.pause();
-        continue;
-      }
-      el.play().catch(ignore);
-      if (!this.ready()[layer]) this.frame(el, () => this.markReady(layer));
-    }
+    const o = this.shown();
+    const el = this.v.loop[o];
+    if (!this.active || this.reduced || this.paused()) return el.pause();
+    el.play().catch(ignore);
+    if (!this.ready()[o]) this.frame(el, () => this.markReady(o));
   }
 
-  private markReady(layer: Layer): void {
+  private markReady(layer: Outfit): void {
     if (!this.ready()[layer]) this.ready.update((r) => ({ ...r, [layer]: true }));
   }
 
@@ -187,6 +176,6 @@ export class SceneDirector {
 
   private all(): SceneVideo[] {
     const v = this.v;
-    return v ? [v.loop.work, v.loop.off, v.into.work, v.into.off, v.trail.work, v.trail.off, v.sky] : [];
+    return v ? [v.loop.work, v.loop.off, v.into.work, v.into.off] : [];
   }
 }

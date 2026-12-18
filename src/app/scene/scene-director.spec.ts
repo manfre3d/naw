@@ -26,7 +26,7 @@ class FakeVideo implements SceneVideo {
 describe('SceneDirector', () => {
   let target: ReturnType<typeof signal<Outfit>>;
   let director: SceneDirector;
-  let v: { loop: Record<Outfit, FakeVideo>; into: Record<Outfit, FakeVideo>; trail: Record<Outfit, FakeVideo>; sky: FakeVideo };
+  let v: { loop: Record<Outfit, FakeVideo>; into: Record<Outfit, FakeVideo> };
 
   const attach = (active = true, reduced = false) => director.attach(v as unknown as SceneVideos, active, reduced);
   // Lets a transition run: its first frame shows, then it ends, then the loop's first frame shows.
@@ -41,17 +41,16 @@ describe('SceneDirector', () => {
     target = signal<Outfit>('work');
     director = new SceneDirector(target);
     const pair = () => ({ work: new FakeVideo(), off: new FakeVideo() });
-    v = { loop: pair(), into: pair(), trail: pair(), sky: new FakeVideo() };
+    v = { loop: pair(), into: pair() };
   });
 
   afterEach(() => jasmine.clock().uninstall());
 
-  it('plays the shown loop and the sky on Profile, muted, and shows each once its first frame is up', () => {
+  it('plays the shown loop on Profile, muted, and shows it once its first frame is up', () => {
     attach();
     expect(v.loop.work.paused).toBeFalse();
-    expect(v.sky.paused).toBeFalse();
     expect(v.loop.off.paused).toBeTrue();
-    expect(v.sky.muted && v.loop.off.muted && v.trail.work.muted).toBeTrue();
+    expect(v.loop.off.muted && v.into.work.muted).toBeTrue();
     expect(director.ready().work).toBeFalse();
     v.loop.work.present();
     expect(director.ready().work).toBeTrue();
@@ -60,17 +59,16 @@ describe('SceneDirector', () => {
   it('shows a layer after 250ms even if no frame is reported', () => {
     attach();
     jasmine.clock().tick(249);
-    expect(director.ready().sky).toBeFalse();
+    expect(director.ready().work).toBeFalse();
     jasmine.clock().tick(1);
-    expect(director.ready().sky).toBeTrue();
+    expect(director.ready().work).toBeTrue();
   });
 
-  it('plays the transition with its trail, then the new loop, and stops the old one', () => {
+  it('plays the transition, then the new loop, and stops the old one', () => {
     attach();
     director.go('off');
     expect(target()).toBe('off');
     expect(v.into.off.paused).toBeFalse();
-    expect(v.trail.off.paused).toBeFalse();
     expect(director.clip()).toBeNull();
     v.into.off.present();
     expect(director.clip()).toBe('off');
@@ -114,14 +112,12 @@ describe('SceneDirector', () => {
     expect(v.into.work.paused).toBeTrue();
   });
 
-  it('pauses the loop and the sky off Profile and resumes them on return', () => {
+  it('pauses the loop off Profile and resumes it on return', () => {
     attach();
     director.setActive(false);
     expect(v.loop.work.paused).toBeTrue();
-    expect(v.sky.paused).toBeTrue();
     director.setActive(true);
     expect(v.loop.work.paused).toBeFalse();
-    expect(v.sky.paused).toBeFalse();
   });
 
   it('finishes a transition started on Profile, then holds still on the new outfit', () => {
@@ -132,7 +128,6 @@ describe('SceneDirector', () => {
     finish('off');
     expect(director.shown()).toBe('off');
     expect(v.loop.off.paused).toBeTrue();
-    expect(v.sky.paused).toBeTrue();
   });
 
   it('does not resume on return to Profile when the visitor paused', () => {
@@ -159,7 +154,6 @@ describe('SceneDirector', () => {
   it('under reduced motion plays nothing and changes outfit at once', () => {
     attach(true, true);
     expect(v.loop.work.paused).toBeTrue();
-    expect(v.sky.paused).toBeTrue();
     director.go('off');
     expect(director.shown()).toBe('off');
     expect(director.clip()).toBeNull();
@@ -174,15 +168,12 @@ describe('SceneDirector', () => {
     expect(director.shown()).toBe('off');
     expect(director.clip()).toBeNull();
     expect(v.into.off.paused).toBeTrue();
-    expect(v.trail.off.paused).toBeTrue();
-    expect(v.sky.paused).toBeTrue();
 
     director.clipEnded('off');
     expect(v.loop.off.paused).toBeTrue();
 
     director.setReduced(false);
     expect(v.loop.off.paused).toBeFalse();
-    expect(v.sky.paused).toBeFalse();
   });
 
   it('moves on when a transition cannot play', async () => {

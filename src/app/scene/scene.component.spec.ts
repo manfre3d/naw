@@ -49,7 +49,7 @@ describe('SceneComponent', () => {
 
   it('never autoplays: muted inline videos, webm before mp4, hidden from assistive tech', () => {
     const videos = Array.from(el.querySelectorAll('video'));
-    expect(videos.length).toBe(7);
+    expect(videos.length).toBe(4);
     for (const v of videos) {
       expect(v.hasAttribute('autoplay')).toBeFalse();
       expect(v.hasAttribute('muted') && v.hasAttribute('playsinline')).toBeTrue();

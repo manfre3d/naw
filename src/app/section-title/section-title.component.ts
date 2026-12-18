@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 
-// A topic's title with the gold ribbon beside it (the scene's light trail,
+// A topic's title with the gold ribbon beside it (the scene's band of light,
 // drawn as the topic opens: styles.scss, Topic entrance) and the one-line lead under it. The heading takes
 // focus when its topic opens, so it is focusable by script only.
 @Component({

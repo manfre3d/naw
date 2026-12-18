@@ -16,8 +16,10 @@
   min-height: var(--stage-h);
   padding: calc(var(--header-h) + clamp(var(--space-6), 9.5vh, 6rem)) var(--stage-x) var(--space-7);
 
+  // Wide, the text stays on the darkened left of the scene, off the light
+  // stone of the tower on narrower windows.
   > :not(.hero-name) {
-    max-width: 35rem;
+    max-width: min(35rem, 46vw);
     pointer-events: auto;
   }
 

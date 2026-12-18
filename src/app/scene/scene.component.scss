@@ -52,22 +52,21 @@
   .scene-poster { transition: opacity var(--transition-base); }
 }
 
-.scene-masked {
-  mask: var(--sky-mask) var(--scene-pos) / cover no-repeat;
-}
-
-.scene-trail { mix-blend-mode: plus-lighter; }
-
-// Keeps the name (bottom left) and the intro (top left) readable over the film.
+// Keeps the header (top), the intro (top left) and the name (bottom left)
+// readable over the film, whose sky is light: the intro needs the ground at
+// about 85% behind it for the muted text to hold 4.5:1.
 .scene-shade {
   background:
+    radial-gradient(ellipse 82% 64% at 0% 24%, color-mix(in srgb, var(--color-bg) 90%, transparent), color-mix(in srgb, var(--color-bg) 84%, transparent) 60%, transparent),
     linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 65%, transparent), color-mix(in srgb, var(--color-bg) 35%, transparent) 40%, transparent 65%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 14%),
     linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 70%, transparent) 15%, transparent 45%);
 
+  // The bottom ramp spans the lower 38% of the photo, under the name.
   @media #{$stacked} {
-    inset: auto 0 0;
-    height: 38%;
-    background: linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 70%, transparent) 35%, transparent);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 85%, transparent), color-mix(in srgb, var(--color-bg) 72%, transparent) var(--header-h), transparent calc(var(--header-h) * 2.2)),
+      linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 70%, transparent) 13%, transparent 38%);
   }
 }
 
