@@ -42,23 +42,14 @@
 .bar-brand {
   font-family: var(--font-display);
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   color: var(--color-text);
   text-shadow: var(--shadow-text);
   margin-right: clamp(var(--space-4), 2.8vw, 2.5rem);
 
   @media #{$stacked} { font-size: var(--text-base); }
-}
-
-.bar-brand-full {
-  @media #{$stacked} { display: none; }
-}
-
-.bar-brand-short {
-  display: none;
-
-  @media #{$stacked} { display: inline; }
 }
 
 .bar-nav {

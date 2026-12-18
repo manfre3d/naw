@@ -21,8 +21,8 @@ describe('HeaderComponent', () => {
 
   it('links the brand to the first topic', () => {
     expect(el.querySelector('.bar-brand')?.getAttribute('href')).toBe('#home');
-    expect(el.querySelector('.bar-brand-full')?.textContent?.trim()).toBe('Manfredi Piraino');
-    expect(el.querySelector('.bar-brand-short')?.textContent?.trim()).toBe('M. Piraino');
+    expect(el.querySelector('.bar-brand')?.textContent?.trim()).toBe('MP');
+    expect(el.querySelector('.bar-brand')?.getAttribute('aria-label')).toBe('Manfredi Piraino');
   });
 
   it('lists the topics in a labelled nav, the open one current', () => {

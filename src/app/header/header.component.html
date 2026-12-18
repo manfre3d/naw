@@ -1,8 +1,6 @@
 <header class="bar" role="banner">
-  <a class="bar-brand" [href]="home()">
-    <span class="bar-brand-full">Manfredi Piraino</span>
-    <span class="bar-brand-short">M. Piraino</span>
-  </a>
+  <!-- The full name is the hero's headline: the bar keeps the initials. -->
+  <a class="bar-brand" [href]="home()" aria-label="Manfredi Piraino">MP</a>
 
   <nav class="bar-nav" [attr.aria-label]="navLabel()">
     <ul class="bar-nav-list" role="list">

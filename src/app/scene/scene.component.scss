@@ -9,6 +9,7 @@
 :host {
   --scene-h: 100%;
   --scene-pos: 50% 50%;
+  --scene-zoom: 1;
 
   display: block;
   position: relative;
@@ -18,6 +19,12 @@
   @media #{$stacked} {
     --scene-h: var(--scene-photo-h);
     --scene-pos: 88% 50%;
+  }
+
+  // Wide, the film is closed in on the subject: uncropped, the subject sits small
+  // in the frame and the tower takes the screen.
+  @media #{$wide} {
+    --scene-zoom: 1.28;
   }
 }
 
@@ -42,6 +49,8 @@
   height: 100%;
   object-fit: cover;
   object-position: var(--scene-pos);
+  transform: scale(var(--scene-zoom));
+  transform-origin: 76% 42%;
   opacity: 0;
   pointer-events: none;
 
@@ -52,15 +61,15 @@
   .scene-poster { transition: opacity var(--transition-base); }
 }
 
-// Keeps the header (top), the intro (top left) and the name (bottom left)
-// readable over the film, whose sky is light: the intro needs the ground at
-// about 85% behind it for the muted text to hold 4.5:1.
+// Keeps the header (top) and the intro (left) readable over the film, whose
+// sky is light: a straight fade from the left edge, strongest behind the
+// text column, gone before the subject. The bottom ramp settles the beam
+// under the controls.
 .scene-shade {
   background:
-    radial-gradient(ellipse 82% 64% at 0% 24%, color-mix(in srgb, var(--color-bg) 90%, transparent), color-mix(in srgb, var(--color-bg) 84%, transparent) 60%, transparent),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 65%, transparent), color-mix(in srgb, var(--color-bg) 35%, transparent) 40%, transparent 65%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 86%, transparent), color-mix(in srgb, var(--color-bg) 80%, transparent) 46%, color-mix(in srgb, var(--color-bg) 30%, transparent) 58%, transparent 70%),
     linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 14%),
-    linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 70%, transparent) 15%, transparent 45%);
+    linear-gradient(0deg, color-mix(in srgb, var(--color-bg) 80%, transparent), transparent 28%);
 
   // The bottom ramp spans the lower 38% of the photo, under the name.
   @media #{$stacked} {
