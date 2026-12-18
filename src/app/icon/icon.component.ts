@@ -5,7 +5,7 @@ import { ICONS, IconName } from './icons';
   selector: 'app-icon',
   standalone: true,
   template: `
-    <svg [attr.viewBox]="icon().viewBox" focusable="false">
+    <svg [attr.viewBox]="icon().viewBox" focusable="false" [class.is-stroke]="isStroke()">
       <path [attr.d]="icon().path" />
     </svg>
   `,
@@ -20,6 +20,14 @@ import { ICONS, IconName } from './icons';
       fill: currentColor;
       overflow: visible;
     }
+    svg.is-stroke {
+      width: 1em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
   `,
   host: { 'aria-hidden': 'true' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,4 +36,5 @@ export class IconComponent {
   name = input.required<IconName>();
 
   protected icon = computed(() => ICONS[this.name()]);
+  protected isStroke = computed(() => 'stroke' in this.icon());
 }

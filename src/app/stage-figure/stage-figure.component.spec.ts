@@ -30,6 +30,9 @@ const HERO: HeroSection = {
   role: 'Full Stack Software Engineer',
   turnHintPointer: 'Drag to turn',
   turnHintTouch: 'Swipe to turn',
+    outfit: { label: 'Abbigliamento', work: 'Al lavoro', off: 'Fuori orario', workStatus: 'Modalità al lavoro', offStatus: 'Modalità fuori orario' },
+    offBio: 'Fuori orario costruisco progetti personali.', ctaProjects: 'Vedi i progetti',
+    sceneAlt: { work: 'In giacca', off: 'In felpa' }, pauseLabel: 'Pausa', playLabel: 'Riprendi',
 };
 
 describe('StageFigureComponent', () => {

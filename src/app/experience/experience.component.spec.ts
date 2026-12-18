@@ -8,7 +8,7 @@ const mockSection: ExperienceSection = {
   id: 'experience',
   type: 'EXPERIENCE',
   style: 'SECTION',
-  title: 'Experience',
+  title: 'Experience', lead: 'Lead',
   navLabel: 'Clients',
   earlierLabel: 'Earlier',
   latestLabel: 'Back to the latest',

@@ -12,14 +12,15 @@
           { "description": "Competenze",  "link": "#skills" },
           { "description": "Formazione",  "link": "#education" },
           { "description": "Contatti",    "link": "#contacts" }
-        ]
+        ],
+        "mergeOnCompact": { "from": "education", "into": "skills", "label": "Competenze e formazione" }
       }
     },
     {
       "id": "home",
       "type": "HERO",
       "style": "SECTION",
-      "imgPath": "assets/portrait-cutout.webp",
+      "imgPath": "assets/scene/poster-work.webp",
       "portraitModelPath": "assets/models/portrait.glb",
       "primaryHeaderText": "Manfredi Piraino",
       "bio": "Consultant Software Engineer in Blue Reply. Realizzo applicazioni enterprise con Angular, Spring Boot e microservizi cloud.",
@@ -31,13 +32,20 @@
       "email": "manfredipiraino@gmail.com",
       "role": "Full Stack Software Engineer",
       "turnHintPointer": "Trascina per ruotare",
-      "turnHintTouch": "Scorri per ruotare"
+      "turnHintTouch": "Scorri per ruotare",
+      "outfit": { "label": "Abbigliamento", "work": "Al lavoro", "off": "Fuori orario", "workStatus": "Modalità al lavoro", "offStatus": "Modalità fuori orario" },
+      "offBio": "Fuori orario costruisco progetti personali: agenti IA con OpenAI e Gemini, Node.js e NestJS.",
+      "ctaProjects": "Vedi i progetti",
+      "sceneAlt": { "work": "Manfredi Piraino in giacca, seduto su una trave d’acciaio sopra Roma al tramonto", "off": "Manfredi Piraino in felpa, seduto su una trave d’acciaio sopra Roma al tramonto" },
+      "pauseLabel": "Metti in pausa l’animazione di sfondo",
+      "playLabel": "Riprendi l’animazione di sfondo"
     },
     {
       "id": "projects",
       "type": "PROJECTS",
       "style": "SECTION",
       "title": "Progetti",
+      "lead": "Tre progetti personali, tutti con demo online.",
       "navLabel": "Progetti",
       "linkLabel": "Codice su GitHub",
       "liveDemoLabel": "Demo live",
@@ -80,6 +88,7 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Esperienza",
+      "lead": "Consulenza enterprise per aerospazio, banche, assicurazioni e industria.",
       "navLabel": "Clienti",
       "earlierLabel": "Prima",
       "latestLabel": "Torna al più recente",
@@ -146,6 +155,7 @@
       "type": "SKILLS",
       "style": "SECTION",
       "title": "Competenze",
+      "lead": "Quattro competenze centrali, ognuna collegata a dove l’ho usata.",
       "core": [
         { "name": "Angular", "uses": ["Angular"] },
         { "name": "TypeScript", "uses": ["TypeScript"] },
@@ -178,6 +188,7 @@
       "type": "EDUCATION",
       "style": "SECTION",
       "title": "Formazione",
+      "lead": "Informatica, ingegneria e un master full stack.",
       "elements": [
         {
           "institution": "Università Pegaso",
@@ -219,10 +230,14 @@
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Contatti",
       "secondaryTitleText": "Aperto a nuove opportunità e collaborazioni.",
+      "writeLabel": "Scrivimi",
+      "copyLabel": "Copia indirizzo",
+      "copiedLabel": "Copiato",
+      "copiedStatus": "Indirizzo copiato",
       "channels": [
-        { "label": "LinkedIn", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
-        { "label": "GitHub", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
-        { "label": "CV", "text": "Scarica il PDF", "href": "assets/cv_manfredi_piraino_ita_2026.pdf", "download": true }
+        { "label": "LinkedIn", "icon": "linkedin", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
+        { "label": "GitHub", "icon": "github", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
+        { "label": "CV", "icon": "file", "text": "Scarica il PDF", "href": "assets/cv_manfredi_piraino_ita_2026.pdf", "download": true }
       ]
     },
     {

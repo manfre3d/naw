@@ -26,6 +26,21 @@ export interface HeroSection {
   role: string;
   turnHintPointer: string;
   turnHintTouch: string;
+  // The scene's two outfits: the switch on the scene, and what the intro says in each.
+  outfit: OutfitLabels;
+  offBio: string;          // the intro off hours (bio is the one at work)
+  ctaProjects: string;     // off hours the main action leads to Projects instead of the CV
+  sceneAlt: { work: string; off: string };
+  pauseLabel: string;
+  playLabel: string;
+}
+
+export interface OutfitLabels {
+  label: string;       // name of the switch group
+  work: string;
+  off: string;
+  workStatus: string;  // announced when the outfit changes
+  offStatus: string;
 }
 
 // --- Skills ---
@@ -47,6 +62,7 @@ export interface SkillsSection {
   type: 'SKILLS';
   style: string;
   title: string;
+  lead: string;  // one line under the title
   core: CoreSkill[];
   // "In production at" Avio Aero, ...; "In side projects" Double-O Agent, ...
   productionAtLabel: string;
@@ -91,6 +107,7 @@ export interface ExperienceSection {
   type: 'EXPERIENCE';
   style: string;
   title: string;
+  lead: string;  // one line under the title
   // Name of the list of clients (the timeline and the stacked bar).
   navLabel: string;
   // Link to the next, older client ("Earlier: BPER Banca"), and from the
@@ -116,6 +133,7 @@ export interface EducationSection {
   type: 'EDUCATION';
   style: string;
   title: string;
+  lead: string;  // one line under the title
   elements: EducationElement[];
 }
 
@@ -136,6 +154,7 @@ export interface ProjectsSection {
   type: 'PROJECTS';
   style: string;
   title: string;
+  lead: string;  // one line under the title
   linkLabel: string;
   liveDemoLabel: string;
   stackLabel: string;
@@ -151,7 +170,10 @@ export interface ContactChannel {
   text: string;
   href: string;
   download?: boolean;
+  icon: ContactIcon;
 }
+
+export type ContactIcon = 'linkedin' | 'github' | 'file';
 
 export interface ContactsSection {
   id: string;
@@ -160,6 +182,10 @@ export interface ContactsSection {
   mail: string;
   primaryTitleText: string;
   secondaryTitleText: string;
+  writeLabel: string;    // label of the email card
+  copyLabel: string;
+  copiedLabel: string;
+  copiedStatus: string;  // announced to screen readers
   channels: ContactChannel[];
 }
 
@@ -169,7 +195,11 @@ export interface HeaderSection {
   type: 'HEADER';
   animation: boolean;
   style?: string;
-  nav: { navigationList: NavItem[] };
+  nav: {
+    navigationList: NavItem[];
+    // Compact layouts show one tab for two topics, with a switch between them inside.
+    mergeOnCompact?: { from: string; into: string; label: string };
+  };
 }
 
 // --- Footer ---

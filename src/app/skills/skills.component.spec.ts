@@ -6,7 +6,7 @@ const SECTION: SkillsSection = {
   id: 'skills',
   type: 'SKILLS',
   style: 'SECTION',
-  title: 'Skills',
+  title: 'Skills', lead: 'Lead',
   core: [
     { name: 'Angular', uses: ['Angular'] },
     { name: 'LLM APIs', uses: ['OpenAI', 'Google Gemini'] }

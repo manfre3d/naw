@@ -8,7 +8,7 @@ const mockSection: ProjectsSection = {
   id: 'projects',
   type: 'PROJECTS',
   style: 'SECTION',
-  title: 'Projects',
+  title: 'Projects', lead: 'Lead',
   linkLabel: 'Source on GitHub',
   liveDemoLabel: 'Live demo',
   navLabel: 'Projects',

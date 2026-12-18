@@ -13,9 +13,10 @@ describe('ContactsComponent', () => {
     mail: 'someone@example.com',
     primaryTitleText: 'Contact',
     secondaryTitleText: 'Open to new roles and collaborations.',
+    writeLabel: 'Write to me', copyLabel: 'Copy address', copiedLabel: 'Copied', copiedStatus: 'Address copied',
     channels: [
-      { label: 'GitHub', text: 'github.com/someone', href: 'https://github.com/someone' },
-      { label: 'CV', text: 'Download the PDF', href: 'assets/cv.pdf', download: true }
+      { label: 'GitHub', icon: 'github', text: 'github.com/someone', href: 'https://github.com/someone' },
+      { label: 'CV', icon: 'file', text: 'Download the PDF', href: 'assets/cv.pdf', download: true }
     ],
   };
 

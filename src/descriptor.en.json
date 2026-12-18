@@ -12,14 +12,15 @@
           { "description": "Skills",     "link": "#skills" },
           { "description": "Education",  "link": "#education" },
           { "description": "Contact",    "link": "#contacts" }
-        ]
+        ],
+        "mergeOnCompact": { "from": "education", "into": "skills", "label": "Skills and education" }
       }
     },
     {
       "id": "home",
       "type": "HERO",
       "style": "SECTION",
-      "imgPath": "assets/portrait-cutout.webp",
+      "imgPath": "assets/scene/poster-work.webp",
       "portraitModelPath": "assets/models/portrait.glb",
       "primaryHeaderText": "Manfredi Piraino",
       "bio": "Consultant Software Engineer at Blue Reply. I build enterprise-grade applications with Angular, Spring Boot, and cloud microservices.",
@@ -31,13 +32,20 @@
       "email": "manfredipiraino@gmail.com",
       "role": "Full Stack Software Engineer",
       "turnHintPointer": "Drag to turn",
-      "turnHintTouch": "Swipe to turn"
+      "turnHintTouch": "Swipe to turn",
+      "outfit": { "label": "Outfit", "work": "At work", "off": "Off hours", "workStatus": "At work mode", "offStatus": "Off hours mode" },
+      "offBio": "Off hours I build side projects: AI agents with OpenAI and Gemini, Node.js and NestJS.",
+      "ctaProjects": "See the projects",
+      "sceneAlt": { "work": "Manfredi Piraino in a jacket, sitting on a steel beam above Rome at sunset", "off": "Manfredi Piraino in a hoodie, sitting on a steel beam above Rome at sunset" },
+      "pauseLabel": "Pause the background animation",
+      "playLabel": "Play the background animation"
     },
     {
       "id": "projects",
       "type": "PROJECTS",
       "style": "SECTION",
       "title": "Projects",
+      "lead": "Three side projects, each with a live demo.",
       "navLabel": "Projects",
       "linkLabel": "Source on GitHub",
       "liveDemoLabel": "Live demo",
@@ -80,6 +88,7 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Experience",
+      "lead": "Enterprise consulting for aerospace, banking, insurance and industry.",
       "navLabel": "Clients",
       "earlierLabel": "Earlier",
       "latestLabel": "Back to the latest",
@@ -146,6 +155,7 @@
       "type": "SKILLS",
       "style": "SECTION",
       "title": "Skills",
+      "lead": "Four core skills, each linked to where I used it.",
       "core": [
         { "name": "Angular", "uses": ["Angular"] },
         { "name": "TypeScript", "uses": ["TypeScript"] },
@@ -178,6 +188,7 @@
       "type": "EDUCATION",
       "style": "SECTION",
       "title": "Education",
+      "lead": "Computer science, engineering and a full stack master’s.",
       "elements": [
         {
           "institution": "Università Pegaso",
@@ -219,10 +230,14 @@
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Contact",
       "secondaryTitleText": "Open to new roles and collaborations.",
+      "writeLabel": "Write to me",
+      "copyLabel": "Copy address",
+      "copiedLabel": "Copied",
+      "copiedStatus": "Address copied",
       "channels": [
-        { "label": "LinkedIn", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
-        { "label": "GitHub", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
-        { "label": "CV", "text": "Download the PDF", "href": "assets/cv_manfredi_piraino_eng_2026.pdf", "download": true }
+        { "label": "LinkedIn", "icon": "linkedin", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
+        { "label": "GitHub", "icon": "github", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
+        { "label": "CV", "icon": "file", "text": "Download the PDF", "href": "assets/cv_manfredi_piraino_eng_2026.pdf", "download": true }
       ]
     },
     {

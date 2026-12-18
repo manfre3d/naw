@@ -51,18 +51,23 @@ The home page is one band the height of the visible screen under the header: top
 - **`LanguageService`** (`src/app/services/language.service.ts`) — signal-based `en`/`it` language switch, persisted to `localStorage`. Initial lang auto-detected from `navigator.language`.
 - **`ThemeService`** (`src/app/services/theme.service.ts`) — signal-based `light`/`dark` theme toggle, persisted to `localStorage`. Initial theme resolved from `localStorage` → `prefers-color-scheme`. Applies theme via `data-theme` attribute on `<html>` and updates the `theme-color` meta tag.
 
-### Styling
+### Styling (v2)
 
-- SCSS throughout; design tokens (CSS custom properties, light + `[data-theme="dark"]` blocks) and global styles live in `src/styles.scss`
-- No CSS framework — `styles.scss` opens with a minimal reset (Bootstrap-reboot essentials); layout is plain flex/grid
-- No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`), inline SVG paths from Font Awesome Free; add a new icon to `icons.ts` from the FA package rather than loading a kit. Fonts: self-hosted via `@fontsource/*` (latin subset, only the weights in use), registered in `angular.json` → `styles`, exposed as `--font-display` / `--font-body`
-- Accent used as text must be `--color-accent-text` (AA contrast), never raw `--color-accent`
-- Layout: one 12-column grid. Every row (header, stage, footer) is `max-width: var(--page-max)` with `padding-inline: var(--gutter)`. A section is one topic panel: `.section-wrapper > h2.section-title + .section-body`, a single column in the stage's content column
-- Type scale tokens `--text-xs` … `--text-2xl` (ratio 1.25), `--text-section` (section titles) and `--text-display` (the hero surname only). Dates in the body face, semibold with tabular figures; no monospace, no uppercase tracked labels, no eyebrows above titles
-- The whole home page (header, stage, footer) sits on the solid petrol `.band`; the legal pages use the page background with a band footer. `.band` re-points the page tokens (`--color-text`, `--color-muted`, `--color-border`, `--color-accent*`, surfaces) to the `--color-band-*` palette, so components inside keep using the usual tokens. The band text tokens hold in both themes; the dark theme only deepens `--color-band-bg`. No cards, chips, shadows, gradients or decorative washes. Shared primitives in `styles.scss`: `.btn-primary` / `.btn-outline`, `.section-title` / `.section-body`. Third-party logos sit on `--color-logo-plate` so they stay visible in dark mode
-- The sticky header holds brand and site controls only, on the band; the topics are the stage's
-- `src/index.html` carries a pre-paint theme script (sets `data-theme` before hydration to avoid a flash) — keep it in sync with `ThemeService`. No preloader: content is prerendered and must be visible on first paint
-- Motion is restrained on purpose: hover feedback, and the figure, which enters once on load (a 0.5s rise, then one small swing when the 3D model has replaced the photo) and then moves only in answer to the user (a topic switch reframes and turns it; a drag turns it and, let go, it swings back to its pose, `portrait-turn.ts`; rendered on demand, still otherwise). No scroll reveals. No pointer-following effects, infinite loops, typing/letter animations, or animation libraries
+Version 2 (`package.json` 2.0.0) replaces v1's petrol band and 3D portrait with a filmed scene: the subject on a steel beam above Rome at sunset, behind every topic. These rules are the v2 canon; v1's (solid band, no cards, no loops) no longer apply.
+
+- SCSS throughout; design tokens (CSS custom properties) and global primitives live in `src/styles.scss`. One dark, warm palette taken from the scene: there is no light theme. Components never hard-code colour
+- No CSS framework: `styles.scss` opens with a minimal reset; layout is plain flex/grid
+- No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`). Line icons (24px grid, 1.5px stroke, `stroke: true` in `icons.ts`) are the v2 set; brand marks (GitHub) are filled and monochrome. Icons go only where they help recognise something (contact channels, external and download links, copy, the compact tab bar), always next to visible text and `aria-hidden`; never on titles, skills or decoration. Fonts: self-hosted via `@fontsource/*`, exposed as `--font-display` (Space Grotesk) / `--font-body` (Inter)
+- Colour roles: `--color-text` / `--color-muted` for text; peach `--color-accent*` for links, actions and the active place (`--color-accent-text` for accent as text); gold `--color-gold` only for light: the ribbon beside section titles, the edge glint of cards, the picked item's outline, the timeline. Gold is never body text and never a fill
+- Content sits in `.card` (translucent warm surface, 1px edge that catches the gold at the top-left, one glint on entrance). Stacks are `.tags` (squared, 4px radius, never pills). Section titles are `<app-section-title>` (h2 + gold ribbon + one-line lead). No purple, no gradients as decoration (the card edge and the scene scrims are the only gradients), no emoji, no em dashes in copy, no fake metrics
+- Layout: one 12-column grid; every row is `max-width: var(--page-max)` with `padding-inline: var(--gutter)`. Type scale tokens `--text-xs` … `--text-2xl`, `--text-section`, `--text-display` (the surname only). Dates in the body face, semibold, tabular figures; no uppercase tracked labels, no eyebrows above titles
+- `src/index.html` carries no theme script. No preloader: content is prerendered and must be visible on first paint (the scene's poster image paints first, the video takes over when it can play)
+
+Motion (v2):
+- The scene loops (the subject breathing, the sky) only on Profile, and always with a visible pause button. Outside Profile the scene is paused, dimmed and blurred behind the content. `prefers-reduced-motion: reduce` shows the poster still and changes outfit instantly
+- Changing outfit plays a glow transition; the last click wins during a transition
+- A topic's entrance: children rise in sequence (`.enter`, `--stagger` 50ms, ~0.5s in all), the ribbon draws, the cards glint once. Switching item inside a topic only fades (`.swap-in`, `--swap-duration`). The outfit switch glows once, 3.5s after load, as a hint
+- No scroll reveals, no pointer-following effects, no typing/letter animations, no animation libraries. Every animation is off under reduced motion
 
 ### 3D assets
 
