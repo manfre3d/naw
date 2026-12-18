@@ -1,17 +1,19 @@
-<div class="section-wrapper">
-  <h2 class="section-title">{{ subDescriptor().title }}</h2>
-  <div class="section-body">
-    <ol class="edu">
-      @for (item of subDescriptor().elements; track item.degree) {
-        <li class="edu__entry">
-          <p class="edu__date">{{ item.period }}</p>
-          <div class="edu__body">
-            <h3 class="edu__degree">{{ item.degree }}</h3>
-            <p class="edu__meta">{{ item.institution }}, {{ item.location }}@if (item.grade) {, {{ item.grade }}}</p>
-            <p class="edu__desc">{{ item.description }}</p>
-          </div>
-        </li>
-      }
-    </ol>
-  </div>
+@let section = subDescriptor();
+<div class="section-wrapper enter">
+  <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
+
+  <ol class="timeline" role="list">
+    @for (item of section.elements; track item.degree) {
+      <li class="card entry">
+        <p class="entry-period">{{ item.period }}</p>
+        <div class="entry-body">
+          <h3 class="entry-degree">{{ item.degree }}</h3>
+          <p class="entry-text">{{ item.institution }}, {{ item.location }}. {{ item.description }}</p>
+        </div>
+        @if (item.grade) {
+          <p class="entry-grade">{{ item.grade }}</p>
+        }
+      </li>
+    }
+  </ol>
 </div>

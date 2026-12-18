@@ -1,10 +1,11 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, flushMicrotasks, tick } from '@angular/core/testing';
 
 import { ContactsComponent } from './contacts.component';
 import { ContactsSection } from '../models/descriptor.model';
 
 describe('ContactsComponent', () => {
   let fixture: ComponentFixture<ContactsComponent>;
+  let el: HTMLElement;
 
   const section: ContactsSection = {
     id: 'contacts',
@@ -15,9 +16,19 @@ describe('ContactsComponent', () => {
     secondaryTitleText: 'Open to new roles and collaborations.',
     writeLabel: 'Write to me', copyLabel: 'Copy address', copiedLabel: 'Copied', copiedStatus: 'Address copied',
     channels: [
-      { label: 'GitHub', icon: 'github', text: 'github.com/someone', href: 'https://github.com/someone' },
+      { label: 'LinkedIn', icon: 'linkedin', text: 'linkedin.com/in/some-one', href: 'https://www.linkedin.com/in/some-one' },
       { label: 'CV', icon: 'file', text: 'Download the PDF', href: 'assets/cv.pdf', download: true }
     ],
+  };
+
+  const text = (n: Element) => n.textContent!.replace(/\s+/g, ' ').trim();
+  const button = () => el.querySelector<HTMLButtonElement>('.mail-copy')!;
+  const status = () => text(el.querySelector('[role="status"]')!);
+  const iconOf = (n: Element) => n.querySelector('app-icon')!.querySelector('path')!.getAttribute('d');
+  const press = () => {
+    button().click();
+    flushMicrotasks();
+    fixture.detectChanges();
   };
 
   beforeEach(async () => {
@@ -29,22 +40,64 @@ describe('ContactsComponent', () => {
     fixture = TestBed.createComponent(ContactsComponent);
     fixture.componentRef.setInput('subDescriptor', section);
     fixture.detectChanges();
+    el = fixture.nativeElement;
   });
 
-  it('renders the email as a mailto link without an icon', () => {
-    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('.contacts-email');
+  it('titles the section and leads with the email as a mailto link', () => {
+    expect(el.querySelector('h2')!.id).toBe('contacts-title');
+    expect(text(el.querySelector('.section-lead')!)).toBe('Open to new roles and collaborations.');
+    expect(text(el.querySelector('.mail-label')!)).toBe('Write to me');
+    const link = el.querySelector<HTMLAnchorElement>('.mail-address')!;
     expect(link.getAttribute('href')).toBe('mailto:someone@example.com');
-    expect(link.textContent?.trim()).toBe('someone@example.com');
-    expect(link.querySelector('app-icon')).toBeNull();
+    expect(text(link)).toBe('someone@example.com');
   });
 
-  it('lists the other channels: profiles in a new tab, the CV as a download', () => {
-    const el: HTMLElement = fixture.nativeElement;
-    expect(Array.from(el.querySelectorAll('.channel dt')).map((n) => n.textContent!.trim())).toEqual(['GitHub', 'CV']);
-    const [profile, cv] = Array.from(el.querySelectorAll<HTMLAnchorElement>('.channel a'));
+  it('copies the address, says so for a while, then offers it again', fakeAsync(() => {
+    const write = spyOn(navigator.clipboard, 'writeText').and.resolveTo();
+    const idle = iconOf(button());
+    expect(text(button())).toBe('Copy address');
+    expect(status()).toBe('');
+
+    press();
+    expect(write).toHaveBeenCalledWith('someone@example.com');
+    expect(text(button())).toBe('Copied');
+    expect(iconOf(button())).not.toBe(idle);
+    expect(status()).toBe('Address copied');
+
+    tick(2000);
+    fixture.detectChanges();
+    expect(text(button())).toBe('Copy address');
+    expect(iconOf(button())).toBe(idle);
+    expect(status()).toBe('');
+  }));
+
+  it('selects the address instead when the clipboard refuses', fakeAsync(() => {
+    spyOn(navigator.clipboard, 'writeText').and.rejectWith(new DOMException('denied', 'NotAllowedError'));
+    getSelection()!.removeAllRanges();
+
+    press();
+    expect(text(button())).toBe('Copy address');
+    expect(status()).toBe('');
+    expect(getSelection()!.toString()).toBe('someone@example.com');
+  }));
+
+  it('links each channel by its whole card: profiles in a new tab, the CV as a download', () => {
+    const [profile, cv] = Array.from(el.querySelectorAll<HTMLAnchorElement>('a.channel'));
+    expect(profile.classList).toContain('card');
+    expect(text(profile.querySelector('.channel-label')!)).toBe('LinkedIn');
     expect(profile.getAttribute('target')).toBe('_blank');
     expect(profile.getAttribute('rel')).toBe('noopener noreferrer');
     expect(cv.hasAttribute('download')).toBeTrue();
     expect(cv.getAttribute('target')).toBeNull();
+    expect(profile.querySelectorAll('app-icon').length).toBe(2);
+    expect(cv.querySelectorAll('app-icon').length).toBe(2);
+  });
+
+  it('lets a profile address wrap after its last slash only', () => {
+    const [profile, cv] = Array.from(el.querySelectorAll('.channel-text'));
+    const wbr = profile.querySelector('wbr')!;
+    expect(wbr.previousSibling!.textContent).toBe('linkedin.com/in/');
+    expect(wbr.nextSibling!.textContent).toBe('some-one');
+    expect(text(cv)).toBe('Download the PDF');
   });
 });

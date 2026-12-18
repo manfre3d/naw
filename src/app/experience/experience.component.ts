@@ -1,5 +1,9 @@
-import { Component, ChangeDetectionStrategy, ElementRef, afterRenderEffect, computed, inject, input, viewChild } from '@angular/core';
+import {
+  Component, ChangeDetectionStrategy, ElementRef, Injector, afterNextRender, computed, inject, input, linkedSignal
+} from '@angular/core';
+import { IconComponent } from '../icon/icon.component';
 import { ExperienceElement, ExperienceProject, ExperienceSection } from '../models/descriptor.model';
+import { SectionTitleComponent } from '../section-title/section-title.component';
 import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
 
 interface Engagement extends ExperienceProject {
@@ -12,19 +16,14 @@ interface Employer extends ExperienceElement {
   engagements: Engagement[];
 }
 
-interface Step {
-  label: string;
-  client: string;
-  href: string;
-}
-
-// One client engagement at a time, latest first, addressed #experience/<client>.
-// The career timeline is the navigation: wide, it stands in the figure's
-// columns (.section-aside); stacked, the clients become a row of links.
+// One client at a time, latest first, addressed #experience/<client>.
+// Wide: the clients, grouped by employer, are links beside the card of the
+// one shown. Narrow: one card of clients that open like an accordion; opening
+// one rewrites the address in place, so it does not move the page.
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [],
+  imports: [IconComponent, SectionTitleComponent],
   templateUrl: './experience.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './experience.component.scss'
@@ -33,9 +32,10 @@ export class ExperienceComponent {
   subDescriptor = input.required<ExperienceSection>();
 
   private readonly nav = inject(StageNav);
-  private readonly bar = viewChild<ElementRef<HTMLElement>>('bar');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
-  employers = computed<Employer[]>(() => {
+  protected readonly employers = computed<Employer[]>(() => {
     const id = this.subDescriptor().id;
     return this.subDescriptor().elements.map((employer) => ({
       ...employer,
@@ -46,41 +46,35 @@ export class ExperienceComponent {
     }));
   });
 
-  // Each engagement with its link to the next older one; the oldest leads
-  // back to the latest.
-  engagements = computed(() => {
-    const { earlierLabel, latestLabel } = this.subDescriptor();
-    const all = this.employers().flatMap((e) => e.engagements);
-    return all.map((engagement, i) => {
-      const last = i === all.length - 1;
-      const target = all[last ? 0 : i + 1];
-      const step: Step | null = all.length > 1
-        ? { label: last ? latestLabel : earlierLabel, client: target.client, href: target.href }
-        : null;
-      return { ...engagement, step };
-    });
-  });
+  protected readonly engagements = computed(() => this.employers().flatMap((e) => e.engagements));
 
-  active = computed(() => {
+  protected readonly active = computed(() => {
     const all = this.engagements();
     const item = this.nav.topic() === this.subDescriptor().id ? this.nav.item() : '';
     return all.some((e) => e.slug === item) ? item : (all[0]?.slug ?? '');
   });
 
-  constructor() {
-    // Stacked, the clients' row scrolls the active one to where the first sits.
-    afterRenderEffect(() => {
-      this.active();
-      const bar = this.bar()?.nativeElement;
-      const first = bar?.querySelector('a');
-      const current = bar?.querySelector('[aria-current="page"]');
-      if (!bar || !first || !current) return;
-      bar.scrollLeft += current.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    });
+  // Narrow only: the open client folded away. Opening another unfolds it.
+  protected readonly folded = linkedSignal({ source: this.active, computation: () => false });
+
+  protected toggle(slug: string): void {
+    if (slug === this.active()) {
+      this.folded.update((folded) => !folded);
+      return;
+    }
+    const href = stageHref(this.subDescriptor().id, slug);
+    this.nav.setFromHash(href);
+    history.replaceState(history.state, '', href);
+    // The client above may have closed: keep the one just opened in view.
+    afterNextRender(() => {
+      this.host.nativeElement.querySelector(`#client-toggle-${slug}`)?.scrollIntoView({ block: 'nearest' });
+    }, { injector: this.injector });
   }
 
-  // Find-in-page matched text in a hidden engagement: open it, through the hash.
-  reveal(slug: string): void {
+  // Find-in-page matched text in a hidden client. Stopped here so the stage's
+  // own handler on the enclosing panel does not readdress the bare topic.
+  protected reveal(event: Event, slug: string): void {
+    event.stopPropagation();
     this.nav.go(this.subDescriptor().id, slug);
   }
 }

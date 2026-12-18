@@ -1,4 +1,4 @@
-<section [attr.aria-label]="sectionLabel()">
+<section [attr.aria-labelledby]="section().id + '-title'">
   @switch (section().type) {
     @case ('HERO') {
       <app-hero [subDescriptor]="asHero(section())" />
