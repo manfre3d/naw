@@ -67,7 +67,7 @@
 // under the controls.
 .scene-shade {
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 86%, transparent), color-mix(in srgb, var(--color-bg) 80%, transparent) 46%, color-mix(in srgb, var(--color-bg) 30%, transparent) 58%, transparent 70%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 78%, transparent), color-mix(in srgb, var(--color-bg) 62%, transparent) 42%, color-mix(in srgb, var(--color-bg) 20%, transparent) 56%, transparent 66%),
     linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 14%),
     linear-gradient(0deg, color-mix(in srgb, var(--color-bg) 80%, transparent), transparent 28%);
 
@@ -140,7 +140,7 @@
   gap: 2px;
   padding: 0 var(--space-1) 0 var(--space-2);
   border: 1px solid var(--color-border);
-  background-color: color-mix(in srgb, var(--color-bg) 55%, transparent);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
   backdrop-filter: blur(8px);
 
   @media #{$stacked} { padding: 0 2px 0 var(--space-1); }
@@ -151,7 +151,7 @@
   padding: 0 6px;
   border: 0;
   background: none;
-  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+  color: var(--color-muted);
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
@@ -178,7 +178,7 @@
     inset: 7px 0;
     border: 1.5px solid color-mix(in srgb, var(--color-text) 70%, transparent);
     border-radius: var(--radius-sm);
-    background-color: color-mix(in srgb, var(--color-bg) 55%, transparent);
+    background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
   }
 
   &[aria-checked='true']::before {
