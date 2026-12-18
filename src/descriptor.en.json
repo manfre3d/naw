@@ -12,32 +12,35 @@
           { "description": "Skills",     "link": "#skills" },
           { "description": "Education",  "link": "#education" },
           { "description": "Contact",    "link": "#contacts" }
-        ]
+        ],
+        "mergeOnCompact": { "from": "education", "into": "skills", "label": "Skills and education" }
       }
     },
     {
       "id": "home",
       "type": "HERO",
       "style": "SECTION",
-      "imgPath": "assets/portrait-cutout.webp",
-      "portraitModelPath": "assets/models/portrait.glb",
+      "imgPath": "assets/scene/poster-work.webp",
       "primaryHeaderText": "Manfredi Piraino",
-      "bio": "Consultant Software Engineer at Blue Reply. I build enterprise-grade applications with Angular, Spring Boot, and cloud microservices.",
-      "availableForWork": true,
-      "availableText": "Available for new roles",
+      "bio": "Consultant at Blue Reply. Angular, TypeScript, Java and Spring Boot in production for Avio Aero and Reale Mutua.",
       "cvPath": "assets/cv_manfredi_piraino_eng_2026.pdf",
       "ctaDownload": "Download CV",
       "ctaEmail": "Email me",
       "email": "manfredipiraino@gmail.com",
       "role": "Full Stack Software Engineer",
-      "turnHintPointer": "Drag to turn",
-      "turnHintTouch": "Swipe to turn"
+      "outfit": { "label": "Outfit", "work": "At work", "off": "Off hours", "workStatus": "At work mode", "offStatus": "Off hours mode" },
+      "offBio": "Off hours I build side projects: AI agents with OpenAI and Gemini, Node.js and NestJS.",
+      "ctaProjects": "See the projects",
+      "sceneAlt": { "work": "Manfredi Piraino in a jacket, sitting on a steel beam above Rome at sunset", "off": "Manfredi Piraino in a hoodie, sitting on a steel beam above Rome at sunset" },
+      "pauseLabel": "Pause the background animation",
+      "playLabel": "Play the background animation"
     },
     {
       "id": "projects",
       "type": "PROJECTS",
       "style": "SECTION",
       "title": "Projects",
+      "lead": "Three side projects, each with a live demo.",
       "navLabel": "Projects",
       "linkLabel": "Source on GitHub",
       "liveDemoLabel": "Live demo",
@@ -80,9 +83,9 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Experience",
+      "lead": "Enterprise consulting for aerospace, banking, insurance and industry.",
       "navLabel": "Clients",
-      "earlierLabel": "Earlier",
-      "latestLabel": "Back to the latest",
+      "roleLabel": "Role",
       "stackLabel": "Stack",
       "elements": [
         {
@@ -93,7 +96,6 @@
             {
               "client": "Avio Aero",
               "name": "Aeronautical Application Development",
-              "img": "assets/geavioaero_logo.jpg",
               "sector": "Aerospace",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"],
               "description": "Development and maintenance of a critical application for the EJ200 engine of the Eurofighter. Migration from monolithic to microservices architecture and implementation of new features in collaboration with cross-functional teams."
@@ -108,7 +110,6 @@
             {
               "client": "Reale Mutua Assicurazioni",
               "name": "Project Vites",
-              "img": "assets/reale-mutua-logo.png",
               "sector": "Insurance",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"],
               "description": "Key developer for the digital transformation of enterprise insurance systems. Design of a JSON-configurable interface generator integrated with Spring Boot microservices, reducing frontend implementation time by >50%. Angular frontend."
@@ -116,7 +117,6 @@
             {
               "client": "BPER Banca",
               "name": "ESB Middleware Project",
-              "img": "assets/bper_logo.png",
               "sector": "Banking",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"],
               "description": "Development and maintenance of ESB layer microservices with Apache Camel and Spring Boot. Kafka queue management for message brokering between core banking systems. Monitoring with Kibana and Dynatrace. CI/CD pipeline via Jenkins on OpenShift."
@@ -124,7 +124,6 @@
             {
               "client": "Faber",
               "name": "IoT Asset Monitoring Project",
-              "img": "assets/Faber_logo_darkforest_P3435C.png",
               "sector": "Industrial IoT",
               "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"],
               "description": "Real-time monitoring of industrial IoT sensors. Angular frontend, Express.js backend, sensor data managed with Cassandra (distributed NoSQL database)."
@@ -132,7 +131,6 @@
             {
               "client": "Leonardo Velivoli",
               "name": "Project INESS",
-              "img": "assets/leonardo-logo.png",
               "sector": "Aerospace logistics",
               "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"],
               "description": "Development and maintenance of the INESS application (WPF/.NET, MVVM) for aeronautical logistics. Creation of automated tests with Telerik Test Studio and Eggplant, reducing QA effort significantly."
@@ -146,24 +144,16 @@
       "type": "SKILLS",
       "style": "SECTION",
       "title": "Skills",
+      "lead": "Four core skills, each linked to where I used it.",
       "core": [
         { "name": "Angular", "uses": ["Angular"] },
         { "name": "TypeScript", "uses": ["TypeScript"] },
         { "name": "Java and Spring Boot", "uses": ["Spring Boot"] },
         { "name": "LLM APIs and agents", "uses": ["AI Agents", "OpenAI", "Google Gemini"] }
       ],
-      "productionAtLabel": "In production at",
-      "sideProjectsLabel": "In side projects",
+      "productionLabel": "In production",
+      "sideProjectsLabel": "Side projects",
       "tableLabel": "Stack by area",
-      "clientsLabel": "Clients",
-      "projectsLabel": "Side projects",
-      "hintPointer": "Point at a skill, a client or a project to see what it links to; click to keep it.",
-      "hintTouch": "Tap a skill, a client or a project to see what it links to.",
-      "elsewhereLabel": "outside the work shown here",
-      "openLabel": "See the details",
-      "clearLabel": "Clear",
-      "productionHeader": "In production",
-      "sideHeader": "Side projects and other",
       "areas": [
         { "name": "Frontend", "skills": ["Angular", "TypeScript", "Vue.js"] },
         { "name": "Backend", "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", ".NET", "WPF", "Node.js", "NestJS", "Python", "Flask"] },
@@ -178,6 +168,7 @@
       "type": "EDUCATION",
       "style": "SECTION",
       "title": "Education",
+      "lead": "Computer science, engineering and a full stack master’s.",
       "elements": [
         {
           "institution": "Università Pegaso",
@@ -219,10 +210,14 @@
       "mail": "manfredipiraino@gmail.com",
       "primaryTitleText": "Contact",
       "secondaryTitleText": "Open to new roles and collaborations.",
+      "writeLabel": "Write to me",
+      "copyLabel": "Copy address",
+      "copiedLabel": "Copied",
+      "copiedStatus": "Address copied",
       "channels": [
-        { "label": "LinkedIn", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
-        { "label": "GitHub", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
-        { "label": "CV", "text": "Download the PDF", "href": "assets/cv_manfredi_piraino_eng_2026.pdf", "download": true }
+        { "label": "LinkedIn", "icon": "linkedin", "text": "linkedin.com/in/manfredi-piraino", "href": "https://www.linkedin.com/in/manfredi-piraino" },
+        { "label": "GitHub", "icon": "github", "text": "github.com/manfre3d", "href": "https://github.com/manfre3d" },
+        { "label": "CV", "icon": "file", "text": "Download the PDF", "href": "assets/cv_manfredi_piraino_eng_2026.pdf", "download": true }
       ]
     },
     {
@@ -233,11 +228,6 @@
       "legalLinks": [
         { "description": "Privacy policy", "link": "privacy/" },
         { "description": "Terms of use", "link": "terms/" }
-      ],
-      "linkElements": [
-        { "link": "https://github.com/manfre3d", "label": "GitHub" },
-        { "link": "https://www.linkedin.com/in/manfredi-piraino", "label": "LinkedIn" },
-        { "link": "mailto:manfredipiraino@gmail.com", "label": "Email" }
       ]
     }
   ]

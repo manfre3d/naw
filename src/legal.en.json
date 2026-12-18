@@ -8,7 +8,7 @@
   "privacy": {
     "title": "Privacy policy",
     "description": "How manfredipiraino.com handles personal data: no cookies, no analytics, hosting logs on GitHub Pages, emails you send.",
-    "updated": "8 December 2026",
+    "updated": "18 December 2026",
     "sections": [
       {
         "heading": "Who is responsible",
@@ -47,8 +47,8 @@
       {
         "heading": "Preferences stored in your browser",
         "paragraphs": [
-          "The site saves your colour theme (light or dark) and, if you choose one, your language in your browser's local storage. These values stay on your device, are never sent to me or anyone else and are not used to recognise you.",
-          "They only make a feature you use work, so they need no consent (Art. 122 of the Italian Privacy Code, Legislative Decree 196/2003). You can delete them by clearing this site's data in your browser."
+          "If you choose a language, the site saves it in your browser's local storage. This value stays on your device, is never sent to me or anyone else and is not used to recognise you.",
+          "It only makes a feature you use work, so it needs no consent (Art. 122 of the Italian Privacy Code, Legislative Decree 196/2003). You can delete it by clearing this site's data in your browser."
         ]
       },
       {
@@ -78,7 +78,7 @@
   "terms": {
     "title": "Terms of use",
     "description": "Terms of use of manfredipiraino.com, the personal portfolio of Manfredi Piraino.",
-    "updated": "8 December 2026",
+    "updated": "18 December 2026",
     "sections": [
       {
         "heading": "About this site",
@@ -89,7 +89,7 @@
       {
         "heading": "Content and copyright",
         "paragraphs": [
-          "The texts, photos, 3D portrait and CV on this site are mine and protected by copyright. You may view them, link to them and download the CV to evaluate my profile for a role or a collaboration. Any other use, such as republishing them elsewhere, requires my written permission."
+          "The texts, photos, videos and CV on this site are mine and protected by copyright. You may view them, link to them and download the CV to evaluate my profile for a role or a collaboration. Any other use, such as republishing them elsewhere, requires my written permission."
         ]
       },
       {

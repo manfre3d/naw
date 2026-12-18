@@ -1,62 +1,63 @@
-<div class="section-wrapper">
-  <h2 class="section-title">{{ subDescriptor().title }}</h2>
+@let section = subDescriptor();
+<div class="section-wrapper enter">
+  <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
 
-  <nav #bar class="client-bar" [attr.aria-label]="subDescriptor().navLabel">
-    <ul class="client-bar__list" role="list">
-      @for (e of engagements(); track e.slug) {
-        <li>
-          <a class="client-bar__link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">
-            <span class="client-bar__client">{{ e.client }}</span>
-            <span class="client-bar__sector">{{ e.sector }}</span>
-          </a>
-        </li>
-      }
-    </ul>
-  </nav>
-
-  <div class="section-body">
-    @for (e of engagements(); track e.slug) {
-      <article class="engagement" [attr.hidden]="e.slug === active() ? null : 'until-found'" (beforematch)="reveal(e.slug)">
+  <div class="experience">
+    <!-- Wide only: narrow, the card's own toggles pick the client -->
+    <nav class="clients" [attr.aria-label]="section.navLabel">
+      @for (employer of employers(); track employer.company) {
         <div class="employer">
-          <p class="employer__period">{{ e.employer.period }}</p>
-          <p class="employer__name">{{ e.employer.company }}</p>
-          <p class="employer__role">{{ e.employer.role }}</p>
+          <p class="employer-head">
+            <span class="employer-name">{{ employer.company }}</span>{{ ' ' }}
+            <span class="employer-period">{{ employer.period }}</span>
+          </p>
+          <ul class="client-list" role="list">
+            @for (e of employer.engagements; track e.slug) {
+              <li>
+                <a class="client-link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">
+                  <span class="client-name">{{ e.client }}</span>{{ ' ' }}
+                  <span class="client-sector">{{ e.sector }}</span>
+                </a>
+              </li>
+            }
+          </ul>
         </div>
-        <h3 class="client__heading">
-          @if (e.img) {
-            <img [src]="e.img" alt="" class="client__logo" width="20" height="20" loading="lazy" />
-          }
-          {{ e.client }}
-        </h3>
-        <p class="client__project">{{ e.name }}</p>
-        <p class="client__desc">{{ e.description }}</p>
-        @if (e.stack.length) {
-          <p class="client__stack"><span class="client__stack-label">{{ subDescriptor().stackLabel }}:</span> {{ e.stack.join(', ') }}</p>
-        }
-        @if (e.step; as step) {
-          <a class="step" [href]="step.href">{{ step.label }}: <span class="step__client">{{ step.client }}</span></a>
-        }
-      </article>
-    }
-  </div>
+      }
+    </nav>
 
-  <nav class="section-aside timeline" [attr.aria-label]="subDescriptor().navLabel">
-    @for (employer of employers(); track employer.company) {
-      <div class="timeline__employer">
-        <p class="timeline__company">{{ employer.company }}</p>
-        <p class="timeline__period">{{ employer.period }}</p>
-      </div>
-      <p class="timeline__role">{{ employer.role }}</p>
-      <ol class="timeline__list" role="list">
-        @for (e of employer.engagements; track e.slug) {
-          <li class="timeline__stop">
-            <a class="timeline__link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">
-              <span class="timeline__client">{{ e.client }}</span>
-              <span class="timeline__project">{{ e.sector }}</span>
-            </a>
-          </li>
-        }
-      </ol>
-    }
-  </nav>
+    <div class="card details">
+      @for (e of engagements(); track e.slug) {
+        @let shown = e.slug === active();
+        @let detailId = 'client-' + e.slug;
+        <div class="client" [class.is-folded]="shown && folded()">
+          <h3 class="toggle-heading">
+            <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="toggle(e.slug)"
+              [attr.aria-expanded]="shown && !folded()" [attr.aria-controls]="detailId">
+              <span class="toggle-text">
+                <span class="toggle-client">{{ e.client }}</span>{{ ' ' }}
+                <span class="toggle-meta">{{ e.employer.company }}, {{ e.employer.period }}</span>
+              </span>
+              <app-icon class="toggle-icon" name="chevron-down" />
+            </button>
+          </h3>
+          <!-- No box of its own: a hidden="until-found" one keeps it -->
+          <article class="detail" [id]="detailId" [class.swap-in]="shown"
+            [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
+            <p class="detail-period">{{ e.employer.period }} · {{ e.employer.company }}</p>
+            <h3 class="detail-client">{{ e.client }}</h3>
+            <p class="detail-meta">{{ e.sector }} · {{ e.name }}</p>
+            <p class="detail-desc">{{ e.description }}</p>
+            <p class="detail-meta"><span class="detail-label">{{ section.roleLabel }}</span> {{ e.employer.role }}</p>
+            @if (e.stack.length) {
+              <ul class="tags" [attr.aria-label]="section.stackLabel">
+                @for (tech of e.stack; track tech) {
+                  <li>{{ tech }}</li>
+                }
+              </ul>
+            }
+          </article>
+        </div>
+      }
+    </div>
+  </div>
 </div>

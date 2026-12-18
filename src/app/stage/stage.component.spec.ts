@@ -20,9 +20,17 @@ describe('StageComponent', () => {
   afterEach(() => history.replaceState(null, '', location.pathname));
 
   const panel = (id: string) => el.querySelector<HTMLElement>(`.panel#${id}`)!;
+  const current = (selector: string) =>
+    Array.from(el.querySelectorAll(`${selector}[aria-current="page"]`)).map((a) => a.getAttribute('href'));
+  const goTo = async (hash: string) => {
+    location.hash = hash;
+    await new Promise((r) => setTimeout(r, 0));
+    fixture.detectChanges();
+    await fixture.whenStable();
+  };
 
   it('lists the topics in the header nav order, without header and footer', () => {
-    const labels = Array.from(el.querySelectorAll('.rail-link')).map((a) => a.textContent?.trim());
+    const labels = Array.from(el.querySelectorAll('.bar-link')).map((a) => a.textContent?.trim());
     expect(labels).toEqual(['Profile', 'Projects', 'Experience', 'Skills', 'Education', 'Contact']);
     expect(el.querySelectorAll('.panel').length).toBe(6);
   });
@@ -30,29 +38,118 @@ describe('StageComponent', () => {
   it('starts on Profile: the other topics stay in the page, hidden until found', () => {
     expect(panel('home').hasAttribute('hidden')).toBeFalse();
     expect(panel('experience').getAttribute('hidden')).toBe('until-found');
-    expect(el.querySelector('.rail-link[aria-current="page"]')?.getAttribute('href')).toBe('#home');
+    expect(current('.bar-link')).toEqual(['#home']);
+    expect(current('.tab')).toEqual(['#home']);
   });
 
-  it('follows the hash', async () => {
-    location.hash = 'experience';
-    await new Promise((r) => setTimeout(r, 0));
-    fixture.detectChanges();
+  it('follows the hash and replays the entrance on the open panel', async () => {
+    await goTo('experience');
     expect(panel('experience').hasAttribute('hidden')).toBeFalse();
     expect(panel('home').getAttribute('hidden')).toBe('until-found');
-    expect(el.querySelector('app-stage-figure')?.getAttribute('data-topic')).toBe('experience');
-    expect(el.querySelector('.rail-link[aria-current="page"]')?.getAttribute('href')).toBe('#experience');
+    expect(panel('experience').classList).toContain('is-active');
+    expect(panel('home').classList).not.toContain('is-active');
+    expect(current('.bar-link')).toEqual(['#experience']);
+
+    await goTo('home');
+    expect(panel('home').classList).toContain('is-active');
+    expect(panel('experience').classList).not.toContain('is-active');
   });
 
   it('ignores a hash that is not a topic', async () => {
-    location.hash = 'nowhere';
-    await new Promise((r) => setTimeout(r, 0));
-    fixture.detectChanges();
+    await goTo('nowhere');
     expect(panel('home').hasAttribute('hidden')).toBeFalse();
   });
 
-  it('keeps one main landmark, with the header and footer outside it', () => {
+  it('keeps one main landmark, with the header, the tab bar and the footer outside it', async () => {
+    await goTo('contacts');
     expect(el.querySelectorAll('main').length).toBe(1);
     expect(el.querySelector('main app-header')).toBeNull();
+    expect(el.querySelector('main app-tab-bar')).toBeNull();
+    expect(el.querySelector('app-footer')).toBeTruthy();
     expect(el.querySelector('main app-footer')).toBeNull();
+  });
+
+  it('shows the footer under Contacts only', async () => {
+    expect(el.querySelector('app-footer')).toBeNull();
+    await goTo('contacts');
+    expect(el.querySelector('app-footer .footer-links a')?.getAttribute('href')).toBe('privacy/');
+    await goTo('projects');
+    expect(el.querySelector('app-footer')).toBeNull();
+  });
+
+  describe('compact tab bar', () => {
+    it('has one tab per topic, Education merged into Skills', () => {
+      const tabs = Array.from(el.querySelectorAll('.tab')).map((a) => a.getAttribute('href'));
+      expect(tabs).toEqual(['#home', '#projects', '#experience', '#skills', '#contacts']);
+      expect(Array.from(el.querySelectorAll('.tab app-icon')).length).toBe(5);
+    });
+
+    it('marks the Skills tab current on Skills and on Education', async () => {
+      await goTo('skills');
+      expect(current('.tab')).toEqual(['#skills']);
+      await goTo('education');
+      expect(current('.tab')).toEqual(['#skills']);
+      expect(current('.bar-link')).toEqual(['#education']);
+    });
+  });
+
+  describe('segment', () => {
+    const segment = () => el.querySelector('.segment');
+
+    it('switches between the two merged topics, on those topics only', async () => {
+      expect(segment()).toBeNull();
+      await goTo('skills');
+      expect(segment()?.getAttribute('role')).toBe('group');
+      expect(segment()?.getAttribute('aria-label')).toBe('Skills and education');
+      const links = Array.from(segment()!.querySelectorAll('a'));
+      expect(links.map((a) => a.textContent?.trim())).toEqual(['Skills', 'Education']);
+      expect(current('.segment-link')).toEqual(['#skills']);
+      await goTo('education');
+      expect(current('.segment-link')).toEqual(['#education']);
+      await goTo('contacts');
+      expect(segment()).toBeNull();
+    });
+
+    it('sits in main, above the open topic', async () => {
+      await goTo('education');
+      const seg = segment()!;
+      expect(seg.parentElement?.tagName).toBe('MAIN');
+      expect(seg.compareDocumentPosition(panel('education')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+  });
+
+  describe('focus', () => {
+    // The sections give their heading this id; stand in for them here.
+    beforeEach(() => {
+      el.querySelectorAll<HTMLElement>('.panel').forEach((p) => {
+        const h = p.querySelector<HTMLElement>('h1, h2')!;
+        h.id = `${p.id}-title`;
+        h.tabIndex = -1;
+      });
+    });
+
+    it('moves to the heading of the topic the user opens', async () => {
+      await goTo('projects');
+      expect(document.activeElement?.id).toBe('projects-title');
+      await goTo('home');
+      expect(document.activeElement?.id).toBe('home-title');
+    });
+
+    it('stays put when only the item changes', async () => {
+      await goTo('projects');
+      (document.activeElement as HTMLElement).blur();
+      await goTo('projects/py-tts');
+      expect(document.activeElement).toBe(document.body);
+    });
+
+    it('stays with a find-in-page match that opens a topic', async () => {
+      panel('education').dispatchEvent(new Event('beforematch'));
+      await new Promise((r) => setTimeout(r, 0));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(location.hash).toBe('#education');
+      expect(panel('education').hasAttribute('hidden')).toBeFalse();
+      expect(document.activeElement?.id).not.toBe('education-title');
+    });
   });
 });

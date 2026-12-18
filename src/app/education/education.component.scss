@@ -1,57 +1,107 @@
+// Wide (the panel, not the window): period, degree and grade in columns.
 :host {
   display: block;
   container-type: inline-size;
 }
 
-.edu {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
+p { margin: 0; }
 
-.edu__entry {
+.timeline {
+  --dot: 9px;
+  --rail: 1.375rem;  // from the line to the cards
+
+  position: relative;
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  column-gap: var(--space-4);
-  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 0 0 var(--rail);
+  list-style: none;
 
-  // Narrow, the years go above the degree.
-  @container (max-width: 26rem) { grid-template-columns: minmax(0, 1fr); }
+  // The line, fading out under the oldest entry.
+  &::before {
+    content: '';
+    position: absolute;
+    top: var(--space-2);
+    bottom: var(--space-2);
+    left: calc(var(--dot) / 2);
+    width: 1px;
+    background: linear-gradient(180deg, var(--color-gold), var(--color-accent-border) 60%, transparent);
+    transform-origin: top;
+  }
+
+  @container (min-width: 40rem) { --rail: 1.625rem; }
 }
 
-.edu__degree {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  color: var(--color-text);
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(.is-active) .timeline::before {
+    animation: timeline-grow 0.7s cubic-bezier(0.3, 0.6, 0.2, 1) 0.2s both;
+  }
 }
 
-.edu__date {
-  margin: 0;
+@keyframes timeline-grow { from { transform: scaleY(0); } }
+
+.entry {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+
+  @container (min-width: 40rem) {
+    grid-template-columns: 6.5rem minmax(0, 1fr) 9.375rem;
+    gap: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+  }
+}
+
+// A dot on the line, level with the period.
+.entry-period {
+  position: relative;
   font-size: var(--text-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  color: var(--color-accent-text);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.4em;
+    left: calc(-1 * (var(--rail) + var(--space-4)));
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background-color: var(--color-gold);
+    box-shadow: 0 0 10px 1px var(--color-gold-glow);
+
+    @container (min-width: 40rem) { left: calc(-1 * (var(--rail) + var(--space-5))); }
+  }
+}
+
+.entry-degree {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   color: var(--color-text);
 }
 
-.edu__meta {
-  margin: var(--space-1) 0 0;
+.entry-text {
+  max-width: 60ch;
   font-size: var(--text-sm);
-  line-height: 1.5;
-  color: var(--color-text);
-}
-
-.edu__desc {
-  max-width: 65ch;
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--color-muted);
+}
+
+.entry-grade {
+  margin-top: var(--space-1);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-text);
+
+  @container (min-width: 40rem) {
+    margin-top: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
 }

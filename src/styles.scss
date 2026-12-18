@@ -65,33 +65,41 @@ hr {
   border-top: 1px solid;
 }
 
-// ── Design tokens — Deep Teal on Slate ───────────────────────────────────────
-// Single source of truth for theming. Re-skinning the whole site = editing the
-// accent values below; components never hard-code colours.
+// ── Design tokens — Rome at sunset (v2) ──────────────────────────────────────
+// One dark, warm palette taken from the scene: no light theme. Components
+// never hard-code colours; the scene's own overlays read these tokens too.
 :root {
   // Typefaces
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-body:    'Inter', system-ui, -apple-system, sans-serif;
 
   // Surfaces & text
-  --color-bg:           #F5F8FA;
-  --color-surface:      #FFFFFF;
-  --color-surface-2:    #E9EFF2;
-  --color-border:       #D7E1E6;
-  --color-text:         #0C1820;
-  --color-muted:        #556069;  // AA (≥6:1) on every light surface, incl. surface-2
+  --color-bg:           #14100D;  // the ground under the scene
+  --color-surface:      rgb(28 22 18 / 0.8);  // cards over the dimmed scene
+  --color-surface-2:    #1C1612;
+  --color-border:       rgb(241 232 223 / 0.14);
+  --color-border-strong: rgb(241 232 223 / 0.4);
+  --color-text:         #F1E8DF;  // 15.6:1 on bg
+  --color-muted:        #B8A99B;  // 8.3:1 on bg, 7.4:1 on a card
 
-  // Accent — Deep Teal (petrol, hue 196° — a blue-leaning trust anchor)
-  --color-accent:               #0E82AC;
-  --color-accent-hover:         #0B6A90;
-  --color-accent-light:         rgba(14, 130, 172, 0.09);
-  --color-accent-border:        rgba(14, 130, 172, 0.30);
-  --color-accent-border-strong: rgba(14, 130, 172, 0.55);
-  --color-accent-text:          #0B6A90;  // accent as *text* — AA (≥6:1) on light surfaces incl. accent-light chips
-  --color-accent-solid:         #0C7295;  // accent *fill* under white text — AA (≥5.4:1) in both themes
-  --color-on-accent:            #FFFFFF;
-  --color-status-available:     #16A34A;
-  --color-logo-plate:           #FFFFFF;  // behind third-party logos, white in both themes so dark logos stay visible  // "available" dot — ≥3:1 on light bg (UI contrast)
+  // Accent — sunset peach: links, actions, the active place
+  --color-accent:               #F2A477;
+  --color-accent-hover:         #F7BC96;
+  --color-accent-light:         rgb(242 164 119 / 0.1);
+  --color-accent-border:        rgb(242 164 119 / 0.35);
+  --color-accent-border-strong: rgb(242 164 119 / 0.6);
+  --color-accent-text:          #F2A477;  // 9.1:1 on bg
+  --color-accent-solid:         #F2A477;  // fill of the primary action
+  --color-on-accent:            #14100D;  // text on the accent fill, 9.1:1
+
+  // Gold — the scene's light: glints, the ribbon under titles, the picked item.
+  // Never body text, never a fill.
+  --color-gold:      #F7C98B;
+  --color-gold-glow: rgb(247 201 139 / 0.55);
+
+
+  // Text over the scene keeps a soft shade under it.
+  --shadow-text: 0 1px 2px rgb(0 0 0 / 0.45);
 
   // Radii
   --radius-sm: 8px;
@@ -128,6 +136,12 @@ hr {
   --transition-fast: 150ms ease;
   --transition-base: 300ms ease;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-enter: cubic-bezier(0.2, 0.7, 0.3, 1);
+  // A topic's entrance: its children rise one after the other, --stagger apart.
+  --enter-duration: 340ms;
+  --stagger: 50ms;
+  // Switching item inside a topic (a project, a client) only fades.
+  --swap-duration: 220ms;
 
   // Layout: one 12-column grid shared by header, hero, sections and footer.
   // --page-max is the outer box (content + gutters); use it for every row.
@@ -135,42 +149,19 @@ hr {
   --gutter: clamp(1.25rem, 4vw, 2rem);
   --grid-gap: 2rem;
   --page-max: calc(var(--content-max) + 2 * var(--gutter));
-  --header-h: 56px;
+  // The home page's bars: the top bar, and (compact only) the tab bar at the
+  // foot of the screen, which also clears the phone's home indicator.
+  --header-h: 64px;
+  --tabbar-h: 0px;
 
-  // Solid accent band: the whole home page (header, stage, footer) and the
-  // legal pages' footer. Its text tokens hold in both themes; the dark theme
-  // only deepens the surface.
-  --color-band-bg:         var(--color-accent-solid);
-  --color-band-text:       #FFFFFF;  // 5.45:1 on the band
-  --color-band-text-muted: #E6F4F8;  // 4.84:1, body text only (≥14px)
-  --color-band-rule:       rgba(255, 255, 255, 0.28);
-  --color-band-focus:      #FFFFFF;  // focus ring on the band (accent ring is 1.25:1 there)
-  --color-band-status:     #4ADE80;  // "available" dot on the band, 3.1:1 (UI contrast)
+  @media #{$stacked} {
+    --header-h: 56px;
+    --tabbar-h: calc(64px + env(safe-area-inset-bottom));
+    // Compact Profile: the photo band the hero text starts under.
+    --scene-photo-h: 51svh;
+  }
 
-  // Header backdrop (frosted glass — overridden in dark theme)
-
-  color-scheme: light;
-}
-
-// ── Dark theme tokens ─────────────────────────────────────────────────────────
-[data-theme="dark"] {
-  --color-bg:           #08131A;
-  --color-surface:      #0F1D25;
-  --color-surface-2:    #16272F;
-  --color-border:       #253842;
-  --color-text:         #E7F0F3;
-  --color-muted:        #869AA1;  // AA (≥6:1) on every dark surface
-  --color-status-available: #4ADE80;  // brighter green reads better on dark (11:1)
-
-  --color-accent:               #2CC0DE;
-  --color-accent-hover:         #63DEF2;
-  --color-accent-light:         rgba(44, 192, 222, 0.12);
-  --color-accent-border:        rgba(44, 192, 222, 0.25);
-  --color-accent-border-strong: rgba(44, 192, 222, 0.50);
-  --color-accent-text:          #63DEF2;  // light petrol/cyan on dark surfaces clears AA (≥8:1)
-  // --color-accent-solid intentionally inherits the light #0C7295 so white text stays AA on it
-  --color-band-bg:              #0B2A36;  // deep petrol: white 14:1, band-text-muted 12:1, band-status 9:1
-
+  @media #{$short-landscape} { --header-h: 52px; }
 
   color-scheme: dark;
 }
@@ -182,7 +173,6 @@ html, body {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 a {
@@ -192,8 +182,8 @@ a {
 }
 
 ::selection {
-  background-color: var(--color-accent-solid);  // raw accent left white text below AA (2.9:1 dark)
-  color: #fff;
+  background-color: var(--color-accent-solid);
+  color: var(--color-on-accent);
 }
 
 // Keyboard-only focus ring — invisible to mouse users, clear for keyboard nav
@@ -206,69 +196,30 @@ a {
   outline: none;
 }
 
-// ── Accent band ──────────────────────────────────────────────────────────────
-// The solid petrol surface. It re-points the page tokens to the band palette,
-// so anything inside (sections, site controls, footer) reads its usual tokens
-// and gets band colours, focus ring included.
-.band {
-  --color-bg: var(--color-band-bg);
-  --color-surface: transparent;
-  --color-surface-2: transparent;
-  --color-text: var(--color-band-text);
-  --color-muted: var(--color-band-text-muted);
-  --color-border: var(--color-band-rule);
-  --color-accent: var(--color-band-focus);
-  --color-accent-hover: var(--color-band-text-muted);
-  --color-accent-light: transparent;
-  --color-accent-border: var(--color-band-text-muted);
-  --color-accent-border-strong: var(--color-band-text);
-  --color-accent-text: var(--color-band-text);
-  --color-status-available: var(--color-band-status);
-
-  background-color: var(--color-band-bg);
-  color: var(--color-band-text);
-}
-
-// The home page is all band: overscroll and the canvas behind it match.
-html:has(app-stage),
-html:has(app-stage) body {
-  background-color: var(--color-band-bg);
+// Targets of a focus move (a topic's heading, <main> after the skip link):
+// focus lands there for the next Tab, with no ring around text.
+[tabindex='-1']:focus {
+  outline: none;
 }
 
 // ── Section layout ────────────────────────────────────────────────────────────
-// A section is one topic of the stage, in its content column.
-// Markup: .section-wrapper > h2.section-title + .section-body
-// A topic that shows its own picture (a project's screenshot, the career
-// timeline) puts it in .section-aside: wide, it stands in the figure's
-// column, the five columns right of the panel, centred in the screen's
-// height (the stage steps the figure aside for those topics); stacked, it
-// stays where it is in the flow.
+// A section is one topic of the stage, in its column (the stage spaces the
+// column from the bars and the screen's edges).
+// Markup: .section-wrapper > app-section-title + .section-body
 .section-wrapper {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  padding: clamp(var(--space-6), 8vh, var(--space-8)) 0 var(--space-8);
-
-  // Wide, nothing follows the panel in its column: the footer is in the rail.
-  @media #{$wide} { padding-bottom: var(--space-5); }
-
-  @media (max-width: 860px) {
-    gap: var(--space-5);
-    padding-top: var(--space-5);
-  }
+  gap: var(--space-5);
 }
 
-.section-aside {
-  @media #{$wide} {
-    position: absolute;
-    top: 0;
-    left: calc(100% + var(--grid-gap));
-    width: 100%;
-    height: var(--stage-h);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+// Profile covers the whole screen over the scene: only its own controls take
+// the pointer, the rest of it lets clicks through to the scene's (pause, outfit).
+.panel.is-hero {
+  pointer-events: none;
+
+  :is(a, button, input, label, select, textarea, summary, [tabindex]) {
+    pointer-events: auto;
   }
 }
 
@@ -322,6 +273,105 @@ html:has(app-stage) body {
     color: var(--color-accent-text);
   }
 }
+
+// ── Card ─────────────────────────────────────────────────────────────────────
+// The v2 surface for content over the dimmed scene: a warm translucent panel
+// whose 1px edge catches the scene's gold at the top-left corner. On entrance
+// a glint runs once along the edge (::after); reduced motion skips it.
+// Markup: any element with .card; nothing inside needs to know.
+.card {
+  position: relative;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.7);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  &::before {
+    background: linear-gradient(155deg, var(--color-gold-glow) 0%, var(--color-border) 32%, rgb(241 232 223 / 0.08) 100%);
+  }
+
+  &::after {
+    background: linear-gradient(105deg, transparent 42%, rgb(255 226 178 / 0.95) 50%, transparent 58%) no-repeat 0 0 / 300% 100%;
+    opacity: 0;
+  }
+
+
+  @media (max-width: 860px) {
+    padding: var(--space-4);
+  }
+}
+
+// The glint and the title ribbon play as the topic opens (see Topic entrance).
+@media (prefers-reduced-motion: no-preference) {
+  .is-active .card::after { animation: card-glint 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.35s; }
+  .is-active .ribbon path { animation: ribbon-draw 0.9s cubic-bezier(0.3, 0.6, 0.2, 1) 0.18s both; }
+  .is-active .ribbon path:last-child { animation-delay: 0.3s; }
+}
+
+@keyframes ribbon-draw { from { stroke-dashoffset: 1; } }
+
+@keyframes card-glint {
+  0%   { opacity: 1; background-position: 100% 0; }
+  100% { opacity: 1; background-position: 0 0; }
+}
+
+// ── Tags ─────────────────────────────────────────────────────────────────────
+// A stack as a list of small squared labels (4px radius: never a pill).
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: rgb(241 232 223 / 0.04);
+    font-size: 0.78rem;
+    line-height: 1;
+    color: var(--color-text);
+  }
+}
+
+// ── Topic entrance ───────────────────────────────────────────────────────────
+// The stage marks the open topic's panel .is-active; the class is added on
+// every switch, so the entrance replays each time a topic opens.
+// Put .enter on the element whose direct children should stagger in.
+.is-active .enter > * {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-rise var(--enter-duration) var(--ease-enter) both;
+
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i}) { animation-delay: calc(var(--stagger) * #{$i} + 10ms); }
+    }
+  }
+}
+
+// Swapping item inside a topic: a short fade, so browsing stays quick.
+.swap-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: enter-fade var(--swap-duration) ease-out both;
+  }
+}
+
+@keyframes enter-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes enter-fade { from { opacity: 0; } }
 
 // ── Divider ──────────────────────────────────────────────────────────────────
 hr {

@@ -1,8 +1,3 @@
-export interface LinkElement {
-  link: string;
-  label: string;
-}
-
 export interface NavItem {
   description: string;
   link: string;
@@ -13,19 +8,29 @@ export interface HeroSection {
   id: string;
   type: 'HERO';
   style: string;
-  imgPath: string;
-  portraitModelPath?: string;
+  imgPath: string;        // the scene's first frame at work: the poster that paints first
   primaryHeaderText: string;
   bio: string;
-  availableForWork: boolean;
-  availableText: string;
   cvPath: string;
   ctaDownload: string;
   ctaEmail: string;
   email: string;
   role: string;
-  turnHintPointer: string;
-  turnHintTouch: string;
+  // The scene's two outfits: the switch on the scene, and what the intro says in each.
+  outfit: OutfitLabels;
+  offBio: string;          // the intro off hours (bio is the one at work)
+  ctaProjects: string;     // off hours the main action leads to Projects instead of the CV
+  sceneAlt: { work: string; off: string };
+  pauseLabel: string;
+  playLabel: string;
+}
+
+export interface OutfitLabels {
+  label: string;       // name of the switch group
+  work: string;
+  off: string;
+  workStatus: string;  // announced when the outfit changes
+  offStatus: string;
 }
 
 // --- Skills ---
@@ -47,23 +52,13 @@ export interface SkillsSection {
   type: 'SKILLS';
   style: string;
   title: string;
+  lead: string;  // one line under the title
   core: CoreSkill[];
-  // "In production at" Avio Aero, ...; "In side projects" Double-O Agent, ...
-  productionAtLabel: string;
+  // Evidence under each core skill: "In production" Avio Aero, ...; "Side projects" Double-O Agent, ...
+  productionLabel: string;
   sideProjectsLabel: string;
-  // The list of areas, and the lists a skill is linked to.
+  // Title of the card with the areas.
   tableLabel: string;
-  clientsLabel: string;
-  projectsLabel: string;
-  // The status line: how to use the links (mouse, touch), then what is linked.
-  hintPointer: string;
-  hintTouch: string;
-  elsewhereLabel: string;   // a skill no client or project shows
-  openLabel: string;        // link to the picked client or project
-  clearLabel: string;
-  // Key: filled and outlined skills.
-  productionHeader: string;
-  sideHeader: string;
   areas: SkillArea[];
 }
 
@@ -71,8 +66,7 @@ export interface SkillsSection {
 export interface ExperienceProject {
   client: string;
   name: string;
-  img?: string;
-  // Industry, shown under the client in the timeline.
+  // Industry, shown under the client in the list.
   sector: string;
   // Technologies used on the engagement: the Skills section reads them too.
   stack: string[];
@@ -91,12 +85,10 @@ export interface ExperienceSection {
   type: 'EXPERIENCE';
   style: string;
   title: string;
-  // Name of the list of clients (the timeline and the stacked bar).
+  lead: string;  // one line under the title
+  // Name of the list of clients.
   navLabel: string;
-  // Link to the next, older client ("Earlier: BPER Banca"), and from the
-  // oldest back to the latest.
-  earlierLabel: string;
-  latestLabel: string;
+  roleLabel: string;
   stackLabel: string;
   elements: ExperienceElement[];
 }
@@ -116,6 +108,7 @@ export interface EducationSection {
   type: 'EDUCATION';
   style: string;
   title: string;
+  lead: string;  // one line under the title
   elements: EducationElement[];
 }
 
@@ -136,6 +129,7 @@ export interface ProjectsSection {
   type: 'PROJECTS';
   style: string;
   title: string;
+  lead: string;  // one line under the title
   linkLabel: string;
   liveDemoLabel: string;
   stackLabel: string;
@@ -151,7 +145,10 @@ export interface ContactChannel {
   text: string;
   href: string;
   download?: boolean;
+  icon: ContactIcon;
 }
+
+export type ContactIcon = 'linkedin' | 'github' | 'file';
 
 export interface ContactsSection {
   id: string;
@@ -160,6 +157,10 @@ export interface ContactsSection {
   mail: string;
   primaryTitleText: string;
   secondaryTitleText: string;
+  writeLabel: string;    // label of the email card
+  copyLabel: string;
+  copiedLabel: string;
+  copiedStatus: string;  // announced to screen readers
   channels: ContactChannel[];
 }
 
@@ -169,7 +170,11 @@ export interface HeaderSection {
   type: 'HEADER';
   animation: boolean;
   style?: string;
-  nav: { navigationList: NavItem[] };
+  nav: {
+    navigationList: NavItem[];
+    // Compact layouts show one tab for two topics, with a switch between them inside.
+    mergeOnCompact?: { from: string; into: string; label: string };
+  };
 }
 
 // --- Footer ---
@@ -178,7 +183,6 @@ export interface FooterSection {
   type: 'FOOTER';
   style: string;
   footerText: string;
-  linkElements: LinkElement[];
   legalLinks: NavItem[];
 }
 

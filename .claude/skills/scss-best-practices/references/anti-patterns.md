@@ -46,7 +46,7 @@
 }
 ```
 
-**Why:** `ThemeService` controls the active theme via `[data-theme="dark"]`, not the OS preference. A user who overrides the theme would see the wrong colors.
+**Why:** the site has one dark palette defined once in `:root`; an OS-preference branch adds a second, unmaintained set of colours.
 
 ---
 

@@ -1,17 +1,17 @@
 # Performance: budgets, assets, fonts
 
-## Baseline (prod build, 2026-07-10 post-P0 — update after each optimization pass)
+## Baseline (prod build, 2026-12-18, v2 — update after each optimization pass)
 
 | Chunk | Raw | Transfer |
 |---|---|---|
-| main | 456.82 kB | 128.72 kB |
-| styles | 6.04 kB | 1.70 kB |
+| shared chunk | 263.55 kB | 73.35 kB |
+| main | 91.48 kB | 19.68 kB |
 | polyfills (zone.js) | 34.59 kB | 11.33 kB |
-| **Initial total** | **498.02 kB** | **142.54 kB** |
-| three-module (lazy) | 730.02 kB | 153.48 kB |
+| styles | 8.09 kB | 2.20 kB |
+| **Initial total** | **397.71 kB** | **106.57 kB** |
 
+No three.js since v2. The scene's media (`src/assets/scene/`, ~6.3 MB) is not in the bundle: posters paint first, videos load after hydration and never under reduced motion.
 (Pre-P0 initial was 724.85 kB raw — Bootstrap removal + dep cleanup.)
-Known-overage today: `hero.component.scss` > 6 kB component-style budget.
 Planned fixes live in `.claude/plan.md` (P0/P1) — don't re-report those as new
 findings, report *changes* relative to this table.
 
@@ -66,6 +66,6 @@ npx lighthouse http://localhost:8080 --view --preset=desktop
 ## Zone / animation footguns (until zoneless migration lands)
 
 While `zone.js` is active, any `setTimeout`/`requestAnimationFrame`/`mousemove`
-loop triggers app-wide change detection. New animation code must either use
-three.js inside `NgZone.runOutsideAngular`, or wait for the zoneless
-migration (plan.md P1-7) which removes the issue class entirely.
+loop triggers app-wide change detection. New animation code must run its loops
+inside `NgZone.runOutsideAngular` (as the scene director does), or wait for
+the zoneless migration (plan.md P1-7) which removes the issue class entirely.

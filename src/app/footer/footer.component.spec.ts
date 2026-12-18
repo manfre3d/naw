@@ -15,18 +15,10 @@ describe('FooterComponent', () => {
       { description: 'Privacy policy', link: 'privacy/' },
       { description: 'Terms of use', link: 'terms/' },
     ],
-    linkElements: [
-      { link: 'https://github.com/example', label: 'GitHub' },
-      { link: 'mailto:someone@example.com', label: 'Email' },
-    ],
   };
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [FooterComponent]
-    })
-    .compileComponents();
-
+    await TestBed.configureTestingModule({ imports: [FooterComponent] }).compileComponents();
     fixture = TestBed.createComponent(FooterComponent);
     fixture.componentRef.setInput('subDescriptor', section);
     fixture.detectChanges();
@@ -37,14 +29,15 @@ describe('FooterComponent', () => {
     expect(copy.textContent).toContain(`© ${new Date().getFullYear()} Manfredi Piraino`);
   });
 
-  it('renders legal and social links as text, opening only external ones in a new tab', () => {
-    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('.footer-group a'));
-    expect(links.map(a => a.textContent?.trim())).toEqual(['Privacy policy', 'Terms of use', 'GitHub', 'Email']);
-    expect(links[2].target).toBe('_blank');
-    expect(links[3].target).toBe('');
+  it('links the legal pages, in the same tab', () => {
+    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('.footer-links a'));
+    expect(links.map((a) => a.textContent?.trim())).toEqual(['Privacy policy', 'Terms of use']);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['privacy/', 'terms/']);
+    expect(links.every((a) => a.target === '')).toBeTrue();
   });
 
-  it('sits on the band', () => {
-    expect(fixture.nativeElement.classList).toContain('band');
+  it('is a contentinfo footer with no nav of its own', () => {
+    expect(fixture.nativeElement.querySelector('footer')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('nav')).toBeNull();
   });
 });

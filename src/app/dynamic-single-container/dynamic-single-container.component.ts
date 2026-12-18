@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, computed } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { HeroComponent } from '../hero/hero.component';
 import { ContactsComponent } from '../contacts/contacts.component';
 import { ProjectsComponent } from '../projects/projects.component';
@@ -10,8 +10,9 @@ import {
   ExperienceSection, EducationSection, ProjectsSection, ContactsSection
 } from '../models/descriptor.model';
 
-// One topic of the stage: renders the section component for its type. The
-// header and the footer are the stage's own, not topics.
+// One topic of the stage: renders the section component for its type, as a
+// region named by the section's heading (#<id>-title). The header and the
+// footer are the stage's own, not topics.
 @Component({
   selector: 'app-dynamic-single-container',
   standalone: true,
@@ -32,11 +33,6 @@ export class DynamicSingleContainerComponent {
   // Every topic of the page: a section may read another's data (Skills reads
   // the clients' stacks and the projects' tags).
   related = input<DescriptorSection[]>([]);
-
-  sectionLabel = computed(() => {
-    const t = this.section().type;
-    return t.charAt(0) + t.slice(1).toLowerCase();
-  });
 
   asHero(s: DescriptorSection) { return s as HeroSection; }
   asSkills(s: DescriptorSection) { return s as SkillsSection; }

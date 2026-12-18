@@ -1,24 +1,33 @@
-<div class="hero">
-  <h1 class="hero-name">
+<div class="hero enter">
+  <h1 class="hero-name" [id]="subDescriptor().id + '-title'" tabindex="-1">
     <span class="hero-first">{{ name().first }} </span><span class="hero-last">{{ name().last }}</span>
   </h1>
 
-  <div class="hero-intro">
-    <p class="hero-role">{{ subDescriptor().role }}</p>
-    <p class="hero-bio">{{ subDescriptor().bio }}</p>
+  <p class="hero-role">{{ subDescriptor().role }}</p>
 
-    <div class="hero-actions">
-      <a [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf" class="hero-cv">
-        <app-icon name="download" /> {{ subDescriptor().ctaDownload }}
+  @if (outfit() === 'work') {
+    <p class="hero-bio swap-in">{{ subDescriptor().bio }}</p>
+  } @else {
+    <p class="hero-bio swap-in">{{ subDescriptor().offBio }}</p>
+  }
+
+  <div class="hero-actions">
+    @if (outfit() === 'work') {
+      <a class="btn-primary hero-cta swap-in" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">
+        <app-icon name="arrow-down" /> {{ subDescriptor().ctaDownload }}
       </a>
-      <a [href]="'mailto:' + subDescriptor().email" class="hero-email">{{ subDescriptor().ctaEmail }}</a>
-    </div>
-
-    @if (subDescriptor().availableForWork) {
-      <p class="hero-status">
-        <span class="hero-status-dot" aria-hidden="true"></span>
-        {{ subDescriptor().availableText }}
-      </p>
+    } @else {
+      <a class="btn-primary hero-cta swap-in" href="#projects">{{ subDescriptor().ctaProjects }}</a>
     }
+    <a class="btn-outline hero-cta hero-email" [href]="'mailto:' + subDescriptor().email">{{ subDescriptor().ctaEmail }}</a>
   </div>
+
+  <!-- Off hours the CV stays one quiet link away; the line keeps its height at work so nothing jumps. -->
+  <p class="hero-cv">
+    @if (outfit() === 'off') {
+      <a class="swap-in" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">
+        <app-icon name="arrow-down" /> {{ subDescriptor().ctaDownload }}
+      </a>
+    }
+  </p>
 </div>
