@@ -90,8 +90,7 @@
       "title": "Esperienza",
       "lead": "Consulenza enterprise per aerospazio, banche, assicurazioni e industria.",
       "navLabel": "Clienti",
-      "earlierLabel": "Prima",
-      "latestLabel": "Torna al più recente",
+      "roleLabel": "Ruolo",
       "stackLabel": "Stack",
       "elements": [
         {
@@ -102,7 +101,6 @@
             {
               "client": "Avio Aero",
               "name": "Sviluppo Applicativo Aeronautico",
-              "img": "assets/geavioaero_logo.jpg",
               "sector": "Aerospaziale",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"],
               "description": "Sviluppo e manutenzione di un applicativo critico per il motore EJ200 dell'Eurofighter. Migrazione da architettura monolitica a microservizi e implementazione di nuove funzionalità in collaborazione con team cross-funzionali."
@@ -117,7 +115,6 @@
             {
               "client": "Reale Mutua Assicurazioni",
               "name": "Progetto Vites",
-              "img": "assets/reale-mutua-logo.png",
               "sector": "Assicurazioni",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"],
               "description": "Sviluppatore chiave per la trasformazione digitale dei sistemi assicurativi enterprise. Progettazione di un generatore di interfacce JSON-configurable integrato con microservizi Spring Boot, con riduzione >50% dei tempi di implementazione frontend. Frontend Angular."
@@ -125,7 +122,6 @@
             {
               "client": "BPER Banca",
               "name": "Progetto Middleware ESB",
-              "img": "assets/bper_logo.png",
               "sector": "Bancario",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"],
               "description": "Sviluppo e manutenzione microservizi layer ESB con Apache Camel e Spring Boot. Gestione code Kafka per message brokering tra sistemi core bancari. Monitoring con Kibana e Dynatrace. Pipeline CI/CD tramite Jenkins su OpenShift."
@@ -133,7 +129,6 @@
             {
               "client": "Faber",
               "name": "Progetto IoT Asset Monitoring",
-              "img": "assets/Faber_logo_darkforest_P3435C.png",
               "sector": "IoT industriale",
               "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"],
               "description": "Monitoraggio real-time sensori industriali IoT. Frontend Angular, backend Express.js, dati sensori gestiti con Cassandra (DB distribuito NoSQL)."
@@ -141,7 +136,6 @@
             {
               "client": "Leonardo Velivoli",
               "name": "Progetto INESS",
-              "img": "assets/leonardo-logo.png",
               "sector": "Logistica aeronautica",
               "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"],
               "description": "Sviluppo e manutenzione dell'applicazione INESS (WPF/.NET, MVVM) per logistica aeronautica. Creazione test automatici con Telerik Test Studio e Eggplant, riducendo l'effort QA."
@@ -162,18 +156,9 @@
         { "name": "Java e Spring Boot", "uses": ["Spring Boot"] },
         { "name": "API LLM e agenti", "uses": ["Agenti IA", "OpenAI", "Google Gemini"] }
       ],
-      "productionAtLabel": "In produzione presso",
-      "sideProjectsLabel": "Nei progetti personali",
+      "productionLabel": "In produzione",
+      "sideProjectsLabel": "Progetti personali",
       "tableLabel": "Stack per area",
-      "clientsLabel": "Clienti",
-      "projectsLabel": "Progetti personali",
-      "hintPointer": "Passa su una competenza, un cliente o un progetto per vedere i collegamenti; clic per fissarli.",
-      "hintTouch": "Tocca una competenza, un cliente o un progetto per vedere i collegamenti.",
-      "elsewhereLabel": "fuori dai lavori mostrati qui",
-      "openLabel": "Apri la scheda",
-      "clearLabel": "Azzera",
-      "productionHeader": "In produzione",
-      "sideHeader": "Progetti personali e altro",
       "areas": [
         { "name": "Frontend", "skills": ["Angular", "TypeScript", "Vue.js"] },
         { "name": "Backend", "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", ".NET", "WPF", "Node.js", "NestJS", "Python", "Flask"] },
