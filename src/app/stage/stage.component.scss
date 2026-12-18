@@ -1,196 +1,136 @@
 @use 'layout' as *;
 
-// Wide: one 12-column band at least the height of the visible screen under
-// the header: topics in columns 1-2 (sticky) with the footer at the bottom of
-// that column, <main> in 3-12 on the same 10 columns: the active topic in its
-// first five (3-7), the figure in the last five (8-12, sticky,
-// StageFigureComponent). Every topic is written to fit the screen; one that
-// does not scrolls the page, with the topics and the figure in view.
-// Stacked: topics as a sticky bar under the header, then the figure (Profile
-// only), the topic, and the footer, full width.
+// One screen. The scene fills the viewport behind everything; the top bar
+// (and, compact, the tab bar) are fixed over it. The open topic sits in a
+// column on the left, centred in the height the bars leave; a topic taller
+// than that scrolls the page, the bars stay. Profile takes the whole screen.
+// --stage-h is the height a topic has to itself: the hero fills it.
 :host {
   display: block;
-  --stage-h: calc(100vh - var(--header-h));
-  --hero-h: clamp(18rem, 100vh - var(--header-h), 52rem);
+  --stage-x: clamp(1.25rem, 4.45vw, 4rem);
+  --stage-top: calc(var(--header-h) + clamp(var(--space-5), 5.3vh, var(--space-7)));
+  --stage-bottom: var(--space-7);
+  --stage-h: 100vh;
+  --hero-h: clamp(18rem, var(--stage-h), 52rem);
 
-  @supports (height: 100svh) {
-    --stage-h: calc(100svh - var(--header-h));
-    --hero-h: clamp(18rem, 100svh - var(--header-h), 52rem);
+  @supports (height: 100svh) { --stage-h: 100svh; }
+
+  @media #{$stacked} {
+    --stage-x: 1.25rem;
+    --stage-top: calc(var(--header-h) + 1.25rem);
+    --stage-bottom: calc(var(--tabbar-h) + var(--space-6));
+    --stage-h: calc(100vh - var(--tabbar-h));
+
+    @supports (height: 100svh) { --stage-h: calc(100svh - var(--tabbar-h)); }
+  }
+
+  @media #{$short-landscape} {
+    --stage-top: calc(var(--header-h) + var(--space-4));
+    --stage-bottom: var(--space-5);
   }
 }
 
 .stage-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: var(--z-header);
 }
 
-// Clip, not hidden: no scroll container, so the sticky parts keep working.
-// Vertically it trims the surname's glyph box, which hangs below its tight
-// line and would otherwise add a scroll to a Profile that fits.
-.stage {
-  overflow: clip;
+.stage-tabs {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-header);
+
+  @media #{$wide} { display: none; }
 }
 
-.stage-main {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr) auto;
-  column-gap: var(--grid-gap);
-  min-height: var(--stage-h);
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding-inline: var(--gutter);
-
-  @media #{$stacked} {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
+// The scene's layer: behind every topic, under both bars.
+.stage-figure {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
 }
 
-.stage-content {
-  grid-column: 3 / -1;
-  grid-row: 1 / span 2;
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  min-width: 0;
-
-  @media #{$stacked} {
-    grid-column: 1;
-    grid-row: 2;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
-}
-
-// Stacked Profile fits the screen under the topic bar (its links' height plus
-// the rule): the figure row takes what the intro leaves; the footer follows.
-.stage-main.is-profile .stage-content {
-  @media #{$stacked} { height: calc(var(--stage-h) - 2.75rem - 1px); }
-}
-
-// --- Topics ---
-.rail {
-  grid-column: 1 / span 2;
-  grid-row: 1;
-  align-self: start;
-  position: sticky;
-  top: var(--header-h);
-  z-index: 3;
-  padding-top: clamp(var(--space-6), 8vh, var(--space-8));
-
-  @media #{$stacked} {
-    grid-column: 1;
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 0 var(--gutter);
-    background-color: var(--color-band-bg);
-    border-bottom: 1px solid var(--color-band-rule);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  @media #{$short-landscape} { padding-top: var(--space-4); }
-}
-
-.rail-list {
+.stage-column {
   display: flex;
   flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  justify-content: center;
+  width: min(53.75rem, 100% - 2 * var(--stage-x));
+  min-height: var(--stage-h);
+  margin-left: var(--stage-x);
+  padding-block: var(--stage-top) var(--stage-bottom);
 
-  @media #{$stacked} {
-    flex-direction: row;
-    gap: var(--space-5);
+  // Compact, a topic reads from the top, under the bar.
+  @media #{$stacked} { justify-content: flex-start; }
+
+  &.is-profile {
+    width: 100%;
+    margin: 0;
+    padding: 0;
   }
 }
 
-.rail-link {
+// Profile's main grows to the column's height, the hero fills it.
+.stage-main {
+  .is-profile > & {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  // A link to the panel (#topic) scrolls it to the column's top, not under the bar.
+  scroll-margin-top: var(--stage-top);
+
+  &.is-hero.is-active {
+    flex: 1 0 auto;
+    min-height: var(--stage-h);
+  }
+}
+
+// The column's footer: under the Contacts topic only.
+.stage-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.75rem;
+}
+
+// Compact: the switch between the two topics of a merged tab.
+.segment {
+  position: relative;
+  z-index: 1;
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 1.125rem;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--color-surface-2) 60%, transparent);
+
+  @media #{$stacked} { display: grid; }
+}
+
+.segment-link {
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
-  font-family: var(--font-display);
-  font-size: var(--text-md);
+  border-radius: 7px;
+  color: var(--color-muted);
+  font-size: 0.90625rem;
   font-weight: 500;
-  color: var(--color-band-text-muted);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 
-  &:hover { color: var(--color-band-text); }
+  &:hover { color: var(--color-text); }
 
   &[aria-current='page'] {
-    color: var(--color-band-text);
-    font-weight: 700;
-    text-decoration-color: currentColor;
+    background-color: color-mix(in srgb, var(--color-text) 10%, transparent);
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 50%, transparent);
   }
-
-  @media #{$stacked} {
-    font-size: var(--text-base);
-    white-space: nowrap;
-  }
-
-  @media #{$short-landscape} { min-height: 2.25rem; font-size: var(--text-base); }
-}
-
-// --- Footer ---
-// At the foot of the topics' column when the screen is tall enough for both;
-// otherwise (stacked, short landscape) a row after the topic.
-.stage-footer {
-  grid-column: 1 / -1;
-  grid-row: 3;
-
-  @media #{$rail-footer} {
-    grid-column: 1 / span 2;
-    grid-row: 2;
-    align-self: end;
-  }
-}
-
-// --- Figure ---
-// Steps aside for the topics that bring their own picture (figureAway).
-.stage-figure {
-  grid-column: 6 / -1;
-  grid-row: 1;
-  align-self: start;
-  z-index: 1;
-  transition: opacity 0.3s var(--ease-out), visibility 0s;
-
-  &.is-away {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s var(--ease-out), visibility 0s 0.3s;
-  }
-
-  @media (prefers-reduced-motion: reduce) { transition: none; }
-
-  @media #{$stacked} {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: stretch;
-  }
-}
-
-// --- Topic ---
-// Above the figure, so the surname runs in front of it; the figure's own
-// column stays clear of the panel, so the drag still reaches the canvas.
-.panels {
-  grid-column: 1 / span 5;
-  grid-row: 1;
-  position: relative;
-  z-index: 2;
-  min-width: 0;
-
-  @media #{$stacked} {
-    grid-column: 1;
-    grid-row: 2;
-  }
-}
-
-// Stacked, the topics other than Profile take the figure's row too.
-.stage-main:not(.is-profile) .panels {
-  @media #{$stacked} { grid-row: 1 / span 2; }
 }

@@ -81,29 +81,27 @@
   margin-top: var(--space-4);
 }
 
-// Same closing band as the home page footer.
+// Same line as the home page's footer, closing the page.
 .legal-footer {
-  font-size: var(--text-sm);
+  font-size: 0.8125rem;
   padding: var(--space-5) var(--gutter);
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-2) var(--space-5);
-}
-
-.legal-footer-copy {
-  color: var(--color-band-text-muted);
+  gap: var(--space-2) 1.25rem;
+  color: var(--color-muted);
 }
 
 .legal-footer-links {
   display: flex;
-  gap: var(--space-4);
+  gap: 1.25rem;
 
   a {
-    color: var(--color-band-text);
     text-decoration: underline;
     text-underline-offset: 3px;
 
-    &:hover { text-decoration-thickness: 2px; }
+    &:hover { color: var(--color-text); text-decoration-thickness: 2px; }
+    &[aria-current] { color: var(--color-text); }
   }
 }

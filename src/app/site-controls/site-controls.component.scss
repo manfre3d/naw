@@ -1,64 +1,39 @@
 :host {
   display: flex;
   align-items: center;
-  gap: 1rem;
 }
 
-.lang-toggle {
+.lang {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  font-size: var(--text-sm);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  text-shadow: var(--shadow-text);
 }
 
+// Pulled in under the buttons' 44px targets, so the pair reads as one.
 .lang-sep {
-  font-size: 0.75rem;
-  color: var(--color-border);
+  margin-inline: -0.5rem;
   user-select: none;
 }
 
 .lang-btn {
-  background: none;
-  border: none;
-  padding: 0.35rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-muted);
-  cursor: pointer;
-  transition: color var(--transition-fast);
-
-  &:hover  { color: var(--color-text); }
-  // Underlined as well as coloured: on the hero band both colours are near-white.
-  &.active {
-    color: var(--color-accent-text);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-}
-
-// --- Theme toggle ---
-.theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-2);
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition:
-    border-color var(--transition-fast),
-    color var(--transition-fast),
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+  transition: color var(--transition-fast);
 
-  &:hover {
-    border-color: var(--color-accent-border);
-    color: var(--color-accent-text);
-    background-color: var(--color-accent-light);
-    transform: translateY(-1px);
+  &:hover { color: var(--color-text); }
+
+  &[aria-current] {
+    color: var(--color-text);
+    font-weight: 600;
   }
 }

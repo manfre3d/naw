@@ -1,81 +1,55 @@
 @use '../stage/layout' as *;
 
-// Closes the band under the stage, full width, on the page grid.
 :host {
   display: block;
 }
 
-.footer-inner {
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-// The rule spans the content box, not the gutters.
-.footer-row {
+.footer {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
-  padding-block: var(--space-5);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--text-sm);
+  gap: var(--space-1) 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
 
-  @media (max-width: 560px) {
+  @media #{$stacked} {
     flex-direction: column;
+    gap: 0;
   }
 }
 
 .footer-copy {
   margin: 0;
-  color: var(--color-muted);
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
-}
+  gap: var(--space-1) 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
-.footer-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
+  @media #{$stacked} {
+    flex-direction: column;
+    gap: 0;
+  }
 
   a {
-    color: var(--color-text);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
 
     &:hover {
+      color: var(--color-text);
       text-decoration-thickness: 2px;
     }
-  }
-}
 
-// On the stage (StageComponent): a small column at the foot of the topics
-// when it fits there ($rail-footer); otherwise a row after the topic. The stage already sets the gutter.
-:host(.stage-footer) {
-  .footer-inner {
-    max-width: none;
-    padding: 0;
-  }
-
-  @media #{$rail-footer} {
-    .footer-row {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-3);
-      padding-block: var(--space-4) var(--space-5);
-      font-size: var(--text-xs);
-    }
-
-    .footer-links,
-    .footer-group {
-      flex-direction: column;
-      gap: var(--space-2);
+    // Compact: each link a full 44px target.
+    @media #{$stacked} {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
   }
 }
