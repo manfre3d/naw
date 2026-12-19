@@ -155,3 +155,19 @@
   .hero-bio { min-height: 0; margin-top: var(--space-2); font-size: var(--text-sm); }
   .hero-actions { margin-top: var(--space-3); }
 }
+
+// Wide and tall: the block starts past the stage's left column (the topics)
+// and stays narrow enough to end before the subject.
+@media #{$rail} {
+  .hero {
+    padding-left: var(--content-x);
+
+    > :not(.hero-name) { max-width: min(30rem, 34vw); }
+  }
+
+  .hero .hero-name { font-size: clamp(2.5rem, 4vw, 4.5rem); }
+
+  // Further right, the actions can reach the beam's dark edge: the outline
+  // button keeps its own ground.
+  .hero-email { background-color: color-mix(in srgb, var(--color-bg) 80%, transparent); }
+}

@@ -15,6 +15,14 @@
 
   @supports (height: 100svh) { --stage-h: 100svh; }
 
+  // Where a topic's text starts: past the left column where there is one.
+  --content-x: var(--stage-x);
+
+  @media #{$rail} {
+    --rail-w: 10.5rem;
+    --content-x: calc(var(--stage-x) + var(--rail-w) + clamp(var(--space-5), 3vw, var(--space-8)));
+  }
+
   @media #{$stacked} {
     --stage-x: 1.25rem;
     --stage-top: calc(var(--header-h) + 1.25rem);
@@ -49,15 +57,29 @@
   position: fixed;
   inset: 0;
   z-index: 0;
+
+  // Wide and tall: the left column (topics, footer) sits on a band of the
+  // ground over the beam, fading out before the topic.
+  @media #{$rail} {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+        color-mix(in srgb, var(--color-bg) 88%, transparent) calc(var(--stage-x) + var(--rail-w)),
+        transparent calc(var(--stage-x) + var(--rail-w) + 6rem));
+      pointer-events: none;
+    }
+  }
 }
 
 .stage-column {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: min(53.75rem, 100% - 2 * var(--stage-x));
+  width: min(53.75rem, 100% - var(--content-x) - var(--stage-x));
   min-height: var(--stage-h);
-  margin-left: var(--stage-x);
+  margin-left: var(--content-x);
   padding-block: var(--stage-top) var(--stage-bottom);
 
   // Compact, a topic reads from the top, under the bar.
@@ -92,11 +114,73 @@
   }
 }
 
-// The column's footer: under the Contacts topic only.
+// The column's footer: under the Contacts topic only; wide and tall, at the
+// foot of the left column on every topic.
 .stage-footer {
   position: relative;
   z-index: 1;
   margin-top: 1.75rem;
+
+  &:not(.is-shown) { display: none; }
+
+  @media #{$rail} {
+    position: fixed;
+    left: var(--stage-x);
+    bottom: var(--space-6);
+    width: var(--rail-w);
+    margin: 0;
+
+    &:not(.is-shown) { display: block; }
+  }
+}
+
+// --- The left column's topics (wide and tall) ---
+.rail {
+  display: none;
+
+  @media #{$rail} {
+    display: block;
+    position: fixed;
+    top: calc(var(--header-h) + clamp(var(--space-4), 6vh, var(--space-8)));
+    left: var(--stage-x);
+    z-index: 2;
+    width: var(--rail-w);
+  }
+}
+
+.rail-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  text-shadow: var(--shadow-text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+
+  &:hover {
+    color: var(--color-text);
+    text-decoration-color: var(--color-accent-border-strong);
+  }
+
+  &[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration-color: var(--color-accent);
+  }
 }
 
 // Compact: the switch between the two topics of a merged tab.

@@ -108,3 +108,15 @@
     &::before { content: none; }
   }
 }
+
+// Wide and tall: the topics move to the stage's left column; the bar keeps
+// the initials on the left and the language on the right.
+@media #{$rail} {
+  .bar-nav { display: none; }
+
+  .bar-lang {
+    margin: 0 -0.75rem 0 auto;
+
+    &::before { content: none; }
+  }
+}

@@ -69,12 +69,35 @@ describe('StageComponent', () => {
     expect(el.querySelector('main app-footer')).toBeNull();
   });
 
-  it('shows the footer under Contacts only', async () => {
-    expect(el.querySelector('app-footer')).toBeNull();
+  it('marks the footer as shown under Contacts only (the left column shows it on every topic)', async () => {
+    const footer = () => el.querySelector('app-footer')!;
+    expect(footer().classList).not.toContain('is-shown');
     await goTo('contacts');
-    expect(el.querySelector('app-footer .footer-links a')?.getAttribute('href')).toBe('privacy/');
+    expect(footer().classList).toContain('is-shown');
+    expect(footer().querySelector('.footer-links a')?.getAttribute('href')).toBe('privacy/');
     await goTo('projects');
-    expect(el.querySelector('app-footer')).toBeNull();
+    expect(footer().classList).not.toContain('is-shown');
+  });
+
+  it('gives the footer the profiles and the email from Contacts, not the CV', () => {
+    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('app-footer .footer-profiles a'));
+    expect(links.map((a) => a.textContent?.trim())).toEqual(['LinkedIn', 'GitHub', 'Email']);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual([
+      'https://www.linkedin.com/in/manfredi-piraino',
+      'https://github.com/manfre3d',
+      'mailto:manfredipiraino@gmail.com',
+    ]);
+  });
+
+  it('lists the topics in the left column nav, before main, the open one current', async () => {
+    const rail = el.querySelector('nav.rail')!;
+    expect(rail.getAttribute('aria-label')).toBe('Sections');
+    expect(rail.compareDocumentPosition(el.querySelector('main')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(Array.from(rail.querySelectorAll('a')).map((a) => a.textContent?.trim()))
+      .toEqual(['Profile', 'Projects', 'Experience', 'Skills', 'Education', 'Contact']);
+    expect(current('.rail-link')).toEqual(['#home']);
+    await goTo('skills');
+    expect(current('.rail-link')).toEqual(['#skills']);
   });
 
   describe('compact tab bar', () => {

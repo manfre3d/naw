@@ -53,3 +53,34 @@
     }
   }
 }
+
+// Shown at the foot of the left column only (Contacts lists them elsewhere).
+.footer-profiles {
+  display: none;
+}
+
+// The left column: copyright, the legal pages, then the profiles, each a
+// short stack under the last; the column is narrow.
+@media #{$rail} {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    text-shadow: var(--shadow-text);
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.75rem;
+    }
+  }
+
+  .footer-profiles {
+    display: flex;
+  }
+}
