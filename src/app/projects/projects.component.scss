@@ -1,3 +1,5 @@
+@use '../stage/layout' as *;
+
 // Two columns (screenshot beside the text) when the panel is wide enough.
 :host {
   display: block;
@@ -20,6 +22,17 @@ p { margin: 0; }
   &::-webkit-scrollbar { display: none; }
 
   > li { flex: none; width: 14rem; }
+
+  // Compact: the row runs to the screen's edges, so the next project shows
+  // as cut by the screen, not by the gutter; each one snaps to the gutter.
+  @media #{$stacked} {
+    margin-inline: calc(-1 * var(--stage-x));
+    padding-inline: var(--stage-x);
+    scroll-padding-inline: var(--stage-x);
+    scroll-snap-type: x mandatory;
+
+    > li { scroll-snap-align: start; }
+  }
 
   @container (min-width: 40rem) {
     display: grid;

@@ -19,7 +19,7 @@ export class HeroComponent {
 
   protected readonly outfit = inject(SceneState).outfit.asReadonly();
 
-  // The surname is set apart at display size; the h1 still reads as the full name.
+  // First name and surname in their own spans (stacked: one per line); the h1 still reads as the full name.
   name = computed(() => {
     const full = this.subDescriptor().primaryHeaderText.trim();
     const cut = full.lastIndexOf(' ');

@@ -156,8 +156,9 @@ hr {
   @media #{$stacked} {
     --header-h: 56px;
     --tabbar-h: calc(64px + env(safe-area-inset-bottom));
-    // Compact Profile: the photo band the hero text starts under.
-    --scene-photo-h: 51svh;
+    // Compact Profile: the photo band the hero text starts under. Short
+    // phones give up some photo so the actions stay on the first screen.
+    --scene-photo-h: clamp(15rem, 100svh - 27rem, 51svh);
   }
 
   @media #{$short-landscape} { --header-h: 52px; }
