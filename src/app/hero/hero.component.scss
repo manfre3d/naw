@@ -1,9 +1,9 @@
 @use '../stage/layout' as *;
 
 // Profile, full screen over the scene (the stage gives the panel the whole
-// viewport, under the fixed bars). Wide: one block on the darkened left,
-// centred in the height: the name, the role, the intro and the actions, in
-// the order a visitor needs them. Stacked: the photo band (--scene-photo-h)
+// viewport, under the fixed bars). Wide: one block on the ground left of the
+// photo (--scene-w), centred in the height: the name on two lines, the role,
+// the intro and the actions, in the order a visitor needs them. Stacked: the photo band (--scene-photo-h)
 // holds the subject and the scene's controls; the text starts under it, on
 // the ground: the name on two even lines, role, intro, actions side by side.
 // .enter staggers the children in DOM order.
@@ -14,10 +14,10 @@
   flex-direction: column;
   justify-content: center;
   min-height: var(--stage-h);
-  padding: var(--header-h) var(--stage-x) var(--space-7);
+  padding: var(--header-h) calc(var(--scene-w) + var(--space-7)) var(--space-7) var(--stage-x);
 
   > :not(.hero-name) {
-    max-width: min(32rem, 40vw);
+    max-width: 32rem;
     pointer-events: auto;
   }
 
@@ -29,29 +29,27 @@
   }
 }
 
-// Wide: the full name on one line, the page's headline.
+// The page's headline: first name and surname on two lines of the same
+// weight and size.
 .hero .hero-name {
   margin: 0;
+  margin-left: -0.04em;
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 4.6vw, 4.75rem);
+  font-size: clamp(2.5rem, 4.6vw, 4.75rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.035em;
   white-space: nowrap;
   pointer-events: none;
 
-  // Stacked: first name and surname on two lines of the same weight and size.
   @media #{$stacked} {
-    margin-left: -0.04em;
     font-size: clamp(2.5rem, 12.5vw, 3.5rem);
     line-height: 0.95;
   }
 }
 
 .hero-first,
-.hero-last {
-  @media #{$stacked} { display: block; }
-}
+.hero-last { display: block; }
 
 .hero-role {
   margin: var(--space-4) 0 0;
@@ -143,18 +141,7 @@
   .hero-actions { margin-top: var(--space-3); }
 }
 
-// Wide and tall: the block starts past the stage's left column (the topics)
-// and stays narrow enough to end before the subject.
+// Wide and tall: the block starts past the stage's left column (the topics).
 @media #{$rail} {
-  .hero {
-    padding-left: var(--content-x);
-
-    > :not(.hero-name) { max-width: min(30rem, 34vw); }
-  }
-
-  .hero .hero-name { font-size: clamp(2.5rem, 4vw, 4.5rem); }
-
-  // Further right, the actions can reach the beam's dark edge: the outline
-  // button keeps its own ground.
-  .hero-email { background-color: color-mix(in srgb, var(--color-bg) 80%, transparent); }
+  .hero { padding-left: var(--content-x); }
 }

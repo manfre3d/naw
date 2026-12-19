@@ -1,14 +1,13 @@
 @use '../stage/layout' as *;
 
 // The stage sizes and places the host (a full-viewport layer behind the
-// content); the scene fills it. Wide: the film covers the whole layer, the
-// subject on the right. Stacked: the film takes the top of the screen (430 of
-// 844 in the design), framed on the subject, and fades into the ground.
-// Every tone below is the ground colour (--color-bg) at some strength: the
-// scrims of the scene, the only gradients besides the card edge.
+// content). Wide: the film is a block on the right (--scene-w, set by the
+// stage), full height, framed on the subject; the text sits on the plain
+// ground beside it. Stacked: the film takes the top of the screen, under the
+// bar. Either way it ends on a clean edge: no veil over the photo.
 :host {
   --scene-h: 100%;
-  --scene-pos: 50% 50%;
+  --scene-pos: 90% 50%;
 
   display: block;
   position: relative;
@@ -22,8 +21,7 @@
 }
 
 .scene,
-.scene-dim,
-.scene-shade {
+.scene-dim {
   position: absolute;
   inset: 0;
 }
@@ -33,6 +31,11 @@
   inset: 0 0 auto;
   height: var(--scene-h);
   overflow: hidden;
+
+  @media #{$wide} {
+    left: auto;
+    width: var(--scene-w);
+  }
 
   // Stacked: the photo starts under the top bar, so the name and the
   // language sit on the ground and never over the subject's head.
@@ -57,32 +60,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .scene-poster { transition: opacity var(--transition-base); }
-}
-
-// Keeps the header (top) and the intro (left) readable over the film, whose
-// sky is light: a straight fade from the left edge, strongest behind the
-// text column, gone before the subject. The bottom ramp settles the beam
-// under the controls.
-.scene-shade {
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 70%, transparent), color-mix(in srgb, var(--color-bg) 45%, transparent) 40%, color-mix(in srgb, var(--color-bg) 10%, transparent) 52%, transparent 60%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 14%),
-    linear-gradient(0deg, color-mix(in srgb, var(--color-bg) 80%, transparent), transparent 28%);
-
-  // Short screens set the text over the beam: the fade holds longer.
-  @media #{$short-landscape} {
-    background:
-      linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 86%, transparent), color-mix(in srgb, var(--color-bg) 74%, transparent) 42%, color-mix(in srgb, var(--color-bg) 20%, transparent) 56%, transparent 66%),
-      linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 14%);
-  }
-
-  // Stacked: a short fade from the top bar's ground into the photo, and a
-  // bottom ramp that lands the photo on the ground the name starts on.
-  @media #{$stacked} {
-    background:
-      linear-gradient(180deg, var(--color-bg), transparent var(--space-6)),
-      linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 85%, transparent) 14%, color-mix(in srgb, var(--color-bg) 40%, transparent) 28%, transparent 42%);
-  }
 }
 
 // Off Profile: the still scene sits dimmed and blurred behind the content.
