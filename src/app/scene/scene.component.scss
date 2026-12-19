@@ -33,6 +33,13 @@
   inset: 0 0 auto;
   height: var(--scene-h);
   overflow: hidden;
+
+  // Stacked: the photo starts under the top bar, so the name and the
+  // language sit on the ground and never over the subject's head.
+  @media #{$stacked} {
+    top: var(--header-h);
+    height: calc(var(--scene-h) - var(--header-h));
+  }
 }
 
 .scene-layer {
@@ -69,12 +76,12 @@
       linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 55%, transparent), transparent 14%);
   }
 
-  // The bottom ramp spans the lower half of the photo, where the name sits
-  // over the beam.
+  // Stacked: a short fade from the top bar's ground into the photo, and a
+  // bottom ramp that lands the photo on the ground the name starts on.
   @media #{$stacked} {
     background:
-      linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 85%, transparent), color-mix(in srgb, var(--color-bg) 72%, transparent) var(--header-h), transparent calc(var(--header-h) * 2.2)),
-      linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 90%, transparent) 20%, color-mix(in srgb, var(--color-bg) 55%, transparent) 34%, transparent 50%);
+      linear-gradient(180deg, var(--color-bg), transparent var(--space-6)),
+      linear-gradient(0deg, var(--color-bg), color-mix(in srgb, var(--color-bg) 85%, transparent) 14%, color-mix(in srgb, var(--color-bg) 40%, transparent) 28%, transparent 42%);
   }
 }
 
@@ -104,7 +111,8 @@
 }
 
 // --- Controls on the scene: the outfit switch and the pause button ---
-// Wide: bottom right, on the beam. Stacked: on the photo, above the name.
+// Wide: bottom right, on the beam. Stacked: bottom right of the photo band,
+// over the faded beam, clear of the name that starts under the band.
 .scene-controls {
   position: absolute;
   right: var(--stage-x, var(--space-8));
@@ -121,7 +129,7 @@
   }
 
   @media #{$stacked} {
-    top: calc(var(--scene-h) * 0.65);
+    top: calc(var(--scene-h) - 2.75rem - var(--space-2));
     bottom: auto;
     gap: var(--space-2);
   }

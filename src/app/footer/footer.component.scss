@@ -30,10 +30,8 @@
   padding: 0;
   list-style: none;
 
-  @media #{$stacked} {
-    flex-direction: column;
-    gap: 0;
-  }
+  // Compact: the links share a row under the copyright, each a 44px target.
+  @media #{$stacked} { gap: 0 var(--space-5); }
 
   a {
     text-decoration: underline;

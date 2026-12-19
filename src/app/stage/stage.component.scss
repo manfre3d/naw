@@ -89,6 +89,9 @@
     width: 100%;
     margin: 0;
     padding: 0;
+
+    // Compact: a Profile taller than the screen scrolls clear of the tab bar.
+    @media #{$stacked} { padding-bottom: var(--tabbar-h); }
   }
 }
 

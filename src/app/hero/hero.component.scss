@@ -3,8 +3,9 @@
 // Profile, full screen over the scene (the stage gives the panel the whole
 // viewport, under the fixed bars). Wide: one block on the darkened left,
 // centred in the height: the name, the role, the intro and the actions, in
-// the order a visitor needs them. Stacked: the name overlaps the bottom of
-// the photo (the scene's top 51svh), then role, intro and full-width actions.
+// the order a visitor needs them. Stacked: the photo band (--scene-photo-h)
+// holds the subject and the scene's controls; the text starts under it, on
+// the ground: the name on two even lines, role, intro, actions side by side.
 // .enter staggers the children in DOM order.
 // The panel lets the pointer through to the scene's controls (pause, outfit);
 // the text blocks take it back, the name never does.
@@ -21,10 +22,8 @@
   }
 
   @media #{$stacked} {
-    --surname: clamp(2.75rem, 15vw, 4.5rem);
-
     justify-content: flex-start;
-    padding: 0 var(--stage-x) var(--space-6);
+    padding: calc(var(--scene-photo-h) + var(--space-4)) var(--stage-x) var(--space-5);
 
     > :not(.hero-name) { max-width: none; }
   }
@@ -41,40 +40,17 @@
   white-space: nowrap;
   pointer-events: none;
 
-  // From the top of the screen down to the bottom of the photo: the name
-  // sits at the foot of this box, just over the photo's lower edge.
+  // Stacked: first name and surname on two lines of the same weight and size.
   @media #{$stacked} {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: calc(var(--scene-photo-h) - 1.75rem);
-    font-size: inherit;
-    letter-spacing: normal;
+    margin-left: -0.04em;
+    font-size: clamp(2.5rem, 12.5vw, 3.5rem);
+    line-height: 0.95;
   }
 }
 
 .hero-first,
 .hero-last {
   @media #{$stacked} { display: block; }
-}
-
-.hero-first {
-  @media #{$stacked} {
-    margin: 0 0 0.1em 0.12em;
-    font-size: 1.375rem;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.01em;
-  }
-}
-
-.hero-last {
-  @media #{$stacked} {
-    margin-left: -0.04em;
-    font-size: var(--surname);
-    line-height: 0.8;
-    letter-spacing: -0.045em;
-  }
 }
 
 .hero-role {
@@ -84,7 +60,7 @@
   line-height: 1.3;
 
   @media #{$stacked} {
-    margin-top: var(--space-5);
+    margin-top: var(--space-4);
     font-size: 1.125rem;
   }
 }
@@ -109,10 +85,14 @@
   gap: var(--space-3);
   margin-top: var(--space-5);
 
+  // Stacked: side by side, sharing the row; they wrap only if the labels
+  // cannot fit.
   @media #{$stacked} {
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: var(--space-2);
-    margin-top: var(--space-3);
+    margin-top: var(--space-5);
+
+    > * { flex: 1 1 auto; }
   }
 }
 
@@ -122,6 +102,8 @@
   padding: 0 var(--space-5);
   border-radius: var(--radius-sm);
   font-size: 0.9375rem;
+
+  @media #{$stacked} { padding-inline: var(--space-3); }
 }
 
 .hero-email {
@@ -138,6 +120,9 @@
   font-size: 0.9375rem;
   line-height: 1.75rem;
 
+  // Stacked it is the last line: nothing below it can jump.
+  @media #{$stacked} { min-height: 0; }
+
   a {
     display: inline-flex;
     align-items: center;
@@ -146,6 +131,8 @@
     text-underline-offset: 4px;
 
     &:hover { color: var(--color-accent-text); }
+
+    @media #{$stacked} { min-height: 2.75rem; }
   }
 }
 
