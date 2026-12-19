@@ -7,7 +7,8 @@ import { IconName } from '../icon/icons';
 import { LanguageService } from '../services/language.service';
 import { StageNav } from './stage-nav.service';
 import { Tab, TabBarComponent } from './tab-bar/tab-bar.component';
-import { DescriptorSection, FooterSection, HeaderSection, HeroSection } from '../models/descriptor.model';
+import { ContactsSection, DescriptorSection, FooterSection, HeaderSection, HeroSection } from '../models/descriptor.model';
+import type { FooterLink } from '../footer/footer.component';
 
 export interface Topic { id: string; label: string; }
 
@@ -52,6 +53,7 @@ export class StageComponent {
   header = computed(() => this.sections().find((s): s is HeaderSection => s.type === 'HEADER'));
   footer = computed(() => this.sections().find((s): s is FooterSection => s.type === 'FOOTER'));
   hero = computed(() => this.sections().find((s): s is HeroSection => s.type === 'HERO'));
+  private contacts = computed(() => this.sections().find((s): s is ContactsSection => s.type === 'CONTACTS'));
   panels = computed(() => this.sections().filter((s) => s.type !== 'HEADER' && s.type !== 'FOOTER'));
 
   topics = computed<Topic[]>(() => {
@@ -59,6 +61,17 @@ export class StageComponent {
     return (this.header()?.nav.navigationList ?? [])
       .map((item) => ({ id: item.link.replace('#', ''), label: item.description }))
       .filter((t) => ids.has(t.id));
+  });
+
+  // The left column's footer repeats the ways to reach me from Contacts (the
+  // profiles and the email, not the CV download).
+  profileLinks = computed<FooterLink[]>(() => {
+    const c = this.contacts();
+    if (!c) return [];
+    return [
+      ...c.channels.filter((ch) => !ch.download).map((ch) => ({ label: ch.label, href: ch.href })),
+      { label: 'Email', href: `mailto:${c.mail}` },
+    ];
   });
 
   // Prerendered on the first topic; the hash takes over once in the browser.

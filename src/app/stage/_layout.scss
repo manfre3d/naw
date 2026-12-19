@@ -6,3 +6,7 @@ $stacked: '(max-width: 860px) and (orientation: portrait), (max-width: 860px) an
 $short-landscape: '(orientation: landscape) and (max-height: 540px)';
 // Everything that is not stacked: the wide layout (top nav, no tab bar).
 $wide: '(min-width: 861px), (orientation: landscape) and (max-height: 540px)';
+// Wide and tall enough for a left column: the topics down the side, the
+// footer (copyright, legal pages, profiles) at its foot, the bar keeps the
+// name and the language. Lower wide screens keep the topics in the bar.
+$rail: '(min-width: 1000px) and (min-height: 600px)';
