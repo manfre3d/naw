@@ -1,6 +1,8 @@
 @use '../stage/layout' as *;
 
-// Wide: over the scene, on a soft shade of the ground that fades into it.
+// Wide: clear on Profile (the initials on the ground, the language in a
+// button-like chip over the photo, as the scene's controls); on the ground,
+// with a hairline, on the other topics, which scroll under it.
 // Compact: the name and the language only, on the ground (clear on Profile,
 // where the scene shows through).
 :host {
@@ -14,28 +16,11 @@
   height: var(--header-h);
   padding-inline: var(--stage-x);
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: calc(var(--header-h) * 2.2);
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-bg) 85%, transparent) 0%,
-      color-mix(in srgb, var(--color-bg) 55%, transparent) 50%,
-      transparent 100%
-    );
-    pointer-events: none;
-  }
-
   // A topic scrolls under the bar: a hairline marks the edge, as on the tab bar.
   @media #{$stacked} {
     justify-content: space-between;
     background-color: var(--color-bg);
     box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-text) 10%, transparent);
-
-    &::before { content: none; }
 
     :host(.is-profile) & {
       background-color: transparent;
@@ -43,10 +28,11 @@
     }
   }
 
-  // Short landscape: a topic taller than the screen scrolls under the bar;
-  // the bar takes the ground, its shade still fading below it.
-  @media #{$short-landscape} {
-    :host(:not(.is-profile)) & { background-color: var(--color-bg); }
+  @media #{$wide} {
+    :host(:not(.is-profile)) & {
+      background-color: var(--color-bg);
+      box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
   }
 }
 
@@ -98,36 +84,24 @@
   @media #{$short-landscape} { font-size: var(--text-sm); }
 }
 
-// The language, after the topics behind a thin rule.
+// The language. Wide: at the right edge, over the photo, in a chip like the
+// outfit switch. Compact: plain, on the ground; the buttons' 44px targets
+// reach past the text, so the text lines up with the gutter.
 .bar-lang {
-  position: relative;
-  margin-left: var(--space-2);
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: calc(50% - 0.5rem);
-    height: 1rem;
-    border-left: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  @media #{$wide} {
+    margin-left: auto;
+    padding-inline: 2px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(8px);
   }
 
-  // The buttons' 44px targets reach past the text: line the text up with the gutter.
-  @media #{$stacked} {
-    margin: 0 -0.75rem 0 0;
-
-    &::before { content: none; }
-  }
+  @media #{$stacked} { margin-right: -0.75rem; }
 }
 
 // Wide and tall: the topics move to the stage's left column; the bar keeps
 // the initials on the left and the language on the right.
 @media #{$rail} {
   .bar-nav { display: none; }
-
-  .bar-lang {
-    margin: 0 -0.75rem 0 auto;
-
-    &::before { content: none; }
-  }
 }
