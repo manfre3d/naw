@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "prebuild": "node tools/scene/sizes.mjs",
     "build": "ng build",
     "postbuild": "cp dist/naw/3rdpartylicenses.txt dist/naw/browser/",
     "watch": "ng build --watch --configuration development",

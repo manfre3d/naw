@@ -1,5 +1,6 @@
 // The scene on a slow line, on a fast one, and with a missing file. The box must stand
-// where the pause button comes, at the same size, and go away if the scene fails.
+// where the pause button comes, at the same size, fill past half on the way (the meshes come
+// gzipped, as online), and go away if the scene fails.
 //   node tools/browser/loading.mjs [folder for pictures]
 import { mkdirSync } from 'node:fs';
 import { checks, launch, site, sleep } from './chrome.mjs';
@@ -37,7 +38,7 @@ for (const [width, height, mbps, lang] of [[1440, 780, 8, 'it'], [1440, 780, 8, 
     }
     if (now?.live) end = now;
   }
-  check(`${name}: the box fills and becomes the button`, box && end?.pause && box.every((v, i) => Math.abs(v - end.pause[i]) <= 1) && percents.every((p, i) => !i || p >= percents[i - 1]), JSON.stringify({ box, pause: end?.pause, percents: [...new Set(percents)] }));
+  check(`${name}: the box fills and becomes the button`, box && end?.pause && box.every((v, i) => Math.abs(v - end.pause[i]) <= 1) && percents.every((p, i) => !i || p >= percents[i - 1]) && Math.max(...percents) >= 50, JSON.stringify({ box, pause: end?.pause, percents: [...new Set(percents)] }));
 }
 
 await browser.size(1440, 780);
