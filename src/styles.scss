@@ -93,7 +93,7 @@ hr {
   --color-accent-hover: var(--color-ink);
   --color-on-accent:    #FFFFFF;
 
-  // Ink line and hard shadow. Compact halves them.
+  // Ink line and hard shadow. Compact and short screens thin them (below).
   --line:      4px;
   --line-thin: 3px;
   --shadow:    8px 8px 0 var(--color-ink);
@@ -132,31 +132,40 @@ hr {
   --transition-base: 300ms ease;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-enter: cubic-bezier(0.2, 0.7, 0.3, 1);
-  // A topic's entrance: its children rise one after the other, --stagger apart.
+  // A topic's entrance: its sheet slides in once.
   --enter-duration: 340ms;
-  --stagger: 50ms;
   // Switching item inside a topic (a project, a client) only fades.
   --swap-duration: 220ms;
 
-  // Layout: one 12-column grid shared by header, hero, sections and footer.
-  // --page-max is the outer box (content + gutters); use it for every row.
-  --content-max: 1140px;
+  // The home page's frame. The bar's boxes are a 44px target plus their outline,
+  // --bar-inset from the screen's edge; --stage-x is the gutter of bar and sheets.
+  // The tab bar (compact only) also clears the phone's home indicator.
   --gutter: clamp(1.25rem, 4vw, 2rem);
-  --grid-gap: 2rem;
-  --page-max: calc(var(--content-max) + 2 * var(--gutter));
-  // The home page's bars: the top bar, and (compact only) the tab bar at the
-  // foot of the screen, which also clears the phone's home indicator.
-  --header-h: 64px;
+  --bar-inset: 1.25rem;
+  --stage-x: 2rem;
+  --header-h: calc(2.75rem + 2 * var(--line) + 2 * var(--bar-inset));
   --tabbar-h: 0px;
+
+  @media #{$wide-medium} {
+    --bar-inset: 0.75rem;
+    --stage-x: 1rem;
+  }
+
+  @media #{$wide-small} { --stage-x: 0.75rem; }
 
   @media #{$stacked} {
     --line: 3px;
     --shadow: 5px 5px 0 var(--color-ink);
-    --header-h: 56px;
+    --bar-inset: 0.5rem;
+    --stage-x: 1.125rem;
     --tabbar-h: calc(64px + env(safe-area-inset-bottom));
-    }
+  }
 
-  @media #{$short-landscape} { --header-h: 52px; }
+  @media #{$short-landscape} {
+    --line: 3px;
+    --shadow: 5px 5px 0 var(--color-ink);
+    --bar-inset: 0.5rem;
+  }
 
   color-scheme: light;
 }
@@ -206,16 +215,6 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-}
-
-// Profile covers the whole screen over the scene: only its own controls take
-// the pointer, the rest of it lets clicks through to the scene's (pause, outfit).
-.panel.is-hero {
-  pointer-events: none;
-
-  :is(a, button, input, label, select, textarea, summary, [tabindex]) {
-    pointer-events: auto;
-  }
 }
 
 .section-title {
@@ -271,7 +270,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  min-height: calc(2.75rem + 2 * var(--line));
   padding: 0 0.875rem;
   border: var(--line) solid var(--color-ink);
   border-radius: 0;
@@ -323,20 +322,7 @@ a {
   }
 }
 
-// ── Topic entrance ───────────────────────────────────────────────────────────
-// The stage marks the open topic's panel .is-active; the class is added on
-// every switch, so the entrance replays each time a topic opens.
-// Put .enter on the element whose direct children should stagger in.
-.is-active .enter > * {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: enter-rise var(--enter-duration) var(--ease-enter) both;
-
-    @for $i from 1 through 6 {
-      &:nth-child(#{$i}) { animation-delay: calc(var(--stagger) * #{$i} + 10ms); }
-    }
-  }
-}
-
+// ── Item swap ────────────────────────────────────────────────────────────────
 // Swapping item inside a topic: a short fade, so browsing stays quick.
 .swap-in {
   @media (prefers-reduced-motion: no-preference) {
@@ -344,7 +330,6 @@ a {
   }
 }
 
-@keyframes enter-rise { from { opacity: 0; transform: translateY(10px); } }
 @keyframes enter-fade { from { opacity: 0; } }
 
 // ── Divider ──────────────────────────────────────────────────────────────────

@@ -1,61 +1,30 @@
-@use '../stage/layout' as *;
-
-:host {
-  display: block;
-}
+:host { display: block; }
 
 .footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) 1.25rem;
-  font-size: 0.8125rem;
-  color: var(--color-muted);
-
-  @media #{$stacked} {
-    flex-direction: column;
-    gap: 0;
-  }
+  align-items: center;
+  gap: 0 1.25rem;
+  font-size: var(--text-sm);
 }
 
-.footer-copy {
-  margin: 0;
-}
+.footer-copy { margin: 0; }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) 1.25rem;
+  gap: 0 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 
-  // Compact: the links share a row under the copyright, each a 44px target.
-  @media #{$stacked} { gap: 0 var(--space-5); }
-
   a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
     text-decoration: underline;
-    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
 
-    &:hover {
-      color: var(--color-text);
-      text-decoration-thickness: 2px;
-    }
-
-    // Compact: each link a full 44px target.
-    @media #{$stacked} {
-      display: flex;
-      align-items: center;
-      min-height: 2.75rem;
-    }
+    &:hover { color: var(--color-accent-text); }
   }
 }
-
-// Shown at the foot of the left column only (Contacts lists them elsewhere).
-.footer-profiles {
-  display: none;
-}
-
-// The left column: copyright, the legal pages, then the profiles, each a
-// short stack under the last; the column is narrow.
