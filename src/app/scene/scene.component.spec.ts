@@ -1,97 +1,120 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import type { SceneHandle, SceneOptions } from './engine/scene-engine';
+import { HERO } from './hero.fixture';
+import { LOAD_SCENE_ENGINE } from './scene-engine.token';
 import { SceneComponent } from './scene.component';
 import { SceneState } from './scene-state.service';
-import { HeroSection } from '../models/descriptor.model';
-
-export const HERO: HeroSection = {
-  id: 'home',
-  type: 'HERO',
-  style: 'SECTION',
-  imgPath: 'assets/scene/poster-work.webp',
-  primaryHeaderText: 'Manfredi Piraino',
-  bio: 'Bio at work',
-  cvPath: 'assets/cv.pdf',
-  ctaDownload: 'Download CV',
-  ctaEmail: 'Email me',
-  email: 'me@example.com',
-  role: 'Full Stack Software Engineer',
-  outfit: { label: 'Outfit', work: 'At work', off: 'Off hours', workStatus: 'At work mode', offStatus: 'Off hours mode' },
-  offBio: 'Bio off hours',
-  ctaProjects: 'See the projects',
-  sceneAlt: { work: 'In a jacket', off: 'In a hoodie' },
-  pauseLabel: 'Pause the background animation',
-  playLabel: 'Play the background animation',
-};
 
 describe('SceneComponent', () => {
   let fixture: ComponentFixture<SceneComponent>;
   let el: HTMLElement;
   let state: SceneState;
+  let scene: jasmine.SpyObj<SceneHandle>;
+  let startScene: jasmine.Spy;
+  let motion: { matches: boolean; change: () => void };
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [SceneComponent] }).compileComponents();
+  const options = () => startScene.calls.mostRecent().args[1] as SceneOptions;
+
+  async function create(): Promise<void> {
     fixture = TestBed.createComponent(SceneComponent);
     fixture.componentRef.setInput('hero', HERO);
-    fixture.componentRef.setInput('active', true);
+    fixture.componentRef.setInput('view', 'home');
+    fixture.detectChanges();
+    await new Promise((r) => setTimeout(r));
     fixture.detectChanges();
     el = fixture.nativeElement;
+  }
+
+  beforeEach(() => {
+    scene = jasmine.createSpyObj<SceneHandle>('scene', ['update', 'point', 'kick', 'destroy']);
+    startScene = jasmine.createSpy('startScene').and.resolveTo(scene);
+    motion = { matches: false, change: () => {} };
+    spyOn(window, 'matchMedia').and.returnValue({
+      get matches() { return motion.matches; },
+      addEventListener: (_: string, listener: () => void) => (motion.change = listener),
+    } as unknown as MediaQueryList);
+    TestBed.configureTestingModule({
+      imports: [SceneComponent],
+      providers: [{ provide: LOAD_SCENE_ENGINE, useValue: () => Promise.resolve(startScene) }],
+    });
     state = TestBed.inject(SceneState);
   });
 
-  afterEach(() => fixture.destroy());
-
-  it('paints the work poster first, described by the current outfit', () => {
-    const poster = el.querySelector<HTMLImageElement>('img.scene-poster.is-on')!;
-    expect(poster.getAttribute('src')).toBe('assets/scene/poster-work.webp');
-    expect(poster.alt).toBe('In a jacket');
-    expect(poster.getAttribute('fetchpriority')).toBe('high');
+  it('paints the poster of the time of day, and describes it', async () => {
+    await create();
+    const poster = el.querySelector<HTMLImageElement>('.scene-poster')!;
+    const tall = el.querySelector('source')!;
+    expect(poster.getAttribute('src')).toBe('assets/scene/poster-day-wide.webp');
+    expect(tall.getAttribute('srcset')).toBe('assets/scene/poster-day-tall.webp');
+    expect(poster.alt).toBe('Above Rome by day');
+    state.night.set(true);
+    fixture.detectChanges();
+    expect(poster.getAttribute('src')).toBe('assets/scene/poster-night-wide.webp');
+    expect(tall.getAttribute('srcset')).toBe('assets/scene/poster-night-tall.webp');
+    expect(poster.alt).toBe('Above Rome at night');
   });
 
-  it('never autoplays: muted inline videos, webm before mp4, hidden from assistive tech', () => {
-    const videos = Array.from(el.querySelectorAll('video'));
-    expect(videos.length).toBe(4);
-    for (const v of videos) {
-      expect(v.hasAttribute('autoplay')).toBeFalse();
-      expect(v.hasAttribute('muted') && v.hasAttribute('playsinline')).toBeTrue();
-      expect(v.getAttribute('aria-hidden')).toBe('true');
-      expect(Array.from(v.querySelectorAll('source')).map((s) => s.type)).toEqual(['video/webm', 'video/mp4']);
-    }
+  it('goes live once the engine has drawn, and stops with the component', async () => {
+    let drawn!: (s: SceneHandle) => void;
+    startScene.and.returnValue(new Promise((r) => (drawn = r)));
+    await create();
+    expect(state.live()).toBeFalse();
+    drawn(scene);
+    await Promise.resolve();
+    fixture.detectChanges();
+    expect(state.live()).toBeTrue();
+    expect(el.querySelector('canvas')!.classList).toContain('is-live');
+    fixture.destroy();
+    expect(scene.destroy).toHaveBeenCalledTimes(1);
+    expect(state.live()).toBeFalse();
   });
 
-  it('switches outfit from the switch, shares it and announces it', () => {
-    const track = el.querySelector<HTMLButtonElement>('[role="switch"]')!;
-    expect(el.querySelector('.outfit')!.getAttribute('aria-label')).toBe('Outfit');
-    expect(track.getAttribute('aria-checked')).toBe('false');
-    track.click();
-    fixture.detectChanges();
-    expect(state.outfit()).toBe('off');
-    expect(track.getAttribute('aria-checked')).toBe('true');
-    const [work, off] = Array.from(el.querySelectorAll('.outfit-label'));
-    expect(work.getAttribute('aria-pressed')).toBe('false');
-    expect(off.getAttribute('aria-pressed')).toBe('true');
-    expect(el.querySelector('[role="status"]')!.textContent).toBe('Off hours mode');
-    expect(el.querySelector<HTMLImageElement>('img.scene-poster')!.alt).toBe('In a hoodie');
-
-    (work as HTMLButtonElement).click();
-    fixture.detectChanges();
-    expect(state.outfit()).toBe('work');
-    expect(el.querySelector('[role="status"]')!.textContent).toBe('At work mode');
+  it('keeps the poster when the engine cannot start', async () => {
+    const warn = spyOn(console, 'warn');
+    startScene.and.rejectWith(new Error('no WebGL2'));
+    await create();
+    expect(state.live()).toBeFalse();
+    expect(el.querySelector('canvas')!.classList).not.toContain('is-live');
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 
-  it('toggles the pause button state, keeping its name', () => {
-    const pause = el.querySelector<HTMLButtonElement>('.scene-pause')!;
-    expect(pause.getAttribute('aria-pressed')).toBe('false');
-    pause.click();
-    fixture.detectChanges();
-    expect(pause.getAttribute('aria-pressed')).toBe('true');
-    expect(pause.getAttribute('aria-label')).toBe('Pause the background animation');
-    expect(pause.title).toBe('Play the background animation');
+  it('goes back to the poster when the context is lost', async () => {
+    await create();
+    expect(state.live()).toBeTrue();
+    options().onLost();
+    expect(state.live()).toBeFalse();
   });
 
-  it('dims the scene and hides its controls off Profile', () => {
-    fixture.componentRef.setInput('active', false);
+  it('only shows the poster to who saves data', async () => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true });
+    await create();
+    delete (navigator as { connection?: unknown }).connection;
+    expect(startScene).not.toHaveBeenCalled();
+    expect(state.live()).toBeFalse();
+  });
+
+  it('starts paused under reduced motion and follows its changes', async () => {
+    motion.matches = true;
+    await create();
+    expect(state.paused()).toBeTrue();
+    expect(options().input).toEqual({ view: 'home', night: false, paused: true, reduced: true });
+    motion.matches = false;
+    motion.change();
     fixture.detectChanges();
-    expect(el.querySelector('.scene')!.classList).toContain('is-dim');
-    expect(getComputedStyle(el.querySelector('.scene-controls')!).visibility).toBe('hidden');
+    expect(state.paused()).toBeFalse();
+    expect(scene.update.calls.mostRecent().args[0]).toEqual({ view: 'home', night: false, paused: false, reduced: false });
+  });
+
+  it('passes on the topic, the pointer and a click on the scene', async () => {
+    await create();
+    fixture.componentRef.setInput('view', 'contacts');
+    fixture.detectChanges();
+    expect(scene.update.calls.mostRecent().args[0].view).toBe('contacts');
+    window.dispatchEvent(new PointerEvent('pointermove', { clientX: innerWidth, clientY: 0, pointerType: 'mouse' }));
+    expect(scene.point).toHaveBeenCalledOnceWith(1, 1);
+    window.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'touch' }));
+    expect(scene.point).toHaveBeenCalledTimes(1);
+    el.click();
+    expect(scene.kick).toHaveBeenCalledTimes(1);
   });
 });

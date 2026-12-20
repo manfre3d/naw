@@ -20,7 +20,7 @@
       "id": "home",
       "type": "HERO",
       "style": "SECTION",
-      "imgPath": "assets/scene/poster-work.webp",
+      "imgPath": "assets/scene/poster-day-wide.webp",
       "primaryHeaderText": "Manfredi Piraino",
       "bio": "Consultant at Blue Reply. Angular, TypeScript, Java and Spring Boot in production for Avio Aero and Reale Mutua.",
       "cvPath": "assets/cv_manfredi_piraino_eng_2026.pdf",
@@ -28,12 +28,12 @@
       "ctaEmail": "Email me",
       "email": "manfredipiraino@gmail.com",
       "role": "Full Stack Software Engineer",
-      "outfit": { "label": "Outfit", "work": "At work", "off": "Off hours", "workStatus": "At work mode", "offStatus": "Off hours mode" },
-      "offBio": "Off hours I build side projects: AI agents with OpenAI and Gemini, Node.js and NestJS.",
+      "time": { "label": "Time of day", "toNight": "Make it night", "toDay": "Make it day", "nightStatus": "It is night now", "dayStatus": "It is day now" },
+      "nightBio": "Off hours I build side projects: AI agents with OpenAI and Gemini, Node.js and NestJS.",
       "ctaProjects": "See the projects",
-      "sceneAlt": { "work": "Manfredi Piraino in a jacket, sitting on a steel beam above Rome at sunset", "off": "Manfredi Piraino in a hoodie, sitting on a steel beam above Rome at sunset" },
-      "pauseLabel": "Pause the background animation",
-      "playLabel": "Play the background animation"
+      "sceneAlt": { "day": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome by day, his name behind him", "night": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome at night, his name behind him" },
+      "pauseLabel": "Pause animation",
+      "playLabel": "Play animation"
     },
     {
       "id": "projects",

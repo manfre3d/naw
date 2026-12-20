@@ -1,63 +1,38 @@
 @let section = subDescriptor();
-<div class="section-wrapper enter">
+<div class="section-wrapper">
   <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
 
-  <div class="experience">
-    <!-- Wide only: narrow, the card's own toggles pick the client -->
-    <nav class="clients" [attr.aria-label]="section.navLabel">
-      @for (employer of employers(); track employer.company) {
-        <div class="employer">
-          <p class="employer-head">
-            <span class="employer-name">{{ employer.company }}</span>{{ ' ' }}
-            <span class="employer-period">{{ employer.period }}</span>
-          </p>
-          <ul class="client-list" role="list">
-            @for (e of employer.engagements; track e.slug) {
-              <li>
-                <a class="client-link" [href]="e.href" [attr.aria-current]="e.slug === active() ? 'page' : null">
-                  <span class="client-name">{{ e.client }}</span>{{ ' ' }}
-                  <span class="client-sector">{{ e.sector }}</span>
-                </a>
-              </li>
-            }
-          </ul>
-        </div>
-      }
-    </nav>
-
-    <div class="card details">
-      @for (e of engagements(); track e.slug) {
-        @let shown = e.slug === active();
-        @let detailId = 'client-' + e.slug;
-        <div class="client" [class.is-folded]="shown && folded()">
-          <h3 class="toggle-heading">
-            <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="toggle(e.slug)"
-              [attr.aria-expanded]="shown && !folded()" [attr.aria-controls]="detailId">
-              <span class="toggle-text">
-                <span class="toggle-client">{{ e.client }}</span>{{ ' ' }}
-                <span class="toggle-meta">{{ e.employer.company }}, {{ e.employer.period }}</span>
-              </span>
-              <app-icon class="toggle-icon" name="chevron-down" />
-            </button>
-          </h3>
-          <!-- No box of its own: a hidden="until-found" one keeps it -->
-          <article class="detail" [id]="detailId" [class.swap-in]="shown"
-            [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
-            <p class="detail-period">{{ e.employer.period }} · {{ e.employer.company }}</p>
-            <h3 class="detail-client">{{ e.client }}</h3>
-            <p class="detail-meta">{{ e.sector }} · {{ e.name }}</p>
-            <p class="detail-desc">{{ e.description }}</p>
-            <p class="detail-meta"><span class="detail-label">{{ section.roleLabel }}</span> {{ e.employer.role }}</p>
+  <div class="clients" role="group" [attr.aria-label]="section.navLabel">
+    @for (e of engagements(); track e.slug) {
+      @let shown = e.slug === active();
+      @let detailId = 'client-' + e.slug;
+      <div class="client" [class.is-folded]="shown && folded()">
+        <h3 class="toggle-heading">
+          <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="toggle(e.slug)"
+            [attr.aria-expanded]="shown && !folded()" [attr.aria-controls]="detailId">
+            <span class="toggle-text">
+              <span class="toggle-client">{{ e.client }}</span>{{ ' ' }}
+              <span class="toggle-meta"><strong>{{ e.employer.period }}</strong>, {{ e.employer.company }}</span>{{ ' ' }}
+              <span class="toggle-meta">{{ e.sector }}</span>
+            </span>
+            <app-icon class="toggle-icon" name="chevron-down" />
+          </button>
+        </h3>
+        <!-- No box of its own: a hidden="until-found" one keeps it -->
+        <article class="detail" [id]="detailId" [class.swap-in]="shown" [attr.aria-labelledby]="'client-toggle-' + e.slug"
+          [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
+          <p class="detail-project">{{ e.name }}</p>
+          <p class="detail-desc">{{ e.description }}</p>
+          <dl class="facts">
+            <dt>{{ section.roleLabel }}</dt>
+            <dd>{{ e.employer.role }}</dd>
             @if (e.stack.length) {
-              <ul class="tags" [attr.aria-label]="section.stackLabel">
-                @for (tech of e.stack; track tech) {
-                  <li>{{ tech }}</li>
-                }
-              </ul>
+              <dt>{{ section.stackLabel }}</dt>
+              <dd>{{ e.stack.join(', ') }}</dd>
             }
-          </article>
-        </div>
-      }
-    </div>
+          </dl>
+        </article>
+      </div>
+    }
   </div>
 </div>

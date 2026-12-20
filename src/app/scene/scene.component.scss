@@ -1,231 +1,35 @@
 @use '../stage/layout' as *;
 
-// The stage sizes and places the host (a full-viewport layer behind the
-// content). Wide: the film is a block on the right (--scene-w, set by the
-// stage), full height, framed on the subject; the text sits on the plain
-// ground beside it. Stacked: the film takes the top of the screen, under the
-// bar. Either way it ends on a clean edge: no veil over the photo.
+// The stage sizes and places the host: a full-viewport layer behind the content.
 :host {
-  --scene-h: 100%;
-  --scene-pos: 90% 50%;
-
   display: block;
   position: relative;
   overflow: hidden;
   background-color: var(--color-bg);
-
-  @media #{$stacked} {
-    --scene-h: var(--scene-photo-h);
-    --scene-pos: 88% 50%;
-  }
+  -webkit-tap-highlight-color: transparent;
 }
 
-.scene,
-.scene-dim {
-  position: absolute;
-  inset: 0;
-}
-
-.scene-frame {
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--scene-h);
-  overflow: hidden;
-
-  @media #{$wide} {
-    left: auto;
-    width: var(--scene-w);
-  }
-
-  // Stacked: the photo starts under the top bar, so the name and the
-  // language sit on the ground and never over the subject's head.
-  @media #{$stacked} {
-    top: var(--header-h);
-    height: calc(var(--scene-h) - var(--header-h));
-  }
-}
-
-.scene-layer {
+.scene-poster,
+.scene-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+// Cropped around the subject, where the scene puts it on a window of that shape.
+.scene-poster {
   object-fit: cover;
-  object-position: var(--scene-pos);
+  object-position: 71.5% 0;
+
+  @media #{$stacked} { object-position: 50% 0; }
+}
+
+.scene-canvas {
   opacity: 0;
-  pointer-events: none;
+  transition: opacity var(--transition-base);
 
-  &.is-on { opacity: 1; }
-}
+  &.is-live { opacity: 1; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .scene-poster { transition: opacity var(--transition-base); }
-}
-
-// Off Profile: the still scene sits dimmed and blurred behind the content.
-// Stacked, the content covers the screen: the scene goes fully dark.
-.scene-dim {
-  background: linear-gradient(90deg,
-    color-mix(in srgb, var(--color-bg) 95%, transparent),
-    color-mix(in srgb, var(--color-bg) 90%, transparent) 52%,
-    color-mix(in srgb, var(--color-bg) 62%, transparent) 68%,
-    color-mix(in srgb, var(--color-bg) 50%, transparent));
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s var(--ease-out), visibility 0s 0.35s;
-
-  .is-dim & {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.35s var(--ease-out);
-  }
-
-  @media #{$stacked} {
-    background: var(--color-bg);
-    backdrop-filter: none;
-  }
-}
-
-// --- Controls on the scene: the outfit switch and the pause button ---
-// Wide: bottom right, on the beam. Stacked: bottom right of the photo band,
-// over the faded beam, clear of the name that starts under the band.
-.scene-controls {
-  position: absolute;
-  right: var(--stage-x, var(--space-8));
-  bottom: var(--space-7);
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  transition: opacity var(--transition-base), visibility 0s;
-
-  .is-dim & {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity var(--transition-base), visibility 0s 0.3s;
-  }
-
-  @media #{$stacked} {
-    top: calc(var(--scene-h) - 2.75rem - var(--space-2));
-    bottom: auto;
-    gap: var(--space-2);
-  }
-}
-
-.outfit,
-.scene-pause {
-  border-radius: var(--radius-sm);
-  color: var(--color-text);
-}
-
-.outfit {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 0 var(--space-1) 0 var(--space-2);
-  border: 1px solid var(--color-border);
-  background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  backdrop-filter: blur(8px);
-
-  @media #{$stacked} { padding: 0 2px 0 var(--space-1); }
-}
-
-.outfit-label {
-  height: 2.75rem;
-  padding: 0 6px;
-  border: 0;
-  background: none;
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  white-space: nowrap;
-
-  &:hover,
-  &[aria-pressed='true'] { color: var(--color-text); }
-
-  @media #{$stacked} { padding: 0 5px; font-size: 0.8125rem; }
-}
-
-// 44px tall to the pointer; the visible track is the 30px ::before.
-.outfit-track {
-  position: relative;
-  flex: none;
-  width: 3.25rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 7px 0;
-    border: 1.5px solid color-mix(in srgb, var(--color-text) 70%, transparent);
-    border-radius: var(--radius-sm);
-    background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  }
-
-  &[aria-checked='true']::before {
-    border-color: var(--color-accent-solid);
-    background-color: var(--color-accent-solid);
-  }
-}
-
-.outfit-knob {
-  position: absolute;
-  top: 12px;
-  left: 5px;
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  background-color: var(--color-text);
-
-  [aria-checked='true'] > & {
-    transform: translateX(22px);
-    background-color: var(--color-bg);
-  }
-}
-
-.scene-pause {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid var(--color-border-strong);
-  background-color: color-mix(in srgb, var(--color-bg) 50%, transparent);
-  font-size: 1.25rem;
-}
-
-.scene-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-@keyframes outfit-hint {
-  0%, 100% { box-shadow: 0 0 0 0 transparent; }
-  45% { box-shadow: 0 0 0 1px var(--color-gold), 0 0 24px 2px color-mix(in srgb, var(--color-gold) 35%, transparent); }
-}
-
-// The controls rise in with the page and the switch glows once, 3.5s later,
-// as a hint. The hint is set outside the media query: Angular's style scoping
-// renames a local keyframes reference only at the top level.
-.outfit {
-  animation: outfit-hint 1.8s ease-in-out 3.5s both;
-
-  @media (prefers-reduced-motion: reduce) { animation: none; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scene-controls { animation: enter-rise var(--enter-duration) var(--ease-enter) both; }
-  .outfit-knob { transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1), background-color 0.3s; }
-  .outfit-label,
-  .outfit-track::before { transition: color 0.3s, background-color 0.3s, border-color 0.3s; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 }

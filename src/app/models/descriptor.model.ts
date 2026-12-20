@@ -8,7 +8,7 @@ export interface HeroSection {
   id: string;
   type: 'HERO';
   style: string;
-  imgPath: string;        // the scene's first frame at work: the poster that paints first
+  imgPath: string;        // the scene's poster by day: paints first
   primaryHeaderText: string;
   bio: string;
   cvPath: string;
@@ -16,21 +16,21 @@ export interface HeroSection {
   ctaEmail: string;
   email: string;
   role: string;
-  // The scene's two outfits: the switch on the scene, and what the intro says in each.
-  outfit: OutfitLabels;
-  offBio: string;          // the intro off hours (bio is the one at work)
-  ctaProjects: string;     // off hours the main action leads to Projects instead of the CV
-  sceneAlt: { work: string; off: string };
+  // The scene's day and night: the switch in the bar, and what the intro says in each.
+  time: TimeLabels;
+  nightBio: string;        // the intro at night (bio is the one by day)
+  ctaProjects: string;     // at night the main action leads to Projects instead of the CV
+  sceneAlt: { day: string; night: string };
   pauseLabel: string;
   playLabel: string;
 }
 
-export interface OutfitLabels {
-  label: string;       // name of the switch group
-  work: string;
-  off: string;
-  workStatus: string;  // announced when the outfit changes
-  offStatus: string;
+export interface TimeLabels {
+  label: string;        // name of the controls group
+  toNight: string;      // the button by day
+  toDay: string;        // the button at night
+  nightStatus: string;  // announced when the time changes
+  dayStatus: string;
 }
 
 // --- Skills ---

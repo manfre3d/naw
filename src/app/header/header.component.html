@@ -1,7 +1,4 @@
 <header class="bar" role="banner">
-  <!-- The full name is the hero's headline: the bar keeps the initials. -->
-  <a class="bar-brand" [href]="home()" aria-label="Manfredi Piraino">MP</a>
-
   <nav class="bar-nav" [attr.aria-label]="navLabel()">
     <ul class="bar-nav-list" role="list">
       @for (topic of topics(); track topic.id) {
@@ -12,5 +9,10 @@
     </ul>
   </nav>
 
-  <app-site-controls class="bar-lang" />
+  <div class="bar-controls">
+    @if (hero(); as h) {
+      <app-scene-controls [hero]="h" />
+    }
+    <app-site-controls />
+  </div>
 </header>

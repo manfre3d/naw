@@ -1,49 +1,38 @@
 @if (header()) {
-  <app-header class="stage-header" [class.is-profile]="isProfile()" [topics]="topics()" [active]="active()" [navLabel]="navLabel()" />
+  <app-header class="stage-header" [topics]="topics()" [active]="active()" [navLabel]="navLabel()" [hero]="hero()" />
   <app-tab-bar class="stage-tabs" [tabs]="tabs()" [label]="navLabel()" />
-
-  <!-- Wide and tall screens: the topics down the left column, in place of the bar's. -->
-  <nav class="rail" [attr.aria-label]="navLabel()">
-    <ul class="rail-list" role="list">
-      @for (topic of topics(); track topic.id) {
-        <li>
-          <a class="rail-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
-        </li>
-      }
-    </ul>
-  </nav>
 }
 
 <div class="stage-column" [class.is-profile]="isProfile()">
   <main id="main-content" class="stage-main" tabindex="-1">
     @if (hero(); as heroSection) {
-      <app-scene class="stage-figure" [hero]="heroSection" [active]="isProfile()" />
-    }
-
-    @if (segment(); as seg) {
-      <div class="segment" role="group" [attr.aria-label]="seg.label">
-        @for (topic of seg.topics; track topic.id) {
-          <a class="segment-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
-        }
-      </div>
+      <app-scene class="stage-figure" [hero]="heroSection" [view]="view()" />
     }
 
     @for (section of panels(); track section.id) {
       <div
         class="panel"
         [class.is-active]="section.id === active()"
+        [class.sheet]="section.id === active() && section.type !== 'HERO'"
         [class.is-hero]="section.type === 'HERO'"
         [id]="section.id"
         [attr.hidden]="section.id === active() ? null : 'until-found'"
         (beforematch)="reveal(section.id)"
       >
+        @if (section.id === active() && segment(); as seg) {
+          <div class="segment" role="group" [attr.aria-label]="seg.label">
+            @for (topic of seg.topics; track topic.id) {
+              <a class="segment-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
+            }
+          </div>
+        }
         <app-dynamic-single-container [section]="section" [related]="panels()" />
       </div>
     }
   </main>
 
-  <!-- Under Contacts; wide and tall screens keep it at the foot of the left column, on every topic. -->
+  <!-- Closes the Contacts sheet; outside main, to stay the page's contentinfo. -->
   @if (footer(); as f) {
-    <app-footer class="stage-footer" [class.is-shown]="isContacts()" [subDescriptor]="f" [links]="profileLinks()" />
+    <app-footer class="stage-footer" [class.is-shown]="isContacts()" [subDescriptor]="f" />
   }
 </div>

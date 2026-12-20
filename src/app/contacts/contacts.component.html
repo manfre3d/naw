@@ -1,11 +1,11 @@
 @let section = subDescriptor();
-<div class="section-wrapper enter">
+<div class="section-wrapper">
   <app-section-title [text]="section.primaryTitleText" [lead]="section.secondaryTitleText" [headingId]="section.id + '-title'" />
 
-  <div class="card mail">
+  <div class="mail">
     <p class="mail-label"><app-icon name="mail" />{{ section.writeLabel }}</p>
     <a #address class="mail-address" [href]="'mailto:' + section.mail">{{ section.mail }}</a>
-    <button type="button" class="mail-copy" (click)="copy()">
+    <button type="button" class="btn-outline mail-copy" (click)="copy()">
       <app-icon [name]="copied() ? 'check' : 'copy'" />{{ copied() ? section.copiedLabel : section.copyLabel }}
     </button>
     <p class="visually-hidden" role="status">{{ copied() ? section.copiedStatus : '' }}</p>
@@ -16,14 +16,14 @@
       @for (c of channels(); track c.label) {
         <li>
           @if (c.download) {
-            <a class="card channel" [href]="c.href" download>
+            <a class="channel" [href]="c.href" download>
               <app-icon class="channel-icon" [name]="c.icon" />
               <span class="channel-label">{{ c.label }}</span>{{ ' ' }}
               <span class="channel-text">{{ c.head }}<wbr />{{ c.tail }}</span>
               <app-icon class="channel-arrow" name="arrow-down" />
             </a>
           } @else {
-            <a class="card channel" [href]="c.href" target="_blank" rel="noopener noreferrer">
+            <a class="channel" [href]="c.href" target="_blank" rel="noopener noreferrer">
               <app-icon class="channel-icon" [name]="c.icon" />
               <span class="channel-label">{{ c.label }}</span>{{ ' ' }}
               <span class="channel-text">{{ c.head }}<wbr />{{ c.tail }}</span>

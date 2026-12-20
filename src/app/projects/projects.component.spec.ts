@@ -59,7 +59,6 @@ describe('ProjectsComponent', () => {
     expect(title.id).toBe('projects-title');
     expect(title.textContent!.trim()).toBe('Projects');
     expect(el.querySelector('.section-lead')!.textContent!.trim()).toBe('Lead');
-    expect(el.querySelector('.section-wrapper')!.classList).toContain('enter');
     expect(el.querySelector('.section-aside')).toBeNull();
     expect(texts('.project-name')).toEqual(['Alpha', 'Gamma', 'Delta']);
     expect(el.querySelector('button')).toBeNull();
@@ -142,7 +141,6 @@ describe('ProjectsComponent', () => {
     const links = Array.from(gamma.querySelectorAll<HTMLAnchorElement>('.project-link'));
     expect(links.map((a) => a.textContent!.trim())).toEqual(['Live demo', 'Source on GitHub']);
     expect(links.map((a) => a.href)).toEqual(['https://example.com/c', 'https://example.com/c-src']);
-    expect(links[0].classList).toContain('project-link--primary');
     expect(links.map((a) => a.querySelector('app-icon')!.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
     const nameId = gamma.querySelector('.project-name')!.id;
     links.forEach((a) => {

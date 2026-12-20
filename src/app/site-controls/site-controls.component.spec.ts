@@ -38,10 +38,4 @@ describe('SiteControlsComponent', () => {
     expect(localStorage.getItem('lang')).toBe('en');
     expect(buttons().map((b) => b.getAttribute('aria-current'))).toEqual([null, 'true']);
   });
-
-  it('has no theme toggle and stores no theme', () => {
-    expect(el.querySelector('.theme-toggle')).toBeNull();
-    expect(el.querySelectorAll('button').length).toBe(2);
-    expect(document.documentElement.hasAttribute('data-theme')).toBeFalse();
-  });
 });

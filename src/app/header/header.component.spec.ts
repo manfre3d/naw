@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HeaderComponent } from './header.component';
+import { HERO } from '../scene/hero.fixture';
 
 describe('HeaderComponent', () => {
   let fixture: ComponentFixture<HeaderComponent>;
@@ -19,12 +20,6 @@ describe('HeaderComponent', () => {
     el = fixture.nativeElement;
   });
 
-  it('links the brand to the first topic', () => {
-    expect(el.querySelector('.bar-brand')?.getAttribute('href')).toBe('#home');
-    expect(el.querySelector('.bar-brand')?.textContent?.trim()).toBe('MP');
-    expect(el.querySelector('.bar-brand')?.getAttribute('aria-label')).toBe('Manfredi Piraino');
-  });
-
   it('lists the topics in a labelled nav, the open one current', () => {
     const nav = el.querySelector('header nav');
     expect(nav?.getAttribute('aria-label')).toBe('Sections');
@@ -33,8 +28,11 @@ describe('HeaderComponent', () => {
     expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'page']);
   });
 
-  it('ends with the language switch and no theme toggle', () => {
-    expect(el.querySelector('app-site-controls')).toBeTruthy();
-    expect(el.querySelector('.theme-toggle')).toBeNull();
+  it('ends with the scene controls, once there is a scene, and the language', () => {
+    const controls = () => Array.from(el.querySelector('.bar-controls')!.children).map((c) => c.localName);
+    expect(controls()).toEqual(['app-site-controls']);
+    fixture.componentRef.setInput('hero', HERO);
+    fixture.detectChanges();
+    expect(controls()).toEqual(['app-scene-controls', 'app-site-controls']);
   });
 });

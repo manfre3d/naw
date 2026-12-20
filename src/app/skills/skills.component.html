@@ -1,19 +1,21 @@
 @let section = subDescriptor();
-<div class="section-wrapper enter">
+<div class="section-wrapper">
   <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
 
   <ul class="core" role="list">
     @for (skill of core(); track skill.name) {
-      <li class="card core-skill">
+      <li class="core-skill">
         <h3 class="core-name">{{ skill.name }}</h3>
-        @for (line of skill.evidence; track line.label) {
-          <p class="evidence"><span class="evidence-label">{{ line.label }}</span>{{ ' ' }}@for (source of line.sources; track source.href; let last = $last) {<a [href]="source.href">{{ source.label }}</a>@if (!last) {{{ ', ' }}}}</p>
-        }
+        <div class="core-evidence">
+          @for (line of skill.evidence; track line.label) {
+            <p class="evidence"><span class="evidence-label">{{ line.label }}</span>{{ ' ' }}@for (source of line.sources; track source.href; let last = $last) {<a [href]="source.href">{{ source.label }}</a>@if (!last) {{{ ', ' }}}}</p>
+          }
+        </div>
       </li>
     }
   </ul>
 
-  <section class="card areas" [attr.aria-labelledby]="section.id + '-areas'">
+  <section class="areas" [attr.aria-labelledby]="section.id + '-areas'">
     <h3 class="areas-title" [id]="section.id + '-areas'">{{ section.tableLabel }}</h3>
     <dl class="area-list">
       @for (area of section.areas; track area.name) {

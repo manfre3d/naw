@@ -81,9 +81,8 @@ describe('ContactsComponent', () => {
     expect(getSelection()!.toString()).toBe('someone@example.com');
   }));
 
-  it('links each channel by its whole card: profiles in a new tab, the CV as a download', () => {
+  it('links each channel by its whole row: profiles in a new tab, the CV as a download', () => {
     const [profile, cv] = Array.from(el.querySelectorAll<HTMLAnchorElement>('a.channel'));
-    expect(profile.classList).toContain('card');
     expect(text(profile.querySelector('.channel-label')!)).toBe('LinkedIn');
     expect(profile.getAttribute('target')).toBe('_blank');
     expect(profile.getAttribute('rel')).toBe('noopener noreferrer');

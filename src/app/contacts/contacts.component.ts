@@ -10,7 +10,7 @@ import { SectionTitleComponent } from '../section-title/section-title.component'
 const COPIED_MS = 2000;
 
 // The email first, with a button that copies it; then the other channels,
-// each card a link.
+// each row a link.
 @Component({
   selector: 'app-contacts',
   standalone: true,

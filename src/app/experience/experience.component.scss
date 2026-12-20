@@ -1,5 +1,4 @@
-// Wide (the panel, not the window): clients beside the card. Narrow: one
-// card whose clients open like an accordion.
+// The clients as an accordion, one open at a time, separated by ink rules.
 :host {
   display: block;
   container-type: inline-size;
@@ -7,97 +6,14 @@
 
 p { margin: 0; }
 
-.experience {
-  display: grid;
-  gap: var(--space-6);
-  align-items: start;
+.client {
+  // Scrolled into view clear of the fixed bars.
+  scroll-margin-block: calc(var(--header-h) + var(--space-4)) calc(var(--tabbar-h) + var(--space-4));
 
-  @container (min-width: 40rem) {
-    grid-template-columns: 14.5rem minmax(0, 1fr);
-  }
+  & + & { border-top: var(--line-thin) solid var(--color-ink); }
 }
 
-// --- Clients, grouped by employer (wide) ---
-.clients {
-  display: none;
-
-  @container (min-width: 40rem) {
-    display: grid;
-    gap: var(--space-5);
-  }
-}
-
-.employer-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-3);
-  margin-bottom: var(--space-2);
-  font-size: var(--text-sm);
-}
-
-.employer-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.employer-period {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  color: var(--color-muted);
-}
-
-.client-list {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.client-link {
-  display: grid;
-  gap: 2px;
-  min-height: 3.375rem;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  font-weight: 500;
-  color: var(--color-text);
-  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
-
-  &:hover { background-color: color-mix(in srgb, var(--color-text) 5%, transparent); }
-
-  &[aria-current='page'] {
-    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
-    box-shadow: inset 0 0 0 1px var(--color-gold-glow);
-  }
-}
-
-.client-name { line-height: 1.3; }
-
-.client-sector,
-.toggle-meta {
-  font-size: var(--text-sm);
-  font-weight: 400;
-  color: var(--color-muted);
-}
-
-// --- The card ---
-.details {
-  padding-block: 0;
-
-  @container (min-width: 40rem) { padding-block: var(--space-5); }
-}
-
-// Narrow, each client is a fold of the card.
-.client + .client { border-top: 1px solid var(--color-border); }
-
-.toggle-heading {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-}
+.toggle-heading { margin: 0; }
 
 .toggle {
   display: flex;
@@ -105,90 +21,64 @@ p { margin: 0; }
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  min-height: 3.75rem;
   padding: var(--space-3) 0;
   border: 0;
   background: none;
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.4;
   text-align: left;
   color: var(--color-text);
 
-  &[aria-expanded='true'] {
-    color: var(--color-accent-text);
-
-    .toggle-icon { transform: rotate(180deg); }
+  &:hover .toggle-client {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
+
+  &[aria-expanded='true'] .toggle-icon { transform: rotate(180deg); }
 }
 
-.toggle-text {
-  display: grid;
-  gap: 2px;
+.toggle-text { display: grid; }
+
+.toggle-client {
+  font-size: var(--text-md);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.toggle-meta {
+  font-size: var(--text-sm);
+
+  strong { font-weight: 800; }
 }
 
 .toggle-icon {
   flex: none;
+  font-size: 1.5rem;
   transition: transform var(--transition-fast);
 }
 
 .detail {
   display: grid;
-  gap: var(--space-3);
-}
+  gap: var(--space-2);
 
-// Narrow, the client and its employer are in the toggle above.
-.detail-period,
-.detail-client { display: none; }
+  &:not([hidden]) { padding: var(--space-1) 0 var(--space-5); }
+}
 
 .is-folded .detail { display: none; }
 
-.detail:not([hidden]) { padding-bottom: var(--space-5); }
+.detail-project { font-weight: 800; }
 
-@container (min-width: 40rem) {
-  .toggle-heading { display: none; }
-
-  .client + .client { border-top: 0; }
-
-  .detail-period,
-  .detail-client { display: block; }
-
-  .is-folded .detail { display: grid; }
-
-  .detail:not([hidden]) { padding-bottom: 0; }
-
-  .detail { gap: var(--space-2); }
-}
-
-.detail-period {
+.facts {
+  display: grid;
+  gap: 0 var(--space-4);
+  margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-accent-text);
-}
 
-.detail-client {
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-  color: var(--color-text);
-}
+  dt { font-weight: 800; }
+  dd { margin: 0 0 var(--space-2); }
 
-.detail-meta {
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--color-muted);
-}
-
-.detail-label {
-  font-weight: 500;
-  color: var(--color-text);
-}
-
-.detail-desc {
-  margin-block: var(--space-1);
-  font-size: var(--text-base);
-  line-height: 1.6;
-  color: var(--color-muted);
+  @container (min-width: 22rem) {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
 }

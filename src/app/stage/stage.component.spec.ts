@@ -55,6 +55,14 @@ describe('StageComponent', () => {
     expect(panel('experience').classList).not.toContain('is-active');
   });
 
+  it('puts the open topic in a sheet; Profile brings its own', async () => {
+    const sheets = () => Array.from(el.querySelectorAll('.panel.sheet')).map((p) => p.id);
+    expect(sheets()).toEqual([]);
+    expect(panel('home').querySelector('.sheet')).toBeTruthy();
+    await goTo('projects');
+    expect(sheets()).toEqual(['projects']);
+  });
+
   it('ignores a hash that is not a topic', async () => {
     await goTo('nowhere');
     expect(panel('home').hasAttribute('hidden')).toBeFalse();
@@ -69,7 +77,7 @@ describe('StageComponent', () => {
     expect(el.querySelector('main app-footer')).toBeNull();
   });
 
-  it('marks the footer as shown under Contacts only (the left column shows it on every topic)', async () => {
+  it('marks the footer as shown under Contacts only', async () => {
     const footer = () => el.querySelector('app-footer')!;
     expect(footer().classList).not.toContain('is-shown');
     await goTo('contacts');
@@ -79,25 +87,14 @@ describe('StageComponent', () => {
     expect(footer().classList).not.toContain('is-shown');
   });
 
-  it('gives the footer the profiles and the email from Contacts, not the CV', () => {
-    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('app-footer .footer-profiles a'));
-    expect(links.map((a) => a.textContent?.trim())).toEqual(['LinkedIn', 'GitHub', 'Email']);
-    expect(links.map((a) => a.getAttribute('href'))).toEqual([
-      'https://www.linkedin.com/in/manfredi-piraino',
-      'https://github.com/manfre3d',
-      'mailto:manfredipiraino@gmail.com',
-    ]);
-  });
-
-  it('lists the topics in the left column nav, before main, the open one current', async () => {
-    const rail = el.querySelector('nav.rail')!;
-    expect(rail.getAttribute('aria-label')).toBe('Sections');
-    expect(rail.compareDocumentPosition(el.querySelector('main')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(Array.from(rail.querySelectorAll('a')).map((a) => a.textContent?.trim()))
-      .toEqual(['Profile', 'Projects', 'Experience', 'Skills', 'Education', 'Contact']);
-    expect(current('.rail-link')).toEqual(['#home']);
-    await goTo('skills');
-    expect(current('.rail-link')).toEqual(['#skills']);
+  it('goes to the top for a new topic, and stays put for another item of the same one', async () => {
+    const scroll = spyOn(window, 'scrollTo');
+    await goTo('projects');
+    expect(scroll).toHaveBeenCalledTimes(1);
+    await goTo('projects/py-tts');
+    expect(scroll).toHaveBeenCalledTimes(1);
+    await goTo('experience');
+    expect(scroll).toHaveBeenCalledTimes(2);
   });
 
   describe('compact tab bar', () => {
@@ -133,11 +130,10 @@ describe('StageComponent', () => {
       expect(segment()).toBeNull();
     });
 
-    it('sits in main, above the open topic', async () => {
+    it('opens the sheet of the open topic', async () => {
       await goTo('education');
-      const seg = segment()!;
-      expect(seg.parentElement?.tagName).toBe('MAIN');
-      expect(seg.compareDocumentPosition(panel('education')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(panel('education').firstElementChild).toBe(segment());
+      expect(el.querySelectorAll('.segment').length).toBe(1);
     });
   });
 

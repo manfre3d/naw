@@ -1,4 +1,4 @@
-// Wide (the panel, not the window): period, degree and grade in columns.
+// The period in a column beside the degree when the panel is wide enough.
 :host {
   display: block;
   container-type: inline-size;
@@ -7,101 +7,39 @@
 p { margin: 0; }
 
 .timeline {
-  --dot: 9px;
-  --rail: 1.375rem;  // from the line to the cards
-
-  position: relative;
-  display: grid;
-  gap: var(--space-3);
   margin: 0;
-  padding: 0 0 0 var(--rail);
+  padding: 0;
   list-style: none;
-
-  // The line, fading out under the oldest entry.
-  &::before {
-    content: '';
-    position: absolute;
-    top: var(--space-2);
-    bottom: var(--space-2);
-    left: calc(var(--dot) / 2);
-    width: 1px;
-    background: linear-gradient(180deg, var(--color-gold), var(--color-accent-border) 60%, transparent);
-    transform-origin: top;
-  }
-
-  @container (min-width: 40rem) { --rail: 1.625rem; }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  :host-context(.is-active) .timeline::before {
-    animation: timeline-grow 0.7s cubic-bezier(0.3, 0.6, 0.2, 1) 0.2s both;
-  }
-}
-
-@keyframes timeline-grow { from { transform: scaleY(0); } }
 
 .entry {
   display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-4);
 
-  @container (min-width: 40rem) {
-    grid-template-columns: 6.5rem minmax(0, 1fr) 9.375rem;
-    gap: var(--space-5);
-    padding: var(--space-4) var(--space-5);
+  &:first-child { padding-top: 0; }
+  &:last-child { padding-bottom: 0; }
+
+  & + & { border-top: var(--line-thin) solid var(--color-ink); }
+
+  @container (min-width: 30rem) {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: baseline;
   }
 }
 
-// A dot on the line, level with the period.
 .entry-period {
-  position: relative;
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--color-accent-text);
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0.4em;
-    left: calc(-1 * (var(--rail) + var(--space-4)));
-    width: var(--dot);
-    height: var(--dot);
-    border-radius: 50%;
-    background-color: var(--color-gold);
-    box-shadow: 0 0 10px 1px var(--color-gold-glow);
-
-    @container (min-width: 40rem) { left: calc(-1 * (var(--rail) + var(--space-5))); }
-  }
 }
 
 .entry-degree {
   margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
   font-size: var(--text-md);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  color: var(--color-text);
-}
-
-.entry-text {
-  max-width: 60ch;
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--color-muted);
 }
 
 .entry-grade {
   margin-top: var(--space-1);
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--color-text);
-
-  @container (min-width: 40rem) {
-    margin-top: 0;
-    text-align: right;
-    white-space: nowrap;
-  }
+  font-weight: 800;
 }

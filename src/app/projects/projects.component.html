@@ -1,9 +1,9 @@
 @let section = subDescriptor();
-<div class="section-wrapper enter">
+<div class="section-wrapper">
   <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
 
   <nav class="thumbs" [attr.aria-label]="section.navLabel">
-    <ul #thumbs class="thumbs-list" role="list">
+    <ul class="thumbs-list" role="list">
       @for (project of projects(); track project.slug) {
         <li>
           <a class="thumb" [href]="stageHref(section.id, project.slug)"
@@ -29,11 +29,9 @@
       <!-- No box on the article: a hidden="until-found" one keeps its own -->
       <article class="project" [class.swap-in]="shown" [attr.aria-labelledby]="nameId"
         [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, project.slug)">
-        <div class="card project-card">
-          <div class="project-frame">
-            <img class="project-image" [src]="project.img" [alt]="project.name" [width]="project.imgWidth"
-              [height]="project.imgHeight" [attr.loading]="first ? null : 'lazy'" decoding="async" />
-          </div>
+        <div class="project-body">
+          <img class="project-image" [src]="project.img" [alt]="project.name" [width]="project.imgWidth"
+            [height]="project.imgHeight" [attr.loading]="first ? null : 'lazy'" decoding="async" />
           <div class="project-text">
             <h3 class="project-name" [id]="nameId">{{ project.name }}</h3>
             <p class="project-lead">{{ project.lead }}</p>
@@ -50,7 +48,7 @@
             @if (project.liveUrl || project.link) {
               <p class="project-links">
                 @if (project.liveUrl) {
-                  <a class="project-link project-link--primary" [href]="project.liveUrl" target="_blank"
+                  <a class="project-link" [href]="project.liveUrl" target="_blank"
                     rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ section.liveDemoLabel }}<app-icon name="external" /></a>
                 }
                 @if (project.link) {

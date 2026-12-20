@@ -1,97 +1,71 @@
-// Two columns of core skills when the panel is wide enough.
+// Names in a column beside their text when the panel is wide enough.
 :host {
   display: block;
   container-type: inline-size;
 }
 
 .core {
-  display: grid;
-  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
+}
 
-  @container (min-width: 36rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.core-skill,
+.area {
+  display: grid;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-4);
+
+  & + & { border-top: var(--line-thin) solid var(--color-ink); }
+
+  @container (min-width: 30rem) {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: baseline;
   }
 }
 
-.core-skill {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-}
+.core-skill:first-child { padding-top: 0; }
+.core-skill:last-child { padding-bottom: 0; }
 
 .core-name {
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
+  margin: 0;
   font-size: var(--text-md);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-  color: var(--color-text);
 }
 
 .evidence {
   margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--color-muted);
+
+  & + & { margin-top: var(--space-1); }
 
   a {
-    color: var(--color-muted);
+    font-weight: 600;
+    color: var(--color-accent-text);
     text-decoration: underline;
-    text-decoration-color: var(--color-border-strong);
-    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     white-space: nowrap;
 
-    &:hover {
-      color: var(--color-text);
-      text-decoration-color: currentColor;
-    }
+    &:hover { color: var(--color-accent-hover); }
   }
 }
 
-.evidence-label {
-  font-weight: 500;
-  color: var(--color-text);
-}
+.evidence-label { font-weight: 800; }
 
 // --- Every skill by area ---
-.areas-title {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-display);
-  font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--color-text);
+.areas {
+  padding-top: var(--space-5);
+  border-top: var(--line-thin) solid var(--color-ink);
 }
+
+.areas-title { font-size: var(--text-md); }
 
 .area-list { margin: 0; }
 
+// A lighter table than the core skills: space, no rules.
 .area {
-  display: grid;
-  gap: 2px;
   padding-block: var(--space-2);
-  font-size: var(--text-sm);
-  line-height: 1.5;
 
-  & + & { border-top: 1px solid var(--color-border); }
+  & + & { border-top: 0; }
 
-  @container (min-width: 36rem) {
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: var(--space-5);
-    padding-block: var(--space-1);
-  }
-
-  dt {
-    font-family: var(--font-display);
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  dd {
-    margin: 0;
-    color: var(--color-muted);
-  }
+  dt { font-weight: 800; }
+  dd { margin: 0; }
 }

@@ -9,18 +9,14 @@ p { margin: 0; }
 .mail {
   display: grid;
   justify-items: start;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .mail-label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-muted);
-
-  app-icon { color: var(--color-accent-text); }
+  font-weight: 800;
 }
 
 .mail-address {
@@ -28,11 +24,9 @@ p { margin: 0; }
   align-items: center;
   max-width: 100%;
   min-height: 2.75rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 5.5cqi, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-size: clamp(1rem, 6.6cqi, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
   overflow-wrap: anywhere;
   color: var(--color-accent-text);
   text-decoration: underline;
@@ -42,81 +36,43 @@ p { margin: 0; }
   &:hover { color: var(--color-accent-hover); }
 }
 
-.mail-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  margin-top: var(--space-1);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  background: none;
-  font-weight: 500;
-  color: var(--color-text);
-  transition: border-color var(--transition-fast);
+.mail-copy { margin-top: var(--space-2); }
 
-  &:hover { border-color: var(--color-text); }
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-// --- The other channels: each card is its link ---
+// --- The other channels: each row is its link ---
 .channels {
-  display: grid;
-  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 
-  @container (min-width: 40rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  > li { border-top: var(--line-thin) solid var(--color-ink); }
 }
 
 .channel {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-1) var(--space-3);
-  height: 100%;
-  min-height: 2.75rem;
-  color: var(--color-text);
+  gap: 0 var(--space-4);
+  padding-block: var(--space-3);
 
-  &:hover .channel-icon,
-  &:focus-visible .channel-icon { color: var(--color-accent-text); }
-
-  &:hover::before { background: linear-gradient(155deg, var(--color-gold), var(--color-gold-glow)); }
+  &:hover .channel-text { color: var(--color-accent-hover); }
 }
 
 .channel-icon,
-.channel-arrow { grid-row: 1 / span 2; }
-
-.channel-icon {
-  font-size: 1.375rem;
-  color: var(--color-muted);
-  transition: color var(--transition-fast);
-}
-
 .channel-arrow {
-  grid-column: 3;
-  font-size: 1.125rem;
-  color: var(--color-accent-text);
+  grid-row: 1 / span 2;
+  font-size: 1.5rem;
 }
+
+.channel-arrow { grid-column: 3; }
 
 .channel-label {
   grid-column: 2;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
+  font-weight: 800;
 }
 
 .channel-text {
   grid-column: 2;
-  font-weight: 500;
-  line-height: 1.35;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

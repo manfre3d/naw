@@ -33,8 +33,8 @@ describe('EducationComponent', () => {
     expect(text(el.querySelector('.section-lead')!)).toBe('Lead');
   });
 
-  it('puts each degree on the timeline as a card, latest first', () => {
-    const entries = Array.from(el.querySelectorAll('ol.timeline > li.card'));
+  it('lists each degree, latest first', () => {
+    const entries = Array.from(el.querySelectorAll('ol.timeline > li'));
     expect(entries.map((e) => text(e.querySelector('h3')!))).toEqual(['BSc Computer Science', 'Web Master']);
     const [first, second] = entries;
     expect(text(first.querySelector('.entry-period')!)).toBe('2024 – 2025');
