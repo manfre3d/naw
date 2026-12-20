@@ -30,7 +30,7 @@
 
     <div class="hero-actions">
       @if (night()) {
-        <a class="btn-primary" href="#projects">{{ subDescriptor().ctaProjects }}</a>
+        <a class="btn-primary" [href]="lang.link('#projects')">{{ subDescriptor().ctaProjects }}</a>
       } @else {
         <a class="btn-primary" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">{{ subDescriptor().ctaDownload }}</a>
       }
@@ -38,7 +38,7 @@
       @if (night()) {
         <a class="hero-more" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">{{ subDescriptor().ctaDownload }}</a>
       } @else {
-        <a class="hero-more" href="#projects">{{ subDescriptor().ctaProjects }}</a>
+        <a class="hero-more" [href]="lang.link('#projects')">{{ subDescriptor().ctaProjects }}</a>
       }
     </div>
   </div>

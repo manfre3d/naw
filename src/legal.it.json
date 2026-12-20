@@ -8,7 +8,7 @@
   "privacy": {
     "title": "Informativa privacy",
     "description": "Come manfredipiraino.com tratta i dati personali: nessun cookie, nessuna analitica, log di hosting su GitHub Pages, email che mi invii.",
-    "updated": "18 dicembre 2026",
+    "updated": "20 dicembre 2026",
     "sections": [
       {
         "heading": "Titolare del trattamento",
@@ -45,10 +45,9 @@
         ]
       },
       {
-        "heading": "Preferenze salvate nel browser",
+        "heading": "Nulla viene salvato nel browser",
         "paragraphs": [
-          "Se scegli una lingua, il sito la salva nel local storage del browser. Questo valore resta sul tuo dispositivo, non viene mai inviato a me né ad altri e non serve a riconoscerti.",
-          "Serve solo a far funzionare una funzione che usi, quindi non richiede consenso (art. 122 del Codice privacy, d.lgs. 196/2003). Puoi cancellarlo eliminando i dati di questo sito dal browser."
+          "Il sito non salva preferenze nel tuo browser. La lingua fa parte dell'indirizzo della pagina, e il giorno o la notte durano finché non lasci o ricarichi la pagina."
         ]
       },
       {

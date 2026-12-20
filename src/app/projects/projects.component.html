@@ -9,7 +9,7 @@
     <ul class="picks" role="list">
       @for (project of projects(); track project.slug) {
         <li class="pick-panel">
-          <a class="pick" [href]="stageHref(section.id, project.slug)" [attr.aria-current]="project.slug === active() ? 'page' : null">
+          <a class="pick" [href]="project.href" [attr.aria-current]="project.slug === active() ? 'page' : null">
             <span class="pick-name">{{ project.name }}</span>{{ ' ' }}
             <span class="pick-tagline">{{ project.tagline }}</span>
           </a>

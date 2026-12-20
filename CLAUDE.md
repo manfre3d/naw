@@ -21,7 +21,7 @@ Deployment is automatic: push to `master` triggers the GitHub Actions workflow, 
 
 ## Architecture
 
-This is an Angular 22 SSR portfolio site: the portfolio is one page (`/`), a single screen whose topics switch in place (see Stage below), plus two prerendered legal pages (`/privacy/`, `/terms/`). Links between these pages are plain `<a href>` (full page loads of prerendered HTML), not `routerLink`; in-page navigation is plain `#section` anchors: the hash is the active topic. The router uses no scroll options on purpose: with `scrollPositionRestoration` on, a hash click (a `popstate` for the router) would jump to the top.
+This is an Angular 22 SSR portfolio site: the portfolio is one page, a single screen whose topics switch in place (see Stage below), plus two legal pages (`privacy/`, `terms/`). Each is prerendered twice: English at the root, Italian under `/it/`. Links between these pages are plain `<a href>` (full page loads of prerendered HTML), not `routerLink`; in-page navigation is plain `#section` anchors: the hash is the active topic. The router uses no scroll options on purpose: with `scrollPositionRestoration` on, a hash click (a `popstate` for the router) would jump to the top.
 
 ### Data-driven rendering
 
@@ -37,7 +37,7 @@ The TypeScript interfaces for each section type live in `src/app/models/descript
 
 ```
 AppComponent (skip link + <router-outlet />)
-  → HomeComponent ('' route): reads descriptor JSON via computed() from LanguageService, sets title/meta
+  → HomeComponent (routes '' and 'it'): reads descriptor JSON via computed() from LanguageService, sets the head (PageHeadService, JSON-LD)
   → StageComponent: top bar (topics, scene controls, language), <main> with the scene + one panel per section, compact tab bar + segment, footer under Contacts (StageNav: the address)
       → SceneComponent (posters, then the WebGL scene from a lazy chunk; SceneState is shared with the bar's controls and Profile)
       → DynamicSingleContainerComponent (per panel)
@@ -66,13 +66,24 @@ Every section stays in the prerendered HTML; inactive panels are `hidden="until-
 
 Skills writes no evidence of its own: where a skill was used comes from the clients' `stack` (Experience) and the projects' `tags` (Projects), matched by name; the stage passes every panel to each section as `related` for that, and every client and project there links to `#experience/<slug>` or `#projects/<slug>`.
 
+### Languages
+
+The address decides the language (`LanguageService`): nothing is stored, and the browser's language is neither asked nor followed by a redirect. `app.routes.ts` lists every page once per language with the same `data.page`, which tells `PageReuseStrategy` to keep the component, so IT/EN changes texts and address without restarting the scene or the hour; without scripts it is a plain link. Ids and item names are the same in both descriptors: the open topic's hash is carried over.
+
+- With `<base href="/">` a bare `#topic` leaves `/it/` for the English page: write every internal link with `LanguageService.link()`
+- `PageHeadService` writes language, title, descriptions, canonical, `og:url` and hreflang, while prerendering and at every change; `index.html` is the English home page's head and the template of the others
+- Addresses end with a slash (`TrailingSlashPathLocationStrategy`), as GitHub Pages serves them; the router's own URLs do not
+- A step in the history across languages brings `popstate` but no `hashchange`: the stage listens to both
+- After touching any of this: `node tools/browser/languages.mjs`
+
 ### Legal pages
 
-`LegalPageComponent` (lazy, routes `privacy` and `terms`, picked via route `data.doc`) renders `src/legal.{en,it}.json` (interfaces in `src/app/models/legal.model.ts`). It sets `robots: noindex`, its own canonical/`og:url`, and drops the home page's hreflang links; these pages stay out of `sitemap.xml`. The texts describe what the site actually does (GitHub Pages hosting logs, no cookies/analytics, `localStorage` for the language only, email contact): if you add a third-party request, a form, analytics or a new storage key, update both privacy files and their `updated` date in the same change. The terms' Credits section names what comes from others (3D models, fonts, libraries): keep it true when an asset or a font changes. Its licence file, `3rdpartylicenses.txt`, is written by the build and copied next to the site by the `postbuild` script, so only `npm run build` gives a site that has it. The IT/EN switch is `SiteControlsComponent`, shared by the header and the legal pages.
+`LegalPageComponent` (lazy, routes `privacy` and `terms`, picked via route `data.doc`) renders `src/legal.{en,it}.json` (interfaces in `src/app/models/legal.model.ts`). It sets `robots: noindex`; these pages stay out of `sitemap.xml`. The texts describe what the site actually does (GitHub Pages hosting logs, no cookies/analytics, nothing saved in the browser, email contact): if you add a third-party request, a form, analytics or a new storage key, update both privacy files and their `updated` date in the same change. The terms' Credits section names what comes from others (3D models, fonts, libraries): keep it true when an asset or a font changes. Its licence file, `3rdpartylicenses.txt`, is written by the build and copied next to the site by the `postbuild` script, so only `npm run build` gives a site that has it. The IT/EN switch is `SiteControlsComponent`, shared by the header and the legal pages.
 
 ### Key services
 
-- **`LanguageService`** (`src/app/services/language.service.ts`) — signal-based `en`/`it` language switch, persisted to `localStorage`. Initial lang auto-detected from `navigator.language`.
+- **`LanguageService`** (`src/app/services/language.service.ts`) — the language of the address, links inside it, the switch (see Languages).
+- **`PageHeadService`** (`src/app/services/page-head.service.ts`) — what each page says of itself in `<head>`.
 - **`SceneState`** (`src/app/scene/scene-state.service.ts`) — signals shared by the stage, the scene, its controls and Profile: `night`, `paused`, `live` (the WebGL scene is drawing).
 
 ### Styling (v3)
@@ -127,4 +138,4 @@ Prioritized, measured improvement backlog: `.claude/plan.md` (baseline bundle nu
 
 ### SSR / prerendering
 
-The app uses `@angular/ssr` with prerendering enabled (`angular.json` → `prerender: true`). SSR-safe code must guard browser APIs with `isPlatformBrowser(PLATFORM_ID)` — `LanguageService` is the reference example.
+The app uses `@angular/ssr` with prerendering enabled (`angular.json` → `prerender: true`). SSR-safe code must guard browser APIs with `isPlatformBrowser(PLATFORM_ID)`; for the address inject `PlatformLocation`, which works on both sides (`LanguageService`).

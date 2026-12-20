@@ -23,7 +23,7 @@
         @if (section.id === active() && segment(); as seg) {
           <div class="segment" role="group" [attr.aria-label]="seg.label">
             @for (topic of seg.topics; track topic.id) {
-              <a class="segment-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
+              <a class="segment-link" [href]="lang.link('#' + topic.id)" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
             }
           </div>
         }

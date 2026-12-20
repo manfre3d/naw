@@ -1,5 +1,6 @@
 import { Component, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { HeroSection } from '../models/descriptor.model';
+import { LanguageService } from '../services/language.service';
 import { SceneState } from '../scene/scene-state.service';
 
 // The Profile topic of the stage: a small sheet over the scene, which draws the
@@ -15,5 +16,6 @@ import { SceneState } from '../scene/scene-state.service';
 export class HeroComponent {
   subDescriptor = input.required<HeroSection>();
 
+  protected readonly lang = inject(LanguageService);
   protected readonly night = inject(SceneState).night.asReadonly();
 }

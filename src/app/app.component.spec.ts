@@ -14,7 +14,7 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('a.skip-nav')?.getAttribute('href')).toBe('#main-content');
+    expect(compiled.querySelector('a.skip-nav')?.getAttribute('href')).toBe('./#main-content');
     expect(compiled.querySelector('router-outlet')).toBeTruthy();
   });
 

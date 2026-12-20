@@ -1,6 +1,6 @@
 <header class="legal-sky">
   <div class="legal-bar">
-    <a href="./" class="chip">Manfredi Piraino</a>
+    <a [href]="langService.link('')" class="chip">Manfredi Piraino</a>
     <app-site-controls />
   </div>
 </header>
@@ -31,13 +31,13 @@
     </section>
   }
 
-  <a href="./" class="btn-outline legal-back">{{ content().ui.home }}</a>
+  <a [href]="langService.link('')" class="btn-outline legal-back">{{ content().ui.home }}</a>
 </main>
 
 <footer class="legal-footer">
   <span class="legal-footer-copy">© {{ year }} Manfredi Piraino</span>
   <nav class="legal-footer-links">
-    <a href="privacy/" [attr.aria-current]="docKey === 'privacy' ? 'page' : null">{{ content().ui.privacy }}</a>
-    <a href="terms/" [attr.aria-current]="docKey === 'terms' ? 'page' : null">{{ content().ui.terms }}</a>
+    <a [href]="langService.link('privacy/')" [attr.aria-current]="docKey === 'privacy' ? 'page' : null">{{ content().ui.privacy }}</a>
+    <a [href]="langService.link('terms/')" [attr.aria-current]="docKey === 'terms' ? 'page' : null">{{ content().ui.terms }}</a>
   </nav>
 </footer>

@@ -10,10 +10,10 @@ The portfolio of Manfredi Piraino, full stack software engineer, drawn as a comi
 
 - **The 3D scene** is raw WebGL2, with no 3D library. The engine is a separate 32 kB chunk (11 kB compressed), loaded after the first render. Without WebGL2, with data saving on or if a file fails, a still picture of the same scene stays in its place. Code in [`src/app/scene/engine`](src/app/scene/engine).
 - **The pages** swap in place with view transitions, and the address is the state: `#projects/double-o-agent` opens that project, and the Back button works.
-- **The content** is data. Two JSON files, [English](src/descriptor.en.json) and [Italian](src/descriptor.it.json), hold every text; a section's `type` picks the component that draws it.
+- **The content** is data. Two JSON files, [English](src/descriptor.en.json) and [Italian](src/descriptor.it.json), hold every text; a section's `type` picks the component that draws it. Each language has its own prerendered address, [`/`](https://manfredipiraino.com/) and [`/it/`](https://manfredipiraino.com/it/).
 - **The skills page** writes no claims of its own: pick a technology and it lights up the clients and projects that list it.
 - **Day and night** are two sets of design tokens, switched by the visitor.
-- **Accessibility and privacy:** keyboard navigation, a pause button, `prefers-reduced-motion` respected. No cookies, no analytics, no third-party requests.
+- **Accessibility and privacy:** keyboard navigation, a pause button, `prefers-reduced-motion` respected. No cookies, no analytics, nothing stored, no third-party requests.
 
 | Projects | Skills, at night |
 |---|---|

@@ -89,7 +89,7 @@ for (const [width, height] of SIZES) {
     check(`no WebGL ${width} ${topic}: the poster stays, no controls`, await isOpen(topic) && await evaluate(`!document.querySelector('.pause, .is-live') && document.querySelector('.scene-poster').naturalWidth > 0`));
   }
 }
-for (const page of ['privacy/', 'terms/']) {
+for (const page of ['privacy/', 'terms/', 'it/privacy/', 'it/terms/']) {
   await browser.navigate(`${server.url}/${page}`);
   await sleep(500);
   check(page, await evaluate(`document.querySelector('h1').textContent.length > 3 && document.documentElement.scrollWidth <= innerWidth`));

@@ -1,12 +1,13 @@
 <div class="lang" role="group" [attr.aria-label]="groupLabel()">
   @for (l of languages; track l.code) {
-    <button
-      type="button"
+    <a
       class="lang-btn"
+      [href]="langService.address(l.code, hash())"
+      [attr.hreflang]="l.code"
       [attr.lang]="l.code"
       [attr.aria-label]="l.name"
-      [attr.aria-current]="langService.currentLang() === l.code ? 'true' : null"
-      (click)="setLang(l.code)"
-    >{{ l.short }}</button>
+      [attr.aria-current]="langService.currentLang() === l.code ? 'page' : null"
+      (click)="open($event, l.code)"
+    >{{ l.short }}</a>
   }
 </div>
