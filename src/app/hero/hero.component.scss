@@ -27,7 +27,7 @@
 
   @media #{$short-landscape} {
     max-width: min(23rem, 50vw);
-    padding: 0.625rem 0.875rem 0.125rem;
+    padding: 0.625rem 0.875rem 0.75rem;
   }
 }
 
@@ -38,7 +38,10 @@
   line-height: 1.3;
 
   @media #{$stacked} { font-size: var(--text-base); }
-  @media #{$short-landscape} { font-size: var(--text-base); }
+  @media #{$short-landscape} {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-base);
+  }
 }
 
 .hero-bio {
@@ -64,11 +67,8 @@
     line-height: 1.45;
   }
 
-  @media #{$short-landscape} {
-    margin-bottom: var(--space-2);
-    font-size: var(--text-sm);
-    line-height: 1.4;
-  }
+  // Low screens: the intro would cover the name in the scene.
+  @media #{$short-landscape} { display: none; }
 }
 
 .hero-actions {
@@ -105,4 +105,5 @@
   // The tab bar is right below, with the projects and (Contacts) the CV: the
   // room goes to the scene.
   @media #{$stacked} { display: none; }
+  @media #{$short-landscape} { display: none; }
 }

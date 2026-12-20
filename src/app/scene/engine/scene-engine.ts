@@ -226,7 +226,7 @@ class SceneEngine implements SceneHandle {
       this.pointer = [ease(this.pointer[0], this.pointed[0], 5.7, 0.001), ease(this.pointer[1], this.pointed[1], 5.7, 0.001)];
     }
     this.night = ease(this.night, night ? 1 : 0, 4, 0.004);
-    const sign = portrait && view !== 'home' ? 0 : 1;
+    const sign = view === 'home' ? 1 : 0;
     const goal = framing(view, viewport);
     if (this.camera && this.portrait === portrait) {
       this.sign = ease(this.sign, sign, 9, 0.01);

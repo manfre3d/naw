@@ -27,6 +27,10 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
+
+  // The controls belong to the scene: they leave with it when a sheet scrolls
+  // over, instead of covering its text. The topics stay, in the tab bar.
+  @media #{$stacked} { position: absolute; }
 }
 
 .stage-tabs {

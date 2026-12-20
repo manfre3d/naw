@@ -33,6 +33,10 @@ const PORTRAIT: Record<SceneView, Framing> = {
   education: [-0.3, 0.34, 5.4, 0, 0, 0, 0, -0.43, 0.8],
 };
 
+// Phones on their side: the bar takes more of the height, the name sits lower.
+const LOW = 540;
+const LOW_HOME: Framing = [0.02, 0.13, 2.42, 0, 0, 0, -0.43, 0.13, 0.8];
+
 // Portrait Profile, in CSS pixels: the bar above, the sheet and the tab bar below.
 const ABOVE = 66;
 const BELOW = 270;
@@ -44,7 +48,7 @@ const SUBJECT = { height: 1.07, middle: 0.187, nameWidth: 0.379 };
 export const isPortrait = ({ width, height }: Viewport): boolean => width / height < 0.85;
 
 export function framing(view: SceneView, viewport: Viewport): Framing {
-  if (!isPortrait(viewport)) return WIDE[view];
+  if (!isPortrait(viewport)) return view === 'home' && viewport.height <= LOW ? LOW_HOME : WIDE[view];
   return view === 'home' ? portraitHome(viewport) : PORTRAIT[view];
 }
 
