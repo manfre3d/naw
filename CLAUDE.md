@@ -6,12 +6,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm start            # dev server at http://localhost:4200
-npm run build        # production build → dist/naw/
-ng test              # Karma/Jasmine unit tests (all)
-ng test --include='**/foo.spec.ts'  # single spec file
+npm run build        # production build → dist/naw/ (not `ng build`: it skips the licence file)
+npx ng test --watch=false --browsers=ChromeHeadless   # unit tests; --include='**/foo.spec.ts' for one
+node tools/browser/tour.mjs                           # the built site in a real browser
 ```
 
-Deployment is automatic: push to `master` triggers the GitHub Actions workflow, which builds with `--base-href=/naw/` and deploys to GitHub Pages.
+Deployment is automatic: push to `master` triggers the GitHub Actions workflow, which builds with `--base-href=/` and deploys to GitHub Pages, at https://manfredipiraino.com.
+
+### Before saying it works
+
+- Test the production build, not the dev server: the scripts in `tools/browser/` serve `dist/naw/browser` by themselves (`tools/README.md`; which one to run is in the `site-browser-check` skill)
+- A new asset that shows locally can be missing online, because `.gitignore` drops files in silence: check `git status` after adding it, and build from a clean checkout
+- Work in parallel only on files that do not overlap: a worktree and a branch per session, the owner of each file written down first, one session that merges and owns `CLAUDE.md`, `styles.scss` and `_layout.scss`
 
 ## Architecture
 
@@ -42,7 +48,7 @@ AppComponent (skip link + <router-outlet />)
 
 The home page is one screen: the comic scene fills the viewport behind everything (`app-scene`, `position: fixed`, inside `<main>`), never dimmed, and each topic is a comic page (`.page`, as tall as the screen or taller) of its own shape:
 
-- Projects: a night page; the three projects in a row, the picked one as the visible title (its `h3` is visually hidden), its screenshot large, its story in three panels (problem, solution, how it is built with its technologies) with the solution as the main one
+- Projects: a dark page at any hour; the three projects in a row, the picked one as the visible title (its `h3` is visually hidden), its screenshot large, its story in three panels (problem, solution, how it is built with its technologies) with the solution as the main one
 - Experience: a strip of slanted panels, one per client, under a band per employer that carries dates, name and role once (the role leaves when it does not fit); one client is open, its art beside the text on windows 3:2 or wider, above it otherwise
 - Skills: pick a technology and the work it was used in lights up, clients and side projects in two titled rows; a skill no work names is dashed, with a note
 - Education: the degrees as steps up to the latest, twice as wide: the subject (`seated.webp`) sits on its edge, the text beside the legs. The seat is at 55% of the image's height
@@ -50,11 +56,11 @@ The home page is one screen: the comic scene fills the viewport behind everythin
 
 The subject appears only where he speaks (Profile, Contacts) or sits on his own path (Education). On the other pages the content is the subject: no figure there
 
-`SceneView` (`home`, `contacts`) names the topics that show the scene, with a camera framing each; on the others the stage passes `null`: the page covers the scene, which rests on its last framing. `contacts.component.scss` places the balloon by the fractions of the height where the two Contacts cameras in `framings.ts` put the face: change them together. The scene's controls (day/night, pause) show only where the scene does. There is no full-screen loader, because the poster and the text are there at once: when the scene takes more than half a second, a box in the pause button's place fills by the bytes received (`downloads.ts`, `SceneState.loading`) and becomes the button; if the scene fails the box goes and the poster stays.
+`SceneView` (`home`, `contacts`) names the topics that show the scene, with a camera framing each; on the others the stage passes `null`: the page covers the scene, which rests on its last framing. `contacts.component.scss` places the balloon by the fractions of the height where the two Contacts cameras in `framings.ts` put the face: change them together. Day/night shows on every topic, pause only where the scene does. There is no full-screen loader, because the poster and the text are there at once: when the scene takes more than half a second, a box in the pause button's place fills by the bytes received (`downloads.ts`, `SceneState.loading`) and becomes the button; if the scene fails the box goes and the poster stays.
 
 Breakpoints live in `src/app/stage/_layout.scss` only. The bars: `$wide` (topics in the top bar with the scene's controls and IT/EN) or `$stacked` (portrait screens and very narrow windows: the controls scroll away with the page, and a bottom tab bar, `stage/tab-bar/`, holds the topics; the HEADER's `nav.mergeOnCompact` folds Education into the Skills tab, with a segment to switch between the two). The pages: `$spread` (the whole page on one screen) or `$strip` (one column of panels, which may scroll). Under `$one-screen` (1000x600 and up, not portrait) every page is exactly as tall as the window and the document does not scroll, whatever item is open and in both languages: the panels share the height, art gives way first, type follows `svh` (15px at least), nothing is clipped. `min-height: min-content` is the safety net for enlarged text; a grid item spanning a `fr` row has an automatic minimum of zero and needs its own. Check at real window sizes (1280x600, 1280x665, 1440x780), not at screen sizes. The footer (copyright + legal links) sits inside the Contacts screen.
 
-Profile (`HERO`) is a small sheet at the foot of the screen; its `h1` is visually hidden because the name is part of the scene and of every poster. The rest of its panel lets the pointer through to the scene. `SceneState.night` switches the scene between day and night and Profile's text with it: the job and the CV by day, the side projects at night.
+Profile (`HERO`) is a small sheet at the foot of the screen; its `h1` is visually hidden because the name is part of the scene and of every poster. The rest of its panel lets the pointer through to the scene. `SceneState.night` switches the whole home page between day and night: the scene, the palette and Profile's text (the job and the CV by day, the side projects at night).
 
 Every section stays in the prerendered HTML; inactive panels are `hidden="until-found"` (find-in-page reaches them; `beforematch` switches to that topic). The active panel gets `.is-active`. The address is the state (`StageNav`, `src/app/stage/stage-nav.service.ts`, provided by the stage): `#topic`, or `#topic/item` for a topic that shows one item at a time (Projects: one project; Experience: one client); `hashchange` sets it, unknown topics fall back to the first, unknown items to the topic's first. A topic switch scrolls to the top (an item switch keeps the position) and moves focus to the topic's heading (`<id>-title`, `tabindex="-1"`; Profile's h1 is `home-title`), except when find-in-page revealed it. Items: the other items stay in the HTML as `hidden="until-found"`; find-in-page inside one fires `beforematch` on the item (which calls `StageNav.go` and stops propagation), so the item's address survives. Experience's accordion rewrites the address with `history.replaceState`, adding no history entry.
 
@@ -67,16 +73,16 @@ Skills writes no evidence of its own: where a skill was used comes from the clie
 ### Key services
 
 - **`LanguageService`** (`src/app/services/language.service.ts`) — signal-based `en`/`it` language switch, persisted to `localStorage`. Initial lang auto-detected from `navigator.language`.
-- **`SceneState`** (`src/app/scene/scene-state.service.ts`) — signals shared by the scene, its controls and Profile: `night`, `paused`, `live` (the WebGL scene is drawing).
+- **`SceneState`** (`src/app/scene/scene-state.service.ts`) — signals shared by the stage, the scene, its controls and Profile: `night`, `paused`, `live` (the WebGL scene is drawing).
 
 ### Styling (v3)
 
 Version 3 replaces v2's filmed scene and warm palette with a comic page: the subject as a comic character on a steel beam hung above Rome, drawn live in WebGL. v2's rules (gold, cards, ribbon, scene dimmed off Profile) no longer apply.
 
-- SCSS throughout; design tokens and global primitives live in `src/styles.scss`. One light palette, no dark theme (night is a state of the scene, not of the sheets). Components never hard-code colour
+- SCSS throughout; design tokens and global primitives live in `src/styles.scss`. Two palettes, day and night, both there: night is `data-time="night"` on `<html>`, set by the stage, on the home page only (legal pages stay light). It is neither stored nor taken from the system, because a visit starts with the job. Components never hard-code colour, and text follows its ground: `--color-ink` on sun, `--color-text` on sheets. Check both palettes after any colour change
 - No CSS framework: `styles.scss` opens with a minimal reset; layout is plain flex/grid
 - No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`), line icons with a 2px square stroke. Brand marks are the owners' own files, never redrawn or recoloured: GitHub's in `icons.ts`, LinkedIn's in `src/assets/brand/`. Icons go only where they help recognise something, with a text label or an accessible name. Fonts self-hosted via `@fontsource/*`: `--font-display` (Bangers) for topic titles, item names, results and the balloon, `--font-body` (Albert Sans 500/600/800) for everything else
-- Flat colour, ink outlines, hard offset shadows, square corners. `--color-sun` for the bars and the dates only (and the grounds); red `--color-accent*` for links, the primary action, what is picked and the results; white paper for content
+- Flat colour, ink outlines, hard offset shadows, square corners. `--color-sun` for the bars and the dates only (and the grounds); red `--color-accent*` for links, the primary action, what is picked and the results; paper (white by day, dark blue at night) for content
 - Each kind of information has one look, on every page, from the primitives in `styles.scss`: when = `.caption` (yellow box); what a panel is = `.panel-label` (white on ink); a technology = `.tag` in a `.tags` list, one tile each, never comma text; a result or grade = `.result` (Bangers, red), only where it is one (a course's hours are plain text); what can be pressed = ink outline on `--shadow-press`; picked = red fill. Titles outweigh results
 - Panels are part of the page's drawing: ink outlines and one gutter, cut on a slant where two belong together. Client art is flat SVG in `src/assets/clients/` and says the sector. No pills, gradients, blur, translucent panels, emoji, em dashes in copy, eyebrow labels, uppercase tracked labels, fake metrics
 - `.sheet` is the white box over the scene (Profile, the email card) and the legal pages, which have no scene
@@ -84,7 +90,7 @@ Version 3 replaces v2's filmed scene and warm palette with a comic page: the sub
 
 Motion (v3):
 - The scene moves wherever it shows: a gentle sway, clouds, a slight camera shift with the mouse, a short zoom when the scene is clicked. The pause button stops all of it and the engine draws only on change. `prefers-reduced-motion: reduce` starts paused, with instant camera and time changes
-- Changes of view are view transitions, started by `PageTurn` (`src/app/stage/page-turn.service.ts`) and drawn in `src/styles.scss` by `data-turn` / `data-way` on `<html>`. One gesture: a slanted ink edge crosses the screen and the content does not move (a page covers or uncovers, from the right going on, from the left going back); the same edge, inside its own panels, swaps a project; Experience's panels slide and resize as finished sheets; over the scene the boxes fade while the camera moves; IT/EN dissolves. Nothing animates layout. Under reduced motion, or without the API, the change is instant
+- Changes of view are view transitions, started by `PageTurn` (`src/app/stage/page-turn.service.ts`) and drawn in `src/styles.scss` by `data-turn` / `data-way` on `<html>`. One gesture: a slanted ink edge crosses the screen and the content does not move (a page covers or uncovers, from the right going on, from the left going back); the same edge, inside its own panels, swaps a project; Experience's panels slide and resize as finished sheets; over the scene the boxes fade while the camera moves; IT/EN and day/night dissolve. Nothing animates layout. Under reduced motion, or without the API, the change is instant
 - Once the stage runs, its panels' ids are `panel-<topic>`, so that no element matches the hash: otherwise the browser unhides the target panel beside the open one and scrolls to it, which flashes. Anything new that changes the view goes through `PageTurn.run`
 - No scroll reveals, no typing animations, no animation libraries
 
@@ -92,7 +98,7 @@ Motion (v3):
 
 `src/app/scene/engine/` is raw WebGL2, no library, loaded with a dynamic import after first render: `scene-engine.ts` (loading, loop, easing), `scene-renderer.ts` (one frame), `shaders.ts`, `framings.ts` (a camera position per view, wide and portrait), `sign-texture.ts` (the name). Without WebGL2, with Save-Data or on any failure the poster stays. Portrait screens have no scaffold (hung in mid-air it made no sense): only the beam on its cables; the name shows on Profile only. The models keep only the triangles some framing can see (`tools/scene/visible.mjs`): after a change to the framings or the layout, run `tools/scene/build.sh` again.
 
-`src/assets/scene/`: meshes as `.bin` (gzipped inside; format in `mesh.ts`, written by the tools in `tools/scene/`), textures as `.webp` (`-s` for phones), `poster-{day,night}-{wide,tall}.webp` (Profile), `poster-contacts-*` (shown where the scene does not run; wider than needed, so that the crop follows the height) and `seated.webp` (the subject cut out, for Education). They are renders of the scene: after a visible change to models, textures or framings, render them again, and the `og_image_mp.jpg` crop with them. The face is an approved likeness: do not decimate, recolour or smooth the head.
+`src/assets/scene/`: meshes as `.bin` (gzipped inside; format in `mesh.ts`, written by the tools in `tools/scene/`), textures as `.webp` (`-s` for phones), `poster-{day,night}-{wide,tall}.webp` (Profile), `poster-contacts-*` (shown where the scene does not run; wider than needed, so that the crop follows the height) and `seated.webp` (the subject cut out, for Education). They are renders of the scene: after a visible change to models, textures or framings, render them again with `tools/scene/stills.mjs`, which also makes the `og_image_mp.jpg` crop. The face is an approved likeness: do not decimate, recolour or smooth the head. Its sides are called "lato della ciocca" (under the lock of hair) and "lato dell'orecchio", never left and right. The whole path from a model to the site is in the `comic-scene` skill.
 
 ### Subagents
 
@@ -105,13 +111,15 @@ Invoke the matching skill before the work it covers.
 
 Project skills (`.claude/skills/`):
 - **`modern-best-practice-angular-components`** — writing or refactoring components (signals, `input()`/`output()`, native control flow, `afterNextRender`, no needless lifecycle hooks). The codebase is already fully on these patterns; match them.
-- **`scss-best-practices`** — component SCSS and `styles.scss` tokens (naming, token discipline, dark mode, responsive, a11y). Colour stays in tokens; components never hard-code it.
+- **`scss-best-practices`** — component SCSS and `styles.scss` tokens (naming, token discipline, breakpoints, motion, a11y). Colour stays in tokens; components never hard-code it.
 - **`site-quality-audit`** — before deploys / after UI/content/dependency changes (bundle budgets, dead or oversized assets, a11y/SEO/i18n). Backs the `SiteAuditor` subagent.
+- **`site-browser-check`** — the built site in a real browser: which check to run after which change, and what has gone wrong before. Before saying a visible change works, and after a deploy.
+- **`comic-scene`** — models, textures, framings, posters: the order of work and the rules for the subject.
+- **`comic-page-design`** — composing or reworking a topic page.
 
 Built-in skills that fit this repo:
 - **`frontend-design`** — before any visual redesign or new UI direction (palette, type, layout, one signature element). Ground choices in the subject; avoid templated defaults.
 - **`artifact-design`** — when producing a self-contained HTML preview/mockup as an Artifact (e.g. comparing palettes or hero layouts before touching component code).
-- **`run`** / **`verify`** — drive the running app (dev server on `:4200`) to confirm a change works, not just that it compiles.
 
 ### Improvement roadmap
 
@@ -119,4 +127,4 @@ Prioritized, measured improvement backlog: `.claude/plan.md` (baseline bundle nu
 
 ### SSR / prerendering
 
-The app uses `@angular/ssr` with prerendering enabled (`angular.json` → `prerender: true`). SSR-safe code must guard browser APIs with `isPlatformBrowser(PLATFORM_ID)` — both services already do this as reference examples.
+The app uses `@angular/ssr` with prerendering enabled (`angular.json` → `prerender: true`). SSR-safe code must guard browser APIs with `isPlatformBrowser(PLATFORM_ID)` — `LanguageService` is the reference example.

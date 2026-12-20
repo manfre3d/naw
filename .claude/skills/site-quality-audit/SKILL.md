@@ -24,7 +24,7 @@ with `file:line` references; the audit itself never edits code.
 1. **Build with real numbers** — `npm run build` and capture the size table
    and every budget warning. Compare against the baseline table in
    [[references/performance.md]]; any growth needs an explanation.
-2. **Dead-asset scan** — cross-reference `src/assets/*` against references in
+2. **Dead-asset scan** — cross-reference `src/assets/` against references in
    `src/descriptor.*.json`, templates, and `src/index.html` (command in
    [[references/performance.md]]). Unreferenced files get deployed publicly.
 3. **Image discipline** — every `<img>` in templates needs `width`/`height`

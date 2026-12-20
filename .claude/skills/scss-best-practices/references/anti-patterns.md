@@ -18,11 +18,11 @@
   background: var(--color-surface);
   color: var(--color-text);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow);
 }
 ```
 
-**Why:** Hard-coded values break dark mode automatically and require a global find-replace if the palette changes.
+**Why:** Hard-coded values require a global find-replace if the palette changes.
 
 ---
 
@@ -46,7 +46,7 @@
 }
 ```
 
-**Why:** the site has one dark palette defined once in `:root`; an OS-preference branch adds a second, unmaintained set of colours.
+**Why:** day and night are token sets in `styles.scss`, switched by the visitor; an OS-preference branch adds a third, unmaintained set of colours.
 
 ---
 
@@ -96,12 +96,12 @@
 **BEFORE** (wrong):
 ```scss
 @import 'variables';
-@import 'bootstrap/scss/bootstrap';
+@import 'app/stage/layout';
 ```
 
 **AFTER** (correct):
 ```scss
-@use 'bootstrap/scss/bootstrap';
+@use 'app/stage/layout' as *;
 ```
 
 **Why:** `@import` is deprecated in Dart Sass and will eventually be removed. It also leaks variables and mixins into global scope, creating collision risk.
@@ -143,7 +143,7 @@
 }
 ```
 
-**AFTER** (correct): Pass an `@Input()` to the child, or add the style to `header.component.scss`.
+**AFTER** (correct): Pass an `input()` to the child, or add the style to `header.component.scss`.
 
 **Why:** Angular's `ViewEncapsulation.Emulated` prevents this from working reliably. Even if it works today (e.g. via `:host-context`), it creates tight coupling between components.
 
@@ -157,6 +157,6 @@
 .modal   { z-index: 99999; }
 ```
 
-**AFTER** (correct): Use the established scale: `0` → `1` → `10` → `100` → `200`. The scroll-progress bar sits at `200`; the header should be just below it at `100`.
+**AFTER** (correct): Use the established scale: `0` → `1` → `10` → `100` → `200`. The tokens are `--z-header` (100), `--z-overlay` (200) and `--z-top`.
 
 **Why:** Arbitrary high values make stacking context conflicts impossible to debug.
