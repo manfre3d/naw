@@ -1,27 +1,120 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import type { SceneHandle, SceneOptions } from './engine/scene-engine';
 import { HERO } from './hero.fixture';
+import { LOAD_SCENE_ENGINE } from './scene-engine.token';
 import { SceneComponent } from './scene.component';
 import { SceneState } from './scene-state.service';
 
 describe('SceneComponent', () => {
   let fixture: ComponentFixture<SceneComponent>;
   let el: HTMLElement;
+  let state: SceneState;
+  let scene: jasmine.SpyObj<SceneHandle>;
+  let startScene: jasmine.Spy;
+  let motion: { matches: boolean; change: () => void };
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [SceneComponent] }).compileComponents();
+  const options = () => startScene.calls.mostRecent().args[1] as SceneOptions;
+
+  async function create(): Promise<void> {
     fixture = TestBed.createComponent(SceneComponent);
     fixture.componentRef.setInput('hero', HERO);
     fixture.componentRef.setInput('view', 'home');
     fixture.detectChanges();
+    await new Promise((r) => setTimeout(r));
+    fixture.detectChanges();
     el = fixture.nativeElement;
+  }
+
+  beforeEach(() => {
+    scene = jasmine.createSpyObj<SceneHandle>('scene', ['update', 'point', 'kick', 'destroy']);
+    startScene = jasmine.createSpy('startScene').and.resolveTo(scene);
+    motion = { matches: false, change: () => {} };
+    spyOn(window, 'matchMedia').and.returnValue({
+      get matches() { return motion.matches; },
+      addEventListener: (_: string, listener: () => void) => (motion.change = listener),
+    } as unknown as MediaQueryList);
+    TestBed.configureTestingModule({
+      imports: [SceneComponent],
+      providers: [{ provide: LOAD_SCENE_ENGINE, useValue: () => Promise.resolve(startScene) }],
+    });
+    state = TestBed.inject(SceneState);
   });
 
-  it('paints the poster first, described by the time of day', () => {
+  it('paints the poster of the time of day, and describes it', async () => {
+    await create();
     const poster = el.querySelector<HTMLImageElement>('.scene-poster')!;
+    const tall = el.querySelector('source')!;
     expect(poster.getAttribute('src')).toBe('assets/scene/poster-day-wide.webp');
+    expect(tall.getAttribute('srcset')).toBe('assets/scene/poster-day-tall.webp');
     expect(poster.alt).toBe('Above Rome by day');
-    TestBed.inject(SceneState).night.set(true);
+    state.night.set(true);
     fixture.detectChanges();
+    expect(poster.getAttribute('src')).toBe('assets/scene/poster-night-wide.webp');
+    expect(tall.getAttribute('srcset')).toBe('assets/scene/poster-night-tall.webp');
     expect(poster.alt).toBe('Above Rome at night');
+  });
+
+  it('goes live once the engine has drawn, and stops with the component', async () => {
+    let drawn!: (s: SceneHandle) => void;
+    startScene.and.returnValue(new Promise((r) => (drawn = r)));
+    await create();
+    expect(state.live()).toBeFalse();
+    drawn(scene);
+    await Promise.resolve();
+    fixture.detectChanges();
+    expect(state.live()).toBeTrue();
+    expect(el.querySelector('canvas')!.classList).toContain('is-live');
+    fixture.destroy();
+    expect(scene.destroy).toHaveBeenCalledTimes(1);
+    expect(state.live()).toBeFalse();
+  });
+
+  it('keeps the poster when the engine cannot start', async () => {
+    const warn = spyOn(console, 'warn');
+    startScene.and.rejectWith(new Error('no WebGL2'));
+    await create();
+    expect(state.live()).toBeFalse();
+    expect(el.querySelector('canvas')!.classList).not.toContain('is-live');
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('goes back to the poster when the context is lost', async () => {
+    await create();
+    expect(state.live()).toBeTrue();
+    options().onLost();
+    expect(state.live()).toBeFalse();
+  });
+
+  it('only shows the poster to who saves data', async () => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true });
+    await create();
+    delete (navigator as { connection?: unknown }).connection;
+    expect(startScene).not.toHaveBeenCalled();
+    expect(state.live()).toBeFalse();
+  });
+
+  it('starts paused under reduced motion and follows its changes', async () => {
+    motion.matches = true;
+    await create();
+    expect(state.paused()).toBeTrue();
+    expect(options().input).toEqual({ view: 'home', night: false, paused: true, reduced: true });
+    motion.matches = false;
+    motion.change();
+    fixture.detectChanges();
+    expect(state.paused()).toBeFalse();
+    expect(scene.update.calls.mostRecent().args[0]).toEqual({ view: 'home', night: false, paused: false, reduced: false });
+  });
+
+  it('passes on the topic, the pointer and a click on the scene', async () => {
+    await create();
+    fixture.componentRef.setInput('view', 'contacts');
+    fixture.detectChanges();
+    expect(scene.update.calls.mostRecent().args[0].view).toBe('contacts');
+    window.dispatchEvent(new PointerEvent('pointermove', { clientX: innerWidth, clientY: 0, pointerType: 'mouse' }));
+    expect(scene.point).toHaveBeenCalledOnceWith(1, 1);
+    window.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'touch' }));
+    expect(scene.point).toHaveBeenCalledTimes(1);
+    el.click();
+    expect(scene.kick).toHaveBeenCalledTimes(1);
   });
 });
