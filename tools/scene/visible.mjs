@@ -1,19 +1,19 @@
 // Finds the triangles that some framing of the scene can show, as surface or as ink
-// outline, by drawing the mesh from the four framings (and the moves between them, the
-// entrance and the pointer's sway, with margin) at several window shapes.
-// The numbers repeat the scene's own: if a framing or the place of Rome or of the
-// scaffold changes, update them here and run lighten.mjs again.
+// outline, by drawing the mesh from the site's own framings (and the moves between
+// them, the entrance and the pointer's sway, with margin) at several window sizes.
+// Needs Node 24, which reads the .ts. The places of Rome and of the scaffold repeat
+// scene-renderer.ts. After a change to either file, run build.sh again.
+import { framing, isPortrait } from '../../src/app/scene/engine/framings.ts';
+
+const VIEWS = ['home', 'projects', 'experience', 'skills', 'education', 'contacts'];
+const WINDOWS = [[390, 844], [360, 640], [768, 1024], [1000, 1000], [844, 390], [1440, 900]];
 const unit = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const VIEWS = {
-  tall: [[0, .10, 4.15, -.02, .02, 0, 0, .06, .80], [-.55, .12, 4.7, 0, 0, 0, 0, -.43, .80], [.25, .80, 4.5, 0, 0, 0, 0, -.43, .86], [-.10, .04, 2.1, .12, .34, 0, 0, -.43, .72]],
-  wide: [[.02, .13, 2.42, 0, 0, 0, -.43, .05, .80], [-.62, .16, 2.15, .03, .02, 0, -.46, -.02, .80], [.30, .86, 2.35, 0, -.05, 0, -.46, 0, .92], [-.10, .05, 1.30, .12, .30, 0, -.46, -.12, .70]],
-};
 function* views() {
-  for (const A of [.46, .75, 1, 1.6, 2.2]) {
-    const V = VIEWS[A < .85 ? 'tall' : 'wide'], list = [...V];
-    for (let i = 0; i < 4; i++) for (let j = 0; j < i; j++) for (const k of [.33, .66]) list.push(V[i].map((x, n) => x + (V[j][n] - x) * k));
+  for (const [width, height] of WINDOWS) {
+    const A = width / height, V = VIEWS.map((v) => framing(v, { width, height })), list = [...V];
+    for (let i = 0; i < V.length; i++) for (let j = 0; j < i; j++) for (const k of [.33, .66]) list.push(V[i].map((x, n) => x + (V[j][n] - x) * k));
     for (const v of list) for (const da of [-.3, 0, .3]) for (const de of [-.12, 0, .12]) yield [A, v, da, de, 1];
     for (const u of [.3, .7, 1]) yield [A, V[0], -.5 * u, .55 * u, 1 + .9 * u];
   }
@@ -25,7 +25,7 @@ function camera([A, v, da, de, far]) {
   return { A, e, x: unit(rt), y: unit(up), z: f, s: 1 / Math.tan(fv / 2) };
 }
 function placements(kind, A) {
-  const m = A < .85, turn = (a, s, x, y, z) => ({ c: Math.cos(a) * s, n: Math.sin(a) * s, s, t: [x, y, z] });
+  const m = isPortrait({ width: A, height: 1 }), turn = (a, s, x, y, z) => ({ c: Math.cos(a) * s, n: Math.sin(a) * s, s, t: [x, y, z] });
   if (kind === 'rome') return [turn(-1.15, m ? 10.5 : 13.5, m ? -1.2 : 4.7, m ? -8.6 + .34 * 10.5 : -8.4 + .34 * 13.5, m ? -13.5 : -15.5)];
   if (m) return [];
   const x = -1.96 * Math.min(1, A / 1.6) + .06 * (1 - Math.min(1, A / 1.6));
