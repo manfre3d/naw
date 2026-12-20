@@ -1,27 +1,54 @@
-# Naw
+# manfredipiraino.com
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.1.
+The portfolio of Manfredi Piraino, full stack software engineer, drawn as a comic book: one screen, six topics, and a 3D scene above Rome rendered live in the browser.
 
-## Development server
+**[Open the site](https://manfredipiraino.com)** · [LinkedIn](https://www.linkedin.com/in/manfredi-piraino) · [Other projects](https://github.com/manfre3d)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+[![The home page: a comic-style Manfredi Piraino sitting on a steel beam above Rome](src/assets/og_image_mp.jpg)](https://manfredipiraino.com)
 
-## Code scaffolding
+## What to look at
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **The 3D scene** is raw WebGL2, with no 3D library. The engine is a separate 32 kB chunk (11 kB compressed), loaded after the first render. Without WebGL2, with data saving on or if a file fails, a still picture of the same scene stays in its place. Code in [`src/app/scene/engine`](src/app/scene/engine).
+- **The pages** swap in place with view transitions, and the address is the state: `#projects/double-o-agent` opens that project, and the Back button works.
+- **The content** is data. Two JSON files, [English](src/descriptor.en.json) and [Italian](src/descriptor.it.json), hold every text; a section's `type` picks the component that draws it.
+- **The skills page** writes no claims of its own: pick a technology and it lights up the clients and projects that list it.
+- **Day and night** are two sets of design tokens, switched by the visitor.
+- **Accessibility and privacy:** keyboard navigation, a pause button, `prefers-reduced-motion` respected. No cookies, no analytics, no third-party requests.
 
-## Build
+| Projects | Skills, at night |
+|---|---|
+| ![The Projects page, with one project open](docs/readme/projects.webp) | ![The Skills page at night, with Angular picked](docs/readme/skills.webp) |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Stack
 
-## Running unit tests
+Angular 22 (standalone components, signals, prerendering), TypeScript, SCSS without a CSS framework, WebGL2. Deployed to GitHub Pages by GitHub Actions on every push to `master`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Run it
 
-## Running end-to-end tests
+Node 24, the version the deploy uses.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+npm ci
+npm start          # development server on http://localhost:4200
+npm run build      # production build in dist/naw
+npx ng test --watch=false --browsers=ChromeHeadless   # unit tests
 
-## Further help
+node tools/browser/tour.mjs   # after a build: goes through the site in a real Chrome
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The other checks, and the scripts that prepare the 3D models and the icons, are in [`tools/`](tools/README.md).
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `src/descriptor.{en,it}.json` | All the content |
+| `src/app/stage` | The single screen: navigation, address, page transitions |
+| `src/app/scene` | The 3D scene and its controls |
+| `src/app/{hero,projects,experience,skills,education,contacts}` | One component per topic |
+| `src/styles.scss` | Design tokens, day and night, and shared styles |
+| `tools` | Browser checks, scene and icon scripts |
+
+## Rights
+
+The code is public to read. The texts, the CV and the design are protected by copyright: see the [terms of use](https://manfredipiraino.com/terms/). The 3D models were generated with [Meshy](https://www.meshy.ai) and then reworked; fonts and libraries keep their own licences.

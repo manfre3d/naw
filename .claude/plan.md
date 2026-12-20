@@ -315,7 +315,7 @@ Il sito ricade nel "kit di card SaaS": ogni contenuto è chiuso in riquadri bian
 | D12 | Mobile: l'hero sono due card impilate e il nome finisce sotto la piega, dopo il ritratto | hero |
 
 ### Direzione
-- **Soggetto e pubblico**: full-stack engineer che consegna in contesti regolamentati (aerospazio, banca, assicurazioni), con progetti AI personali. Chi legge è un recruiter o tech lead (candidatura Sibill, fintech), e in 30 secondi deve capire chi è, cosa ha consegnato e come scaricare il CV o scrivere.
+- **Soggetto e pubblico**: full-stack engineer che consegna in contesti regolamentati (aerospazio, banca, assicurazioni), con progetti AI personali. Chi legge è un recruiter o tech lead, e in 30 secondi deve capire chi è, cosa ha consegnato e come scaricare il CV o scrivere.
 - **Idea**: la pagina è un CV impaginato bene, non una dashboard. Il contenuto sta sullo sfondo e la struttura la danno la griglia e la tipografia, non i riquadri. L'unico elemento memorabile è il ritratto 3D, libero nell'hero; tutto il resto resta quieto.
 - **Colore**: palette Deep Teal invariata (bg `#F5F8FA`, testo `#0C1820`, muted `#556069`, bordo `#D7E1E6`, accento `#0E82AC` e `#0B6A90` per il testo, più gli equivalenti dark). L'accento serve solo per link e CTA primaria, non per le etichette.
 - **Tipografia**:
