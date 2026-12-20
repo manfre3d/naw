@@ -1,16 +1,16 @@
 // Skip navigation link — visually hidden until focused
 .skip-nav {
-  position: absolute;
+  position: fixed;
   top: -100%;
   left: 1rem;
   z-index: var(--z-top);
-  padding: 0.5rem 1rem;
-  background: var(--color-accent-solid);
-  color: var(--color-on-accent);
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: top var(--transition-fast);
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
+  font-weight: 800;
 
   &:focus { top: 1rem; }
 }
