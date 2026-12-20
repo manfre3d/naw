@@ -37,7 +37,7 @@ p { margin: 0; }
 
   @media (max-width: 1240px) {
     --art: calc(18% + 0.1 * (100vw - 1000px));
-    --closed: 7.75rem;
+    --closed: 7rem;
     --band: calc(3.1 * var(--band-type) + 2 * var(--line));
   }
 

@@ -22,9 +22,9 @@
       "style": "SECTION",
       "primaryHeaderText": "Manfredi Piraino",
       "facts": [
-        { "label": "Oggi", "text": "Consulente in Blue Reply" },
-        { "label": "Uso", "tags": ["Angular", "TypeScript", "Java", "Spring Boot"] },
-        { "label": "Clienti", "text": "Avio Aero, Reale Mutua" }
+        { "label": "Oggi", "text": "Consulente in Nova Reply" },
+        { "label": "Uso", "tags": ["Python", "Angular", "TypeScript", "Spring Boot"] },
+        { "label": "Clienti", "text": "Telco, Avio Aero, Reale Mutua" }
       ],
       "cvPath": "assets/cv_manfredi_piraino_ita_2026.pdf",
       "ctaDownload": "Scarica CV",
@@ -106,21 +106,29 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Esperienza",
-      "lead": "Consulenza enterprise per aerospazio, banche, assicurazioni e industria.",
+      "lead": "Consulenza enterprise per telecomunicazioni, aerospazio, banche, assicurazioni e industria.",
       "navLabel": "Clienti",
       "stackLabel": "Stack",
       "elements": [
         {
-          "company": "Blue Reply",
+          "company": "Gruppo Reply",
           "role": "Consultant Software Engineer",
           "period": "2026 – oggi",
           "projects": [
             {
+              "client": "Telco",
+              "sector": "Reti mobili",
+              "art": "assets/clients/telco.svg",
+              "headline": "Quanta potenza può aggiungere un’antenna",
+              "description": "Backend in Python e Flask che calcola quanta potenza può aggiungere ogni impianto entro i limiti di legge sui campi elettromagnetici.",
+              "stack": ["Python", "Flask", "Docker"]
+            },
+            {
               "client": "Avio Aero",
               "sector": "Aerospaziale",
               "art": "assets/clients/avio.svg",
-              "headline": "Un applicativo critico per il motore dell’Eurofighter",
-              "description": "Sviluppo e manutenzione per il motore EJ200: passaggio da monolite a microservizi e nuove funzionalità, con team cross-funzionali.",
+              "headline": "Software critico per motori aeronautici",
+              "description": "Passaggio da monolite a microservizi, aggiornamento di Angular e Spring Boot e nuove funzionalità, con team cross-funzionali.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"]
             }
           ]
@@ -136,8 +144,7 @@
               "sector": "Assicurazioni",
               "art": "assets/clients/reale.svg",
               "headline": "Interfacce generate da un file JSON",
-              "description": "Progetto Vites: un generatore di interfacce configurabile in JSON, con microservizi Spring Boot.",
-              "result": { "value": "Oltre il 50%", "text": "di tempo frontend in meno" },
+              "description": "Un generatore che trasforma un file JSON in un’interfaccia sui microservizi Spring Boot: le schermate si configurano.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
@@ -145,7 +152,7 @@
               "sector": "Bancario",
               "art": "assets/clients/bper.svg",
               "headline": "I messaggi fra i sistemi della banca",
-              "description": "Microservizi del layer ESB con Apache Camel e Spring Boot, code Kafka fra i sistemi core, monitoraggio e pipeline CI/CD su OpenShift.",
+              "description": "Microservizi ESB con Apache Camel e Spring Boot, collegati da code Kafka, su OpenShift.",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"]
             },
             {
@@ -161,8 +168,8 @@
               "sector": "Logistica aeronautica",
               "art": "assets/clients/leonardo.svg",
               "headline": "La logistica degli aerei",
-              "description": "Sviluppo e manutenzione di INESS (WPF/.NET, MVVM). Test automatici con Telerik Test Studio ed Eggplant, che hanno ridotto il lavoro di QA.",
-              "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
+              "description": "Sviluppo di INESS (WPF/.NET, MVVM) e test automatici che hanno ridotto il lavoro di QA.",
+              "stack": ["C#", ".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]
         }
@@ -190,7 +197,7 @@
         { "name": "Frontend", "skills": ["Angular", "TypeScript", "Vue.js"] },
         {
           "name": "Backend",
-          "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", ".NET", "WPF", "Node.js", "NestJS", "Python", "Flask"]
+          "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", "C#", "WPF", "Node.js", "NestJS", "Python", "Flask"]
         },
         { "name": "Dati", "skills": ["Oracle", "Cassandra", "PostgreSQL", "SQL Server", "Vector databases"] },
         { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "Azure", "AWS"] },
