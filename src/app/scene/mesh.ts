@@ -113,8 +113,8 @@ function readIndex(codes: Uint8Array, farAt: (i: number) => number): Uint16Array
 }
 
 // The files are gzipped inside (GitHub Pages sends .bin uncompressed).
-export async function loadMesh(url: string, signal?: AbortSignal): Promise<Mesh> {
-  const response = await fetch(url, { signal });
+export async function loadMesh(url: string, get: (url: string) => Promise<Response> = (u) => fetch(u)): Promise<Mesh> {
+  const response = await get(url);
   if (!response.ok || !response.body) throw new Error(`${url}: ${response.status}`);
   const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
   return parseMesh(await new Response(stream).arrayBuffer());

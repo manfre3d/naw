@@ -42,6 +42,7 @@
         "day": "Manfredi Piraino, in versione fumetto, seduto su una trave sospesa sopra Roma di giorno, con il suo nome alle spalle",
         "night": "Manfredi Piraino, in versione fumetto, seduto su una trave sospesa sopra Roma di notte, con il suo nome alle spalle"
       },
+      "loadingLabel": "Carico la scena",
       "pauseLabel": "Ferma animazione",
       "playLabel": "Riprendi animazione"
     },

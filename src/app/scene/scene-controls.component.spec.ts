@@ -29,6 +29,21 @@ describe('SceneControlsComponent', () => {
     expect(el.querySelector('[role="status"]')!.textContent).toBe('It is night now');
   });
 
+  it('fills a box while the scene loads, then gives its place to the pause', () => {
+    const box = () => el.querySelector('[role="progressbar"]');
+    expect(box()).toBeNull();
+    state.loading.set(42);
+    fixture.detectChanges();
+    expect(box()!.getAttribute('aria-valuenow')).toBe('42');
+    expect(box()!.getAttribute('aria-label')).toBe('Loading scene');
+    expect(labels()).toEqual(['Make it night']);
+    state.loading.set(null);
+    state.live.set(true);
+    fixture.detectChanges();
+    expect(box()).toBeNull();
+    expect(labels()).toEqual(['Make it night', 'Pause animation']);
+  });
+
   it('offers the pause only while the scene is live', () => {
     state.live.set(true);
     fixture.detectChanges();

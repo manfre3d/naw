@@ -1,3 +1,4 @@
+import { Downloads } from '../downloads';
 import { loadMesh } from '../mesh';
 import type { SceneView } from '../scene-state.service';
 import { Framing, framing, isPortrait } from './framings';
@@ -18,6 +19,8 @@ export interface SceneOptions {
   name: string;
   input: SceneInput;
   signal: AbortSignal;
+  // How much of the scene's files is here, 0 to 1.
+  onProgress: (done: number) => void;
   // The context is gone for good: the scene has stopped by itself.
   onLost: () => void;
 }
@@ -37,14 +40,12 @@ const MAX_PIXEL_RATIO = 1.5;
 // Below ~38 fps for a while, draw fewer pixels.
 const SLOW_FRAME = 26;
 
-async function loadTexture(file: string, signal: AbortSignal): Promise<ImageBitmap> {
-  const response = await fetch(ASSETS + file, { signal });
-  if (!response.ok) throw new Error(`${file}: ${response.status}`);
-  return createImageBitmap(await response.blob());
+async function loadTexture(url: string, get: Downloads['get']): Promise<ImageBitmap> {
+  return createImageBitmap(await (await get(url)).blob());
 }
 
-async function loadSurface(mesh: string, texture: string, signal: AbortSignal): Promise<Surface> {
-  const [m, t] = await Promise.all([loadMesh(`${ASSETS}${mesh}.bin`, signal), loadTexture(`${texture}.webp`, signal)]);
+async function loadSurface(mesh: string, texture: string, get: Downloads['get']): Promise<Surface> {
+  const [m, t] = await Promise.all([loadMesh(`${ASSETS}${mesh}.bin`, get), loadTexture(`${ASSETS}${texture}.webp`, get)]);
   return { mesh: m, texture: t };
 }
 
@@ -96,13 +97,16 @@ class SceneEngine implements SceneHandle {
   async start(): Promise<void> {
     const { signal } = this.controller;
     const size = Math.min(screen.width, screen.height) < 700 ? '-s' : '';
+    const portrait = isPortrait(this.viewport());
+    // Two files for each surface, one for the cloud.
+    const { get } = new Downloads(portrait ? 5 : 7, signal, this.options.onProgress);
     try {
       const [figure, rome, cloud, sign, scaffold] = await Promise.all([
-        loadSurface('figure', `figure${size}`, signal),
-        loadSurface('rome', `rome${size}`, signal),
-        loadMesh(`${ASSETS}cloud.bin`, signal),
+        loadSurface('figure', `figure${size}`, get),
+        loadSurface('rome', `rome${size}`, get),
+        loadMesh(`${ASSETS}cloud.bin`, get),
         drawSign(this.options.name),
-        isPortrait(this.viewport()) ? null : loadSurface('scaffold', 'scaffold', signal),
+        portrait ? null : loadSurface('scaffold', 'scaffold', get),
       ]);
       signal.throwIfAborted();
       this.renderer = new SceneRenderer(this.gl, { figure, rome, cloud, sign });
@@ -257,7 +261,8 @@ class SceneEngine implements SceneHandle {
   // A window that turns wide after the start. Without it the scene is still whole.
   private async loadScaffold(): Promise<void> {
     try {
-      const surface = await loadSurface('scaffold', 'scaffold', this.controller.signal);
+      const { get } = new Downloads(2, this.controller.signal, () => {});
+      const surface = await loadSurface('scaffold', 'scaffold', get);
       if (this.controller.signal.aborted) return;
       this.renderer.addScaffold(surface);
       this.wake();

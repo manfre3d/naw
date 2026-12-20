@@ -3,7 +3,8 @@ import { HeroSection } from '../models/descriptor.model';
 import { IconComponent } from '../icon/icon.component';
 import { SceneState } from './scene-state.service';
 
-// The scene's controls, in the top bar: day or night, pause or play. Where the
+// The scene's controls, in the top bar: day or night, pause or play. While the
+// scene loads, a box fills up where the pause button will be, and then becomes it. Where the
 // bar is short of room the icon takes the label's place; the label stays the name.
 @Component({
   selector: 'app-scene-controls',
@@ -26,6 +27,14 @@ import { SceneState } from './scene-state.service';
           <app-icon class="icon" [name]="state.paused() ? 'play' : 'pause'" />
           <span class="label">{{ state.paused() ? hero().playLabel : hero().pauseLabel }}</span>
         </button>
+      } @else if (state.loading() !== null) {
+        <div class="chip pause loading" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+          [attr.aria-label]="hero().loadingLabel" [attr.aria-valuenow]="state.loading()" [style.--done]="state.loading()! / 100">
+          <span class="icon percent">{{ state.loading() }}%</span>
+          <span class="label">{{ hero().loadingLabel }}</span>
+          <!-- Holds the width of the button to come. -->
+          <span class="label to-come" aria-hidden="true">{{ hero().pauseLabel }}</span>
+        </div>
       }
     </div>
     <p class="visually-hidden" role="status">{{ status() }}</p>
