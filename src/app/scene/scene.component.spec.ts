@@ -12,6 +12,7 @@ describe('SceneComponent', () => {
   let scene: jasmine.SpyObj<SceneHandle>;
   let startScene: jasmine.Spy;
   let motion: { matches: boolean; change: () => void };
+  let decode: jasmine.Spy;
 
   const options = () => startScene.calls.mostRecent().args[1] as SceneOptions;
 
@@ -28,6 +29,7 @@ describe('SceneComponent', () => {
   beforeEach(() => {
     scene = jasmine.createSpyObj<SceneHandle>('scene', ['update', 'point', 'kick', 'destroy']);
     startScene = jasmine.createSpy('startScene').and.resolveTo(scene);
+    decode = spyOn(HTMLImageElement.prototype, 'decode').and.resolveTo();
     motion = { matches: false, change: () => {} };
     spyOn(window, 'matchMedia').and.returnValue({
       get matches() { return motion.matches; },
@@ -73,16 +75,32 @@ describe('SceneComponent', () => {
     let drawn!: (s: SceneHandle) => void;
     startScene.and.returnValue(new Promise((r) => (drawn = r)));
     await create();
-    options().onProgress(0.256);
+    options().onProgress(100, 400);
     expect(state.loading()).toBeNull();
     await new Promise((r) => setTimeout(r, 550));
-    expect(state.loading()).toBe(25);
-    options().onProgress(0.9);
-    expect(state.loading()).toBe(90);
+    expect(state.loading()).toEqual({ loaded: 100, total: 400 });
+    options().onProgress(360, 400);
+    expect(state.loading()).toEqual({ loaded: 360, total: 400 });
     drawn(scene);
     await new Promise((r) => setTimeout(r));
     expect(state.loading()).toBeNull();
     expect(state.live()).toBeTrue();
+  });
+
+  it('downloads the scene once the poster shows, or has failed', async () => {
+    let shown!: () => void;
+    decode.and.returnValue(new Promise<void>((r) => (shown = r)));
+    await create();
+    expect(startScene).not.toHaveBeenCalled();
+    shown();
+    await new Promise((r) => setTimeout(r));
+    expect(startScene).toHaveBeenCalledTimes(1);
+
+    fixture.destroy();
+    startScene.calls.reset();
+    decode.and.rejectWith(new DOMException('broken', 'EncodingError'));
+    await create();
+    expect(startScene).toHaveBeenCalledTimes(1);
   });
 
   it('stops telling when the scene fails or leaves', async () => {
@@ -91,7 +109,7 @@ describe('SceneComponent', () => {
     startScene.and.returnValue(new Promise((_, r) => (fail = r)));
     await create();
     await new Promise((r) => setTimeout(r, 550));
-    expect(state.loading()).toBe(0);
+    expect(state.loading()).toEqual({ loaded: 0, total: 0 });
     fail(new Error('offline'));
     await new Promise((r) => setTimeout(r));
     expect(state.loading()).toBeNull();

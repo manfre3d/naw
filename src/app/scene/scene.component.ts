@@ -2,10 +2,12 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, aft
 import { HeroSection } from '../models/descriptor.model';
 import type { SceneHandle, SceneInput } from './engine/scene-engine';
 import { LOAD_SCENE_ENGINE } from './scene-engine.token';
-import { SceneState, SceneView } from './scene-state.service';
+import { SceneLoading, SceneState, SceneView } from './scene-state.service';
 
 // A shorter wait goes unsaid: the poster is already there.
 const TELL_AFTER_MS = 500;
+// The scene waits for the poster, but not for ever: a request that never ends must not stop it.
+const POSTER_WAIT_MS = 10000;
 
 // The comic scene behind every topic: the subject on a steel beam hung above Rome.
 // A poster paints first; the WebGL scene takes over once it has drawn a frame,
@@ -41,6 +43,7 @@ export class SceneComponent {
   private readonly zone = inject(NgZone);
   private readonly loadEngine = inject(LOAD_SCENE_ENGINE);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly posterImage = viewChild.required<ElementRef<HTMLImageElement>>('poster');
   private readonly leaving = new AbortController();
   private readonly reduced = signal(false);
   private readonly scene = signal<SceneHandle | null>(null);
@@ -80,23 +83,24 @@ export class SceneComponent {
 
   private async start(): Promise<void> {
     const { signal } = this.leaving;
-    let done = 0;
-    const telling = setTimeout(() => this.state.loading.set(done), TELL_AFTER_MS);
+    let received: SceneLoading = { loaded: 0, total: 0 };
+    let telling: ReturnType<typeof setTimeout> | undefined;
     const told = () => {
       clearTimeout(telling);
       this.state.loading.set(null);
     };
     signal.addEventListener('abort', told);
     try {
-      const startScene = await this.loadEngine();
+      const [startScene] = await Promise.all([this.loadEngine(), this.posterShown()]);
       if (signal.aborted) return;
+      telling = setTimeout(() => this.state.loading.set(received), TELL_AFTER_MS);
       const scene = await startScene(this.canvas().nativeElement, {
         name: this.hero().primaryHeaderText,
         input: this.sceneInput(),
         signal,
-        onProgress: (part) => {
-          done = Math.floor(part * 100);
-          if (this.state.loading() !== null) this.state.loading.set(done);
+        onProgress: (loaded, total) => {
+          received = { loaded, total };
+          if (this.state.loading() !== null) this.state.loading.set(received);
         },
         onLost: () => this.close(),
       });
@@ -110,6 +114,15 @@ export class SceneComponent {
       told();
       signal.removeEventListener('abort', told);
     }
+  }
+
+  // On a slow line the scene's files would hold the poster back: they wait until it shows,
+  // or has failed.
+  private posterShown(): Promise<unknown> {
+    return Promise.race([
+      this.posterImage().nativeElement.decode().catch(() => {}),
+      new Promise((done) => setTimeout(done, POSTER_WAIT_MS)),
+    ]);
   }
 
   // On the window, because the content sits over the scene. A finger does not

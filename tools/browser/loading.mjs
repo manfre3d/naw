@@ -1,6 +1,7 @@
 // The scene on a slow line, on a fast one, and with a missing file. The box must stand
 // where the pause button comes, at the same size, fill past half on the way (the meshes come
-// gzipped, as online), and go away if the scene fails.
+// gzipped, as online), with its caption whole on the screen and the megabytes in it, and go
+// away if the scene fails.
 //   node tools/browser/loading.mjs [folder for pictures]
 import { mkdirSync } from 'node:fs';
 import { checks, launch, site, sleep } from './chrome.mjs';
@@ -14,8 +15,10 @@ const speed = (mbps) => browser.send('Network.emulateNetworkConditions', { offli
 const STATE = `(() => {
   const box = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return [r.left, r.width, r.height].map((v) => +v.toFixed(1)); };
   const loading = document.querySelector('.loading');
+  const note = document.querySelector('.note')?.getBoundingClientRect();
   return {
     loading: box(loading), percent: +loading?.getAttribute('aria-valuenow'),
+    note: !!note && note.left >= 0 && note.right <= innerWidth && /MB/.test(document.querySelector('.note-bytes')?.textContent),
     pause: box(document.querySelector('button.pause')),
     live: !!document.querySelector('.scene-canvas.is-live'), poster: document.querySelector('.scene-poster')?.naturalWidth ?? 0,
   };
@@ -27,18 +30,20 @@ for (const [width, height, mbps, lang] of [[1440, 780, 8, 'it'], [1440, 780, 8, 
   await browser.size(width, height);
   await speed(mbps);
   browser.send('Page.navigate', { url: `${server.url}/${lang === 'it' ? 'it/' : ''}?${Math.random()}` });
-  let box, end, pictured = false;
+  let box, end, pictured = false, noted = true;
   const percents = [];
   for (const stop = Date.now() + 30000; Date.now() < stop && !end; await sleep(60)) {
     const now = await browser.evaluate(STATE).catch(() => null);
     if (now?.loading) {
       box = now.loading;
+      noted &&= now.note;
       percents.push(now.percent);
       if (folder && now.percent >= 45 && !pictured) pictured = !(await browser.shot(`${folder}/${width}x${height}-${lang}.png`));
     }
     if (now?.live) end = now;
   }
   check(`${name}: the box fills and becomes the button`, box && end?.pause && box.every((v, i) => Math.abs(v - end.pause[i]) <= 1) && percents.every((p, i) => !i || p >= percents[i - 1]) && Math.max(...percents) >= 50, JSON.stringify({ box, pause: end?.pause, percents: [...new Set(percents)] }));
+  check(`${name}: the caption tells the megabytes, on the screen`, box && noted);
 }
 
 await browser.size(1440, 780);

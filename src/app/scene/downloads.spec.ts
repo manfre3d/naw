@@ -1,45 +1,38 @@
 import { Downloads } from './downloads';
 
 describe('Downloads', () => {
-  let told: number[];
-  let downloads: Downloads;
-  const answer = (bytes: number, headers: Record<string, string> = { 'Content-Length': `${bytes}` }) =>
-    new Response(new Uint8Array(bytes), { headers });
+  let told: [number, number][];
+  const signal = new AbortController().signal;
+  const answer = (bytes: number, headers: Record<string, string> = {}) => new Response(new Uint8Array(bytes), { headers });
+  const downloads = (files: string[]) => new Downloads(files, signal, (loaded, total) => told.push([loaded, total]), { 'mesh.bin': 100, 'skin.webp': 300 });
 
-  beforeEach(() => {
-    told = [];
-    downloads = new Downloads(2, new AbortController().signal, (done) => told.push(done), { 'mesh.bin': 200 });
+  beforeEach(() => (told = []));
+
+  it('counts the bytes of all the files out of their sizes, from the start, and passes them on whole', async () => {
+    spyOn(window, 'fetch').and.returnValues(Promise.resolve(answer(100)), Promise.resolve(answer(300)));
+    const get = downloads(['mesh.bin', 'skin.webp']).get;
+    expect((await (await get('assets/scene/mesh.bin')).arrayBuffer()).byteLength).toBe(100);
+    expect(told[0]).toEqual([0, 400]);
+    expect(told[told.length - 1]).toEqual([100, 400]);
+    await (await get('assets/scene/skin.webp')).arrayBuffer();
+    expect(told[told.length - 1]).toEqual([400, 400]);
+    expect(told.map(([loaded]) => loaded)).toEqual(told.map(([loaded]) => loaded).sort((a, b) => a - b));
   });
 
-  it('counts the files together, never backwards, and passes them on whole', async () => {
-    spyOn(window, 'fetch').and.returnValues(Promise.resolve(answer(100)), Promise.resolve(answer(300)));
-    expect((await (await downloads.get('a')).arrayBuffer()).byteLength).toBe(100);
-    expect(told).toEqual([0.5]);
-    await (await downloads.get('b')).arrayBuffer();
-    expect(told[told.length - 1]).toBe(1);
-    expect([...told].sort((a, b) => a - b)).toEqual(told);
+  it('takes the size written at build time, whatever the answer says', async () => {
+    spyOn(window, 'fetch').and.resolveTo(answer(100, { 'Content-Length': '60', 'Content-Encoding': 'gzip' }));
+    await (await downloads(['mesh.bin']).get('assets/scene/mesh.bin')).arrayBuffer();
+    expect(told[told.length - 1]).toEqual([100, 100]);
   });
 
   it('says nothing when a size is unknown', async () => {
-    spyOn(window, 'fetch').and.resolveTo(answer(100, {}));
-    expect((await (await downloads.get('a')).arrayBuffer()).byteLength).toBe(100);
-    expect(told).toEqual([]);
-  });
-
-  it('takes the size written at build time when the file comes compressed', async () => {
-    spyOn(window, 'fetch').and.resolveTo(answer(200, { 'Content-Length': '120', 'Content-Encoding': 'gzip' }));
-    await (await downloads.get('assets/scene/mesh.bin')).arrayBuffer();
-    expect(told[told.length - 1]).toBe(0.5);
-  });
-
-  it('says nothing about a compressed file of no known size', async () => {
-    spyOn(window, 'fetch').and.resolveTo(answer(100, { 'Content-Length': '60', 'Content-Encoding': 'gzip' }));
-    await (await downloads.get('other.bin')).arrayBuffer();
+    spyOn(window, 'fetch').and.resolveTo(answer(100, { 'Content-Length': '100' }));
+    await (await downloads(['mesh.bin', 'other.bin']).get('assets/scene/mesh.bin')).arrayBuffer();
     expect(told).toEqual([]);
   });
 
   it('refuses a missing file', async () => {
     spyOn(window, 'fetch').and.resolveTo(new Response('', { status: 404 }));
-    await expectAsync(downloads.get('a')).toBeRejectedWithError('a: 404');
+    await expectAsync(downloads(['mesh.bin']).get('a')).toBeRejectedWithError('a: 404');
   });
 });

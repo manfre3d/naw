@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { HeroSection } from '../models/descriptor.model';
 import { IconComponent } from '../icon/icon.component';
+import { LanguageService } from '../services/language.service';
 import { PageTurn } from '../stage/page-turn.service';
 import { SceneState } from './scene-state.service';
 
 // In the top bar: day or night, for the whole page, and the scene's pause or play. While the
-// scene loads, a box fills up where the pause button will be, and then becomes it. Where the
+// scene loads, a box with the percentage stands where the pause button will be, and then
+// becomes it; a caption under it says what is loading, with a bar and the megabytes. Where the
 // bar is short of room the icon takes the label's place; the label stays the name.
 @Component({
   selector: 'app-scene-controls',
@@ -30,13 +32,19 @@ import { SceneState } from './scene-state.service';
           <app-icon class="icon" [name]="state.paused() ? 'play' : 'pause'" />
           <span class="label">{{ state.paused() ? hero().playLabel : hero().pauseLabel }}</span>
         </button>
-      } @else if (state.loading() !== null) {
+      } @else if (percent() !== null) {
         <div class="chip pause loading" role="progressbar" aria-valuemin="0" aria-valuemax="100"
-          [attr.aria-label]="hero().loadingLabel" [attr.aria-valuenow]="state.loading()" [style.--done]="state.loading()! / 100">
-          <span class="icon percent">{{ state.loading() }}%</span>
-          <span class="label">{{ hero().loadingLabel }}</span>
+          [attr.aria-label]="hero().loadingLabel" [attr.aria-valuenow]="percent()" [attr.aria-valuetext]="valueText()">
+          <span class="percent">{{ percent() }}%</span>
           <!-- Holds the width of the button to come. -->
           <span class="label to-come" aria-hidden="true">{{ hero().pauseLabel }}</span>
+          <span class="note">
+            <span class="note-title">{{ hero().loadingLabel }}</span>
+            <span class="note-bar" [style.--done]="percent()! / 100"></span>
+            @if (megabytes(); as mb) {
+              <span class="note-bytes">{{ mb }}</span>
+            }
+          </span>
         </div>
       }
     </div>
@@ -53,6 +61,20 @@ export class SceneControlsComponent {
 
   protected readonly state = inject(SceneState);
   private readonly turn = inject(PageTurn);
+  private readonly language = inject(LanguageService);
+  protected readonly percent = computed(() => {
+    const loading = this.state.loading();
+    if (!loading) return null;
+    return loading.total ? Math.floor((loading.loaded / loading.total) * 100) : 0;
+  });
+  // "1,3 MB su 3,4 MB"; nothing while the sizes are unknown.
+  protected readonly megabytes = computed(() => {
+    const loading = this.state.loading();
+    if (!loading?.total) return '';
+    const mb = new Intl.NumberFormat(this.language.currentLang(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return this.hero().loadingBytes.replace('{loaded}', mb.format(loading.loaded / 1e6)).replace('{total}', mb.format(loading.total / 1e6));
+  });
+  protected readonly valueText = computed(() => [`${this.percent()}%`, this.megabytes()].filter(Boolean).join(', '));
   private readonly changed = signal(false);
   protected readonly status = computed(() => {
     if (!this.changed()) return '';
