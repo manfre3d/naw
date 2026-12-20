@@ -6,35 +6,53 @@
   </header>
 
   <div class="strip" role="group" [attr.aria-label]="section.navLabel">
-    @for (e of engagements(); track e.slug) {
-      @let shown = e.slug === active();
-      @let detailId = 'client-' + e.slug;
-      <div class="client" [class.is-open]="shown" [style.--turn-name]="'client-panel-' + e.slug">
-        <div class="frame">
-          <img class="art" [src]="e.art" alt="" width="600" height="600" loading="lazy" decoding="async" />
-          <h3 class="name">
-            <!-- One client is always open: its button has nothing left to do. -->
-            <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="open(e.slug)"
-              [attr.aria-expanded]="shown" [attr.aria-disabled]="shown ? 'true' : null" [attr.aria-controls]="detailId">
-              <span class="toggle-client">{{ shown ? e.client : (e.shortName ?? e.client) }}</span>{{ ' ' }}
-              <span class="toggle-sector">{{ e.sector }}</span>{{ ' ' }}
-              <span class="caption toggle-period">{{ e.employer.period }}@if (shown) {, {{ e.employer.company }}}</span>
-            </button>
-          </h3>
-          <!-- No box of its own: a hidden="until-found" one keeps it -->
-          <article class="detail" [id]="detailId" [attr.aria-labelledby]="'client-toggle-' + e.slug"
-            [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
-            <p class="detail-headline">{{ e.headline }}</p>
-            <p class="detail-desc">{{ e.description }}</p>
-            <dl class="facts">
-              <div><dt>{{ section.roleLabel }}</dt> <dd>{{ e.employer.role }}</dd></div>
-              @if (e.stack.length) {
-                <div><dt>{{ section.stackLabel }}</dt> <dd>{{ e.stack.join(', ') }}</dd></div>
-              }
-            </dl>
-          </article>
+    @for (job of jobs(); track job.company; let firstJob = $first; let lastJob = $last) {
+      @let jobId = 'job-' + $index;
+      <section class="job" [attr.aria-labelledby]="jobId" [style.--n]="job.clients.length"
+        [class.has-open]="job.hasOpen" [style.--turn-name]="jobId" [style.--label-name]="jobId + '-label'">
+        <h3 class="job-head" [id]="jobId">
+          <span class="job-label">
+            <span class="caption">{{ job.period }}</span>{{ ' ' }}
+            <span class="job-who"><span class="job-company">{{ job.company }}</span>{{ ' ' }}<span class="job-role">{{ job.role }}</span></span>
+          </span>
+        </h3>
+        <div class="clients">
+          @for (e of job.clients; track e.slug) {
+            @let shown = e.slug === active();
+            @let detailId = 'client-' + e.slug;
+            <div class="client" [class.is-open]="shown" [class.is-first]="firstJob && $first" [class.is-last]="lastJob && $last"
+              [style.--turn-name]="'client-panel-' + e.slug">
+              <div class="frame">
+                <img class="art" [src]="e.art" alt="" width="600" height="600" loading="lazy" decoding="async" />
+                <h4 class="name">
+                  <!-- One client is always open: its button has nothing left to do. -->
+                  <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="open(e.slug)"
+                    [attr.aria-expanded]="shown" [attr.aria-disabled]="shown ? 'true' : null" [attr.aria-controls]="detailId">
+                    <span class="toggle-client">{{ shown ? e.client : (e.shortName ?? e.client) }}</span>{{ ' ' }}
+                    <span class="toggle-sector">{{ e.sector }}</span>
+                  </button>
+                </h4>
+                <!-- No box of its own: a hidden="until-found" one keeps it -->
+                <article class="detail" [id]="detailId" [attr.aria-labelledby]="'client-toggle-' + e.slug"
+                  [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
+                  <p class="detail-headline">{{ e.headline }}</p>
+                  <p class="detail-desc">{{ e.description }}</p>
+                  @if (e.result; as result) {
+                    <p class="detail-result"><strong class="result">{{ result.value }}</strong>{{ ' ' }}<span>{{ result.text }}</span></p>
+                  }
+                  @if (e.stack.length) {
+                    <ul class="tags" role="list" [attr.aria-label]="section.stackLabel">
+                      @for (tag of e.stack; track tag) {
+                        <li class="tag">{{ tag }}</li>
+                      }
+                    </ul>
+                  }
+                </article>
+              </div>
+            </div>
+          }
         </div>
-      </div>
+      </section>
     }
   </div>
 </div>

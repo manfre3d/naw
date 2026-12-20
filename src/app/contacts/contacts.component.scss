@@ -227,9 +227,10 @@ p { margin: 0; }
   min-height: calc(2.75rem + 2 * var(--line));
   padding: 0.25em 0.875em;
   border: var(--line) solid var(--color-ink);
-  background-color: var(--color-sun);
+  background-color: var(--color-paper);
 
-  &:hover { background-color: var(--color-paper); }
+  &:not(:focus-visible) { box-shadow: var(--shadow-press); }
+  &:hover { background-color: var(--color-sun); }
 
   @media #{$stacked} {
     justify-content: center;

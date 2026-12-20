@@ -22,7 +22,9 @@ p { margin: 0; }
   --overlap: calc(0.75rem - var(--slant));
   // The text grows with the window, on both sides.
   --body: clamp(1rem, min(1.2vw, 2.2svh), 1.625rem);
-  --band: calc(2 * var(--body));
+  // An employer's band: dates and name on one line, on two where the windows are narrower.
+  --band-type: max(0.9375rem, 0.85 * var(--body));
+  --band: calc(2 * var(--band-type) + 2 * var(--line));
   // The open client's text, larger as the height allows.
   --read: clamp(1rem, min(1.4vw, 4svh - 0.65rem), 2.5rem);
   display: flex;
@@ -30,16 +32,153 @@ p { margin: 0; }
 
   // How far the text of a panel starts from its side, and the open panel's art.
   --inset: clamp(0.625rem, 1.2vw, 1.75rem);
-  --art: clamp(34%, min(80svh - 20rem, 40vw - 17rem), 42%);
+  --art: clamp(28%, min(80svh - 20rem, 40vw - 17rem), 42%);
   --closed: 8.25rem;
 
   @media (max-width: 1240px) {
-    --art: 24%;
+    --art: calc(18% + 0.1 * (100vw - 1000px));
     --closed: 7.75rem;
+    --band: calc(3.1 * var(--band-type) + 2 * var(--line));
   }
 
   @media #{$strip} {
     --body: 1.0625rem;
+    --band-type: 1rem;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
+
+// An employer: the band holds together the clients served there.
+.job {
+  display: flex;
+  flex: var(--n) 1 0;
+  flex-direction: column;
+
+  & + & { margin-left: var(--overlap); }
+
+  &.has-open {
+    flex-grow: calc(var(--n) + 2.5);
+
+    @media #{$beside} { flex-grow: calc(var(--n) + 4.5); }
+  }
+
+  // As wide as its closed clients, and as dates and name.
+  @media #{$spread} {
+    min-width: max(var(--n) * (var(--slant) + var(--closed)) + (var(--n) - 1) * var(--overlap), var(--label, 0px));
+  }
+  @media #{$spread} and (min-width: 1240.02px) { --label: calc(13.5 * var(--band-type) + var(--slant)); }
+
+  @media #{$strip} {
+    flex: none;
+
+    & + & { margin-left: 0; }
+  }
+}
+
+.job-head {
+  flex: none;
+  height: var(--band);
+  margin: 0 0 calc(-1 * var(--line));
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
+  font-size: var(--band-type);
+
+  // Its panels lean: the band starts where the first one does.
+  .job + .job > & { margin-left: var(--slant); }
+
+  @media #{$strip} {
+    height: auto;
+    margin-bottom: 0.375rem;
+
+    .job + .job > & { margin-left: 0; }
+  }
+
+  :host-context([data-turn='client']) & {
+    view-transition-name: var(--turn-name);
+    view-transition-class: band;
+  }
+}
+
+.job-label {
+  display: flex;
+  height: 100%;
+  background-color: var(--color-paper);
+  white-space: nowrap;
+
+  @media #{$strip} { flex-wrap: wrap; }
+
+  .caption {
+    display: grid;
+    flex: none;
+    place-items: center;
+    padding: 0.125rem 0.75em;
+    border-width: 0 var(--line-thin) 0 0;
+    font-size: 1em;
+  }
+
+  @media #{$spread} and (max-width: 1240px) {
+    flex-direction: column;
+
+    > * { flex: 1 1 0; }
+    .caption {
+      place-items: center start;
+      padding: 0 0.5em;
+      border-width: 0 0 var(--line-thin);
+    }
+  }
+
+  :host-context([data-turn='client']) & {
+    view-transition-name: var(--label-name);
+    view-transition-class: band-label;
+  }
+}
+
+// Name and role fill the row: a role with no room wraps out of sight, whole.
+.job-who {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+
+  > * {
+    display: grid;
+    align-items: center;
+    height: 100%;
+    padding-left: 0.5em;
+  }
+
+  @media #{$strip} {
+    display: contents;
+
+    > * {
+      height: auto;
+      padding: 0.25rem 0.75em;
+    }
+  }
+}
+
+.job-company {
+  @media #{$strip} { flex: 1; }
+}
+
+.job-role {
+  font-weight: 500;
+
+  @media #{$strip} {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
+}
+
+.clients {
+  display: flex;
+  flex: 1;
+
+  @media #{$strip} {
     flex: none;
     flex-direction: column;
   }
@@ -62,15 +201,15 @@ p { margin: 0; }
     view-transition-class: client;
 
     &.is-open { view-transition-class: client open; }
-    &:first-child { view-transition-class: client first; }
-    &:last-child { view-transition-class: client last; }
-    &.is-open:first-child { view-transition-class: client open first; }
-    &.is-open:last-child { view-transition-class: client open last; }
+    &.is-first { view-transition-class: client first; }
+    &.is-last { view-transition-class: client last; }
+    &.is-open.is-first { view-transition-class: client open first; }
+    &.is-open.is-last { view-transition-class: client open last; }
   }
 
   & + & { margin-left: var(--overlap); }
-  &:first-child { --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
-  &:last-child { --cut: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
+  &.is-first { --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+  &.is-last { --cut: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
 
   // Room for the dates and the longest word of a closed panel.
   @media #{$spread} { min-width: calc(var(--slant) + var(--closed)); }
@@ -78,7 +217,7 @@ p { margin: 0; }
   &.is-open {
     flex-grow: 3.5;
 
-    @media #{$beside} { flex-grow: 4; }
+    @media #{$beside} { flex-grow: 5.5; }
   }
 
   @media #{$strip} {
@@ -86,8 +225,8 @@ p { margin: 0; }
     flex: none;
 
     & + & { margin: var(--overlap) 0 0; }
-    &:first-child,
-    &:last-child { --cut: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
+    &.is-first,
+    &.is-last { --cut: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
   }
 }
 
@@ -144,7 +283,6 @@ p { margin: 0; }
 
     @media #{$spread} {
       min-height: 8rem;
-      margin-top: var(--band);
       object-position: 50% 28%;
     }
     @media #{$beside} {
@@ -203,7 +341,7 @@ p { margin: 0; }
     }
   }
 
-  .client:last-child & { padding-right: 0.5rem; }
+  .client.is-last & { padding-right: 0.5rem; }
 
   .client.is-open & {
     min-height: 0;
@@ -213,12 +351,12 @@ p { margin: 0; }
 
     &::after { display: none; }
   }
-  .client.is-open:first-child & { padding-left: 1.75rem; }
+  .client.is-open.is-first & { padding-left: 1.75rem; }
 
   @media #{$beside} {
     .client.is-open &,
-    .client.is-open:first-child & {
-      padding: calc(var(--band) + 0.625rem) calc(var(--slant) + 0.25rem) 0 var(--inset);
+    .client.is-open.is-first & {
+      padding: 0.75rem calc(var(--slant) + 0.25rem) 0 var(--inset);
       border-top: 0;
     }
   }
@@ -233,7 +371,7 @@ p { margin: 0; }
       border-left: var(--line) solid var(--color-ink);
     }
     .client.is-open &,
-    .client.is-open:first-child & {
+    .client.is-open.is-first & {
       width: 100%;
       height: auto;
       margin-left: 0;
@@ -279,46 +417,19 @@ p { margin: 0; }
   }
 }
 
-.toggle-period {
-  position: absolute;
-  line-height: 1.5;
-  white-space: nowrap;
-
-  // A band along the panel's top: no end of its own to meet the slanted side.
-  @media #{$spread} {
-    inset: 0 0 auto;
-    height: var(--band);
-    padding: 0 0 0 calc(var(--slant) + 0.5 * var(--inset));
-    border-width: 0 0 var(--line);
-    font-size: max(0.9375rem, 0.85 * var(--body));
-    line-height: calc(var(--band) - var(--line));
-
-    .client:first-child & { padding-left: var(--inset); }
-  }
-
-  @media #{$strip} {
-    top: calc(var(--slant) + 0.5rem);
-    left: 0.75rem;
-    padding-inline: 0.5rem;
-    font-size: 0.875rem;
-
-    .client:first-child & { left: 1rem; }
-  }
-}
-
 .detail:not([hidden]) {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.5rem;
   padding: 0.5rem calc(var(--slant) + 1rem) 1.5rem 2.5rem;
   background-color: var(--color-paper);
 
-  .client:first-child & { padding-left: 1.75rem; }
+  .client.is-first & { padding-left: 1.75rem; }
 
-  // What was done at the top, role and stack at the foot.
+  // What was done at the top, the stack at the foot.
   @media #{$beside} {
     .client.is-open & {
       flex: 1;
-      grid-template-rows: auto auto 1fr;
       padding: 0.5rem calc(var(--slant) + 0.25rem) 1rem var(--inset);
     }
   }
@@ -348,26 +459,28 @@ p { margin: 0; }
   }
 }
 
-.facts {
-  display: grid;
-  gap: 0.375rem;
-  margin: 0;
+// The figure, then what it measures.
+.detail-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.625rem;
+  font-size: var(--body);
+  font-weight: 600;
+
+  .result {
+    font-size: clamp(1.75rem, min(2.8vw, 6svh), 4.5rem);
+    font-weight: 400;
+  }
+}
+
+.tags {
+  margin-top: 0.25rem;
+  font-size: max(0.9375rem, 0.8 * var(--read, 1.125rem));
 
   @media #{$beside} {
-    align-self: end;
-    padding-top: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.625rem;
     border-top: var(--line-thin) solid var(--color-ink);
-    font-size: max(1rem, 0.85 * var(--read));
-    line-height: 1.35;
-  }
-
-  dt,
-  dd {
-    display: inline;
-    margin: 0;
-  }
-  dt {
-    margin-right: 0.375em;
-    font-weight: 800;
   }
 }

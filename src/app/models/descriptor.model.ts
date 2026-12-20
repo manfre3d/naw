@@ -4,20 +4,27 @@ export interface NavItem {
 }
 
 // --- Hero ---
+// One line of the Profile sheet: a label with a text or a list of technologies.
+export interface HeroFact {
+  label: string;
+  text?: string;
+  tags?: string[];
+}
+
 export interface HeroSection {
   id: string;
   type: 'HERO';
   style: string;
   primaryHeaderText: string;
-  bio: string;
+  facts: HeroFact[];       // by day
   cvPath: string;
   ctaDownload: string;
   ctaEmail: string;
   email: string;
   role: string;
-  // The scene's day and night: the switch in the bar, and what the intro says in each.
+  // The scene's day and night: the switch in the bar, and what the sheet says in each.
   time: TimeLabels;
-  nightBio: string;        // the intro at night (bio is the one by day)
+  nightFacts: HeroFact[];  // at night, as many as by day
   ctaProjects: string;     // at night the main action leads to Projects instead of the CV
   sceneAlt: { day: string; night: string };
   pauseLabel: string;
@@ -55,7 +62,10 @@ export interface SkillsSection {
   coreLabel: string;  // name of the group of core skills
   core: CoreSkill[];
   evidence: EvidenceLabels;
+  clientsLabel: string;
+  projectsLabel: string;
   tableLabel: string;  // name of the group with every skill by area
+  unusedNote: string;  // what the dashed outline means
   areas: SkillArea[];
 }
 
@@ -78,6 +88,8 @@ export interface ExperienceProject {
   art: string;
   headline: string;
   description: string;
+  // What it changed, with a figure: set large, in red.
+  result?: { value: string; text: string };
   // Technologies used on the engagement: the Skills section reads them too.
   stack: string[];
 }
@@ -97,7 +109,6 @@ export interface ExperienceSection {
   lead: string;  // one line beside the title
   // Name of the strip of clients.
   navLabel: string;
-  roleLabel: string;
   stackLabel: string;
   elements: ExperienceElement[];
 }
@@ -108,8 +119,9 @@ export interface EducationElement {
   degree: string;
   period: string;
   location: string;
-  result: string;       // the grade, or the hours: set large
+  result?: string;      // the grade: set large, in red
   resultNote?: string;
+  duration?: string;    // of a course with no grade
   description: string;
 }
 

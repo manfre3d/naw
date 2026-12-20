@@ -42,9 +42,9 @@ AppComponent (skip link + <router-outlet />)
 
 The home page is one screen: the comic scene fills the viewport behind everything (`app-scene`, `position: fixed`, inside `<main>`), never dimmed, and each topic is a comic page (`.page`, as tall as the screen or taller) of its own shape:
 
-- Projects: a night page; the three projects in a row, the picked one as the visible title (its `h3` is visually hidden), its screenshot large, its story in three panels with "what it does" as the main one
-- Experience: a strip of slanted panels, one per client, one of them open, its art beside the text on windows 3:2 or wider, above it otherwise
-- Skills: pick a technology and the clients and projects it was used in light up
+- Projects: a night page; the three projects in a row, the picked one as the visible title (its `h3` is visually hidden), its screenshot large, its story in three panels (problem, solution, how it is built with its technologies) with the solution as the main one
+- Experience: a strip of slanted panels, one per client, under a band per employer that carries dates, name and role once (the role leaves when it does not fit); one client is open, its art beside the text on windows 3:2 or wider, above it otherwise
+- Skills: pick a technology and the work it was used in lights up, clients and side projects in two titled rows; a skill no work names is dashed, with a note
 - Education: the degrees as steps up to the latest, twice as wide: the subject (`seated.webp`) sits on its edge, the text beside the legs. The seat is at 55% of the image's height
 - Contacts: the subject in close-up with a speech balloon, over the scene; it never scrolls, on phones too, and is as tall as the scene's canvas (`dvh`), so the balloon stays by the mouth
 
@@ -76,8 +76,9 @@ Version 3 replaces v2's filmed scene and warm palette with a comic page: the sub
 - SCSS throughout; design tokens and global primitives live in `src/styles.scss`. One light palette, no dark theme (night is a state of the scene, not of the sheets). Components never hard-code colour
 - No CSS framework: `styles.scss` opens with a minimal reset; layout is plain flex/grid
 - No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`), line icons with a 2px square stroke, brand marks filled; only where they help recognise something, with a text label or an accessible name. Fonts self-hosted via `@fontsource/*`: `--font-display` (Bangers) for topic titles, item names, results and the balloon, `--font-body` (Albert Sans 500/600/800) for everything else
-- Flat colour, ink outlines, hard offset shadows, square corners. `--color-sun` for bars, controls and the picked item; red `--color-accent*` for links and the primary action; white paper for content
-- Panels are part of the page's drawing: ink outlines and one gutter, cut on a slant where two belong together. `.caption` is the yellow box that says when, where or what. Stacks are comma text. Client art is flat SVG in `src/assets/clients/` and says the sector. No pills, gradients, blur, translucent panels, emoji, em dashes in copy, eyebrow labels, uppercase tracked labels, fake metrics
+- Flat colour, ink outlines, hard offset shadows, square corners. `--color-sun` for the bars and the dates only (and the grounds); red `--color-accent*` for links, the primary action, what is picked and the results; white paper for content
+- Each kind of information has one look, on every page, from the primitives in `styles.scss`: when = `.caption` (yellow box); what a panel is = `.panel-label` (white on ink); a technology = `.tag` in a `.tags` list, one tile each, never comma text; a result or grade = `.result` (Bangers, red), only where it is one (a course's hours are plain text); what can be pressed = ink outline on `--shadow-press`; picked = red fill. Titles outweigh results
+- Panels are part of the page's drawing: ink outlines and one gutter, cut on a slant where two belong together. Client art is flat SVG in `src/assets/clients/` and says the sector. No pills, gradients, blur, translucent panels, emoji, em dashes in copy, eyebrow labels, uppercase tracked labels, fake metrics
 - `.sheet` is the white box over the scene (Profile, the email card) and the legal pages, which have no scene
 - No preloader: content is prerendered and visible on first paint (the poster paints first, the live scene fades in over it)
 

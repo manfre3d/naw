@@ -80,12 +80,17 @@ p { margin: 0; }
   .pick-panel:last-child & { --right: 0px; }
 
   &:hover { background-color: var(--color-surface-2); }
-  &[aria-current='page'] { background-color: var(--color-sun); }
+  &[aria-current='page'] {
+    background-color: var(--color-accent-solid);
+    color: var(--color-on-accent);
+  }
 
   // The panel is clipped: the ring stays inside.
   &:focus-visible {
     outline-offset: -8px;
     box-shadow: none;
+
+    &[aria-current='page'] { outline-color: var(--color-paper); }
   }
 
   @media #{$strip} { padding-inline: calc(var(--slant) + 0.125rem); }
@@ -191,25 +196,14 @@ p { margin: 0; }
   @media #{$strip} { height: calc(100% - var(--line)); }
 }
 
-.foot {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-  padding: 0.5rem calc(var(--slant) + 0.5rem) 0.375rem 0.5rem;
-
-  @media #{$squarish}, #{$strip} {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-block: auto;
-  }
-
-  @media #{$strip} { padding: 0.5rem 0.75rem 0.75rem; }
-}
-
 .project-links {
   display: flex;
-  flex: none;
-  gap: 0.625rem;
+  flex-wrap: wrap;
+  gap: 0.625rem 0.875rem;
+  padding: 0.5rem calc(var(--slant) + 0.5rem) 0.625rem 0.5rem;
+
+  @media #{$squarish} { margin-block: auto; }
+  @media #{$strip} { padding: 0.5rem 0.75rem 0.75rem; }
 
   a {
     min-height: 3em;
@@ -220,8 +214,6 @@ p { margin: 0; }
     @media (max-width: 350px) { padding-inline: 0.5em; }
   }
 
-  @media #{$strip} { flex-wrap: wrap; }
-
   a:focus-visible {
     outline-offset: -7px;
     box-shadow: none;
@@ -229,19 +221,11 @@ p { margin: 0; }
   .btn-primary:focus-visible { outline-color: var(--color-paper); }
 }
 
-.project-stack {
-  font-size: clamp(0.9375rem, min(2.3svh, 1.6vw), 1.375rem);
-  font-weight: 600;
-  line-height: 1.3;
-
-  @media #{$strip} { font-size: 1rem; }
-}
-
 // --- The story ---
-// What it does is the panel that counts: the largest, in larger type.
+// The solution is the panel that counts: the largest, in larger type.
 .beats {
   display: grid;
-  grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 1.45fr) minmax(min-content, 1fr);
+  grid-template-rows: minmax(min-content, 0.8fr) minmax(min-content, 1.15fr) minmax(min-content, 1.35fr);
   gap: var(--gap);
   margin-left: calc(var(--gap) - var(--slant));
   clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
@@ -265,12 +249,16 @@ p { margin: 0; }
 
   &:nth-child(2) { background-color: var(--color-sky-light); }
 
-  .caption {
+  .panel-label {
     align-self: flex-start;
     margin-left: calc(-1 * (var(--edge) + 0.75rem));
     padding-left: calc(var(--edge) + 0.75rem);
-    border-width: 0 var(--line-thin) var(--line-thin) 0;
     font-size: clamp(1rem, 1.8svh, 1.375rem);
+  }
+  .tags {
+    margin-bottom: auto;
+    padding: 0 0.75rem 0.625rem 0;
+    font-size: clamp(0.9375rem, min(2svh, 1.4vw), 1.5rem);
   }
 }
 
