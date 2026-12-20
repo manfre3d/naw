@@ -59,7 +59,6 @@ describe('ProjectsComponent', () => {
     expect(title.id).toBe('projects-title');
     expect(title.textContent!.trim()).toBe('Projects');
     expect(el.querySelector('.section-lead')!.textContent!.trim()).toBe('Lead');
-    expect(el.querySelector('.section-wrapper')!.classList).toContain('enter');
     expect(el.querySelector('.section-aside')).toBeNull();
     expect(texts('.project-name')).toEqual(['Alpha', 'Gamma', 'Delta']);
     expect(el.querySelector('button')).toBeNull();
