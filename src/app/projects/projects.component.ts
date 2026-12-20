@@ -1,17 +1,16 @@
 import { Component, ChangeDetectionStrategy, computed, inject, input } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { ProjectsSection } from '../models/descriptor.model';
-import { SectionTitleComponent } from '../section-title/section-title.component';
 import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
-import { splitLead } from './split-lead';
 
-// One project at a time, addressed as #projects/<slug>: a row of thumbnails
-// picks it. Every project stays in the HTML; the inactive ones are
-// hidden="until-found".
+// A night page: the three projects in a row, and the picked one below it, its
+// screenshot beside its story in three panels (the case, what it does, how it is
+// built), addressed as #projects/<slug>. Every project stays in the HTML; the
+// inactive ones are hidden="until-found".
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [IconComponent, SectionTitleComponent],
+  imports: [IconComponent],
   templateUrl: './projects.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './projects.component.scss'
@@ -25,9 +24,7 @@ export class ProjectsComponent {
   protected readonly projects = computed(() =>
     this.subDescriptor().elements.map((project) => ({
       ...project,
-      ...splitLead(project.description),
-      slug: slugify(project.name),
-      summary: (project.tags ?? []).slice(0, 2).join(' · ')
+      slug: slugify(project.name)
     }))
   );
 

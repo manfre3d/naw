@@ -43,10 +43,12 @@ describe('ContactsComponent', () => {
     el = fixture.nativeElement;
   });
 
-  it('titles the section and leads with the email as a mailto link', () => {
+  it('says it in a balloon under the section title, then gives the email to write to', () => {
     expect(el.querySelector('h2')!.id).toBe('contacts-title');
-    expect(text(el.querySelector('.section-lead')!)).toBe('Open to new roles and collaborations.');
-    expect(text(el.querySelector('.mail-label')!)).toBe('Write to me');
+    expect(text(el.querySelector('.balloon-line')!)).toBe('Open to new roles and collaborations.');
+    const write = el.querySelector('.mail .btn-primary')!;
+    expect(text(write)).toBe('Write to me');
+    expect(write.getAttribute('href')).toBe('mailto:someone@example.com');
     const link = el.querySelector<HTMLAnchorElement>('.mail-address')!;
     expect(link.getAttribute('href')).toBe('mailto:someone@example.com');
     expect(text(link)).toBe('someone@example.com');
@@ -88,8 +90,8 @@ describe('ContactsComponent', () => {
     expect(profile.getAttribute('rel')).toBe('noopener noreferrer');
     expect(cv.hasAttribute('download')).toBeTrue();
     expect(cv.getAttribute('target')).toBeNull();
-    expect(profile.querySelectorAll('app-icon').length).toBe(2);
-    expect(cv.querySelectorAll('app-icon').length).toBe(2);
+    expect(profile.querySelectorAll('app-icon').length).toBe(1);
+    expect(cv.querySelectorAll('app-icon').length).toBe(1);
   });
 
   it('lets a profile address wrap after its last slash only', () => {

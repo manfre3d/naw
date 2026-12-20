@@ -15,3 +15,12 @@ $wide-medium: '(min-aspect-ratio: 8501/10000) and (min-width: 640.02px) and (max
 $wide-small: '(min-aspect-ratio: 8501/10000) and (min-width: 640.02px) and (max-width: 840px)';
 // Small phones: the pause is an icon.
 $stacked-narrow: '(max-width: 410px)';
+
+// The comic pages (Experience, Skills, Education, Projects). Spread: the whole page
+// on one screen. Strip: one column of panels, for everything narrower.
+$spread: '(min-aspect-ratio: 8501/10000) and (min-width: 1000px)';
+$strip: '(max-aspect-ratio: 85/100), (max-width: 999.98px)';
+
+// One screen: the page is exactly as tall as the window and nothing scrolls.
+// Below this height (a phone on its side, a high zoom) the spread may scroll.
+$one-screen: '(min-aspect-ratio: 8501/10000) and (min-width: 1000px) and (min-height: 600px)';

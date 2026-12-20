@@ -9,9 +9,11 @@ const SECTION: EducationSection = {
   style: 'SECTION',
   title: 'Education',
   lead: 'Lead',
+  img: 'seated.webp',
+  imgAlt: 'Sitting on the last step',
   elements: [
-    { institution: 'Uni', degree: 'BSc Computer Science', period: '2024 – 2025', location: 'Turin', grade: '109/110', description: 'Software.' },
-    { institution: 'School', degree: 'Web Master', period: '2021 – 2022', location: 'Milan', description: 'Full stack.' }
+    { institution: 'Uni', degree: 'BSc Computer Science', period: '2024 – 2025', location: 'Turin', result: '109/110', resultNote: 'cum laude', description: 'Software.' },
+    { institution: 'School', degree: 'Web Master', period: '2021 – 2022', location: 'Milan', result: '700 hours', description: 'Full stack.' }
   ]
 };
 
@@ -30,16 +32,22 @@ describe('EducationComponent', () => {
 
   it('opens with the titled heading and lead', () => {
     expect(el.querySelector('h2')!.id).toBe('education-title');
-    expect(text(el.querySelector('.section-lead')!)).toBe('Lead');
+    expect(text(el.querySelector('.head .caption')!)).toBe('Lead');
   });
 
-  it('lists each degree, latest first', () => {
-    const entries = Array.from(el.querySelectorAll('ol.timeline > li'));
-    expect(entries.map((e) => text(e.querySelector('h3')!))).toEqual(['BSc Computer Science', 'Web Master']);
-    const [first, second] = entries;
-    expect(text(first.querySelector('.entry-period')!)).toBe('2024 – 2025');
-    expect(text(first.querySelector('.entry-text')!)).toBe('Uni, Turin. Software.');
-    expect(text(first.querySelector('.entry-grade')!)).toBe('109/110');
-    expect(second.querySelector('.entry-grade')).toBeNull();
+  it('makes a step of each degree, latest first', () => {
+    const steps = Array.from(el.querySelectorAll('ol.steps > li'));
+    expect(steps.map((s) => text(s.querySelector('h3')!))).toEqual(['BSc Computer Science', 'Web Master']);
+    expect(steps.map((s) => text(s.querySelector('.caption')!))).toEqual(['2024 – 2025', '2021 – 2022']);
+    expect(steps.map((s) => text(s.querySelector('.result')!))).toEqual(['109/110 cum laude', '700 hours']);
+    expect(text(steps[0])).toContain('Uni, Turin');
+    expect(text(steps[0])).toContain('Software.');
+  });
+
+  it('seats the subject on the latest step only', () => {
+    const subject = el.querySelector<HTMLImageElement>('.steps > li:first-child .subject')!;
+    expect(subject.getAttribute('src')).toBe('seated.webp');
+    expect(subject.alt).toBe('Sitting on the last step');
+    expect(el.querySelectorAll('.subject').length).toBe(1);
   });
 });

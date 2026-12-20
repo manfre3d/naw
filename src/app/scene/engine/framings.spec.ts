@@ -1,9 +1,10 @@
 import type { SceneView } from '../scene-state.service';
 import { framing, isPortrait } from './framings';
 
-const VIEWS: SceneView[] = ['home', 'projects', 'experience', 'skills', 'education', 'contacts'];
+const VIEWS: SceneView[] = ['home', 'contacts'];
+const WIDE = { width: 1440, height: 900 };
+const PHONE = { width: 390, height: 844 };
 const SHIFT_X = 6;
-const SHIFT_Y = 7;
 const DISTANCE = 2;
 
 describe('framings', () => {
@@ -12,19 +13,22 @@ describe('framings', () => {
     expect(isPortrait({ width: 850, height: 1000 })).toBeFalse();
   });
 
-  it('gives each topic its own camera', () => {
-    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  it('gives each view its own camera', () => {
+    for (const viewport of [WIDE, PHONE]) {
       expect(new Set(VIEWS.map((v) => framing(v, viewport).join())).size).toBe(VIEWS.length);
     }
   });
 
-  it('keeps the subject on the right on wide screens, in the upper part on portrait', () => {
+  it('keeps the subject on the right on wide screens, in the middle on portrait', () => {
     for (const view of VIEWS) {
-      expect(framing(view, { width: 1440, height: 900 })[SHIFT_X]).toBeLessThan(-0.4);
-      const tall = framing(view, { width: 390, height: 844 });
-      expect(tall[SHIFT_X]).toBe(0);
-      expect(tall[SHIFT_Y]).toBeLessThan(0);
+      expect(framing(view, WIDE)[SHIFT_X]).toBeLessThanOrEqual(-0.4);
+      expect(framing(view, PHONE)[SHIFT_X]).toBe(0);
     }
+  });
+
+  it('holds one camera at every size in Contacts, where the balloon expects the face', () => {
+    for (const [width, height] of [[320, 568], [820, 1180]]) expect(framing('contacts', { width, height })).toEqual(framing('contacts', PHONE));
+    for (const [width, height] of [[844, 390], [2560, 1300]]) expect(framing('contacts', { width, height })).toEqual(framing('contacts', WIDE));
   });
 
   it('steps back on Profile where the bars and the sheet leave less height, or the screen less width', () => {

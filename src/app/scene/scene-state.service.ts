@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 
-// The open topic, as the scene frames it: one camera position each.
-export type SceneView = 'home' | 'projects' | 'experience' | 'skills' | 'education' | 'contacts';
+// The topics that show the scene: one camera position each. The other pages cover it.
+export type SceneView = 'home' | 'contacts';
 
 // What the bar's controls, the scene and the Profile text share.
 @Injectable({ providedIn: 'root' })

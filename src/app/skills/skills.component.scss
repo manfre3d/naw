@@ -1,71 +1,286 @@
-// Names in a column beside their text when the panel is wide enough.
-:host {
-  display: block;
-  container-type: inline-size;
+@use '../stage/layout' as *;
+
+:host { display: block; }
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--color-sun) radial-gradient(var(--color-sun-dots) 24%, transparent 26%) 0 0 / 14px 14px;
+
+  // The choice on the left, what it lights up on the right, all in one look.
+  @media #{$spread} {
+    --body: clamp(0.9375rem, min(1.1vw, 2.1svh), 1.75rem);
+    // A taller target as the window allows.
+    --skill-y: clamp(0.125rem, 2.6svh - 0.8rem, 0.6875rem);
+    display: grid;
+    grid-template: auto auto 1fr auto / minmax(0, 48fr) minmax(0, 52fr);
+    gap: 0.75rem var(--space-4);
+  }
+  @media #{$spread} and (max-width: 1200px) { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+
+  @media #{$strip} { gap: 0.625rem; }
+}
+
+// Their parts are placed on the page's own grid.
+.proof,
+.stack {
+  @media #{$spread} { display: contents; }
+}
+
+.page-head {
+  @media #{$spread} { grid-column: 1 / -1; }
+}
+
+.section-lead { font-weight: 800; }
+
+// --- The core skills, and the work that lights up ---
+.proof {
+  @media #{$strip} {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
 }
 
 .core {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+
+  @media #{$strip} { gap: 0.5rem; }
+}
+
+.core-skill {
+  min-height: max(2.75rem, 10.5svh - 0.75rem);
+  padding: 0.25rem 1rem;
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, min(2.2vw, 4.5svh), 4rem);
+  line-height: 1.1;
+  text-align: left;
+  color: var(--color-text);
+
+  &:hover { background-color: var(--color-surface-2); }
+
+  &[aria-pressed='true'] {
+    background-color: var(--color-accent-solid);
+    box-shadow: 6px 6px 0 var(--color-ink);
+    color: var(--color-on-accent);
+  }
+
+  @media #{$strip} {
+    min-height: 3.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 1.5rem;
+
+    &[aria-pressed='true'] { box-shadow: 4px 4px 0 var(--color-ink); }
+  }
+}
+
+.works {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media #{$spread} {
+    grid-area: 2 / 2 / span 2;
+    grid-auto-rows: 1fr;
+    min-height: min-content;
+  }
+  @media #{$spread} and (max-width: 1200px) { column-gap: 0.5rem; }
+  @media #{$strip} { gap: 0.5rem; }
+  @media (max-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.work {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 7rem;
+  overflow: hidden;
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
+
+  @media #{$strip} { min-height: 6.5rem; }
+}
+
+// Out: a pencil sketch of itself.
+.work-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(0.5) brightness(1.5);
+  transition: filter 250ms ease;
+
+  .is-lit > & { filter: none; }
+}
+
+.work-name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  padding: 0.25rem clamp(0.25rem, 2vw - 1rem, 1rem);
+  border: solid var(--color-ink);
+  border-width: var(--line-thin) var(--line-thin) 0 0;
+  background-color: var(--color-paper);
+  font-size: var(--body);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  color: var(--color-muted);
+
+  .is-lit > & {
+    background-color: var(--color-sun);
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+  .work:hover > & {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media #{$strip} {
+    padding: 0.125rem 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+.work-check {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border: var(--line-thin) solid var(--color-ink);
+  border-radius: 50%;
+  background-color: var(--color-accent-solid);
+  font-size: 1.25rem;
+  color: var(--color-on-accent);
+}
+
+// --- What was picked, and every skill by area ---
+.stack {
+  @media #{$strip} {
+    padding: 0 0.875rem 0.75rem;
+    border: var(--line) solid var(--color-ink);
+    background-color: var(--color-paper);
+  }
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.875rem;
+  margin: 0;
+
+  strong { font-weight: 800; }
+
+  // Room for the longest answer, so the panels above keep their size.
+  @media #{$spread} {
+    grid-area: 4 / 2;
+    align-content: center;
+    min-height: calc(3 * 1.35 * 1.1 * var(--body) + 1.25rem);
+    padding: 0.375rem 1rem;
+    border: var(--line) solid var(--color-ink);
+    background-color: var(--color-paper);
+    font-size: calc(1.1 * var(--body));
+    line-height: 1.35;
+  }
+
+  // The panels that light up are above: what they say stays in sight.
+  @media #{$strip} {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    padding-block: 0.625rem;
+    border-bottom: var(--line-thin) solid var(--color-ink);
+    background-color: var(--color-paper);
+    font-size: 1rem;
+  }
+}
+
+.areas {
+  display: grid;
+
+  @media #{$spread} {
+    grid-area: 3 / 1 / span 2;
+    // Across a flexible row an item has no minimum of its own: without it, larger text spills.
+    min-height: min-content;
+    align-content: space-evenly;
+    padding: 0.25rem 1rem;
+    border: var(--line) solid var(--color-ink);
+    background-color: var(--color-paper);
+  }
+
+  @media #{$strip} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    padding-top: 0.75rem;
+  }
+}
+
+.area {
+  @media #{$spread} {
+    display: grid;
+    grid-template-columns: calc(7 * var(--body)) minmax(0, 1fr);
+  }
+}
+
+.area-name {
+  margin: 0 0 2px;
+  font-size: 1rem;
+
+  @media #{$spread} {
+    padding-block: var(--skill-y);
+    font-size: var(--body);
+    line-height: 1.4;
+  }
+}
+
+.area-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.125rem;
+  margin: 0 0 0 -0.25rem;
   padding: 0;
   list-style: none;
 }
 
-.core-skill,
-.area {
-  display: grid;
-  gap: var(--space-1) var(--space-4);
-  padding-block: var(--space-4);
+.skill {
+  display: block;
+  padding: var(--skill-y) 0.25rem;
+  border: 0;
+  background: none;
+  font-size: var(--body);
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-text);
 
-  & + & { border-top: var(--line-thin) solid var(--color-ink); }
+  &:is(button) {
+    text-decoration: underline var(--color-accent) 2px;
+    text-underline-offset: 4px;
 
-  @container (min-width: 30rem) {
-    grid-template-columns: 11rem minmax(0, 1fr);
-    align-items: baseline;
+    &:hover { background-color: var(--color-sun); }
+    &[aria-pressed='true'] {
+      background-color: var(--color-accent-solid);
+      text-decoration: none;
+      color: var(--color-on-accent);
+    }
   }
-}
 
-.core-skill:first-child { padding-top: 0; }
-.core-skill:last-child { padding-bottom: 0; }
-
-.core-name {
-  margin: 0;
-  font-size: var(--text-md);
-}
-
-.evidence {
-  margin: 0;
-
-  & + & { margin-top: var(--space-1); }
-
-  a {
-    font-weight: 600;
-    color: var(--color-accent-text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    white-space: nowrap;
-
-    &:hover { color: var(--color-accent-hover); }
+  @media #{$strip} {
+    padding: 0.6875rem 0.375rem;
+    font-size: 1rem;
   }
-}
-
-.evidence-label { font-weight: 800; }
-
-// --- Every skill by area ---
-.areas {
-  padding-top: var(--space-5);
-  border-top: var(--line-thin) solid var(--color-ink);
-}
-
-.areas-title { font-size: var(--text-md); }
-
-.area-list { margin: 0; }
-
-// A lighter table than the core skills: space, no rules.
-.area {
-  padding-block: var(--space-2);
-
-  & + & { border-top: 0; }
-
-  dt { font-weight: 800; }
-  dd { margin: 0; }
 }

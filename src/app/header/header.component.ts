@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { HeroSection } from '../models/descriptor.model';
 import { SceneControlsComponent } from '../scene/scene-controls.component';
+import type { SceneView } from '../scene/scene-state.service';
 import { SiteControlsComponent } from '../site-controls/site-controls.component';
 import type { Topic } from '../stage/stage.component';
 
@@ -20,4 +21,6 @@ export class HeaderComponent {
   navLabel = input.required<string>();
   // The Profile section: it holds the scene controls' labels.
   hero = input<HeroSection>();
+  // What the scene shows; null where a page covers it, and its controls have nothing to do.
+  view = input<SceneView | null>('home');
 }

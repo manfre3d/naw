@@ -5,7 +5,7 @@
 // scene-renderer.ts. After a change to either file, run build.sh again.
 import { framing, isPortrait } from '../../src/app/scene/engine/framings.ts';
 
-const VIEWS = ['home', 'projects', 'experience', 'skills', 'education', 'contacts'];
+const VIEWS = ['home', 'contacts'];
 const WINDOWS = [[390, 844], [360, 640], [768, 1024], [1000, 1000], [844, 390], [1440, 900]];
 const unit = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

@@ -55,12 +55,15 @@ describe('StageComponent', () => {
     expect(panel('experience').classList).not.toContain('is-active');
   });
 
-  it('puts the open topic in a sheet; Profile brings its own', async () => {
-    const sheets = () => Array.from(el.querySelectorAll('.panel.sheet')).map((p) => p.id);
-    expect(sheets()).toEqual([]);
-    expect(panel('home').querySelector('.sheet')).toBeTruthy();
-    await goTo('projects');
-    expect(sheets()).toEqual(['projects']);
+  it('leaves the scene in sight on the topics that show it, and lets clicks through to it', async () => {
+    const through = () => Array.from(el.querySelectorAll('.panel.is-over-scene')).map((p) => p.id).sort();
+    expect(through()).toEqual(['contacts', 'home']);
+    const view = () => fixture.componentInstance.view();
+    expect(view()).toBe('home');
+    for (const [topic, seen] of [['projects', null], ['experience', null], ['skills', null], ['education', null], ['contacts', 'contacts']] as const) {
+      await goTo(topic);
+      expect(view()).toBe(seen);
+    }
   });
 
   it('ignores a hash that is not a topic', async () => {
@@ -130,7 +133,7 @@ describe('StageComponent', () => {
       expect(segment()).toBeNull();
     });
 
-    it('opens the sheet of the open topic', async () => {
+    it('comes first in the open topic', async () => {
       await goTo('education');
       expect(panel('education').firstElementChild).toBe(segment());
       expect(el.querySelectorAll('.segment').length).toBe(1);

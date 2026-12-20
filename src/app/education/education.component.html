@@ -1,18 +1,23 @@
 @let section = subDescriptor();
-<div class="section-wrapper">
-  <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
+<div class="page">
+  <div class="sky" aria-hidden="true"></div>
 
-  <ol class="timeline" role="list">
-    @for (item of section.elements; track item.degree) {
-      <li class="entry">
-        <p class="entry-period">{{ item.period }}</p>
-        <div class="entry-body">
-          <h3 class="entry-degree">{{ item.degree }}</h3>
-          <p class="entry-text">{{ item.institution }}, {{ item.location }}. {{ item.description }}</p>
-          @if (item.grade) {
-            <p class="entry-grade">{{ item.grade }}</p>
-          }
-        </div>
+  <header class="head">
+    <h2 class="section-title is-lettered" [id]="section.id + '-title'" tabindex="-1">{{ section.title }}</h2>
+    <p class="caption">{{ section.lead }}</p>
+  </header>
+
+  <ol class="steps" role="list">
+    @for (item of section.elements; track item.degree; let first = $first) {
+      <li class="step">
+        @if (first) {
+          <img class="subject" [src]="section.img" [alt]="section.imgAlt" width="446" height="910" loading="lazy" decoding="async" />
+        }
+        <p class="caption">{{ item.period }}</p>
+        <h3 class="degree">{{ item.degree }}</h3>
+        <p>{{ item.institution }}, {{ item.location }}</p>
+        <p class="result">{{ item.result }}@if (item.resultNote) {{{ ' ' }}<small>{{ item.resultNote }}</small>}</p>
+        <p>{{ item.description }}</p>
       </li>
     }
   </ol>

@@ -13,10 +13,11 @@ const mockSection: ProjectsSection = {
   liveDemoLabel: 'Live demo',
   navLabel: 'Projects',
   stackLabel: 'Stack',
+  caseLabel: 'The case', whatLabel: 'What it does', howLabel: 'How it is built',
   elements: [
-    { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', description: 'Alpha leads. Then the detail. And more.', tags: ['Angular', 'Java'] },
-    { img: 'c.jpg', imgWidth: 1100, imgHeight: 573, name: 'Gamma', description: 'Third', link: 'https://example.com/c-src', liveUrl: 'https://example.com/c' },
-    { img: 'd.jpg', imgWidth: 800, imgHeight: 533, name: 'Delta', description: 'Fourth', link: 'https://example.com/d' }
+    { img: 'a.jpg', imgWidth: 1100, imgHeight: 529, name: 'Alpha', tagline: 'First', case: 'Why.', what: 'What.', how: 'How.', tags: ['Angular', 'Java'] },
+    { img: 'c.jpg', imgWidth: 1100, imgHeight: 573, name: 'Gamma', tagline: 'Third', case: '', what: '', how: '', link: 'https://example.com/c-src', liveUrl: 'https://example.com/c' },
+    { img: 'd.jpg', imgWidth: 800, imgHeight: 533, name: 'Delta', tagline: 'Fourth', case: '', what: '', how: '', link: 'https://example.com/d' }
   ]
 };
 
@@ -59,19 +60,18 @@ describe('ProjectsComponent', () => {
     expect(title.id).toBe('projects-title');
     expect(title.textContent!.trim()).toBe('Projects');
     expect(el.querySelector('.section-lead')!.textContent!.trim()).toBe('Lead');
-    expect(el.querySelector('.section-aside')).toBeNull();
     expect(texts('.project-name')).toEqual(['Alpha', 'Gamma', 'Delta']);
     expect(el.querySelector('button')).toBeNull();
   });
 
   const screenshots = () => Array.from(el.querySelectorAll<HTMLImageElement>('.project-image'));
 
-  it('reserves image space with intrinsic width and height, eager for the first only', () => {
+  it('reserves image space with intrinsic width and height, and loads it when the page opens', () => {
     const [alpha, gamma] = screenshots();
     expect(alpha.getAttribute('width')).toBe('1100');
     expect(alpha.getAttribute('height')).toBe('529');
     expect(alpha.alt).toBe('Alpha');
-    expect(alpha.getAttribute('loading')).toBeNull();
+    expect(alpha.getAttribute('loading')).toBe('lazy');
     expect(gamma.getAttribute('loading')).toBe('lazy');
   });
 
@@ -99,17 +99,14 @@ describe('ProjectsComponent', () => {
     expect(fading()).toEqual(['Alpha']);
   });
 
-  it('links each project by its thumbnail, name and first two tags, marking the one shown', () => {
+  it('links each project by name and tagline, marking the one shown', () => {
     go('#projects/delta');
     const nav = el.querySelector('nav')!;
     expect(nav.getAttribute('aria-label')).toBe('Projects');
     const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a'));
-    expect(links.map((a) => a.querySelector('.thumb-name')!.textContent!.trim())).toEqual(['Alpha', 'Gamma', 'Delta']);
-    expect(links[0].querySelector('.thumb-tags')!.textContent!.trim()).toBe('Angular · Java');
-    expect(links[1].querySelector('.thumb-tags')).toBeNull();
+    expect(links.map((a) => a.textContent!.replace(/\s+/g, ' ').trim())).toEqual(['Alpha First', 'Gamma Third', 'Delta Fourth']);
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['#projects/alpha', '#projects/gamma', '#projects/delta']);
     expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, null, 'page']);
-    links.forEach((a) => expect(a.querySelector('img')!.getAttribute('alt')).toBe(''));
   });
 
   it('opens a hidden project that find-in-page matched', () => {
@@ -118,27 +115,22 @@ describe('ProjectsComponent', () => {
     expect(goSpy).toHaveBeenCalledWith('projects', 'delta');
   });
 
-  it('sets the first sentence of the description apart from the rest', () => {
-    const alpha = project('Alpha');
-    expect(alpha.querySelector('.project-lead')!.textContent!.trim()).toBe('Alpha leads.');
-    expect(alpha.querySelector('.project-more')!.textContent!.trim()).toBe('Then the detail. And more.');
-    const gamma = project('Gamma');
-    expect(gamma.querySelector('.project-lead')!.textContent!.trim()).toBe('Third');
-    expect(gamma.querySelector('.project-more')).toBeNull();
+  it('tells the project in three panels', () => {
+    const beats = Array.from(project('Alpha').querySelectorAll('.beat'));
+    expect(beats.map((b) => b.querySelector('h4')!.textContent)).toEqual(['The case', 'What it does', 'How it is built']);
+    expect(beats.map((b) => b.querySelector('p')!.textContent)).toEqual(['Why.', 'What.', 'How.']);
   });
 
-  it('lists the tags as a named list, and no links when the project has none', () => {
+  it('names the stack, and gives no links when the project has none', () => {
     const alpha = project('Alpha');
-    const tags = alpha.querySelector('ul.tags')!;
-    expect(tags.getAttribute('aria-label')).toBe('Stack');
-    expect(Array.from(tags.querySelectorAll('li')).map((li) => li.textContent!.trim())).toEqual(['Angular', 'Java']);
+    expect(alpha.querySelector('.project-stack')!.textContent).toBe('Stack: Angular, Java');
     expect(alpha.querySelector('.project-links')).toBeNull();
-    expect(project('Gamma').querySelector('ul.tags')).toBeNull();
+    expect(project('Gamma').querySelector('.project-stack')).toBeNull();
   });
 
   it('offers the live demo and the source in a new tab, each with its icon', () => {
     const gamma = project('Gamma');
-    const links = Array.from(gamma.querySelectorAll<HTMLAnchorElement>('.project-link'));
+    const links = Array.from(gamma.querySelectorAll<HTMLAnchorElement>('.project-links a'));
     expect(links.map((a) => a.textContent!.trim())).toEqual(['Live demo', 'Source on GitHub']);
     expect(links.map((a) => a.href)).toEqual(['https://example.com/c', 'https://example.com/c-src']);
     expect(links.map((a) => a.querySelector('app-icon')!.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
@@ -151,6 +143,6 @@ describe('ProjectsComponent', () => {
   });
 
   it('offers only the source when there is no live demo', () => {
-    expect(Array.from(project('Delta').querySelectorAll('.project-link')).map((a) => a.textContent!.trim())).toEqual(['Source on GitHub']);
+    expect(Array.from(project('Delta').querySelectorAll('.project-links a')).map((a) => a.textContent!.trim())).toEqual(['Source on GitHub']);
   });
 });

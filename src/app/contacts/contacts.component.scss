@@ -1,78 +1,260 @@
-:host {
-  display: block;
-  container-type: inline-size;
-}
+@use '../stage/layout' as *;
+
+:host { display: block; }
 
 p { margin: 0; }
 
-// --- The email ---
-.mail {
-  display: grid;
-  justify-items: start;
+// No ground: the scene fills the page. The page has the height of the scene's canvas,
+// which follows the phone's browser bar (dvh, not svh), and the balloon is placed by the
+// fractions of it where framings.ts puts the face: CONTACTS has the mouth at 35.5% of the
+// height, beside 64% of the width; CONTACTS_PORTRAIT the top of the hair at 31%, the
+// mouth at 45.5%. Change them together.
+.page {
+  --stage-h: 100dvh;
+  --unit: clamp(1rem, 1.85dvh, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-2);
+  height: var(--stage-h);
+  min-height: min-content;
+
+  @media #{$stacked} {
+    --stage-h: calc(100dvh - var(--tabbar-h));
+    padding-top: var(--header-h);
+    // The footer's line.
+    padding-bottom: calc(2.75rem + var(--line-thin) + 0.375rem);
+  }
 }
 
-.mail-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: 800;
+.balloon {
+  --room: calc(64vw - 7.5dvh - var(--stage-x));
+  // The tail's tip is at 47% of the balloon.
+  --h: min((35.5dvh - var(--header-h)) / 0.47, 44dvh, 0.52 * var(--room));
+  --w: min(var(--room), 3 * var(--h));
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(35.5dvh - 0.47 * var(--h) - var(--header-h)) 0 0 calc(var(--room) - var(--w));
+  container-type: size;
+
+  @media #{$stacked} {
+    --h: calc(30.75dvh - var(--header-h));
+    --w: min(100%, 2.1 * var(--h) + 4rem);
+    margin: 0 auto;
+  }
+}
+
+.balloon-shape,
+.balloon-tail {
+  --stroke: clamp(4px, 0.75dvh, 8px);
+  position: absolute;
+  overflow: visible;
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: var(--stroke);
+  stroke-linejoin: round;
+
+  path { vector-effect: non-scaling-stroke; }
+}
+
+.balloon-shape {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  @media #{$wide} { &.is-tall { display: none; } }
+  @media #{$stacked} { &.is-wide { display: none; } }
+}
+
+.balloon-shadow {
+  fill: var(--color-ink);
+  transform: translate(1.1%, 2.5%);
+}
+
+// Down the side of the hair, as long as the head is tall.
+.balloon-tail {
+  top: calc(100% - 1.5dvh);
+  left: calc(50% + 1.75dvh);
+  height: 16dvh;
+  // Half of it is behind the paper.
+  stroke-width: calc(2 * var(--stroke));
+
+  &.is-open { stroke: none; }
+
+  @media #{$wide} { display: none; }
+}
+
+.balloon-text {
+  position: absolute;
+  inset: 8% 19% 8% 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-display);
+  text-align: center;
+
+  @media #{$stacked} { inset: 3% 5% 7%; }
+}
+
+.balloon-title {
+  margin: 0;
+  font-size: max(1.375rem, min(3.6cqi, 9cqb));
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-accent-solid);
+
+  @media #{$stacked} { font-size: max(1.375rem, min(5.6cqi, 12cqb)); }
+}
+
+.balloon-line {
+  font-size: min(7cqi, 21cqb);
+  line-height: 1.12;
+  text-wrap: balance;
+
+  @media #{$stacked} {
+    font-size: min(8.2cqi, 25cqb);
+
+    // On three lines, larger.
+    @container (max-aspect-ratio: 21/10) { font-size: min(10.75cqi, 19cqb); }
+  }
+}
+
+.reach {
+  display: grid;
+  gap: calc(0.75 * var(--unit) + 8px);
+  width: max(19rem, 64vw - 29dvh - var(--stage-x));
+  container-type: inline-size;
+  font-size: var(--unit);
+  pointer-events: auto;
+
+  // Beside the footer's box, over the subject's lap.
+  @media #{$short-landscape} {
+    gap: 0.75rem;
+    width: min(33rem, 100vw - 2 * var(--stage-x) - 15rem);
+  }
+
+  @media #{$stacked} {
+    gap: 0.625rem;
+    width: min(100%, 34 * var(--unit));
+    margin-inline: auto;
+  }
+}
+
+.mail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 0.75em;
+  padding: 0.5em 1.375em 1em;
+
+  > .btn-primary,
+  > .btn-outline {
+    min-height: max(2.75rem, 2.75em);
+    padding-inline: 1.375em;
+    font-size: 1em;
+
+    @media #{$short-landscape} {
+      min-width: 2.75rem;
+      padding-inline: 0.625rem;
+    }
+
+    @media #{$stacked} {
+      flex: 1;
+      padding-inline: 0.375rem;
+    }
+  }
+
+  @media #{$short-landscape} {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+  }
+
+  @media #{$stacked} {
+    gap: calc(2em - 2rem) 0.5rem;
+    padding: calc(1.5em - 1.375rem) 0.75rem 0.5rem;
+  }
 }
 
 .mail-address {
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 100%;
   align-items: center;
-  max-width: 100%;
   min-height: 2.75rem;
-  font-size: clamp(1rem, 6.6cqi, 1.75rem);
+  font-size: clamp(1rem, 5.6cqi, 2.5em);
   font-weight: 800;
   line-height: 1.2;
   overflow-wrap: anywhere;
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration: underline var(--color-accent) 3px;
   text-underline-offset: 0.2em;
 
-  &:hover { color: var(--color-accent-hover); }
+  &:hover { color: var(--color-accent-text); }
+
+  @media #{$short-landscape} {
+    flex: 1 0 auto;
+    font-size: 1rem;
+  }
 }
 
-.mail-copy { margin-top: var(--space-2); }
+// A phone on its side, short of width: the icon alone, which keeps the name.
+.mail-copy-label {
+  @media #{$short-landscape} {
+    @container (max-width: 32rem) {
+      position: absolute;
+      width: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
 
-// --- The other channels: each row is its link ---
 .channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
   margin: 0;
   padding: 0;
   list-style: none;
 
-  > li { border-top: var(--line-thin) solid var(--color-ink); }
+  @media #{$stacked} { gap: 0.5rem; }
 }
 
 .channel {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 var(--space-4);
-  padding-block: var(--space-3);
+  align-content: center;
+  height: 100%;
+  min-height: calc(2.75rem + 2 * var(--line));
+  padding: 0.25em 0.875em;
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-sun);
 
-  &:hover .channel-text { color: var(--color-accent-hover); }
+  &:hover { background-color: var(--color-paper); }
+
+  @media #{$stacked} {
+    justify-content: center;
+    padding-inline: 0.25rem;
+  }
 }
-
-.channel-icon,
-.channel-arrow {
-  grid-row: 1 / span 2;
-  font-size: 1.5rem;
-}
-
-.channel-arrow { grid-column: 3; }
 
 .channel-label {
-  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.0625em;
   font-weight: 800;
+
+  @media #{$stacked} {
+    gap: 0.375rem;
+    font-size: clamp(0.9375rem, 4.2vw, 1em);
+  }
 }
 
+// Where an address fits on one line; elsewhere the name of the channel is enough.
 .channel-text {
-  grid-column: 2;
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  display: none;
+  font-size: max(0.9375rem, 0.875em);
+  line-height: 1.35;
+
+  @container (min-width: 54rem) { display: block; }
 }

@@ -4,17 +4,16 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { ContactsSection } from '../models/descriptor.model';
-import { SectionTitleComponent } from '../section-title/section-title.component';
 
 // How long "Copied" stays on the button.
 const COPIED_MS = 2000;
 
-// The email first, with a button that copies it; then the other channels,
-// each row a link.
+// The last panel: the subject in close-up says it in a speech balloon. Then the
+// email, to write to or copy, and the other channels.
 @Component({
   selector: 'app-contacts',
   standalone: true,
-  imports: [IconComponent, SectionTitleComponent],
+  imports: [IconComponent],
   templateUrl: './contacts.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './contacts.component.scss'

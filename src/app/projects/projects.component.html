@@ -1,65 +1,62 @@
 @let section = subDescriptor();
-<div class="section-wrapper">
-  <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
+<div class="page">
+  <header class="page-head">
+    <h2 class="section-title" [id]="section.id + '-title'" tabindex="-1">{{ section.title }}</h2>
+    <p class="section-lead">{{ section.lead }}</p>
+  </header>
 
-  <nav class="thumbs" [attr.aria-label]="section.navLabel">
-    <ul class="thumbs-list" role="list">
+  <nav class="index" [attr.aria-label]="section.navLabel">
+    <ul class="picks" role="list">
       @for (project of projects(); track project.slug) {
-        <li>
-          <a class="thumb" [href]="stageHref(section.id, project.slug)"
-            [attr.aria-current]="project.slug === active() ? 'page' : null">
-            <img class="thumb-image" [src]="project.img" alt="" [width]="project.imgWidth"
-              [height]="project.imgHeight" loading="lazy" decoding="async" />
-            <span class="thumb-text">
-              <span class="thumb-name">{{ project.name }}</span>{{ ' ' }}
-              @if (project.summary) {
-                <span class="thumb-tags">{{ project.summary }}</span>
-              }
-            </span>
+        <li class="pick-panel">
+          <a class="pick" [href]="stageHref(section.id, project.slug)" [attr.aria-current]="project.slug === active() ? 'page' : null">
+            <span class="pick-name">{{ project.name }}</span>{{ ' ' }}
+            <span class="pick-tagline">{{ project.tagline }}</span>
           </a>
         </li>
       }
     </ul>
   </nav>
 
-  <div class="projects">
-    @for (project of projects(); track project.slug; let first = $first) {
-      @let nameId = 'project-' + project.slug;
-      @let shown = project.slug === active();
-      <!-- No box on the article: a hidden="until-found" one keeps its own -->
-      <article class="project" [class.swap-in]="shown" [attr.aria-labelledby]="nameId"
-        [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, project.slug)">
-        <div class="project-body">
-          <img class="project-image" [src]="project.img" [alt]="project.name" [width]="project.imgWidth"
-            [height]="project.imgHeight" [attr.loading]="first ? null : 'lazy'" decoding="async" />
-          <div class="project-text">
-            <h3 class="project-name" [id]="nameId">{{ project.name }}</h3>
-            <p class="project-lead">{{ project.lead }}</p>
-            @if (project.rest) {
-              <p class="project-more">{{ project.rest }}</p>
-            }
-            @if (project.tags?.length) {
-              <ul class="tags" [attr.aria-label]="section.stackLabel">
-                @for (tag of project.tags; track tag) {
-                  <li>{{ tag }}</li>
-                }
-              </ul>
-            }
-            @if (project.liveUrl || project.link) {
-              <p class="project-links">
-                @if (project.liveUrl) {
-                  <a class="project-link" [href]="project.liveUrl" target="_blank"
-                    rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ section.liveDemoLabel }}<app-icon name="external" /></a>
-                }
-                @if (project.link) {
-                  <a class="project-link" [href]="project.link" target="_blank"
-                    rel="noopener noreferrer" [attr.aria-describedby]="nameId"><app-icon name="github" />{{ section.linkLabel }}</a>
-                }
-              </p>
-            }
+  @for (project of projects(); track project.slug) {
+    @let nameId = 'project-' + project.slug;
+    @let shown = project.slug === active();
+    <article class="project" [class.swap-in]="shown" [attr.aria-labelledby]="nameId"
+      [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, project.slug)">
+      <!-- The picked panel of the index is the title in sight. -->
+      <h3 class="project-name visually-hidden" [id]="nameId">{{ project.name }}</h3>
+      <div class="splash">
+        <div class="splash-inner">
+          <div class="shot">
+            <img class="project-image" [src]="project.img" [alt]="project.name" [width]="project.imgWidth"
+              [height]="project.imgHeight" loading="lazy" decoding="async" />
           </div>
+          @if (project.liveUrl || project.link || project.tags?.length) {
+            <div class="foot">
+              @if (project.liveUrl || project.link) {
+                <p class="project-links">
+                  @if (project.liveUrl) {
+                    <a class="btn-primary" [href]="project.liveUrl" target="_blank"
+                      rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ section.liveDemoLabel }}<app-icon name="external" /></a>
+                  }
+                  @if (project.link) {
+                    <a class="btn-outline" [href]="project.link" target="_blank"
+                      rel="noopener noreferrer" [attr.aria-describedby]="nameId"><app-icon name="github" />{{ section.linkLabel }}</a>
+                  }
+                </p>
+              }
+              @if (project.tags?.length) {
+                <p class="project-stack"><span class="visually-hidden">{{ section.stackLabel }}: </span>{{ project.tags!.join(', ') }}</p>
+              }
+            </div>
+          }
         </div>
-      </article>
-    }
-  </div>
+      </div>
+      <div class="beats">
+        <section class="beat"><h4 class="caption">{{ section.caseLabel }}</h4><p class="beat-text">{{ project.case }}</p></section>
+        <section class="beat"><h4 class="caption">{{ section.whatLabel }}</h4><p class="beat-text">{{ project.what }}</p></section>
+        <section class="beat"><h4 class="caption">{{ section.howLabel }}</h4><p class="beat-text">{{ project.how }}</p></section>
+      </div>
+    </article>
+  }
 </div>

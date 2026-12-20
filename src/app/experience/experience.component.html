@@ -1,37 +1,39 @@
 @let section = subDescriptor();
-<div class="section-wrapper">
-  <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
+<div class="page">
+  <header class="page-head">
+    <h2 class="section-title" [id]="section.id + '-title'" tabindex="-1">{{ section.title }}</h2>
+    <p class="section-lead">{{ section.lead }}</p>
+  </header>
 
-  <div class="clients" role="group" [attr.aria-label]="section.navLabel">
+  <div class="strip" role="group" [attr.aria-label]="section.navLabel">
     @for (e of engagements(); track e.slug) {
       @let shown = e.slug === active();
       @let detailId = 'client-' + e.slug;
-      <div class="client" [class.is-folded]="shown && folded()">
-        <h3 class="toggle-heading">
-          <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="toggle(e.slug)"
-            [attr.aria-expanded]="shown && !folded()" [attr.aria-controls]="detailId">
-            <span class="toggle-text">
-              <span class="toggle-client">{{ e.client }}</span>{{ ' ' }}
-              <span class="toggle-meta"><strong>{{ e.employer.period }}</strong>, {{ e.employer.company }}</span>{{ ' ' }}
-              <span class="toggle-meta">{{ e.sector }}</span>
-            </span>
-            <app-icon class="toggle-icon" name="chevron-down" />
-          </button>
-        </h3>
-        <!-- No box of its own: a hidden="until-found" one keeps it -->
-        <article class="detail" [id]="detailId" [class.swap-in]="shown" [attr.aria-labelledby]="'client-toggle-' + e.slug"
-          [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
-          <p class="detail-project">{{ e.name }}</p>
-          <p class="detail-desc">{{ e.description }}</p>
-          <dl class="facts">
-            <dt>{{ section.roleLabel }}</dt>
-            <dd>{{ e.employer.role }}</dd>
-            @if (e.stack.length) {
-              <dt>{{ section.stackLabel }}</dt>
-              <dd>{{ e.stack.join(', ') }}</dd>
-            }
-          </dl>
-        </article>
+      <div class="client" [class.is-open]="shown">
+        <div class="frame">
+          <img class="art" [src]="e.art" alt="" width="600" height="600" loading="lazy" decoding="async" />
+          <h3 class="name">
+            <!-- One client is always open: its button has nothing left to do. -->
+            <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="open(e.slug)"
+              [attr.aria-expanded]="shown" [attr.aria-disabled]="shown ? 'true' : null" [attr.aria-controls]="detailId">
+              <span class="toggle-client">{{ shown ? e.client : (e.shortName ?? e.client) }}</span>{{ ' ' }}
+              <span class="toggle-sector">{{ e.sector }}</span>{{ ' ' }}
+              <span class="caption toggle-period">{{ e.employer.period }}@if (shown) {, {{ e.employer.company }}}</span>
+            </button>
+          </h3>
+          <!-- No box of its own: a hidden="until-found" one keeps it -->
+          <article class="detail" [id]="detailId" [class.swap-in]="shown" [attr.aria-labelledby]="'client-toggle-' + e.slug"
+            [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
+            <p class="detail-headline">{{ e.headline }}</p>
+            <p class="detail-desc">{{ e.description }}</p>
+            <dl class="facts">
+              <div><dt>{{ section.roleLabel }}</dt> <dd>{{ e.employer.role }}</dd></div>
+              @if (e.stack.length) {
+                <div><dt>{{ section.stackLabel }}</dt> <dd>{{ e.stack.join(', ') }}</dd></div>
+              }
+            </dl>
+          </article>
+        </div>
       </div>
     }
   </div>

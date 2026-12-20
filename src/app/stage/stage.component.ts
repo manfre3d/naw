@@ -21,10 +21,15 @@ const TAB_ICONS: Partial<Record<DescriptorSection['type'], IconName>> = {
   CONTACTS: 'mail',
 };
 
+const SCENE_VIEWS: Partial<Record<DescriptorSection['type'], SceneView>> = {
+  HERO: 'home',
+  CONTACTS: 'contacts',
+};
+
 // The whole home page on one screen: the scene behind everything, the top bar,
-// and the open topic in a sheet over the scene. Every section stays in the prerendered HTML;
-// the inactive ones are hidden="until-found", so find-in-page still reaches
-// them. The hash is the state (#topic, #topic/item): links, Back and deep
+// and the open topic as a comic page: over the scene or covering it.
+// Every section stays in the prerendered HTML; the inactive ones are
+// hidden="until-found", so find-in-page still reaches them. The hash is the state (#topic, #topic/item): links, Back and deep
 // links all work. Compact screens swap the top nav for a bottom tab bar, where
 // one tab can hold two topics (mergeOnCompact) with a segment between them.
 @Component({
@@ -68,8 +73,11 @@ export class StageComponent {
   });
 
   private activeType = computed(() => this.panels().find((s) => s.id === this.active())?.type);
-  isProfile = computed(() => this.activeType() === 'HERO');
-  view = computed(() => (this.activeType()?.toLowerCase().replace('hero', 'home') ?? 'home') as SceneView);
+  // What the scene shows; null where a page covers it.
+  view = computed<SceneView | null>(() => {
+    const type = this.activeType();
+    return type ? (SCENE_VIEWS[type] ?? null) : 'home';
+  });
   isContacts = computed(() => this.activeType() === 'CONTACTS');
 
   // Both merged topics must be on the stage, or each keeps its own tab.

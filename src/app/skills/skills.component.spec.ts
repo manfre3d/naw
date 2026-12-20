@@ -12,8 +12,8 @@ const SECTION: SkillsSection = {
     { name: 'LLM APIs', uses: ['OpenAI', 'Google Gemini'] },
     { name: 'Vue', uses: ['Vue.js'] }
   ],
-  productionLabel: 'In production',
-  sideProjectsLabel: 'Side projects',
+  coreLabel: 'Core skills',
+  evidence: { client: '1 client', clients: '{n} clients', project: '1 project', projects: '{n} projects', and: 'and' },
   tableLabel: 'Stack by area',
   areas: [
     { name: 'Frontend', skills: ['Angular', 'Vue.js'] },
@@ -28,18 +28,18 @@ const RELATED = [
     elements: [{
       company: 'Co', role: 'Engineer', period: '2022 – 2025',
       projects: [
-        { client: 'Avio Aero', name: 'Engine', sector: 'Aerospace', stack: ['Java', 'Angular'], description: '' },
-        { client: 'BPER Banca', name: 'ESB', sector: 'Banking', stack: ['Kafka'], description: '' },
-        { client: 'Faber', name: 'IoT', sector: 'IoT', stack: ['Angular'], description: '' }
+        { client: 'Avio Aero', art: 'avio.svg', headline: 'Engine', sector: 'Aerospace', stack: ['Java', 'Angular'], description: '' },
+        { client: 'BPER Banca', shortName: 'BPER', art: 'bper.svg', headline: 'ESB', sector: 'Banking', stack: ['Kafka'], description: '' },
+        { client: 'Faber', art: 'faber.svg', headline: 'IoT', sector: 'IoT', stack: ['Angular'], description: '' }
       ]
     }]
   },
   {
     id: 'projects', type: 'PROJECTS', style: 'SECTION', title: 'Projects', lead: '', linkLabel: 'Source', liveDemoLabel: 'Demo',
-    navLabel: 'Projects', stackLabel: 'Stack',
+    navLabel: 'Projects', stackLabel: 'Stack', caseLabel: '', whatLabel: '', howLabel: '',
     elements: [
-      { img: 'a.jpg', imgWidth: 1, imgHeight: 1, name: 'Double-O Agent', description: '', tags: ['Angular', 'OpenAI'] },
-      { img: 'b.jpg', imgWidth: 1, imgHeight: 1, name: 'py-tts', description: '', tags: ['Python', 'OpenAI'] }
+      { img: 'a.jpg', imgWidth: 1, imgHeight: 1, name: 'Double-O Agent', tagline: '', case: '', what: '', how: '', tags: ['Angular', 'OpenAI'] },
+      { img: 'b.jpg', imgWidth: 1, imgHeight: 1, name: 'py-tts', tagline: '', case: '', what: '', how: '', tags: ['Python', 'OpenAI'] }
     ]
   }
 ] as DescriptorSection[];
@@ -49,8 +49,15 @@ describe('SkillsComponent', () => {
   let el: HTMLElement;
 
   const text = (n: Element) => n.textContent!.replace(/\s+/g, ' ').trim();
-  const skills = () => Array.from(el.querySelectorAll('.core-skill'));
-  const hrefs = (n: Element) => Array.from(n.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+  const core = () => Array.from(el.querySelectorAll<HTMLButtonElement>('.core-skill'));
+  const works = () => Array.from(el.querySelectorAll<HTMLAnchorElement>('a.work'));
+  const lit = () => works().filter((w) => w.classList.contains('is-lit')).map(text);
+  const pressed = () => Array.from(el.querySelectorAll('[aria-pressed="true"]')).map(text);
+  const summary = () => text(el.querySelector('.summary')!);
+  const press = (b: HTMLButtonElement) => {
+    b.click();
+    fixture.detectChanges();
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [SkillsComponent] }).compileComponents();
@@ -61,37 +68,46 @@ describe('SkillsComponent', () => {
     el = fixture.nativeElement;
   });
 
-  it('opens with the titled heading and one entry per core skill', () => {
+  it('opens with the titled heading, the core skills and the first one picked', () => {
     expect(el.querySelector('h2')!.id).toBe('skills-title');
-    expect(skills().map((c) => text(c.querySelector('h3')!))).toEqual(['Angular', 'LLM APIs', 'Vue']);
+    expect(el.querySelector('.core')!.getAttribute('aria-label')).toBe('Core skills');
+    expect(core().map(text)).toEqual(['Angular', 'LLM APIs', 'Vue']);
+    // In the large row and in the table.
+    expect(pressed()).toEqual(['Angular', 'Angular']);
   });
 
-  it('proves a skill with the clients and the projects that used it, each linked', () => {
-    const lines = Array.from(skills()[0].querySelectorAll('.evidence'));
-    expect(lines.map(text)).toEqual(['In production Avio Aero, Faber', 'Side projects Double-O Agent']);
-    expect(hrefs(lines[0])).toEqual(['#experience/avio-aero', '#experience/faber']);
-    expect(hrefs(lines[1])).toEqual(['#projects/double-o-agent']);
+  it('links every client and every project to its own page', () => {
+    expect(works().map(text)).toEqual(['Avio Aero', 'BPER', 'Faber', 'Double-O Agent', 'py-tts']);
+    expect(works().map((w) => w.getAttribute('href'))).toEqual([
+      '#experience/avio-aero', '#experience/bper-banca', '#experience/faber', '#projects/double-o-agent', '#projects/py-tts'
+    ]);
   });
 
-  it('says only where a skill was used: side projects alone, or nowhere', () => {
-    const [, llm, vue] = skills();
-    expect(Array.from(llm.querySelectorAll('.evidence')).map(text)).toEqual(['Side projects Double-O Agent, py-tts']);
-    expect(hrefs(llm)).toEqual(['#projects/double-o-agent', '#projects/py-tts']);
-    expect(vue.querySelector('.evidence')).toBeNull();
+  it('lights up the work the picked skill was used in, and says it in words', () => {
+    expect(lit()).toEqual(['Avio Aero', 'Faber', 'Double-O Agent']);
+    expect(summary()).toBe('Angular 2 clients and 1 project: Avio Aero, Faber, Double-O Agent');
+    press(core()[1]);
+    expect(pressed()).toEqual(['LLM APIs']);
+    expect(lit()).toEqual(['Double-O Agent', 'py-tts']);
+    expect(summary()).toBe('LLM APIs 2 projects: Double-O Agent, py-tts');
+    press(core()[2]);
+    expect(lit()).toEqual([]);
+    expect(summary()).toBe('Vue');
   });
 
-  it('lists every skill by area under their own title', () => {
-    const areas = el.querySelector('.areas')!;
-    const title = areas.querySelector('h3')!;
-    expect(text(title)).toBe('Stack by area');
-    expect(areas.getAttribute('aria-labelledby')).toBe(title.id);
-    expect(Array.from(areas.querySelectorAll('dt')).map(text)).toEqual(['Frontend', 'AI']);
-    expect(Array.from(areas.querySelectorAll('dd')).map(text)).toEqual(['Angular, Vue.js', 'OpenAI']);
+  it('lists every skill by area: a button where some work used it, plain text elsewhere', () => {
+    expect(el.querySelector('.stack')!.getAttribute('aria-label')).toBe('Stack by area');
+    expect(Array.from(el.querySelectorAll('.area-name')).map(text)).toEqual(['Frontend', 'AI']);
+    const skills = Array.from(el.querySelectorAll('.skill'));
+    expect(skills.map((n) => [text(n), n.localName])).toEqual([['Angular', 'button'], ['Vue.js', 'span'], ['OpenAI', 'button']]);
+    press(skills[2] as HTMLButtonElement);
+    expect(summary()).toBe('OpenAI 2 projects: Double-O Agent, py-tts');
   });
 
   it('shows no evidence when no section names any', () => {
     fixture.componentRef.setInput('related', []);
     fixture.detectChanges();
-    expect(el.querySelectorAll('.evidence').length).toBe(0);
+    expect(works()).toEqual([]);
+    expect(summary()).toBe('Angular');
   });
 });

@@ -6,12 +6,12 @@
       "animation": false,
       "nav": {
         "navigationList": [
-          { "description": "Profilo",        "link": "#home" },
-          { "description": "Progetti",    "link": "#projects" },
-          { "description": "Esperienza",  "link": "#experience" },
-          { "description": "Competenze",  "link": "#skills" },
-          { "description": "Formazione",  "link": "#education" },
-          { "description": "Contatti",    "link": "#contacts" }
+          { "description": "Profilo", "link": "#home" },
+          { "description": "Progetti", "link": "#projects" },
+          { "description": "Esperienza", "link": "#experience" },
+          { "description": "Competenze", "link": "#skills" },
+          { "description": "Formazione", "link": "#education" },
+          { "description": "Contatti", "link": "#contacts" }
         ],
         "mergeOnCompact": { "from": "education", "into": "skills", "label": "Competenze e formazione" }
       }
@@ -20,7 +20,6 @@
       "id": "home",
       "type": "HERO",
       "style": "SECTION",
-      "imgPath": "assets/scene/poster-day-wide.webp",
       "primaryHeaderText": "Manfredi Piraino",
       "bio": "Consulente in Blue Reply. Angular, TypeScript, Java e Spring Boot in produzione per Avio Aero e Reale Mutua.",
       "cvPath": "assets/cv_manfredi_piraino_ita_2026.pdf",
@@ -31,7 +30,10 @@
       "time": { "label": "Momento della giornata", "toNight": "Fai notte", "toDay": "Fai giorno", "nightStatus": "Ora è notte", "dayStatus": "Ora è giorno" },
       "nightBio": "Fuori orario costruisco progetti personali: agenti IA con OpenAI e Gemini, Node.js e NestJS.",
       "ctaProjects": "Vedi i progetti",
-      "sceneAlt": { "day": "Manfredi Piraino, in versione fumetto, seduto su una trave sospesa sopra Roma di giorno, con il suo nome alle spalle", "night": "Manfredi Piraino, in versione fumetto, seduto su una trave sospesa sopra Roma di notte, con il suo nome alle spalle" },
+      "sceneAlt": {
+        "day": "Manfredi Piraino, in versione fumetto, seduto su una trave sospesa sopra Roma di giorno, con il suo nome alle spalle",
+        "night": "Manfredi Piraino, in versione fumetto, seduto su una trave sospesa sopra Roma di notte, con il suo nome alle spalle"
+      },
       "pauseLabel": "Ferma animazione",
       "playLabel": "Riprendi animazione"
     },
@@ -40,10 +42,10 @@
       "type": "PROJECTS",
       "style": "SECTION",
       "title": "Progetti",
-      "lead": "Tre progetti personali, tutti con demo online.",
+      "lead": "Fuori orario: tre progetti personali, tutti con demo online.",
       "navLabel": "Progetti",
-      "linkLabel": "Codice su GitHub",
-      "liveDemoLabel": "Demo live",
+      "linkLabel": "Codice",
+      "liveDemoLabel": "Prova la demo",
       "stackLabel": "Stack",
       "elements": [
         {
@@ -51,7 +53,10 @@
           "imgWidth": 1100,
           "imgHeight": 672,
           "name": "Double-O Agent",
-          "description": "Demo spy-noir di un agente IA che svolge le missioni meno glamour della contabilità delle piccole imprese: dà la caccia alle fatture doppie e legge i dati dalle fatture in PDF, trasmettendo ogni mossa a un cruscotto in diretta. HQ (Angular) avvia e osserva le missioni; Control (NestJS) esegue il loop dell'agente con tool e trasmette il feed via SSE.",
+          "tagline": "Caccia alle fatture doppie",
+          "case": "Le missioni meno glamour della contabilità delle piccole imprese: fatture doppie e dati chiusi nei PDF.",
+          "what": "Un agente IA dà la caccia ai doppioni, legge le fatture in PDF e trasmette ogni mossa a un cruscotto in diretta.",
+          "how": "HQ (Angular) avvia e osserva le missioni. Control (NestJS) esegue il loop dell’agente e trasmette il feed via SSE.",
           "tags": ["Angular", "NestJS", "TypeScript", "Agenti IA", "OpenAI", "PostgreSQL", "SSE"],
           "link": "https://github.com/manfre3d/double-o-agent",
           "liveUrl": "https://double-o-agent.onrender.com"
@@ -61,7 +66,10 @@
           "imgWidth": 1100,
           "imgHeight": 501,
           "name": "AiPocondriaco",
-          "description": "AI companion ipocondriaco satirico. L'utente descrive i sintomi in una chat in streaming con Google Gemini, riceve una valutazione teatrale del proprio stato di salute e un ritratto AI della condizione immaginaria. La demo online gira senza API key, con risposte preimpostate.",
+          "tagline": "Il compagno IA ipocondriaco",
+          "case": "Un sintomo qualsiasi, raccontato a un’IA ipocondriaca. È satira, non un parere medico.",
+          "what": "Descrivi i sintomi in chat e ricevi una valutazione teatrale, con il ritratto IA della condizione immaginaria.",
+          "how": "Chat in streaming con Google Gemini. La demo online gira senza API key, con risposte preimpostate.",
           "tags": ["Angular", "Node.js", "Express.js", "Google Gemini", "PostgreSQL", "TypeScript"],
           "link": "https://github.com/manfre3d/AiPocondriaco",
           "liveUrl": "https://aipocondriaco.onrender.com"
@@ -71,12 +79,18 @@
           "imgWidth": 1100,
           "imgHeight": 560,
           "name": "py-tts",
-          "description": "Convertitore documento-audio con supporto per PDF, DOCX e TXT. Upload drag-and-drop, progresso in tempo reale via SSE, otto voci, pulizia testo opzionale con GPT-4o-mini, REST API e player WaveSurfer.js con seek e controllo velocità.",
+          "tagline": "Documenti da ascoltare",
+          "case": "Un documento PDF, DOCX o TXT da ascoltare invece che da leggere.",
+          "what": "Trascini il file, scegli fra otto voci e segui l’avanzamento in tempo reale. Poi ascolti, alla velocità che vuoi.",
+          "how": "REST API in Flask, progresso via SSE, pulizia del testo opzionale con GPT-4o-mini, player WaveSurfer.js.",
           "tags": ["Python", "Flask", "gTTS", "OpenAI", "Bootstrap", "WaveSurfer.js"],
           "link": "https://github.com/manfre3d/py-tts",
           "liveUrl": "https://py-tts.onrender.com"
         }
-      ]
+      ],
+      "caseLabel": "Il caso",
+      "whatLabel": "Cosa fa",
+      "howLabel": "Com’è fatto"
     },
     {
       "id": "experience",
@@ -95,10 +109,11 @@
           "projects": [
             {
               "client": "Avio Aero",
-              "name": "Sviluppo Applicativo Aeronautico",
               "sector": "Aerospaziale",
-              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"],
-              "description": "Sviluppo e manutenzione di un applicativo critico per il motore EJ200 dell'Eurofighter. Migrazione da architettura monolitica a microservizi e implementazione di nuove funzionalità in collaborazione con team cross-funzionali."
+              "art": "assets/clients/avio.svg",
+              "headline": "Un applicativo critico per il motore dell’Eurofighter",
+              "description": "Sviluppo e manutenzione per il motore EJ200: passaggio da monolite a microservizi e nuove funzionalità, con team cross-funzionali.",
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"]
             }
           ]
         },
@@ -109,31 +124,36 @@
           "projects": [
             {
               "client": "Reale Mutua Assicurazioni",
-              "name": "Progetto Vites",
+              "shortName": "Reale Mutua",
               "sector": "Assicurazioni",
-              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"],
-              "description": "Sviluppatore chiave per la trasformazione digitale dei sistemi assicurativi enterprise. Progettazione di un generatore di interfacce JSON-configurable integrato con microservizi Spring Boot, con riduzione >50% dei tempi di implementazione frontend. Frontend Angular."
+              "art": "assets/clients/reale.svg",
+              "headline": "Interfacce generate da un file JSON",
+              "description": "Progetto Vites: un generatore di interfacce configurabile in JSON, integrato con microservizi Spring Boot. Tempi di sviluppo frontend ridotti di oltre il 50%.",
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
               "client": "BPER Banca",
-              "name": "Progetto Middleware ESB",
               "sector": "Bancario",
-              "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"],
-              "description": "Sviluppo e manutenzione microservizi layer ESB con Apache Camel e Spring Boot. Gestione code Kafka per message brokering tra sistemi core bancari. Monitoring con Kibana e Dynatrace. Pipeline CI/CD tramite Jenkins su OpenShift."
+              "art": "assets/clients/bper.svg",
+              "headline": "I messaggi fra i sistemi della banca",
+              "description": "Microservizi del layer ESB con Apache Camel e Spring Boot, code Kafka fra i sistemi core, monitoraggio e pipeline CI/CD su OpenShift.",
+              "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"]
             },
             {
               "client": "Faber",
-              "name": "Progetto IoT Asset Monitoring",
               "sector": "IoT industriale",
-              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"],
-              "description": "Monitoraggio real-time sensori industriali IoT. Frontend Angular, backend Express.js, dati sensori gestiti con Cassandra (DB distribuito NoSQL)."
+              "art": "assets/clients/faber.svg",
+              "headline": "Sensori industriali in tempo reale",
+              "description": "Monitoraggio in tempo reale di sensori IoT: frontend Angular, backend Express.js e dati dei sensori su Cassandra.",
+              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"]
             },
             {
               "client": "Leonardo Velivoli",
-              "name": "Progetto INESS",
               "sector": "Logistica aeronautica",
-              "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"],
-              "description": "Sviluppo e manutenzione dell'applicazione INESS (WPF/.NET, MVVM) per logistica aeronautica. Creazione test automatici con Telerik Test Studio e Eggplant, riducendo l'effort QA."
+              "art": "assets/clients/leonardo.svg",
+              "headline": "La logistica degli aerei",
+              "description": "Sviluppo e manutenzione di INESS (WPF/.NET, MVVM). Test automatici con Telerik Test Studio ed Eggplant, che hanno ridotto il lavoro di QA.",
+              "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]
         }
@@ -144,19 +164,22 @@
       "type": "SKILLS",
       "style": "SECTION",
       "title": "Competenze",
-      "lead": "Quattro competenze centrali, ognuna collegata a dove l’ho usata.",
+      "lead": "Scegli una tecnologia: si accendono i lavori in cui l’ho usata.",
+      "coreLabel": "Competenze centrali",
       "core": [
         { "name": "Angular", "uses": ["Angular"] },
         { "name": "TypeScript", "uses": ["TypeScript"] },
         { "name": "Java e Spring Boot", "uses": ["Spring Boot"] },
         { "name": "API LLM e agenti", "uses": ["Agenti IA", "OpenAI", "Google Gemini"] }
       ],
-      "productionLabel": "In produzione",
-      "sideProjectsLabel": "Progetti personali",
+      "evidence": { "client": "1 cliente in produzione", "clients": "{n} clienti in produzione", "project": "1 progetto personale", "projects": "{n} progetti personali", "and": "e" },
       "tableLabel": "Stack per area",
       "areas": [
         { "name": "Frontend", "skills": ["Angular", "TypeScript", "Vue.js"] },
-        { "name": "Backend", "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", ".NET", "WPF", "Node.js", "NestJS", "Python", "Flask"] },
+        {
+          "name": "Backend",
+          "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", ".NET", "WPF", "Node.js", "NestJS", "Python", "Flask"]
+        },
         { "name": "Dati", "skills": ["Oracle", "Cassandra", "PostgreSQL", "SQL Server", "Vector databases"] },
         { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "Azure", "AWS"] },
         { "name": "Monitoraggio e test", "skills": ["Kibana", "Dynatrace", "Splunk", "Eggplant", "Telerik Test Studio"] },
@@ -169,28 +192,25 @@
       "style": "SECTION",
       "title": "Formazione",
       "lead": "Informatica, ingegneria e un master full stack.",
+      "img": "assets/scene/seated.webp",
+      "imgAlt": "Manfredi Piraino, in versione fumetto, seduto sull’ultimo gradino",
       "elements": [
-        {
-          "institution": "Università Pegaso",
-          "degree": "Laurea Triennale in Informatica",
-          "period": "2024 – 2025",
-          "location": "Torino",
-          "grade": "109/110",
-          "description": "Sviluppo software, algoritmi e progetti pratici."
-        },
+        { "institution": "Università Pegaso", "degree": "Laurea Triennale in Informatica", "period": "2024 – 2025", "location": "Torino", "result": "109/110", "description": "Sviluppo software, algoritmi e progetti pratici." },
         {
           "institution": "Boolean Careers",
           "degree": "Master in Sviluppo Web",
           "period": "2021 – 2022",
           "location": "Milano",
-          "description": "700 ore di sviluppo web full stack, con un'app di food delivery come progetto di team."
+          "result": "700 ore",
+          "description": "Sviluppo web full stack, con un’app di food delivery come progetto di team."
         },
         {
           "institution": "Università Pegaso",
           "degree": "Laurea Magistrale in Ingegneria della Sicurezza",
           "period": "2019 – 2021",
           "location": "Palermo",
-          "grade": "110/110 con lode",
+          "result": "110/110",
+          "resultNote": "con lode",
           "description": "Gestione del rischio, resilienza, processi safety-critical e sicurezza informatica."
         },
         {
@@ -198,7 +218,7 @@
           "degree": "Laurea Triennale in Ingegneria Civile",
           "period": "2017 – 2019",
           "location": "Palermo",
-          "grade": "100/110",
+          "result": "100/110",
           "description": "Ingegneria strutturale e geotecnica, con pratica nella gestione dei cantieri."
         }
       ]
@@ -226,8 +246,8 @@
       "style": "SECTION",
       "footerText": "Manfredi Piraino",
       "legalLinks": [
-        { "description": "Informativa privacy", "link": "privacy/" },
-        { "description": "Termini d'uso", "link": "terms/" }
+        { "description": "Privacy", "link": "privacy/" },
+        { "description": "Termini", "link": "terms/" }
       ]
     }
   ]
