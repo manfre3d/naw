@@ -1,21 +1,48 @@
-import { parseMesh } from './mesh';
+import { loadMesh, parseMesh } from './mesh';
+
+// Three triangles: the first lists its vertices, the second shares an edge and adds
+// one, the third shares an edge and recalls vertex 1. Vertex 3 sits on vertex 1's
+// point with other UVs.
+function sample(): Uint8Array<ArrayBuffer> {
+  const header = new Uint32Array([0x324d574e, 4, 3, 3, 3, 1]);
+  const body = [
+    15, 0x00, 0x30, // triangles
+    0, 0, 0, 0, 0, 0, // far indices: all new
+    0, 0, 0, 2, 0, 0, 0, 0, // points
+    ...[0, 208, 207, 0, 7, 7], // x: 0, 1000, 0 (low bytes, then high)
+    ...[0, 7, 0, 0, 0, 0], // y: 0, -4, -4
+    ...[2, 0, 0, 0, 0, 0], // z: 1, 1, 1
+    ...[254, 0, 0, 0, 0, 0, 0, 0, 0], // normals: 127, 0, 0
+    ...[0, 1, 2, 0, 0, 0, 0, 0], // u: 0, -1 (65535), 0, 0
+    ...[4, 0, 0, 1, 0, 0, 0, 0], // v: 2, 2, 2, 1
+  ];
+  return new Uint8Array([...new Uint8Array(header.buffer), ...body]);
+}
 
 describe('parseMesh', () => {
-  it('reads a padded mesh with UVs and 16-bit indices', () => {
-    const buffer = new ArrayBuffer(20 + 20 + 12 + 12 + 8);
-    new Uint32Array(buffer, 0, 5).set([0x4d57414e, 3, 3, 2, 1]);
-    new Int16Array(buffer, 20, 9).set([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    new Int8Array(buffer, 40, 9).set([0, 127, 0, 0, 127, 0, 0, 127, 0]);
-    new Uint16Array(buffer, 52, 6).set([0, 0, 65535, 0, 0, 65535]);
-    new Uint16Array(buffer, 64, 3).set([0, 1, 2]);
-    const mesh = parseMesh(buffer);
-    expect(Array.from(mesh.position)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(Array.from(mesh.normal.slice(0, 3))).toEqual([0, 127, 0]);
-    expect(Array.from(mesh.uv!)).toEqual([0, 0, 65535, 0, 0, 65535]);
-    expect(Array.from(mesh.index)).toEqual([0, 1, 2]);
+  it('rebuilds triangles, seam vertices, normals and UVs', () => {
+    const mesh = parseMesh(sample().buffer);
+    expect(Array.from(mesh.index)).toEqual([0, 1, 2, 0, 2, 3, 0, 3, 1]);
+    expect(Array.from(mesh.position)).toEqual([0, 0, 1, 1000, -4, 1, 0, -4, 1, 1000, -4, 1]);
+    expect(Array.from(mesh.normal)).toEqual([127, 0, 0, 127, 0, 0, 127, 0, 0, 127, 0, 0]);
+    expect(Array.from(mesh.uv!)).toEqual([0, 2, 65535, 2, 0, 2, 0, 1]);
   });
 
   it('rejects anything else', () => {
-    expect(() => parseMesh(new ArrayBuffer(20))).toThrowError('not a scene mesh');
+    expect(() => parseMesh(new ArrayBuffer(24))).toThrowError('not a scene mesh');
+    expect(() => parseMesh(new ArrayBuffer(3))).toThrowError('not a scene mesh');
+  });
+});
+
+describe('loadMesh', () => {
+  it('unzips the file', async () => {
+    const zipped = new Blob([sample()]).stream().pipeThrough(new CompressionStream('gzip'));
+    spyOn(window, 'fetch').and.resolveTo(new Response(zipped));
+    expect((await loadMesh('mesh.bin')).index.length).toBe(9);
+  });
+
+  it('reports a missing file', async () => {
+    spyOn(window, 'fetch').and.resolveTo(new Response('', { status: 404 }));
+    await expectAsync(loadMesh('mesh.bin')).toBeRejectedWithError('mesh.bin: 404');
   });
 });
