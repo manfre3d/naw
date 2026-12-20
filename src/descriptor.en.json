@@ -21,14 +21,22 @@
       "type": "HERO",
       "style": "SECTION",
       "primaryHeaderText": "Manfredi Piraino",
-      "bio": "Consultant at Blue Reply. Angular, TypeScript, Java and Spring Boot in production for Avio Aero and Reale Mutua.",
+      "facts": [
+        { "label": "Now", "text": "Consultant at Blue Reply" },
+        { "label": "I use", "tags": ["Angular", "TypeScript", "Java", "Spring Boot"] },
+        { "label": "Clients", "text": "Avio Aero, Reale Mutua" }
+      ],
       "cvPath": "assets/cv_manfredi_piraino_eng_2026.pdf",
       "ctaDownload": "Download CV",
       "ctaEmail": "Email me",
       "email": "manfredipiraino@gmail.com",
       "role": "Full Stack Software Engineer",
       "time": { "label": "Time of day", "toNight": "Make it night", "toDay": "Make it day", "nightStatus": "It is night now", "dayStatus": "It is day now" },
-      "nightBio": "Off hours I build side projects: AI agents with OpenAI and Gemini, Node.js and NestJS.",
+      "nightFacts": [
+        { "label": "Evenings", "text": "I build side projects" },
+        { "label": "I use", "tags": ["OpenAI", "Gemini", "Node.js", "NestJS"] },
+        { "label": "Topic", "text": "AI agents" }
+      ],
       "ctaProjects": "See the projects",
       "sceneAlt": { "day": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome by day, his name behind him", "night": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome at night, his name behind him" },
       "pauseLabel": "Pause animation",
@@ -51,9 +59,9 @@
           "imgHeight": 691,
           "name": "Double-O Agent",
           "tagline": "Hunting duplicate invoices",
-          "case": "The least glamorous missions in small-business finance: duplicate invoices and details locked in PDFs.",
-          "what": "An AI agent hunts the duplicates, reads the invoice PDFs and streams every move to a live dashboard.",
-          "how": "HQ (Angular) launches and watches missions. Control (NestJS) runs the agent loop and streams the feed over SSE.",
+          "case": "In small businesses, invoices arrive twice and their details stay locked in PDFs.",
+          "what": "An AI agent finds the duplicates, reads the PDFs and shows every move live on a dashboard.",
+          "how": "HQ (Angular) launches and watches missions. Control (NestJS) runs the agent and streams over SSE.",
           "tags": ["Angular", "NestJS", "TypeScript", "AI Agents", "OpenAI", "PostgreSQL", "SSE"],
           "link": "https://github.com/manfre3d/double-o-agent",
           "liveUrl": "https://double-o-agent.onrender.com"
@@ -64,8 +72,8 @@
           "imgHeight": 501,
           "name": "AiPocondriaco",
           "tagline": "The AI health-anxiety companion",
-          "case": "Any symptom at all, told to a hypochondriac AI. It is satire, not medical advice.",
-          "what": "Describe your symptoms in the chat and get a theatrical assessment, with an AI portrait of your imaginary condition.",
+          "case": "Any symptom at all feels like a serious illness. It is satire, not medical advice.",
+          "what": "Describe your symptoms to a hypochondriac AI and get a theatrical assessment, portrait included.",
           "how": "Streaming chat with Google Gemini. The live demo runs without an API key, with scripted replies.",
           "tags": ["Angular", "Node.js", "Express.js", "Google Gemini", "PostgreSQL", "TypeScript"],
           "link": "https://github.com/manfre3d/AiPocondriaco",
@@ -77,16 +85,16 @@
           "imgHeight": 560,
           "name": "py-tts",
           "tagline": "Documents to listen to",
-          "case": "A PDF, DOCX or TXT document to listen to instead of read.",
-          "what": "Drop the file, pick one of eight voices and follow the progress live. Then listen, at the speed you like.",
+          "case": "A long document, when listening is easier than reading.",
+          "what": "Drop a PDF, DOCX or TXT, pick one of eight voices and listen at the speed you like.",
           "how": "REST API in Flask, progress over SSE, optional text cleanup with GPT-4o-mini, WaveSurfer.js player.",
           "tags": ["Python", "Flask", "gTTS", "OpenAI", "Bootstrap", "WaveSurfer.js"],
           "link": "https://github.com/manfre3d/py-tts",
           "liveUrl": "https://py-tts.onrender.com"
         }
       ],
-      "caseLabel": "The case",
-      "whatLabel": "What it does",
+      "caseLabel": "Problem",
+      "whatLabel": "Solution",
       "howLabel": "How it’s built"
     },
     {
@@ -96,7 +104,6 @@
       "title": "Experience",
       "lead": "Enterprise consulting for aerospace, banking, insurance and industry.",
       "navLabel": "Clients",
-      "roleLabel": "Role",
       "stackLabel": "Stack",
       "elements": [
         {
@@ -125,7 +132,8 @@
               "sector": "Insurance",
               "art": "assets/clients/reale.svg",
               "headline": "Interfaces generated from a JSON file",
-              "description": "Project Vites: a JSON-configurable interface generator, integrated with Spring Boot microservices. Frontend implementation time cut by over 50%.",
+              "description": "Project Vites: a JSON-configurable interface generator, with Spring Boot microservices.",
+              "result": { "value": "Over 50%", "text": "less frontend build time" },
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
@@ -162,6 +170,9 @@
       "style": "SECTION",
       "title": "Skills",
       "lead": "Pick a technology: the work I used it in lights up.",
+      "clientsLabel": "Clients",
+      "projectsLabel": "Side projects",
+      "unusedNote": "Dashed outline: not used in the work shown here.",
       "coreLabel": "Core skills",
       "core": [
         { "name": "Angular", "uses": ["Angular"] },
@@ -198,7 +209,7 @@
           "degree": "Master in Web Development",
           "period": "2021 – 2022",
           "location": "Milan",
-          "result": "700 hours",
+          "duration": "700 hours",
           "description": "Full stack web development, ending in a team-built food delivery app."
         },
         {

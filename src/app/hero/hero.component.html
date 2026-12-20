@@ -4,11 +4,29 @@
 
     <p class="hero-role">{{ subDescriptor().role }}</p>
 
-    <!-- Both texts share one cell, so the sheet keeps its height when the time changes. -->
-    <p class="hero-bio">
-      <span [class.is-off]="night()">{{ subDescriptor().bio }}</span>
-      <span [class.is-off]="!night()">{{ subDescriptor().nightBio }}</span>
-    </p>
+    <!-- Both lists share one cell, so the sheet keeps its height when the time changes. -->
+    <div class="hero-facts">
+      @for (list of [subDescriptor().facts, subDescriptor().nightFacts]; track $index) {
+        <dl class="facts" [class.is-off]="night() !== ($index === 1)">
+          @for (fact of list; track fact.label) {
+            <div class="fact">
+              <dt>{{ fact.label }}</dt>
+              <dd>
+                @if (fact.tags) {
+                  <ul class="tags" role="list">
+                    @for (tag of fact.tags; track tag) {
+                      <li class="tag">{{ tag }}</li>
+                    }
+                  </ul>
+                } @else {
+                  {{ fact.text }}
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
 
     <div class="hero-actions">
       @if (night()) {
@@ -17,12 +35,11 @@
         <a class="btn-primary" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">{{ subDescriptor().ctaDownload }}</a>
       }
       <a class="btn-outline" [href]="'mailto:' + subDescriptor().email">{{ subDescriptor().ctaEmail }}</a>
+      @if (night()) {
+        <a class="hero-more" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">{{ subDescriptor().ctaDownload }}</a>
+      } @else {
+        <a class="hero-more" href="#projects">{{ subDescriptor().ctaProjects }}</a>
+      }
     </div>
-
-    @if (night()) {
-      <a class="hero-more" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">{{ subDescriptor().ctaDownload }}</a>
-    } @else {
-      <a class="hero-more" href="#projects">{{ subDescriptor().ctaProjects }}</a>
-    }
   </div>
 </div>

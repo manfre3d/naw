@@ -18,7 +18,8 @@ describe('HeroComponent', () => {
     state = TestBed.inject(SceneState);
   });
 
-  const bio = () => el.querySelector('.hero-bio > :not(.is-off)')?.textContent?.trim();
+  const facts = () => Array.from(el.querySelectorAll('.facts:not(.is-off) .fact'))
+    .map((f) => [f.querySelector('dt')!.textContent, ...(f.querySelector('.tags') ? Array.from(f.querySelectorAll('.tag')) : [f.querySelector('dd')!]).map((n) => n.textContent!.trim())]);
 
   it('renders the full name as the focusable h1 the stage moves to', () => {
     const h1 = el.querySelector('h1')!;
@@ -28,7 +29,7 @@ describe('HeroComponent', () => {
   });
 
   it('by day leads with the CV download and the email, the projects one link away', () => {
-    expect(bio()).toBe('Bio by day');
+    expect(facts()).toEqual([['Now', 'Consultant'], ['I use', 'Angular', 'Java']]);
     const cta = el.querySelector('.btn-primary')!;
     expect(cta.getAttribute('href')).toBe('assets/cv.pdf');
     expect(cta.hasAttribute('download')).toBeTrue();
@@ -39,7 +40,7 @@ describe('HeroComponent', () => {
   it('at night leads with the projects and keeps the CV one link away', () => {
     state.night.set(true);
     fixture.detectChanges();
-    expect(bio()).toBe('Bio at night');
+    expect(facts()).toEqual([['Evenings', 'Side projects'], ['I use', 'OpenAI']]);
     const cta = el.querySelector('.btn-primary')!;
     expect(cta.getAttribute('href')).toBe('#projects');
     expect(cta.hasAttribute('download')).toBeFalse();

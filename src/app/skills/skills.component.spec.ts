@@ -14,6 +14,7 @@ const SECTION: SkillsSection = {
   ],
   coreLabel: 'Core skills',
   evidence: { client: '1 client', clients: '{n} clients', project: '1 project', projects: '{n} projects', and: 'and' },
+  clientsLabel: 'Clients', projectsLabel: 'Side projects', unusedNote: 'Dashed: not used here.',
   tableLabel: 'Stack by area',
   areas: [
     { name: 'Frontend', skills: ['Angular', 'Vue.js'] },
@@ -24,7 +25,7 @@ const SECTION: SkillsSection = {
 const RELATED = [
   {
     id: 'experience', type: 'EXPERIENCE', style: 'SECTION', title: 'Experience', lead: '', navLabel: 'Clients',
-    roleLabel: 'Role', stackLabel: 'Stack',
+    stackLabel: 'Stack',
     elements: [{
       company: 'Co', role: 'Engineer', period: '2022 – 2025',
       projects: [
@@ -83,25 +84,32 @@ describe('SkillsComponent', () => {
     ]);
   });
 
+  it('tells clients from side projects', () => {
+    expect(Array.from(el.querySelectorAll('.group-name')).map(text)).toEqual(['Clients', 'Side projects']);
+    expect(Array.from(el.querySelectorAll('.works')).map((g) => g.querySelectorAll('a.work').length)).toEqual([3, 2]);
+  });
+
   it('lights up the work the picked skill was used in, and says it in words', () => {
     expect(lit()).toEqual(['Avio Aero', 'Faber', 'Double-O Agent']);
-    expect(summary()).toBe('Angular 2 clients and 1 project: Avio Aero, Faber, Double-O Agent');
+    expect(summary()).toBe('Angular 2 clients and 1 project');
     press(core()[1]);
     expect(pressed()).toEqual(['LLM APIs']);
     expect(lit()).toEqual(['Double-O Agent', 'py-tts']);
-    expect(summary()).toBe('LLM APIs 2 projects: Double-O Agent, py-tts');
+    expect(summary()).toBe('LLM APIs 2 projects');
     press(core()[2]);
     expect(lit()).toEqual([]);
     expect(summary()).toBe('Vue');
   });
 
-  it('lists every skill by area: a button where some work used it, plain text elsewhere', () => {
+  it('lists every skill by area: a button where some work used it, dashed text elsewhere, explained', () => {
+    expect(text(el.querySelector('.areas-note')!)).toBe('Dashed: not used here.');
+    expect(Array.from(el.querySelectorAll('.is-unused')).map(text)).toEqual(['Vue.js']);
     expect(el.querySelector('.stack')!.getAttribute('aria-label')).toBe('Stack by area');
     expect(Array.from(el.querySelectorAll('.area-name')).map(text)).toEqual(['Frontend', 'AI']);
     const skills = Array.from(el.querySelectorAll('.skill'));
     expect(skills.map((n) => [text(n), n.localName])).toEqual([['Angular', 'button'], ['Vue.js', 'span'], ['OpenAI', 'button']]);
     press(skills[2] as HTMLButtonElement);
-    expect(summary()).toBe('OpenAI 2 projects: Double-O Agent, py-tts');
+    expect(summary()).toBe('OpenAI 2 projects');
   });
 
   it('shows no evidence when no section names any', () => {

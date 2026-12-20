@@ -11,7 +11,6 @@ const mockSection: ExperienceSection = {
   style: 'SECTION',
   title: 'Experience', lead: 'Lead',
   navLabel: 'Clients',
-  roleLabel: 'Role',
   stackLabel: 'Stack',
   elements: [
     {
@@ -25,7 +24,7 @@ const mockSection: ExperienceSection = {
       role: 'Developer',
       period: '2022 – 2025',
       projects: [
-        { client: 'BPER Banca', shortName: 'BPER', art: 'bper.svg', headline: 'ESB', sector: 'Banking', stack: ['Kafka'], description: 'Middleware.' },
+        { client: 'BPER Banca', shortName: 'BPER', art: 'bper.svg', headline: 'ESB', sector: 'Banking', stack: ['Kafka', 'Docker'], description: 'Middleware.', result: { value: 'Over 50%', text: 'less time' } },
         { client: 'Faber', art: 'faber.svg', headline: 'IoT', sector: 'Industrial IoT', stack: [], description: 'Sensors.' }
       ]
     }
@@ -41,6 +40,7 @@ describe('ExperienceComponent', () => {
   const details = () => Array.from(el.querySelectorAll<HTMLElement>('.detail'));
   const visible = () => details().filter((e) => !e.hasAttribute('hidden'));
   const clientOf = (e: HTMLElement) => text(e.closest('.client')!.querySelector('.toggle-client')!);
+  const jobs = () => Array.from(el.querySelectorAll('.job'));
   const CLIENTS = ['Avio Aero', 'BPER', 'Faber'];
   const toggles = () => Array.from(el.querySelectorAll<HTMLButtonElement>('button.toggle'));
   const show = (hash: string) => {
@@ -70,19 +70,29 @@ describe('ExperienceComponent', () => {
     details().slice(1).forEach((e) => expect(e.getAttribute('hidden')).toBe('until-found'));
   });
 
-  it('shows the client the hash names, in full: headline, role and stack', () => {
+  it('shows the client the hash names, in full: headline, result and stack', () => {
     show('#experience/bper-banca');
     expect(visible().map(clientOf)).toEqual(['BPER Banca']);
     const [detail] = visible();
     expect(text(detail.querySelector('.detail-headline')!)).toBe('ESB');
     expect(text(detail.querySelector('.detail-desc')!)).toBe('Middleware.');
-    expect(Array.from(detail.querySelectorAll('dt')).map(text)).toEqual(['Role', 'Stack']);
-    expect(Array.from(detail.querySelectorAll('dd')).map(text)).toEqual(['Developer', 'Kafka']);
+    expect(detail.querySelector('.tags')!.getAttribute('aria-label')).toBe('Stack');
+    expect(Array.from(detail.querySelectorAll('.tag')).map(text)).toEqual(['Kafka', 'Docker']);
+    expect(text(detail.querySelector('.detail-result')!)).toBe('Over 50% less time');
+  });
+
+  it('groups the clients by employer, with the dates and the role once', () => {
+    expect(jobs().map((j) => text(j.querySelector('h3')!))).toEqual(['2026 – now Now Co Engineer', '2022 – 2025 Then Co Developer']);
+    expect(jobs().map((j) => j.querySelectorAll('.client').length)).toEqual([1, 2]);
+    expect(jobs().map((j) => j.classList.contains('has-open'))).toEqual([true, false]);
+    show('#experience/faber');
+    expect(jobs().map((j) => j.classList.contains('has-open'))).toEqual([false, true]);
   });
 
   it('lists no stack when it is empty', () => {
     show('#experience/faber');
-    expect(Array.from(visible()[0].querySelectorAll('dt')).map(text)).toEqual(['Role']);
+    expect(visible()[0].querySelector('.tags')).toBeNull();
+    expect(visible()[0].querySelector('.detail-result')).toBeNull();
   });
 
   it('brings into view the client the address names, where the panels are in a column', () => {
@@ -125,12 +135,12 @@ describe('ExperienceComponent', () => {
 
     const expanded = () => toggles().map((b) => b.getAttribute('aria-expanded'));
 
-    it('names each panel by client, sector and period, and ties it to its detail', () => {
+    it('names each panel by client and sector, and ties it to its detail', () => {
       expect(el.querySelector('.strip')!.getAttribute('aria-label')).toBe('Clients');
       expect(toggles().map(text)).toEqual([
-        'Avio Aero Aerospace 2026 – now, Now Co',
-        'BPER Banking 2022 – 2025',
-        'Faber Industrial IoT 2022 – 2025'
+        'Avio Aero Aerospace',
+        'BPER Banking',
+        'Faber Industrial IoT'
       ]);
       toggles().forEach((b, i) => expect(b.getAttribute('aria-controls')).toBe(details()[i].id));
       expect(expanded()).toEqual(['true', 'false', 'false']);

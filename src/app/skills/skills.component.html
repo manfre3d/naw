@@ -12,19 +12,24 @@
       }
     </div>
 
-    <ul class="works" role="list">
-      @for (work of works(); track work.href) {
-        <li>
-          <a class="work" [class.is-lit]="work.lit" [href]="work.href">
-            <img class="work-image" [src]="work.img" alt="" [width]="work.width" [height]="work.height" loading="lazy" decoding="async" />
-            <span class="work-name">{{ work.label }}</span>
-            @if (work.lit) {
-              <app-icon class="work-check" name="check" />
-            }
-          </a>
-        </li>
+    <div class="groups">
+      @for (group of groups(); track group.label) {
+        <h3 class="group-name" [id]="'work-group-' + $index">{{ group.label }}</h3>
+        <ul class="works" role="list" [attr.aria-labelledby]="'work-group-' + $index" [style.--n]="group.works.length">
+          @for (work of group.works; track work.href) {
+            <li>
+              <a class="work" [class.is-lit]="work.lit" [href]="work.href">
+                <img class="work-image" [src]="work.img" alt="" [width]="work.width" [height]="work.height" loading="lazy" decoding="async" />
+                <span class="work-name">{{ work.label }}</span>
+                @if (work.lit) {
+                  <app-icon class="work-check" name="check" />
+                }
+              </a>
+            </li>
+          }
+        </ul>
       }
-    </ul>
+    </div>
   </div>
 
   <section class="stack" [attr.aria-label]="section.tableLabel">
@@ -33,18 +38,21 @@
       @for (area of areas(); track area.name) {
         <div class="area">
           <h3 class="area-name">{{ area.name }}</h3>
-          <ul class="area-skills" role="list">
+          <ul class="area-skills tags" role="list">
             @for (skill of area.skills; track skill.name) {
               <li>
                 @if (skill.used) {
-                  <button type="button" class="skill" [attr.aria-pressed]="skill.name === picked().name" (click)="pick(skill)">{{ skill.name }}</button>
+                  <button type="button" class="skill tag" [attr.aria-pressed]="skill.name === picked().name" (click)="pick(skill)">{{ skill.name }}</button>
                 } @else {
-                  <span class="skill">{{ skill.name }}</span>
+                  <span class="skill tag is-unused">{{ skill.name }}</span>
                 }
               </li>
             }
           </ul>
         </div>
+      }
+      @if (hasUnused()) {
+        <p class="areas-note">{{ section.unusedNote }}</p>
       }
     </div>
   </section>

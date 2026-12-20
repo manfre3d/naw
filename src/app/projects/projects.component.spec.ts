@@ -114,9 +114,11 @@ describe('ProjectsComponent', () => {
 
   it('names the stack, and gives no links when the project has none', () => {
     const alpha = project('Alpha');
-    expect(alpha.querySelector('.project-stack')!.textContent).toBe('Stack: Angular, Java');
+    const stack = alpha.querySelector('.tags')!;
+    expect(stack.getAttribute('aria-label')).toBe('Stack');
+    expect(Array.from(stack.querySelectorAll('li')).map((n) => n.textContent)).toEqual(['Angular', 'Java']);
     expect(alpha.querySelector('.project-links')).toBeNull();
-    expect(project('Gamma').querySelector('.project-stack')).toBeNull();
+    expect(project('Gamma').querySelector('.tags')).toBeNull();
   });
 
   it('offers the live demo and the source in a new tab, each with its icon', () => {

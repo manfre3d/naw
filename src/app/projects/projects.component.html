@@ -31,31 +31,34 @@
             <img class="project-image" [src]="project.img" [alt]="project.name" [width]="project.imgWidth"
               [height]="project.imgHeight" loading="lazy" decoding="async" />
           </div>
-          @if (project.liveUrl || project.link || project.tags?.length) {
-            <div class="foot">
-              @if (project.liveUrl || project.link) {
-                <p class="project-links">
-                  @if (project.liveUrl) {
-                    <a class="btn-primary" [href]="project.liveUrl" target="_blank"
-                      rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ section.liveDemoLabel }}<app-icon name="external" /></a>
-                  }
-                  @if (project.link) {
-                    <a class="btn-outline" [href]="project.link" target="_blank"
-                      rel="noopener noreferrer" [attr.aria-describedby]="nameId"><app-icon name="github" />{{ section.linkLabel }}</a>
-                  }
-                </p>
+          @if (project.liveUrl || project.link) {
+            <p class="project-links">
+              @if (project.liveUrl) {
+                <a class="btn-primary" [href]="project.liveUrl" target="_blank"
+                  rel="noopener noreferrer" [attr.aria-describedby]="nameId">{{ section.liveDemoLabel }}<app-icon name="external" /></a>
               }
-              @if (project.tags?.length) {
-                <p class="project-stack"><span class="visually-hidden">{{ section.stackLabel }}: </span>{{ project.tags!.join(', ') }}</p>
+              @if (project.link) {
+                <a class="btn-outline" [href]="project.link" target="_blank"
+                  rel="noopener noreferrer" [attr.aria-describedby]="nameId"><app-icon name="github" />{{ section.linkLabel }}</a>
               }
-            </div>
+            </p>
           }
         </div>
       </div>
       <div class="beats">
-        <section class="beat"><h4 class="caption">{{ section.caseLabel }}</h4><p class="beat-text">{{ project.case }}</p></section>
-        <section class="beat"><h4 class="caption">{{ section.whatLabel }}</h4><p class="beat-text">{{ project.what }}</p></section>
-        <section class="beat"><h4 class="caption">{{ section.howLabel }}</h4><p class="beat-text">{{ project.how }}</p></section>
+        <section class="beat"><h4 class="panel-label">{{ section.caseLabel }}</h4><p class="beat-text">{{ project.case }}</p></section>
+        <section class="beat"><h4 class="panel-label">{{ section.whatLabel }}</h4><p class="beat-text">{{ project.what }}</p></section>
+        <section class="beat">
+          <h4 class="panel-label">{{ section.howLabel }}</h4>
+          <p class="beat-text">{{ project.how }}</p>
+          @if (project.tags?.length) {
+            <ul class="tags" role="list" [attr.aria-label]="section.stackLabel">
+              @for (tag of project.tags; track tag) {
+                <li class="tag">{{ tag }}</li>
+              }
+            </ul>
+          }
+        </section>
       </div>
     </article>
   }

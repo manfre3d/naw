@@ -4,7 +4,7 @@
 
   <header class="head">
     <h2 class="section-title is-lettered" [id]="section.id + '-title'" tabindex="-1">{{ section.title }}</h2>
-    <p class="caption">{{ section.lead }}</p>
+    <p class="panel-label">{{ section.lead }}</p>
   </header>
 
   <ol class="steps" role="list">
@@ -15,8 +15,13 @@
         }
         <p class="caption">{{ item.period }}</p>
         <h3 class="degree">{{ item.degree }}</h3>
-        <p>{{ item.institution }}, {{ item.location }}</p>
-        <p class="result">{{ item.result }}@if (item.resultNote) {{{ ' ' }}<small>{{ item.resultNote }}</small>}</p>
+        <p class="place">{{ item.institution }}, {{ item.location }}</p>
+        @if (item.duration) {
+          <p>{{ item.duration }}</p>
+        }
+        @if (item.result) {
+          <p class="result">{{ item.result }}@if (item.resultNote) {{{ ' ' }}<small>{{ item.resultNote }}</small>}</p>
+        }
         <p>{{ item.description }}</p>
       </li>
     }

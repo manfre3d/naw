@@ -68,7 +68,7 @@ p { margin: 0; }
     font-size: var(--title);
     color: var(--color-paper);
   }
-  .caption {
+  .panel-label {
     margin-top: calc(2.5 * var(--u) - 0.5rem);
     font-size: clamp(1rem, 2.2 * var(--u), 1.75rem);
   }
@@ -80,7 +80,7 @@ p { margin: 0; }
     padding: 0.75rem 0.875rem 0;
 
     .section-title { font-size: clamp(3rem, 17.5vw, 6rem); }
-    .caption {
+    .panel-label {
       margin-top: 0.5rem;
       font-size: 0.9375rem;
     }
@@ -143,7 +143,7 @@ p { margin: 0; }
     > :last-child { text-wrap: pretty; }
     .caption { font-size: 1em; }
     // A result and its note hold one line.
-    .result { font-size: min(3.25em, (var(--narrow) - 2 * var(--pad)) / 5.2); }
+    .result { font-size: min(2em, (var(--narrow) - 2 * var(--pad)) / 5.2); }
 
     // The latest: larger, its text beside the subject's legs.
     &:nth-child(1) {
@@ -152,8 +152,8 @@ p { margin: 0; }
       padding-left: calc(var(--subject-w) + 2 * var(--pad));
       border-right: 0;
 
-      .degree { font-size: clamp(1.25rem, 2vw, 1.75em); }
-      .result { font-size: min(7em, (var(--wide) - var(--subject-w) - 3 * var(--pad)) / 3); }
+      .degree { font-size: clamp(1.375rem, 2.5vw, 2.375em); }
+      .result { font-size: 2.75em; }
     }
     &:nth-child(2) { --height: calc(58 * var(--u)); }
     &:nth-child(3) { --height: calc(53 * var(--u)); }
@@ -195,16 +195,15 @@ p { margin: 0; }
   font-size: 1.375rem;
 
   @media #{$spread} {
-    font-size: 1.25em;
+    font-size: 1.4em;
     text-wrap: balance;
   }
 }
 
+.place { font-weight: 600; }
+
 .result {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  line-height: 1;
-  color: var(--color-accent-solid);
+  font-size: 2rem;
 
   small {
     font-size: 0.54em;

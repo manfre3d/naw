@@ -83,7 +83,7 @@ hr {
   --color-text:         var(--color-ink);  // 18:1 on paper, 9:1 on the sky
   --color-muted:        #454A5C;  // 8.7:1 on paper; not on the sky
 
-  // Sun: chrome (bars, controls), the active place, captions
+  // Sun: the bars and the dates
   --color-sun:          #FFE03A;
   --color-sun-dots:     #F7C21B;
 
@@ -94,7 +94,7 @@ hr {
   --color-sun-disc:     #FFD21F;
   --color-beam:         #F26A1B;
 
-  // Accent: red, for links and the primary action
+  // Accent: red, for links, the primary action, what is picked and the results
   --color-accent:       #C8102E;
   --color-accent-text:  #B3101B;  // red as text on paper, 7:1
   --color-accent-solid: #C8102E;
@@ -105,6 +105,7 @@ hr {
   --line:      4px;
   --line-thin: 3px;
   --shadow:    8px 8px 0 var(--color-ink);
+  --shadow-press: 3px 3px 0 var(--color-ink);  // under what can be pressed
 
   // Corners are square; buttons keep a hair of radius.
   --radius-sm: 2px;
@@ -290,7 +291,8 @@ a {
   }
 }
 
-// A caption box: when, where, what this panel is.
+// Each kind of information has one look, on every page.
+// When: the yellow box. Yellow is for dates and the bars only.
 .caption {
   display: inline-block;
   margin: 0;
@@ -301,8 +303,46 @@ a {
   font-weight: 800;
 }
 
+// What this panel is: white on ink.
+.panel-label {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 12px;
+  background-color: var(--color-ink);
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--color-paper);
+}
+
+// Technologies: one tile each.
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.05em 0.45em;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-surface-2);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+// A result: large, in red.
+.result {
+  font-family: var(--font-display);
+  line-height: 1;
+  color: var(--color-accent-solid);
+}
+
 // ── CTA buttons ──────────────────────────────────────────────────────────────
-// Primary (red fill) and outline. Both turn ink or sun on hover.
+// Primary (red fill) and outline. Both turn ink or sun on hover. What can be pressed
+// stands on a hard shadow.
 .btn-primary,
 .btn-outline {
   display: inline-flex;
@@ -317,6 +357,8 @@ a {
   font-size: var(--text-base);
   white-space: nowrap;
   transition: background-color var(--transition-fast), color var(--transition-fast);
+
+  &:not(:focus-visible) { box-shadow: var(--shadow-press); }
 }
 
 .btn-primary {
@@ -481,6 +523,39 @@ a {
   &::view-transition-old(bar) { display: none; }
   &::view-transition-new(.page),
   &::view-transition-new(bar) { animation: none; }
+
+  // An employer's band is drawn here again: the line keeps its weight as the width changes.
+  &::view-transition-group(.band),
+  &::view-transition-group(.band-label) {
+    z-index: 3;
+    animation-duration: 460ms;
+    animation-timing-function: var(--ease-turn);
+  }
+  &::view-transition-group(.band) {
+    box-sizing: border-box;
+    border: var(--line) solid var(--color-ink);
+    background-color: var(--color-paper);
+
+    // Dates over name.
+    @media #{$spread} and (max-width: 1240px) {
+      background-image: linear-gradient(var(--color-sun) calc(50% - var(--line-thin)), var(--color-ink) 0 50%, transparent 0);
+    }
+  }
+  &::view-transition-image-pair(.band) { display: none; }
+  // At its own size, cut by the width it has reached.
+  &::view-transition-group(.band-label) { overflow: clip; }
+  &::view-transition-old(.band-label),
+  &::view-transition-new(.band-label) {
+    width: auto;
+    max-width: none;
+    height: auto;
+    mix-blend-mode: normal;
+  }
+  &::view-transition-old(.band-label) {
+    z-index: 1;
+    animation: fade-out 120ms ease-out forwards;
+  }
+  &::view-transition-new(.band-label) { animation: none; }
 
   &::view-transition-group(.client) {
     clip-path: var(--cut);

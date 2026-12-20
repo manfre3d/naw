@@ -7,10 +7,15 @@ import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
 
 interface Engagement extends ExperienceProject {
   slug: string;
-  employer: ExperienceElement;
 }
 
-// A strip of panels, one per client, latest first: all in sight, one of them open,
+// An employer with the clients served there.
+interface Job extends ExperienceElement {
+  clients: Engagement[];
+}
+
+// A strip of panels, one per client, latest first, under a band per employer with the
+// dates: all in sight, one of them open,
 // addressed #experience/<client>. Opening a client rewrites the address in place,
 // adding no history entry.
 @Component({
@@ -27,11 +32,14 @@ export class ExperienceComponent {
   private readonly turn = inject(PageTurn);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  protected readonly engagements = computed<Engagement[]>(() =>
-    this.subDescriptor().elements.flatMap((employer) =>
-      employer.projects.map((project) => ({ ...project, slug: slugify(project.client), employer }))
-    )
+  private readonly employers = computed<Job[]>(() =>
+    this.subDescriptor().elements.map((employer) => ({
+      ...employer,
+      clients: employer.projects.map((project) => ({ ...project, slug: slugify(project.client) }))
+    }))
   );
+
+  private readonly engagements = computed(() => this.employers().flatMap((job) => job.clients));
 
   // The client the address names, if any.
   private readonly addressed = computed(() => {
@@ -40,6 +48,10 @@ export class ExperienceComponent {
   });
 
   protected readonly active = computed(() => this.addressed() || (this.engagements()[0]?.slug ?? ''));
+
+  protected readonly jobs = computed(() =>
+    this.employers().map((job) => ({ ...job, hasOpen: job.clients.some((e) => e.slug === this.active()) }))
+  );
 
   constructor() {
     // Where the panels are in a column, a client opened by a link may be below it, and one opened

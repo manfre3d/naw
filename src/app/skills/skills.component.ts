@@ -15,8 +15,8 @@ interface Work {
 
 // Pick a technology and the work it was used in lights up: the clients whose stack
 // (Experience) and the projects whose tags (Projects) name it, each linked to its
-// page. The core skills are large; every other one is in the table by area, as plain
-// text when no work on the site names it.
+// page. The core skills are large; every other one is in the table by area, dashed
+// and not a button when no work on the site names it.
 @Component({
   selector: 'app-skills',
   standalone: true,
@@ -59,9 +59,16 @@ export class SkillsComponent {
     }));
   });
 
-  protected readonly works = computed(() =>
-    [...this.clients(), ...this.projects()].map((work) => ({ ...work, lit: uses(work, this.picked()) }))
-  );
+  // Paid work and side projects, told apart.
+  protected readonly groups = computed(() => {
+    const { clientsLabel, projectsLabel } = this.subDescriptor();
+    return [
+      { label: clientsLabel, works: this.clients() },
+      { label: projectsLabel, works: this.projects() }
+    ]
+      .filter((group) => group.works.length)
+      .map((group) => ({ ...group, works: group.works.map((work) => ({ ...work, lit: uses(work, this.picked()) })) }));
+  });
 
   protected readonly areas = computed(() => {
     const works = [...this.clients(), ...this.projects()];
@@ -74,14 +81,14 @@ export class SkillsComponent {
     }));
   });
 
-  // "3 clients in production and 2 side projects: Avio Aero, ..."
+  protected readonly hasUnused = computed(() => this.areas().some((area) => area.skills.some((skill) => !skill.used)));
+
+  // "3 clients in production and 2 side projects": which ones, the pictures say.
   protected readonly summary = computed(() => {
     const labels = this.subDescriptor().evidence;
     const clients = this.clients().filter((w) => uses(w, this.picked()));
     const projects = this.projects().filter((w) => uses(w, this.picked()));
-    const counts = [count(clients, labels.client, labels.clients), count(projects, labels.project, labels.projects)].filter(Boolean);
-    if (!counts.length) return '';
-    return `${counts.join(` ${labels.and} `)}: ${[...clients, ...projects].map((w) => w.label).join(', ')}`;
+    return [count(clients, labels.client, labels.clients), count(projects, labels.project, labels.projects)].filter(Boolean).join(` ${labels.and} `);
   });
 
   protected pick({ name, uses }: CoreSkill): void {

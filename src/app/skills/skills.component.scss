@@ -12,12 +12,12 @@
   @media #{$spread} {
     --body: clamp(0.9375rem, min(1.1vw, 2.1svh), 1.75rem);
     // A taller target as the window allows.
-    --skill-y: clamp(0.125rem, 2.6svh - 0.8rem, 0.6875rem);
+    --skill-y: clamp(0rem, 1.6svh - 0.6rem, 0.4375rem);
     display: grid;
     grid-template: auto auto 1fr auto / minmax(0, 48fr) minmax(0, 52fr);
     gap: 0.75rem var(--space-4);
   }
-  @media #{$spread} and (max-width: 1200px) { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+  @media #{$spread} and (max-width: 1320px) { grid-template-columns: minmax(0, 50fr) minmax(0, 50fr); }
 
   @media #{$strip} { gap: 0.625rem; }
 }
@@ -52,7 +52,7 @@
 }
 
 .core-skill {
-  min-height: max(2.75rem, 10.5svh - 0.75rem);
+  min-height: max(2.75rem, 15svh - 2.9rem);
   padding: 0.25rem 1rem;
   border: var(--line) solid var(--color-ink);
   background-color: var(--color-paper);
@@ -62,11 +62,11 @@
   text-align: left;
   color: var(--color-text);
 
+  &:not(:focus-visible) { box-shadow: var(--shadow-press); }
   &:hover { background-color: var(--color-surface-2); }
 
   &[aria-pressed='true'] {
     background-color: var(--color-accent-solid);
-    box-shadow: 6px 6px 0 var(--color-ink);
     color: var(--color-on-accent);
   }
 
@@ -74,27 +74,45 @@
     min-height: 3.5rem;
     padding: 0.25rem 0.75rem;
     font-size: 1.5rem;
-
-    &[aria-pressed='true'] { box-shadow: 4px 4px 0 var(--color-ink); }
   }
+}
+
+// Paid work above, side projects below.
+.groups {
+  display: grid;
+  gap: 0.25rem;
+
+  @media #{$spread} {
+    grid-area: 2 / 2 / span 2;
+    grid-template-rows: auto 1fr auto 1fr;
+    min-height: min-content;
+  }
+}
+
+.group-name {
+  margin: 0;
+  font-size: calc(1.1 * var(--body, 1rem));
+
+  .works + & { margin-top: 0.5rem; }
 }
 
 .works {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 
-  @media #{$spread} {
-    grid-area: 2 / 2 / span 2;
-    grid-auto-rows: 1fr;
-    min-height: min-content;
-  }
   @media #{$spread} and (max-width: 1200px) { column-gap: 0.5rem; }
   @media #{$strip} { gap: 0.5rem; }
-  @media (max-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  // Two in a row, an odd one at the end across both.
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
 }
 
 .work {
@@ -106,6 +124,9 @@
   border: var(--line) solid var(--color-ink);
   background-color: var(--color-paper);
 
+  &:not(:focus-visible) { box-shadow: var(--shadow-press); }
+
+  @media #{$spread} { min-height: 5.5rem; }
   @media #{$strip} { min-height: 6.5rem; }
 }
 
@@ -139,7 +160,6 @@
   color: var(--color-muted);
 
   .is-lit > & {
-    background-color: var(--color-sun);
     font-weight: 800;
     color: var(--color-ink);
   }
@@ -190,7 +210,7 @@
   @media #{$spread} {
     grid-area: 4 / 2;
     align-content: center;
-    min-height: calc(3 * 1.35 * 1.1 * var(--body) + 1.25rem);
+    min-height: calc(2 * 1.35 * 1.1 * var(--body) + 0.75rem);
     padding: 0.375rem 1rem;
     border: var(--line) solid var(--color-ink);
     background-color: var(--color-paper);
@@ -218,7 +238,8 @@
     // Across a flexible row an item has no minimum of its own: without it, larger text spills.
     min-height: min-content;
     align-content: space-evenly;
-    padding: 0.25rem 1rem;
+    row-gap: 0.25rem;
+    padding: 0.25rem 0.875rem;
     border: var(--line) solid var(--color-ink);
     background-color: var(--color-paper);
   }
@@ -233,7 +254,7 @@
 .area {
   @media #{$spread} {
     display: grid;
-    grid-template-columns: calc(7 * var(--body)) minmax(0, 1fr);
+    grid-template-columns: calc(6.75 * var(--body)) minmax(0, 1fr);
   }
 }
 
@@ -249,38 +270,43 @@
 }
 
 .area-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.125rem;
-  margin: 0 0 0 -0.25rem;
-  padding: 0;
-  list-style: none;
+  gap: 0.25rem 0.3125rem;
+
+  @media #{$strip} { gap: 0.5rem; }
 }
 
+// A tile that can be pressed stands on its shadow; a dashed one only informs.
 .skill {
   display: block;
-  padding: var(--skill-y) 0.25rem;
-  border: 0;
-  background: none;
+  padding: var(--skill-y) 0.3125rem;
+  background-color: var(--color-paper);
   font-size: var(--body);
-  line-height: 1.4;
-  white-space: nowrap;
+  line-height: 1.3;
   color: var(--color-text);
 
   &:is(button) {
-    text-decoration: underline var(--color-accent) 2px;
-    text-underline-offset: 4px;
-
-    &:hover { background-color: var(--color-sun); }
+    &:not(:focus-visible) { box-shadow: 2px 2px 0 var(--color-ink); }
+    &:hover { background-color: var(--color-surface-2); }
     &[aria-pressed='true'] {
       background-color: var(--color-accent-solid);
-      text-decoration: none;
       color: var(--color-on-accent);
     }
   }
 
+  &.is-unused {
+    border-style: dashed;
+    border-color: var(--color-muted);
+    color: var(--color-muted);
+  }
+
   @media #{$strip} {
-    padding: 0.6875rem 0.375rem;
+    padding: 0.625rem;
     font-size: 1rem;
   }
+}
+
+.areas-note {
+  margin: 0;
+  font-size: max(0.9375rem, 0.9 * var(--body, 1rem));
+  color: var(--color-muted);
 }

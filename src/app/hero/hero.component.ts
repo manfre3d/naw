@@ -3,7 +3,7 @@ import { HeroSection } from '../models/descriptor.model';
 import { SceneState } from '../scene/scene-state.service';
 
 // The Profile topic of the stage: a small sheet over the scene, which draws the
-// name. The intro and the main action follow the scene's time: by day the CV,
+// name. The facts and the main action follow the scene's time: by day the CV,
 // at night the projects; the other of the two stays one link away.
 @Component({
   selector: 'app-hero',
