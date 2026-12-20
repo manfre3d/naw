@@ -251,6 +251,12 @@ p { margin: 0; }
   }
 }
 
+// LinkedIn's own file, as its brand rules ask: never redrawn or recoloured.
+.channel-mark {
+  width: auto;
+  height: 1em;
+}
+
 // Where an address fits on one line; elsewhere the name of the channel is enough.
 .channel-text {
   display: none;
