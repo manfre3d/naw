@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Manfredi Piraino · Software Engineer</title>
+    <title>Manfredi Piraino · Full Stack Software Engineer</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#4CC3EE" />
 
     <!-- Primary description (updated dynamically per language) -->
-    <meta name="description" content="Portfolio of Manfredi Piraino, Consultant Software Engineer at Blue Reply. Specialised in Angular, Spring Boot, cloud microservices, and enterprise-grade applications." />
+    <meta name="description" content="Full stack software engineer at Blue Reply: Angular, TypeScript, Java and Spring Boot for aerospace, insurance and banking. Projects, experience and CV." />
 
     <!-- Canonical -->
     <link rel="canonical" href="https://manfredipiraino.com/" />
@@ -24,9 +24,10 @@
     <meta property="og:type"        content="website" />
     <meta property="og:site_name"   content="Manfredi Piraino" />
     <meta property="og:locale"      content="en_GB" />
+    <meta property="og:locale:alternate" content="it_IT" />
     <meta property="og:url"         content="https://manfredipiraino.com/" />
-    <meta property="og:title"       content="Manfredi Piraino · Software Engineer" />
-    <meta property="og:description" content="Consultant Software Engineer at Blue Reply. Angular, Spring Boot, cloud microservices, enterprise applications." />
+    <meta property="og:title"       content="Manfredi Piraino · Full Stack Software Engineer" />
+    <meta property="og:description" content="Full stack software engineer at Blue Reply: Angular, TypeScript, Java and Spring Boot for aerospace, insurance and banking. Projects, experience and CV." />
     <meta property="og:image"       content="https://manfredipiraino.com/assets/og_image_mp.jpg" />
     <meta property="og:image:type"   content="image/jpeg" />
     <meta property="og:image:width"  content="1200" />
@@ -35,39 +36,64 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content="Manfredi Piraino · Software Engineer" />
-    <meta name="twitter:description" content="Consultant Software Engineer at Blue Reply. Angular, Spring Boot, cloud microservices, enterprise applications." />
+    <meta name="twitter:title"       content="Manfredi Piraino · Full Stack Software Engineer" />
+    <meta name="twitter:description" content="Full stack software engineer at Blue Reply: Angular, TypeScript, Java and Spring Boot for aerospace, insurance and banking. Projects, experience and CV." />
     <meta name="twitter:image"       content="https://manfredipiraino.com/assets/og_image_mp.jpg" />
+    <meta name="twitter:image:alt"   content="Manfredi Piraino, Full Stack Software Engineer, as a comic character, sitting on a steel beam above Rome" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Manfredi Piraino",
-      "jobTitle": "Consultant Software Engineer",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Blue Reply"
-      },
-      "url": "https://manfredipiraino.com/",
-      "image": "https://manfredipiraino.com/assets/og_image_mp.jpg",
-      "email": "manfredipiraino@gmail.com",
-      "sameAs": [
-        "https://github.com/manfre3d",
-        "https://www.linkedin.com/in/manfredi-piraino"
-      ],
-      "knowsAbout": [
-        "Angular", "TypeScript", "Spring Boot", "Java",
-        "Microservices", "Apache Kafka", "Apache Camel",
-        "Docker", "Kubernetes", "AWS", "Azure", "OpenShift",
-        "Cloud Computing", "Enterprise Software"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://manfredipiraino.com/#website",
+          "url": "https://manfredipiraino.com/",
+          "name": "Manfredi Piraino",
+          "inLanguage": ["en", "it"]
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://manfredipiraino.com/#page",
+          "url": "https://manfredipiraino.com/",
+          "name": "Manfredi Piraino · Full Stack Software Engineer",
+          "isPartOf": { "@id": "https://manfredipiraino.com/#website" },
+          "mainEntity": { "@id": "https://manfredipiraino.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://manfredipiraino.com/#person",
+          "name": "Manfredi Piraino",
+          "givenName": "Manfredi",
+          "familyName": "Piraino",
+          "jobTitle": "Full Stack Software Engineer",
+          "description": "Full stack software engineer at Blue Reply: Angular, TypeScript, Java and Spring Boot for aerospace, insurance and banking. Projects, experience and CV.",
+          "worksFor": { "@type": "Organization", "name": "Blue Reply" },
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Università Pegaso" },
+            { "@type": "EducationalOrganization", "name": "Boolean Careers" }
+          ],
+          "url": "https://manfredipiraino.com/",
+          "image": "https://manfredipiraino.com/assets/og_image_mp.jpg",
+          "email": "manfredipiraino@gmail.com",
+          "sameAs": [
+            "https://github.com/manfre3d",
+            "https://www.linkedin.com/in/manfredi-piraino"
+          ],
+          "knowsAbout": [
+            "Angular", "TypeScript", "Java", "Spring Boot",
+            "Microservices", "Apache Camel", "Apache Kafka",
+            "Docker", "OpenShift", "CI/CD", "AI agents"
+          ]
+        }
       ]
     }
     </script>
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   </head>
   <body>

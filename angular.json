@@ -28,6 +28,7 @@
             "assets": [
               "src/favicon.ico",
               "src/favicon.svg",
+              "src/favicon-192.png",
               "src/apple-touch-icon.png",
               "src/assets",
               "src/robots.txt",
@@ -108,6 +109,7 @@
             "assets": [
               "src/favicon.ico",
               "src/favicon.svg",
+              "src/favicon-192.png",
               "src/apple-touch-icon.png",
               "src/assets",
               "src/robots.txt",

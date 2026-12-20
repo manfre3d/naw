@@ -7,18 +7,17 @@ import { LanguageService } from '../services/language.service';
 import descriptorEn from '../../descriptor.en.json';
 import descriptorIt from '../../descriptor.it.json';
 
+// The English texts are also in index.html, for whoever reads the page without running it.
 const META = {
   en: {
-    title:         'Manfredi Piraino · Software Engineer',
-    description:   'Portfolio of Manfredi Piraino, Consultant Software Engineer at Blue Reply. Specialised in Angular, Spring Boot, cloud microservices, and enterprise-grade applications.',
-    ogDescription: 'Consultant Software Engineer at Blue Reply. Angular, Spring Boot, cloud microservices, enterprise applications.',
-    locale:        'en_GB',
+    title:       'Manfredi Piraino · Full Stack Software Engineer',
+    description: 'Full stack software engineer at Blue Reply: Angular, TypeScript, Java and Spring Boot for aerospace, insurance and banking. Projects, experience and CV.',
+    locale:      'en_GB',
   },
   it: {
-    title:         'Manfredi Piraino · Software Engineer',
-    description:   'Portfolio di Manfredi Piraino, Consultant Software Engineer in Blue Reply. Specializzato in Angular, Spring Boot, microservizi cloud e applicazioni enterprise.',
-    ogDescription: 'Consultant Software Engineer in Blue Reply. Angular, Spring Boot, microservizi cloud, applicazioni enterprise.',
-    locale:        'it_IT',
+    title:       'Manfredi Piraino · Full Stack Software Engineer',
+    description: 'Full stack software engineer in Blue Reply: Angular, TypeScript, Java e Spring Boot per aerospazio, assicurazioni e banche. Progetti, esperienza e CV.',
+    locale:      'it_IT',
   },
 };
 
@@ -50,10 +49,11 @@ export class HomeComponent {
       this.titleService.setTitle(m.title);
       this.metaService.updateTag({ name: 'description',         content: m.description });
       this.metaService.updateTag({ property: 'og:title',        content: m.title });
-      this.metaService.updateTag({ property: 'og:description',  content: m.ogDescription });
+      this.metaService.updateTag({ property: 'og:description',  content: m.description });
       this.metaService.updateTag({ property: 'og:locale',       content: m.locale });
+      this.metaService.updateTag({ property: 'og:locale:alternate', content: META[lang === 'en' ? 'it' : 'en'].locale });
       this.metaService.updateTag({ name: 'twitter:title',       content: m.title });
-      this.metaService.updateTag({ name: 'twitter:description', content: m.ogDescription });
+      this.metaService.updateTag({ name: 'twitter:description', content: m.description });
     });
   }
 }
