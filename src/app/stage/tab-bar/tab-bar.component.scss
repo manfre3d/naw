@@ -1,72 +1,49 @@
-:host {
-  display: block;
-}
+:host { display: block; }
 
 .tabs {
+  box-sizing: border-box;
   height: var(--tabbar-h);
   padding-bottom: env(safe-area-inset-bottom);
-  background-color: var(--color-bg);
-  border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-top: var(--line) solid var(--color-ink);
+  background-color: var(--color-sun);
 }
 
+// Tabs share the width by the length of their label: five fit at 320px.
 .tabs-list {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
+  display: flex;
   height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  > li { flex: 1 1 auto; }
 }
 
 .tab {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  gap: 2px;
   height: 100%;
-  color: color-mix(in srgb, var(--color-text) 68%, transparent);
-  font-size: 0.71875rem;
-  font-weight: 500;
+  border-top: 4px solid transparent;
+  font-size: var(--text-xs);
+  font-weight: 800;
   line-height: 1.2;
-
-  &:hover { color: var(--color-text); }
-
-  &:focus-visible { outline-offset: -4px; }
-
-  &[aria-current='page'] {
-    color: var(--color-accent-text);
-    font-weight: 600;
-
-    // The 2px mark on top of the active tab, over the bar's edge.
-    &::before {
-      content: '';
-      position: absolute;
-      top: -1px;
-      left: 28%;
-      right: 28%;
-      height: 2px;
-      border-radius: 0 0 2px 2px;
-      background-color: var(--color-accent);
-    }
-  }
-
-  // Five labels down to 320px: the longest ("Competenze") still fits whole.
-  @media (max-width: 370px) {
-    font-size: 0.625rem;
-    letter-spacing: -0.01em;
-  }
-}
-
-.tab-icon {
-  font-size: 1.375rem;
-}
-
-.tab-label {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+
+  &:hover { background-color: var(--color-paper); }
+
+  &:focus-visible {
+    outline-offset: -4px;
+    box-shadow: none;
+  }
+
+  // The open topic: a paper tab hanging from a thicker line.
+  &[aria-current='page'] {
+    border-top-color: var(--color-ink);
+    background-color: var(--color-paper);
+  }
 }
+
+.tab-icon { font-size: 1.375rem; }

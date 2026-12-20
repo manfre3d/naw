@@ -1,0 +1,53 @@
+@use '../stage/layout' as *;
+
+.controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.chip {
+  font-size: var(--bar-text, var(--text-base));
+
+  @media #{$wide-medium} { padding-inline: 0.5rem; }
+  @media #{$stacked} { padding-inline: 0.625rem; }
+}
+
+.icon {
+  display: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.5rem;
+}
+
+svg.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@mixin icon-only {
+  position: relative;
+  min-width: calc(2.75rem + 2 * var(--line));
+  padding-inline: 0;
+
+  .icon { display: flex; }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.pause {
+  @media #{$wide-medium} { @include icon-only; }
+  @media #{$stacked-narrow} { @include icon-only; }
+}
+
+.time {
+  @media #{$wide-small} { @include icon-only; }
+}

@@ -18,31 +18,33 @@ describe('HeroComponent', () => {
     state = TestBed.inject(SceneState);
   });
 
+  const bio = () => el.querySelector('.hero-bio > :not(.is-off)')?.textContent?.trim();
+
   it('renders the full name as the focusable h1 the stage moves to', () => {
     const h1 = el.querySelector('h1')!;
     expect(h1.textContent?.trim()).toBe('Manfredi Piraino');
-    expect(h1.querySelector('.hero-first')?.textContent?.trim()).toBe('Manfredi');
-    expect(h1.querySelector('.hero-last')?.textContent?.trim()).toBe('Piraino');
     expect(h1.id).toBe('home-title');
     expect(h1.getAttribute('tabindex')).toBe('-1');
   });
 
-  it('by day leads with the CV download and the email', () => {
-    expect(el.querySelector('.hero-bio')?.textContent?.trim()).toBe('Bio by day');
-    const cta = el.querySelector('.hero-cta')!;
+  it('by day leads with the CV download and the email, the projects one link away', () => {
+    expect(bio()).toBe('Bio by day');
+    const cta = el.querySelector('.btn-primary')!;
     expect(cta.getAttribute('href')).toBe('assets/cv.pdf');
     expect(cta.hasAttribute('download')).toBeTrue();
-    expect(el.querySelector('.hero-email')?.getAttribute('href')).toBe('mailto:me@example.com');
-    expect(el.querySelector('.hero-cv a')).toBeNull();
+    expect(el.querySelector('.btn-outline')?.getAttribute('href')).toBe('mailto:me@example.com');
+    expect(el.querySelector('.hero-more')?.getAttribute('href')).toBe('#projects');
   });
 
   it('at night leads with the projects and keeps the CV one link away', () => {
     state.night.set(true);
     fixture.detectChanges();
-    expect(el.querySelector('.hero-bio')?.textContent?.trim()).toBe('Bio at night');
-    const cta = el.querySelector('.hero-cta')!;
+    expect(bio()).toBe('Bio at night');
+    const cta = el.querySelector('.btn-primary')!;
     expect(cta.getAttribute('href')).toBe('#projects');
     expect(cta.hasAttribute('download')).toBeFalse();
-    expect(el.querySelector('.hero-cv a')?.getAttribute('href')).toBe('assets/cv.pdf');
+    const more = el.querySelector('.hero-more')!;
+    expect(more.getAttribute('href')).toBe('assets/cv.pdf');
+    expect(more.hasAttribute('download')).toBeTrue();
   });
 });

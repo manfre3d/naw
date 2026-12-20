@@ -1,5 +1,5 @@
 <div class="lang" role="group" [attr.aria-label]="groupLabel()">
-  @for (l of languages; track l.code; let last = $last) {
+  @for (l of languages; track l.code) {
     <button
       type="button"
       class="lang-btn"
@@ -8,8 +8,5 @@
       [attr.aria-current]="langService.currentLang() === l.code ? 'true' : null"
       (click)="langService.setLang(l.code)"
     >{{ l.short }}</button>
-    @if (!last) {
-      <span class="lang-sep" aria-hidden="true">/</span>
-    }
   }
 </div>

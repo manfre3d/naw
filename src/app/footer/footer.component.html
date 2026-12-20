@@ -5,15 +5,4 @@
       <li><a [href]="item.link">{{ item.description }}</a></li>
     }
   </ul>
-  @if (links().length) {
-    <ul class="footer-links footer-profiles" role="list">
-      @for (item of links(); track item.href) {
-        @if (item.href.startsWith('mailto:')) {
-          <li><a [href]="item.href">{{ item.label }}</a></li>
-        } @else {
-          <li><a [href]="item.href" target="_blank" rel="noopener noreferrer">{{ item.label }}</a></li>
-        }
-      }
-    </ul>
-  }
 </footer>

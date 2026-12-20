@@ -1,35 +1,25 @@
 @use 'layout' as *;
 
-// One screen. The scene fills the viewport behind everything; the top bar
-// (and, compact, the tab bar) are fixed over it. The open topic sits in a
-// column on the left, centred in the height the bars leave; a topic taller
-// than that scrolls the page, the bars stay. Profile takes the whole screen.
-// --stage-h is the height a topic has to itself: the hero fills it.
+// One screen. The scene fills the viewport behind everything, the bars are
+// fixed over it, and the open topic is a sheet: wide, on the left, under the
+// bar; compact, full width, rising over the scene from 42% of the screen. A
+// sheet taller than the screen scrolls the page; the scene and the bars stay.
+// --stage-h is the height above the tab bar: Profile fills it.
 :host {
   display: block;
-  --stage-x: clamp(1.25rem, 4.45vw, 4rem);
-  --stage-top: calc(var(--header-h) + clamp(var(--space-5), 5.3vh, var(--space-7)));
-  --stage-bottom: var(--space-7);
-  --stage-h: 100vh;
-  --hero-h: clamp(18rem, var(--stage-h), 52rem);
+  --stage-top: var(--header-h);
+  --stage-h: 100svh;
+  --sheet-pad: 2rem;
+  --sheet-from: -2rem;
 
-  @supports (height: 100svh) { --stage-h: 100svh; }
-
-  // Where a topic's text starts: past the left column where there is one.
-  --content-x: var(--stage-x);
+  @media #{$wide-medium} { --sheet-pad: 1.5rem; }
+  @media #{$wide-small} { --sheet-pad: 1rem; }
 
   @media #{$stacked} {
-    --stage-x: 1.25rem;
-    --stage-top: calc(var(--header-h) + 1.25rem);
-    --stage-bottom: calc(var(--tabbar-h) + var(--space-6));
-    --stage-h: calc(100vh - var(--tabbar-h));
-
-    @supports (height: 100svh) { --stage-h: calc(100svh - var(--tabbar-h)); }
-  }
-
-  @media #{$short-landscape} {
-    --stage-top: calc(var(--header-h) + var(--space-4));
-    --stage-bottom: var(--space-5);
+    --stage-top: max(42svh, var(--header-h));
+    --stage-h: calc(100svh - var(--tabbar-h));
+    --sheet-pad: 1.125rem;
+    --sheet-from: 0, 2rem;
   }
 }
 
@@ -47,7 +37,6 @@
   @media #{$wide} { display: none; }
 }
 
-// The scene's layer: behind every topic, under both bars.
 .stage-figure {
   position: fixed;
   inset: 0;
@@ -55,30 +44,31 @@
 }
 
 .stage-column {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: min(53.75rem, 100% - var(--content-x) - var(--stage-x));
-  min-height: var(--stage-h);
-  margin-left: var(--content-x);
-  padding-block: var(--stage-top) var(--stage-bottom);
+  // The floor keeps a readable line on small landscape screens.
+  width: min(40rem, max(44vw, 21rem));
+  margin-left: var(--stage-x);
+  padding-block: var(--stage-top) var(--space-7);
 
-  // Compact, a topic reads from the top, under the bar.
-  @media #{$stacked} { justify-content: flex-start; }
+  @media #{$stacked} {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    min-height: 100svh;
+    margin-left: 0;
+    padding-bottom: var(--tabbar-h);
+  }
 
   &.is-profile {
-    width: 100%;
-    margin: 0;
-    padding: 0;
+    width: auto;
+    margin-left: 0;
+    padding-top: 0;
 
-    // Compact: a Profile taller than the screen scrolls clear of the tab bar.
-    @media #{$stacked} { padding-bottom: var(--tabbar-h); }
+    @media #{$wide} { padding-bottom: 0; }
   }
 }
 
-// Profile's main grows to the column's height, the hero fills it.
 .stage-main {
-  .is-profile > & {
+  @media #{$stacked} {
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
@@ -89,38 +79,61 @@
   position: relative;
   z-index: 1;
   min-width: 0;
-  // A link to the panel (#topic) scrolls it to the column's top, not under the bar.
+  // A link to the panel scrolls it to its place at the top, not under the bar.
   scroll-margin-top: var(--stage-top);
 
-  &.is-hero.is-active {
-    flex: 1 0 auto;
-    min-height: var(--stage-h);
+  &.sheet {
+    padding: var(--sheet-pad);
+
+    @media #{$stacked} {
+      flex: 1 0 auto;
+      border-inline: 0;
+      border-bottom: 0;
+      box-shadow: none;
+    }
   }
+
+  &.is-hero { pointer-events: none; }
 }
 
-// The column's footer: under the Contacts topic only; wide and tall, at the
-// foot of the left column on every topic.
+// The foot of the Contacts sheet: same paper, its top rule over the sheet's edge.
 .stage-footer {
   position: relative;
   z-index: 1;
-  margin-top: 1.75rem;
+  margin-top: calc(-1 * var(--line));
+  padding: var(--space-2) var(--sheet-pad);
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow);
 
   &:not(.is-shown) { display: none; }
 
+  @media #{$stacked} {
+    margin-top: 0;
+    border-width: var(--line-thin) 0 0;
+    box-shadow: none;
+  }
+}
+
+// The sheet slides in once as its topic opens; the footer is part of it.
+.panel.sheet,
+.stage-footer.is-shown {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sheet-in var(--enter-duration) var(--ease-enter);
+  }
+}
+
+// Compact from below: sideways would open a gap at the screen's edge.
+@keyframes sheet-in {
+  from { transform: translate(var(--sheet-from)); }
 }
 
 // Compact: the switch between the two topics of a merged tab.
 .segment {
-  position: relative;
-  z-index: 1;
   display: none;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  margin-bottom: 1.125rem;
-  padding: 3px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background-color: color-mix(in srgb, var(--color-surface-2) 60%, transparent);
+  margin-bottom: 1.25rem;
+  border: var(--line) solid var(--color-ink);
 
   @media #{$stacked} { display: grid; }
 }
@@ -130,17 +143,21 @@
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  border-radius: 7px;
-  color: var(--color-muted);
-  font-size: 0.90625rem;
-  font-weight: 500;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  padding-top: 3px;
+  border-bottom: 3px solid transparent;
+  font-weight: 800;
 
-  &:hover { color: var(--color-text); }
+  + .segment-link { border-left: var(--line) solid var(--color-ink); }
+
+  &:hover { background-color: var(--color-surface-2); }
 
   &[aria-current='page'] {
-    background-color: color-mix(in srgb, var(--color-text) 10%, transparent);
-    color: var(--color-text);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 50%, transparent);
+    border-bottom-color: var(--color-ink);
+    background-color: var(--color-sun);
+  }
+
+  &:focus-visible {
+    outline-offset: -6px;
+    box-shadow: none;
   }
 }

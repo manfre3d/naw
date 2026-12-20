@@ -1,5 +1,5 @@
 @if (header()) {
-  <app-header class="stage-header" [class.is-profile]="isProfile()" [topics]="topics()" [active]="active()" [navLabel]="navLabel()" [hero]="hero()" />
+  <app-header class="stage-header" [topics]="topics()" [active]="active()" [navLabel]="navLabel()" [hero]="hero()" />
   <app-tab-bar class="stage-tabs" [tabs]="tabs()" [label]="navLabel()" />
 }
 
@@ -9,30 +9,30 @@
       <app-scene class="stage-figure" [hero]="heroSection" [view]="view()" />
     }
 
-    @if (segment(); as seg) {
-      <div class="segment" role="group" [attr.aria-label]="seg.label">
-        @for (topic of seg.topics; track topic.id) {
-          <a class="segment-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
-        }
-      </div>
-    }
-
     @for (section of panels(); track section.id) {
       <div
         class="panel"
         [class.is-active]="section.id === active()"
+        [class.sheet]="section.id === active() && section.type !== 'HERO'"
         [class.is-hero]="section.type === 'HERO'"
         [id]="section.id"
         [attr.hidden]="section.id === active() ? null : 'until-found'"
         (beforematch)="reveal(section.id)"
       >
+        @if (section.id === active() && segment(); as seg) {
+          <div class="segment" role="group" [attr.aria-label]="seg.label">
+            @for (topic of seg.topics; track topic.id) {
+              <a class="segment-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
+            }
+          </div>
+        }
         <app-dynamic-single-container [section]="section" [related]="panels()" />
       </div>
     }
   </main>
 
-  <!-- Under Contacts. -->
+  <!-- Closes the Contacts sheet; outside main, to stay the page's contentinfo. -->
   @if (footer(); as f) {
-    <app-footer class="stage-footer" [class.is-shown]="isContacts()" [subDescriptor]="f" [links]="profileLinks()" />
+    <app-footer class="stage-footer" [class.is-shown]="isContacts()" [subDescriptor]="f" />
   }
 </div>

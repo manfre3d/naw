@@ -36,22 +36,6 @@ describe('FooterComponent', () => {
     expect(links.every((a) => a.target === '')).toBeTrue();
   });
 
-  it('lists no profiles unless given', () => {
-    expect(fixture.nativeElement.querySelector('.footer-profiles')).toBeNull();
-  });
-
-  it('lists the profiles in a new tab and the email in place', () => {
-    fixture.componentRef.setInput('links', [
-      { label: 'GitHub', href: 'https://github.com/x' },
-      { label: 'Email', href: 'mailto:a@b.c' },
-    ]);
-    fixture.detectChanges();
-    const links: HTMLAnchorElement[] = Array.from(fixture.nativeElement.querySelectorAll('.footer-profiles a'));
-    expect(links.map((a) => a.textContent?.trim())).toEqual(['GitHub', 'Email']);
-    expect(links.map((a) => a.target)).toEqual(['_blank', '']);
-    expect(links[0].rel).toBe('noopener noreferrer');
-  });
-
   it('is a contentinfo footer with no nav of its own', () => {
     expect(fixture.nativeElement.querySelector('footer')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('nav')).toBeNull();

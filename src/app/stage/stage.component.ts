@@ -8,8 +8,7 @@ import { LanguageService } from '../services/language.service';
 import type { SceneView } from '../scene/scene-state.service';
 import { StageNav } from './stage-nav.service';
 import { Tab, TabBarComponent } from './tab-bar/tab-bar.component';
-import { ContactsSection, DescriptorSection, FooterSection, HeaderSection, HeroSection } from '../models/descriptor.model';
-import type { FooterLink } from '../footer/footer.component';
+import { DescriptorSection, FooterSection, HeaderSection, HeroSection } from '../models/descriptor.model';
 
 export interface Topic { id: string; label: string; }
 
@@ -23,8 +22,7 @@ const TAB_ICONS: Partial<Record<DescriptorSection['type'], IconName>> = {
 };
 
 // The whole home page on one screen: the scene behind everything, the top bar,
-// and the open topic over the scene (Profile takes the whole screen, the other
-// topics a column on the left). Every section stays in the prerendered HTML;
+// and the open topic in a sheet over the scene. Every section stays in the prerendered HTML;
 // the inactive ones are hidden="until-found", so find-in-page still reaches
 // them. The hash is the state (#topic, #topic/item): links, Back and deep
 // links all work. Compact screens swap the top nav for a bottom tab bar, where
@@ -54,7 +52,6 @@ export class StageComponent {
   header = computed(() => this.sections().find((s): s is HeaderSection => s.type === 'HEADER'));
   footer = computed(() => this.sections().find((s): s is FooterSection => s.type === 'FOOTER'));
   hero = computed(() => this.sections().find((s): s is HeroSection => s.type === 'HERO'));
-  private contacts = computed(() => this.sections().find((s): s is ContactsSection => s.type === 'CONTACTS'));
   panels = computed(() => this.sections().filter((s) => s.type !== 'HEADER' && s.type !== 'FOOTER'));
 
   topics = computed<Topic[]>(() => {
@@ -62,17 +59,6 @@ export class StageComponent {
     return (this.header()?.nav.navigationList ?? [])
       .map((item) => ({ id: item.link.replace('#', ''), label: item.description }))
       .filter((t) => ids.has(t.id));
-  });
-
-  // The left column's footer repeats the ways to reach me from Contacts (the
-  // profiles and the email, not the CV download).
-  profileLinks = computed<FooterLink[]>(() => {
-    const c = this.contacts();
-    if (!c) return [];
-    return [
-      ...c.channels.filter((ch) => !ch.download).map((ch) => ({ label: ch.label, href: ch.href })),
-      { label: 'Email', href: `mailto:${c.mail}` },
-    ];
   });
 
   // Prerendered on the first topic; the hash takes over once in the browser.
@@ -118,9 +104,11 @@ export class StageComponent {
       const fromHash = () => {
         const before = this.active();
         this.nav.setFromHash(location.hash);
-        // A new topic or item starts at its top, not where the last one was scrolled to.
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        if (this.active() !== before && !this.revealing) this.focusHeading();
+        if (this.active() !== before) {
+          // A new topic starts at its top; another item of the same one leaves the page where it is.
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          if (!this.revealing) this.focusHeading();
+        }
         this.revealing = false;
       };
       if (location.hash) {
