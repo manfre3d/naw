@@ -46,16 +46,15 @@ svg.icon {
 
 .pause {
   @media #{$wide-medium} { @include icon-only; }
-  @media #{$stacked-narrow} { @include icon-only; }
+}
+
+// On phones the same icons on every topic, beside the page's title or the switch between two.
+.chip {
+  @media #{$stacked} { @include icon-only; }
 }
 
 .time {
   @media #{$wide-small} { @include icon-only; }
-
-  // Beside the page's title, or the switch between two topics.
-  :host(.is-alone) & {
-    @media #{$stacked} { @include icon-only; }
-  }
 }
 
 // Paper, because there is nothing to press yet: the percentage, in the place and at the size

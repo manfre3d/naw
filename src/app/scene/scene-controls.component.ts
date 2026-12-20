@@ -51,7 +51,6 @@ import { SceneState } from './scene-state.service';
     <p class="visually-hidden" role="status">{{ status() }}</p>
   `,
   styleUrl: './scene-controls.component.scss',
-  host: { '[class.is-alone]': '!scene()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneControlsComponent {
