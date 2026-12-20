@@ -1,47 +1,40 @@
 # Design Tokens Reference
 
-## Token inventory (defined in `src/styles.scss`, v2)
+## Token inventory (defined in `src/styles.scss`, v3)
 
-One dark, warm palette taken from the scene. `styles.scss` is the source of truth: check it before adding a token.
+One light palette: ink, paper and flat comic colours. `styles.scss` is the source of truth, with values and contrast notes: check it before adding a token. What each kind of information looks like is in CLAUDE.md ("Styling").
 
 ### Colors
-| Token | Value | Use |
-|---|---|---|
-| `--color-bg` | `#14100D` | Ground under the scene, opaque bars |
-| `--color-surface` | `rgb(28 22 18 / 0.8)` | Cards over the dimmed scene |
-| `--color-surface-2` | `#1C1612` | Opaque inset surfaces |
-| `--color-border` / `--color-border-strong` | text at 14% / 40% | Dividers, card and control edges |
-| `--color-text` | `#F1E8DF` | Body copy (15.6:1 on bg) |
-| `--color-muted` | `#B8A99B` | Secondary text, icons (7.4:1 on a card) |
-| `--color-accent` (+ `-hover`, `-light`, `-border`, `-border-strong`) | `#F2A477` peach | Links, actions, the active place |
-| `--color-accent-text` | `#F2A477` | Accent as text |
-| `--color-accent-solid` / `--color-on-accent` | `#F2A477` / `#14100D` | Primary action fill and its text |
-| `--color-gold` / `--color-gold-glow` | `#F7C98B` | Light only: ribbons, card glint, picked outline, timeline. Never text, never a fill |
-| `--shadow-text` | | Text over the bright scene |
-
-### Spacing, type, radii
 | Token | Use |
 |---|---|
-| `--space-1` … `--space-8` | 0.25rem … 4rem spacing scale |
-| `--text-xs` … `--text-2xl` | Type scale |
-| `--text-section` | Section titles (h2) |
-| `--text-display` | The surname in the hero, nothing else |
-| `--radius-sm` / `-md` / `-lg` | 8 / 12 / 18px |
+| `--color-ink`, `--color-text`, `--color-border` | Outlines, shadows, text |
+| `--color-paper`, `--color-surface`, `--color-on-accent` | Panels, text on red |
+| `--color-surface-2` | Quiet fill inside a panel |
+| `--color-muted` | Secondary text on paper; not on the sky |
+| `--color-bg` | The sky, where no scene shows |
+| `--color-sun`, `--color-sun-dots` | The bars and the dates, nothing else |
+| `--color-accent`, `-text`, `-solid`, `-hover` | Links, the primary action, what is picked, results |
+| `--color-night`, `--color-sky`, `--color-sky-light`, `--color-sun-disc`, `--color-beam` | Grounds of the pages |
 
-### Motion
-| Token | Value | Use |
-|---|---|---|
-| `--transition-fast` / `--transition-base` | 150ms / 300ms ease | Hover, state changes |
-| `--ease-enter`, `--enter-duration`, `--stagger` | 340ms, 50ms | Topic entrance (`.enter`) |
-| `--swap-duration` | 220ms | Item switch (`.swap-in`) |
+### Lines, type, spacing
+| Token | Use |
+|---|---|
+| `--line`, `--line-thin` | Ink outlines (4px and 3px; thinner on compact screens) |
+| `--shadow`, `--shadow-press` | Hard shadow of a sheet; under what can be pressed |
+| `--radius-sm`, `--radius-md` | 2px on buttons, 0 elsewhere |
+| `--font-display`, `--font-body` | Bangers (never under 1.375rem), Albert Sans |
+| `--text-xs` … `--text-2xl`, `--text-section` | Type scale, topic titles |
+| `--space-1` … `--space-8` | 0.25rem … 4rem |
 
-### Layout
-| Token | Value | Use |
-|---|---|---|
-| `--header-h` | 64 / 56 compact / 52 short landscape | Top bar |
-| `--tabbar-h` | 0 wide, 64px + safe area compact | Compact tab bar |
-| `--scene-photo-h` | 51svh (compact) | Photo band above the hero text |
-| `--content-max`, `--gutter`, `--page-max` | | Legal pages' column |
+### Layout and motion
+| Token | Use |
+|---|---|
+| `--stage-x`, `--bar-inset`, `--header-h`, `--tabbar-h` | The home page's frame |
+| `--stage-h`, `--page-top` | Height of a page, room for the bar (set by the stage) |
+| `--strip-slant` | Lean of Experience's panels |
+| `--gutter` | Side margin of the legal pages |
+| `--transition-fast`, `--transition-base` | Hover, state changes |
+| `--turn-duration`, `--ease-turn`, `--swap-duration` | Changes of view |
 
 ## Adding a new token
 
@@ -50,4 +43,4 @@ One dark, warm palette taken from the scene. `styles.scss` is the source of trut
 
 ## Colour scheme
 
-The site is dark only (v2): one palette in `:root`, `color-scheme: dark`, no theme toggle. No stylesheet needs `@media (prefers-color-scheme: …)` or `[data-theme]`.
+Day and night are two sets of the same tokens in `styles.scss`: `:root` and `:root[data-time='night']`. The visitor switches them; the system's theme is ignored on purpose, so no stylesheet needs `@media (prefers-color-scheme: …)`.

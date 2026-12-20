@@ -178,7 +178,7 @@ Il sito (manfredipiraino.com, già online via GitHub Pages) viola alcune regole 
 (memoria `anti-vibe-coded-rules`): elementi a pillola, trattini lunghi, metriche da template,
 copy vuoto, effetti di movimento decorativi, sfondo "plexus" di particelle. Mancano inoltre
 privacy policy e termini, obbligatori nel gate di lancio. Obiettivo: sito sobrio, credibile per
-la candidatura Sibill, con pagine legali veritiere e il minimo di terze parti.
+chi valuta una candidatura, con pagine legali veritiere e il minimo di terze parti.
 
 Regola di lavoro: un branch `feature/*` + PR per ogni blocco (merge lo fa l'utente, master
 auto-deploya). Nessun trailer Co-Authored-By. Ordine pensato perché ogni PR sia rilasciabile da sola.

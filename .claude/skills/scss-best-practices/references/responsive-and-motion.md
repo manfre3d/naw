@@ -11,14 +11,14 @@ font-size: clamp(2.4rem, 5vw, 3.8rem);    // hero name
 
 // AVOID
 font-size: 2.5rem;
-@media (max-width: 860px) { font-size: 1.75rem; }
+@media (max-width: 700px) { font-size: 1.75rem; }
 ```
 
 `clamp()` also works for spacing when fluid scaling is desirable, but hard breakpoints are fine for layout structural changes (column collapsing, order resets).
 
 ## Breakpoints
 
-The project uses a single primary breakpoint: **`max-width: 860px`** (two-column → single-column). Match this value for any new layout breakpoints rather than introducing new ones.
+They live only in `src/app/stage/_layout.scss`, which says what each is for: `$wide` / `$stacked` for the bars, `$spread` / `$strip` for the pages, `$one-screen` where nothing scrolls, and a few for small or low windows. Use them with `@use '../stage/layout' as *;`; add one there rather than write a width in a component. What depends on the size of a panel, not of the window, is a container query.
 
 Write breakpoints **inside** the rule they modify:
 
@@ -27,7 +27,7 @@ Write breakpoints **inside** the rule they modify:
   grid-template-columns: 1fr 300px;
   gap: 5rem;
 
-  @media (max-width: 860px) {
+  @media #{$strip} {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
@@ -78,25 +78,6 @@ For elements whose initial state is `opacity: 0` (set by an animation's `from` k
   }
 }
 ```
-
-## Scroll-driven animations (progressive enhancement)
-
-Use `@supports (animation-timeline: scroll())` to add scroll-driven animations without breaking non-supporting browsers:
-
-```scss
-.scroll-progress {
-  transform: scaleX(0);  // static fallback
-}
-
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: progress-grow linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-```
-
-This keeps the baseline accessible while progressively enhancing for capable browsers.
 
 ## Layout utilities
 
