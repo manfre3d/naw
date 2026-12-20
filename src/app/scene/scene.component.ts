@@ -45,6 +45,7 @@ export class SceneComponent {
     view: this.framed(),
     night: this.state.night(),
     paused: this.state.paused() || !this.view(),
+    covered: !this.view(),
     reduced: this.reduced(),
   }));
 

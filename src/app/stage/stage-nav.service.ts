@@ -12,7 +12,7 @@ export class StageNav {
   readonly item = computed(() => this.path()[1] ?? '');
 
   setFromHash(hash: string): void {
-    this.path.set(decodeURIComponent(hash.replace(/^#/, '')).split('/').filter(Boolean));
+    this.path.set(parseHash(hash));
   }
 
   // Updates the state now as well: hashchange arrives later, and a second
@@ -22,6 +22,10 @@ export class StageNav {
     this.setFromHash(href);
     location.hash = href.slice(1);
   }
+}
+
+export function parseHash(hash: string): string[] {
+  return decodeURIComponent(hash.replace(/^#/, '')).split('/').filter(Boolean);
 }
 
 export function stageHref(topic: string, item?: string): string {

@@ -21,7 +21,7 @@
   @for (project of projects(); track project.slug) {
     @let nameId = 'project-' + project.slug;
     @let shown = project.slug === active();
-    <article class="project" [class.swap-in]="shown" [attr.aria-labelledby]="nameId"
+    <article class="project" [attr.aria-labelledby]="nameId"
       [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, project.slug)">
       <!-- The picked panel of the index is the title in sight. -->
       <h3 class="project-name visually-hidden" [id]="nameId">{{ project.name }}</h3>

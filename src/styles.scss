@@ -139,10 +139,15 @@ hr {
   --transition-fast: 150ms ease;
   --transition-base: 300ms ease;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-enter: cubic-bezier(0.2, 0.7, 0.3, 1);
-  // A topic's entrance: its page fades in once.
-  --enter-duration: 240ms;
-  // Switching item inside a topic (a project, a client) only fades.
+  // How much the panels of Experience lean.
+  --strip-slant: clamp(2.25rem, 8svh, 5rem);
+
+  @media (max-width: 1240px) { --strip-slant: 2rem; }
+  @media #{$strip} { --strip-slant: 1.375rem; }
+
+  // A page slides over the one before; a change inside a page only fades.
+  --turn-duration: 520ms;
+  --ease-turn: cubic-bezier(0.6, 0, 0.2, 1);
   --swap-duration: 220ms;
 
   // The home page's frame. The bar's boxes are a 44px target plus their outline,
@@ -367,15 +372,162 @@ a {
   white-space: nowrap;
 }
 
-// ── Item swap ────────────────────────────────────────────────────────────────
-// Swapping item inside a topic: a short fade, so browsing stays quick.
-.swap-in {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: enter-fade var(--swap-duration) ease-out both;
+// ── Page turns ───────────────────────────────────────────────────────────────
+// View transitions, started by PageTurn. A page (class page) has a ground of its own:
+// its slanted edge crosses the screen and nothing inside it moves. What sits over the
+// scene (class boxes) fades. The scene is drawn live all along.
+::view-transition { pointer-events: none; }
+
+// Bottom to top: the scene, what sits over it, the pages, the bars.
+:root:not([data-turn='client'])::view-transition-group(*) { animation: none; }
+::view-transition-group(.boxes) { z-index: 1; }
+::view-transition-group(.page) { z-index: 2; }
+::view-transition-group(.item),
+::view-transition-group(.client) { z-index: 3; }
+::view-transition-group(bar),
+::view-transition-group(tabs) { z-index: 4; }
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--swap-duration);
+  animation-timing-function: ease;
+}
+
+::view-transition-old(root),
+::view-transition-old(scene) { display: none; }
+
+::view-transition-new(root),
+::view-transition-new(scene) { animation: none; }
+
+:root[data-turn] { --slant: 14vh; }
+
+:root[data-turn='cover'],
+:root[data-turn='uncover'],
+:root[data-turn='scene'] {
+
+  // What leaves holds still until it is covered.
+  &::view-transition-old(.page):only-child,
+  &::view-transition-old(.boxes):only-child { animation: hold var(--turn-duration); }
+
+  &::view-transition-new(.boxes):only-child { animation: fade-in var(--swap-duration) 300ms ease-out backwards; }
+}
+
+// Between two views of the scene the boxes give way to each other.
+:root[data-turn='scene'] {
+  &::view-transition-old(.boxes):only-child { animation: fade-out 160ms ease-out forwards; }
+  // Once the camera is about there.
+  &::view-transition-new(.boxes):only-child { animation-delay: 480ms; }
+}
+
+// Going on, the edge runs from right to left; going back, from left to right. Its
+// ink line is the shadow of the cut page.
+:root[data-way='forward'] {
+  &[data-turn='cover'] {
+    &::view-transition-image-pair(.page) { filter: drop-shadow(-10px 0 0 var(--color-ink)); }
+    &::view-transition-new(.page):only-child { animation: cover-forward var(--turn-duration) var(--ease-turn); }
+  }
+  &[data-turn='uncover'] {
+    &::view-transition-image-pair(.page) { filter: drop-shadow(10px 0 0 var(--color-ink)); }
+    &::view-transition-old(.page):only-child { animation: uncover-forward var(--turn-duration) var(--ease-turn) forwards; }
   }
 }
 
-@keyframes enter-fade { from { opacity: 0; } }
+:root[data-way='back'] {
+  &[data-turn='cover'] {
+    &::view-transition-image-pair(.page) { filter: drop-shadow(10px 0 0 var(--color-ink)); }
+    &::view-transition-new(.page):only-child { animation: cover-back var(--turn-duration) var(--ease-turn); }
+  }
+  &[data-turn='uncover'] {
+    &::view-transition-image-pair(.page) { filter: drop-shadow(-10px 0 0 var(--color-ink)); }
+    &::view-transition-old(.page):only-child { animation: uncover-back var(--turn-duration) var(--ease-turn) forwards; }
+  }
+}
+
+// Another item of the same page: the edge crosses the item's own panels alone.
+:root[data-turn='item'] {
+  --slant: 4rem;
+
+  &::view-transition-old(.item),
+  &::view-transition-new(.item) {
+    animation-duration: 420ms;
+    animation-timing-function: var(--ease-turn);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+  }
+  &[data-way='forward'] {
+    &::view-transition-old(.item) { animation-name: uncover-forward; }
+    &::view-transition-new(.item) { animation-name: cover-forward; }
+  }
+  &[data-way='back'] {
+    &::view-transition-old(.item) { animation-name: uncover-back; }
+    &::view-transition-new(.item) { animation-name: cover-back; }
+  }
+}
+
+// Experience: the panels slide and change size, each a finished sheet: a closed one lies
+// on the open one, and the cut and the ink edge, drawn here again, follow the size.
+:root[data-turn='client'] {
+  --cut: polygon(var(--strip-slant) 0, 100% 0, calc(100% - var(--strip-slant)) 100%, 0 100%);
+  --cut-first: polygon(0 0, 100% 0, calc(100% - var(--strip-slant)) 100%, 0 100%);
+  --cut-last: polygon(var(--strip-slant) 0, 100% 0, 100% 100%, 0 100%);
+
+  @media #{$strip} {
+    --cut: polygon(0 var(--strip-slant), 100% 0, 100% calc(100% - var(--strip-slant)), 0 100%);
+    --cut-first: var(--cut);
+    --cut-last: var(--cut);
+  }
+
+  &::view-transition-old(.page),
+  &::view-transition-old(bar) { display: none; }
+  &::view-transition-new(.page),
+  &::view-transition-new(bar) { animation: none; }
+
+  &::view-transition-group(.client) {
+    clip-path: var(--cut);
+    background-color: var(--color-ink);
+    animation-duration: 460ms;
+    animation-timing-function: var(--ease-turn);
+  }
+  &::view-transition-image-pair(.client) {
+    inset: var(--line);
+    clip-path: var(--cut);
+  }
+  &::view-transition-group(.first),
+  &::view-transition-image-pair(.first) { clip-path: var(--cut-first); }
+  &::view-transition-group(.last),
+  &::view-transition-image-pair(.last) { clip-path: var(--cut-last); }
+
+  &::view-transition-old(.client),
+  &::view-transition-new(.client) {
+    top: calc(-1 * var(--line));
+    left: calc(-1 * var(--line));
+    width: auto;
+    max-width: none;
+    height: auto;
+    mix-blend-mode: normal;
+  }
+  &::view-transition-old(.client) { animation: hold 460ms; }
+  &::view-transition-new(.client) { animation: fade-in 140ms 300ms ease-out backwards; }
+  &::view-transition-old(.open) {
+    z-index: 1;
+    animation: fade-out 120ms ease-out forwards;
+  }
+  &::view-transition-new(.open) { animation: none; }
+}
+
+// The part of the page on either side of the slanted edge, whose foot is at $x.
+@function right-of($x) { @return polygon(calc(#{$x} + var(--slant)) 0, 200% 0, 200% 100%, #{$x} 100%); }
+@function left-of($x) { @return polygon(-100% 0, calc(#{$x} + var(--slant)) 0, #{$x} 100%, -100% 100%); }
+$gone: calc(-1 * var(--slant));
+
+@keyframes cover-forward { from { clip-path: right-of(100%); } to { clip-path: right-of($gone); } }
+@keyframes uncover-forward { from { clip-path: left-of(100%); } to { clip-path: left-of($gone); } }
+@keyframes cover-back { from { clip-path: left-of($gone); } to { clip-path: left-of(100%); } }
+@keyframes uncover-back { from { clip-path: right-of($gone); } to { clip-path: right-of(100%); } }
+
+@keyframes hold { from, to { opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
 
 // ── Divider ──────────────────────────────────────────────────────────────────
 hr {

@@ -8,6 +8,8 @@ export interface SceneInput {
   view: SceneView;
   night: boolean;
   paused: boolean;
+  // A page hides the scene. It comes back on its new framing, with no camera move.
+  covered: boolean;
   // prefers-reduced-motion: changes of view and time are instant, nothing follows the pointer.
   reduced: boolean;
 }
@@ -121,6 +123,7 @@ class SceneEngine implements SceneHandle {
   }
 
   update(input: SceneInput): void {
+    if (this.input.covered && !input.covered) this.camera = null;
     this.input = input;
     this.wake();
   }
@@ -230,7 +233,7 @@ class SceneEngine implements SceneHandle {
     const goal = framing(view, viewport);
     if (this.camera && this.portrait === portrait) {
       this.sign = ease(this.sign, sign, 9, 0.01);
-      this.camera = this.camera.map((v, i) => ease(v, goal[i], 3.1, 0.0008)) as unknown as Framing;
+      this.camera = this.camera.map((v, i) => ease(v, goal[i], 4.2, 0.0008)) as unknown as Framing;
     } else {
       this.sign = sign;
       this.camera = goal;

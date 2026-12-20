@@ -90,15 +90,6 @@ describe('ProjectsComponent', () => {
     expect(project('Delta').getAttribute('hidden')).toBe('until-found');
   });
 
-  it('fades in the project picked, on every switch', () => {
-    const fading = () => Array.from(el.querySelectorAll('.project.swap-in')).map((p) => p.querySelector('.project-name')!.textContent!.trim());
-    expect(fading()).toEqual(['Alpha']);
-    go('#projects/gamma');
-    expect(fading()).toEqual(['Gamma']);
-    go('#projects/alpha');
-    expect(fading()).toEqual(['Alpha']);
-  });
-
   it('links each project by name and tagline, marking the one shown', () => {
     go('#projects/delta');
     const nav = el.querySelector('nav')!;

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, input, signal } from '@angular/core';
 import { DynamicSingleContainerComponent } from '../dynamic-single-container/dynamic-single-container.component';
 import { FooterComponent } from '../footer/footer.component';
 import { HeaderComponent } from '../header/header.component';
@@ -6,9 +6,10 @@ import { SceneComponent } from '../scene/scene.component';
 import { IconName } from '../icon/icons';
 import { LanguageService } from '../services/language.service';
 import type { SceneView } from '../scene/scene-state.service';
-import { StageNav } from './stage-nav.service';
+import { PageTurn, Turn } from './page-turn.service';
+import { StageNav, parseHash, slugify } from './stage-nav.service';
 import { Tab, TabBarComponent } from './tab-bar/tab-bar.component';
-import { DescriptorSection, FooterSection, HeaderSection, HeroSection } from '../models/descriptor.model';
+import { DescriptorSection, FooterSection, HeaderSection, HeroSection, ProjectsSection } from '../models/descriptor.model';
 
 export interface Topic { id: string; label: string; }
 
@@ -49,6 +50,12 @@ export class StageComponent {
   private readonly injector = inject(Injector);
   private readonly lang = inject(LanguageService);
   private readonly nav = inject(StageNav);
+  private readonly turn = inject(PageTurn);
+  // Until the stage runs, a panel has the id the links name and the browser opens it by
+  // itself. From then on no element has it: the browser would unhide the topic beside
+  // the open one and scroll to it before the page can turn.
+  private readonly running = signal(false);
+  protected readonly panelId = computed(() => (id: string) => (this.running() ? `panel-${id}` : id));
   // A find-in-page match opens its topic without taking focus from the match.
   private revealing = false;
 
@@ -67,18 +74,11 @@ export class StageComponent {
   });
 
   // Prerendered on the first topic; the hash takes over once in the browser.
-  active = computed(() => {
-    const ids = this.panels().map((s) => s.id);
-    return ids.includes(this.nav.topic()) ? this.nav.topic() : (ids[0] ?? '');
-  });
+  active = computed(() => this.known(this.nav.topic()));
 
-  private activeType = computed(() => this.panels().find((s) => s.id === this.active())?.type);
   // What the scene shows; null where a page covers it.
-  view = computed<SceneView | null>(() => {
-    const type = this.activeType();
-    return type ? (SCENE_VIEWS[type] ?? null) : 'home';
-  });
-  isContacts = computed(() => this.activeType() === 'CONTACTS');
+  view = computed<SceneView | null>(() => this.viewOf(this.active()));
+  isContacts = computed(() => this.view() === 'contacts');
 
   // Both merged topics must be on the stage, or each keeps its own tab.
   private merge = computed(() => {
@@ -110,23 +110,67 @@ export class StageComponent {
   constructor() {
     afterNextRender(() => {
       const fromHash = () => {
-        const before = this.active();
-        this.nav.setFromHash(location.hash);
-        if (this.active() !== before) {
+        const { revealing } = this;
+        this.revealing = false;
+        const [topic, item = ''] = parseHash(location.hash);
+        const from = this.active();
+        const to = this.known(topic ?? '');
+        const change = () => {
+          this.nav.setFromHash(location.hash);
+          if (to === from) return;
           // A new topic starts at its top; another item of the same one leaves the page where it is.
           window.scrollTo({ top: 0, behavior: 'instant' });
-          if (!this.revealing) this.focusHeading();
+          if (!revealing) this.focusHeading();
+        };
+        const before = (order: string[], a: string, b: string) => order.indexOf(a) < order.indexOf(b);
+        const projects = this.panels().find((s): s is ProjectsSection => s.id === to && s.type === 'PROJECTS');
+        if (to !== from) {
+          this.turn.run(this.turnTo(to), change, before(this.panels().map((s) => s.id), to, from));
+        } else if (projects && item !== this.nav.item()) {
+          const names = projects.elements.map((p) => slugify(p.name));
+          this.turn.run('item', change, before(names, item, this.nav.item() || names[0]));
+        } else {
+          change();
         }
-        this.revealing = false;
       };
       if (location.hash) {
         this.nav.setFromHash(location.hash);
         // The browser has scrolled to the topic's panel: the topic opens at the top.
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
+      // With <base href>, a bare #link drops the query string the visitor came with
+      // (?utm_source=...), and the page would load again.
+      const keepQuery = (event: MouseEvent) => {
+        const href = (event.target as Element).closest('a[href^="#"]')?.getAttribute('href');
+        if (!href || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        location.hash = href;
+      };
+      const host = this.host.nativeElement;
       window.addEventListener('hashchange', fromHash);
-      this.destroyRef.onDestroy(() => window.removeEventListener('hashchange', fromHash));
+      host.addEventListener('click', keepQuery);
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('hashchange', fromHash);
+        host.removeEventListener('click', keepQuery);
+      });
+      this.running.set(true);
     });
+  }
+
+  // The topic an address opens: an unknown one falls back to the first.
+  private known(topic: string): string {
+    const ids = this.panels().map((s) => s.id);
+    return ids.includes(topic) ? topic : (ids[0] ?? '');
+  }
+
+  private viewOf(topic: string): SceneView | null {
+    const type = this.panels().find((s) => s.id === topic)?.type;
+    return type ? (SCENE_VIEWS[type] ?? null) : 'home';
+  }
+
+  private turnTo(topic: string): Turn {
+    if (!this.viewOf(topic)) return 'cover';
+    return this.view() ? 'scene' : 'uncover';
   }
 
   // beforematch on a hidden topic: either a link to it (the hash already

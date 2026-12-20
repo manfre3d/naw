@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ExperienceComponent } from './experience.component';
 import { ExperienceSection } from '../models/descriptor.model';
+import { PageTurn, Turn } from '../stage/page-turn.service';
 import { StageNav } from '../stage/stage-nav.service';
 
 const mockSection: ExperienceSection = {
@@ -50,7 +51,7 @@ describe('ExperienceComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ExperienceComponent],
-      providers: [StageNav]
+      providers: [StageNav, { provide: PageTurn, useValue: { run: (_: Turn, change: () => void) => change() } }]
     })
     .compileComponents();
 
@@ -94,15 +95,8 @@ describe('ExperienceComponent', () => {
     expect(scroll).not.toHaveBeenCalled();
     strip.style.flexDirection = 'column';
     show('#experience/faber');
-    expect(scroll).toHaveBeenCalledOnceWith({ block: 'nearest' });
+    expect(scroll).toHaveBeenCalledOnceWith({ block: 'nearest', behavior: 'instant' });
     expect(scroll.calls.mostRecent().object as unknown as Element).toBe(details()[2].parentElement!);
-  });
-
-  it('fades in the client picked, on every switch', () => {
-    const fading = () => Array.from(el.querySelectorAll<HTMLElement>('.detail.swap-in')).map(clientOf);
-    expect(fading()).toEqual(['Avio Aero']);
-    show('#experience/faber');
-    expect(fading()).toEqual(['Faber']);
   });
 
   it('falls back to the latest for an unknown client or another topic', () => {
@@ -148,7 +142,7 @@ describe('ExperienceComponent', () => {
       expect(expanded()).toEqual(['false', 'false', 'true']);
       expect(visible().map(clientOf)).toEqual(['Faber']);
       expect(nav.item()).toBe('faber');
-      expect(replaceState).toHaveBeenCalledWith(history.state, '', '#experience/faber');
+      expect(replaceState).toHaveBeenCalledWith(history.state, '', `${location.pathname}${location.search}#experience/faber`);
     });
 
     it('opens the client a deep link names', () => {

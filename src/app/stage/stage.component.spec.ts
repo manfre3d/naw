@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { PageTurn, Turn } from './page-turn.service';
 import { StageComponent } from './stage.component';
 import { DescriptorSection } from '../models/descriptor.model';
 import descriptorEn from '../../descriptor.en.json';
@@ -7,19 +8,30 @@ import descriptorEn from '../../descriptor.en.json';
 describe('StageComponent', () => {
   let fixture: ComponentFixture<StageComponent>;
   let el: HTMLElement;
+  let turns: string[];
 
   beforeEach(async () => {
+    turns = [];
+    const run = (turn: Turn, change: () => void, back = false) => {
+      turns.push(back ? `${turn} back` : turn);
+      change();
+    };
     history.replaceState(null, '', location.pathname);
-    await TestBed.configureTestingModule({ imports: [StageComponent] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [StageComponent],
+      providers: [{ provide: PageTurn, useValue: { run } }],
+    }).compileComponents();
     fixture = TestBed.createComponent(StageComponent);
     fixture.componentRef.setInput('sections', descriptorEn.sections as unknown as DescriptorSection[]);
+    fixture.detectChanges();
+    // Once more: the stage is running, and its panels have let go of the links' ids.
     fixture.detectChanges();
     el = fixture.nativeElement;
   });
 
   afterEach(() => history.replaceState(null, '', location.pathname));
 
-  const panel = (id: string) => el.querySelector<HTMLElement>(`.panel#${id}`)!;
+  const panel = (id: string) => el.querySelector<HTMLElement>(`#panel-${id}`)!;
   const current = (selector: string) =>
     Array.from(el.querySelectorAll(`${selector}[aria-current="page"]`)).map((a) => a.getAttribute('href'));
   const goTo = async (hash: string) => {
@@ -55,9 +67,23 @@ describe('StageComponent', () => {
     expect(panel('experience').classList).not.toContain('is-active');
   });
 
+  it('turns the page by what covers the scene and by the order of the topics', async () => {
+    for (const hash of ['projects', 'projects/py-tts', 'projects/aipocondriaco', 'experience', 'projects', 'contacts', 'home']) await goTo(hash);
+    expect(turns).toEqual(['cover', 'item', 'item back', 'cover', 'cover back', 'uncover', 'scene back']);
+  });
+
+  it('keeps the query string of the visit when a topic is clicked', () => {
+    const link = el.querySelector<HTMLAnchorElement>('.bar-link[href="#skills"]')!;
+    const { search } = location;
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    link.dispatchEvent(event);
+    expect(event.defaultPrevented).toBeTrue();
+    expect([location.hash, location.search]).toEqual(['#skills', search]);
+  });
+
   it('leaves the scene in sight on the topics that show it, and lets clicks through to it', async () => {
     const through = () => Array.from(el.querySelectorAll('.panel.is-over-scene')).map((p) => p.id).sort();
-    expect(through()).toEqual(['contacts', 'home']);
+    expect(through()).toEqual(['panel-contacts', 'panel-home']);
     const view = () => fixture.componentInstance.view();
     expect(view()).toBe('home');
     for (const [topic, seen] of [['projects', null], ['experience', null], ['skills', null], ['education', null], ['contacts', 'contacts']] as const) {
@@ -145,7 +171,7 @@ describe('StageComponent', () => {
     beforeEach(() => {
       el.querySelectorAll<HTMLElement>('.panel').forEach((p) => {
         const h = p.querySelector<HTMLElement>('h1, h2')!;
-        h.id = `${p.id}-title`;
+        h.id = `${p.id.replace('panel-', '')}-title`;
         h.tabIndex = -1;
       });
     });

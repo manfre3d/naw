@@ -19,6 +19,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
+  view-transition-name: bar;
 
   // The controls scroll away with the page, instead of covering its text.
   // The topics stay, in the tab bar.
@@ -29,6 +30,7 @@
   position: fixed;
   inset: auto 0 0;
   z-index: var(--z-header);
+  view-transition-name: tabs;
 
   @media #{$wide} { display: none; }
 }
@@ -37,6 +39,7 @@
   position: fixed;
   inset: 0;
   z-index: 0;
+  view-transition-name: scene;
 }
 
 .stage-column {
@@ -48,23 +51,18 @@
 .panel {
   position: relative;
   z-index: 1;
+  view-transition-class: page;
 
   // Between the boxes the pointer reaches the scene.
-  &.is-over-scene { pointer-events: none; }
-
-  // The page opens once as its topic does.
-  &.is-active {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: page-in var(--enter-duration) ease-out;
-    }
+  &.is-over-scene {
+    pointer-events: none;
+    view-transition-class: boxes;
   }
 
   &.has-segment {
     @media #{$stacked} { --page-top: calc(var(--header-h) + var(--space-2)); }
   }
 }
-
-@keyframes page-in { from { opacity: 0; } }
 
 // On the Contacts page: a box in its free corner, or the line the page leaves at its foot.
 .stage-footer {
@@ -75,6 +73,8 @@
   padding: var(--space-2) var(--space-4) 0;
   border: var(--line-thin) solid var(--color-ink);
   background-color: var(--color-paper);
+  view-transition-name: footer;
+  view-transition-class: boxes;
 
   &:not(.is-shown) { display: none; }
 
