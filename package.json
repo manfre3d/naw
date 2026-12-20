@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "postbuild": "cp dist/naw/3rdpartylicenses.txt dist/naw/browser/",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:naw": "node dist/naw/server/server.mjs"

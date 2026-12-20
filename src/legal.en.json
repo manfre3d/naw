@@ -89,16 +89,24 @@
       {
         "heading": "Content and copyright",
         "paragraphs": [
-          "The texts, images and CV on this site are mine and protected by copyright. You may view them, link to them and download the CV to evaluate my profile for a role or a collaboration. Any other use, such as republishing them elsewhere, requires my written permission."
+          "The texts, the CV and the design of this site are mine and protected by copyright. For what comes from others, see Credits. You may view them, link to them and download the CV to evaluate my profile for a role or a collaboration. Any other use, such as republishing them elsewhere, requires my written permission."
         ]
       },
       {
         "heading": "Names and trademarks",
         "paragraphs": [
-          "Names of companies, clients and technologies belong to their owners. They appear here to describe my work and do not imply any endorsement. Icons are from Font Awesome Free, licensed under CC BY 4.0."
+          "Names of companies, clients and technologies belong to their owners. They appear here to describe my work and do not imply any endorsement. The GitHub and LinkedIn logos only mark the links to my profiles and projects."
+        ]
+      },
+      {
+        "heading": "Credits",
+        "paragraphs": [
+          "The 3D scene and the images made from it start from models generated with Meshy's artificial intelligence and then reworked. The character is a comic version of me, not a photograph.",
+          "The Bangers and Albert Sans fonts are licensed under the SIL Open Font License 1.1. The site uses Angular and other open source libraries: their licence texts are in the file below."
         ],
         "links": [
-          { "label": "Font Awesome Free licence", "href": "https://fontawesome.com/license/free" }
+          { "label": "Font and library licences", "href": "3rdpartylicenses.txt" },
+          { "label": "meshy.ai", "href": "https://www.meshy.ai" }
         ]
       },
       {

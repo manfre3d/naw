@@ -89,16 +89,24 @@
       {
         "heading": "Contenuti e diritto d'autore",
         "paragraphs": [
-          "Testi, immagini e CV presenti sul sito sono miei e protetti dal diritto d'autore. Puoi consultarli, linkarli e scaricare il CV per valutare il mio profilo per una posizione o una collaborazione. Ogni altro uso, come ripubblicarli altrove, richiede il mio permesso scritto."
+          "I testi, il CV e il design di questo sito sono miei e protetti dal diritto d'autore. Per ciò che viene da altri vale la sezione Crediti. Puoi consultarli, linkarli e scaricare il CV per valutare il mio profilo per una posizione o una collaborazione. Ogni altro uso, come ripubblicarli altrove, richiede il mio permesso scritto."
         ]
       },
       {
         "heading": "Nomi e marchi",
         "paragraphs": [
-          "I nomi di aziende, clienti e tecnologie appartengono ai rispettivi titolari. Compaiono qui per descrivere il mio lavoro e non implicano alcuna approvazione da parte loro. Le icone provengono da Font Awesome Free, con licenza CC BY 4.0."
+          "I nomi di aziende, clienti e tecnologie appartengono ai rispettivi titolari. Compaiono qui per descrivere il mio lavoro e non implicano alcuna approvazione da parte loro. I loghi di GitHub e LinkedIn servono solo a indicare i link ai miei profili e progetti."
+        ]
+      },
+      {
+        "heading": "Crediti",
+        "paragraphs": [
+          "La scena 3D e le immagini che ne derivano nascono da modelli generati con l'intelligenza artificiale di Meshy e poi rielaborati. Il personaggio è una mia versione a fumetto, non una fotografia.",
+          "I font Bangers e Albert Sans hanno licenza SIL Open Font License 1.1. Il sito usa Angular e altre librerie open source: i testi delle licenze sono nel file qui sotto."
         ],
         "links": [
-          { "label": "Licenza Font Awesome Free", "href": "https://fontawesome.com/license/free" }
+          { "label": "Licenze di font e librerie", "href": "3rdpartylicenses.txt" },
+          { "label": "meshy.ai", "href": "https://www.meshy.ai" }
         ]
       },
       {

@@ -38,7 +38,13 @@
           <li>
             <a class="channel" [href]="c.href" [attr.download]="c.download ? '' : null"
               [attr.target]="c.download ? null : '_blank'" [attr.rel]="c.download ? null : 'noopener noreferrer'">
-              <span class="channel-label"><app-icon [name]="c.icon" />{{ c.label }}</span>{{ ' ' }}
+              <span class="channel-label">
+                @if (c.icon === 'linkedin') {
+                  <img class="channel-mark" src="assets/brand/linkedin.png" alt="" width="840" height="779" />
+                } @else {
+                  <app-icon [name]="c.icon" />
+                }
+                {{ c.label }}</span>{{ ' ' }}
               <span class="channel-text">{{ c.head }}<wbr />{{ c.tail }}</span>
             </a>
           </li>

@@ -90,7 +90,8 @@ describe('ContactsComponent', () => {
     expect(profile.getAttribute('rel')).toBe('noopener noreferrer');
     expect(cv.hasAttribute('download')).toBeTrue();
     expect(cv.getAttribute('target')).toBeNull();
-    expect(profile.querySelectorAll('app-icon').length).toBe(1);
+    expect(profile.querySelector('img')!.getAttribute('src')).toBe('assets/brand/linkedin.png');
+    expect(profile.querySelector('app-icon')).toBeNull();
     expect(cv.querySelectorAll('app-icon').length).toBe(1);
   });
 
