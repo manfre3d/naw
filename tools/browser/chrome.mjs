@@ -3,6 +3,7 @@
 import { spawn } from 'node:child_process';
 import { createReadStream, existsSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { createGzip } from 'node:zlib';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,14 +18,20 @@ const TYPES = {
 
 export const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-// Serves the last build on a free port, as GitHub Pages does: files and folder indexes, no fallback.
+// Serves the last build on a free port, as GitHub Pages does: files and folder indexes, no fallback,
+// and files of no known type gzipped on the way, with no length (the scene's meshes).
 export async function serve(root = DIST, port = 0) {
   if (!existsSync(join(root, 'index.html'))) throw new Error(`No site in ${root}: run "npm run build" first`);
   const server = createServer((request, response) => {
     let file = join(root, normalize(decodeURIComponent(new URL(request.url, 'http://x').pathname)));
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     if (!existsSync(file)) return void response.writeHead(404).end();
-    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'content-length': statSync(file).size });
+    const type = TYPES[extname(file)];
+    if (!type && /gzip/.test(request.headers['accept-encoding'] ?? '')) {
+      response.writeHead(200, { 'content-type': 'application/octet-stream', 'content-encoding': 'gzip' });
+      return void createReadStream(file).pipe(createGzip()).pipe(response);
+    }
+    response.writeHead(200, { 'content-type': type ?? 'application/octet-stream', 'content-length': statSync(file).size });
     createReadStream(file).pipe(response);
   });
   await new Promise((done) => server.listen(port, '127.0.0.1', done));

@@ -22,3 +22,5 @@ node "$tools/lighten.mjs" scaffold "$from/ponte.json" "$from/ponte.webp" \
   "$out/scaffold.bin" "$out/scaffold.webp" 36000 1536 75
 node "$tools/lighten.mjs" rome "$from/roma.json" "$from/roma.webp" \
   "$out/rome.bin" "$out/rome.webp" 42000 2048 75 "$out/rome-s.webp" 1536 65
+
+node "$tools/sizes.mjs"

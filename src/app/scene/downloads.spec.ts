@@ -8,7 +8,7 @@ describe('Downloads', () => {
 
   beforeEach(() => {
     told = [];
-    downloads = new Downloads(2, new AbortController().signal, (done) => told.push(done));
+    downloads = new Downloads(2, new AbortController().signal, (done) => told.push(done), { 'mesh.bin': 200 });
   });
 
   it('counts the files together, never backwards, and passes them on whole', async () => {
@@ -23,6 +23,18 @@ describe('Downloads', () => {
   it('says nothing when a size is unknown', async () => {
     spyOn(window, 'fetch').and.resolveTo(answer(100, {}));
     expect((await (await downloads.get('a')).arrayBuffer()).byteLength).toBe(100);
+    expect(told).toEqual([]);
+  });
+
+  it('takes the size written at build time when the file comes compressed', async () => {
+    spyOn(window, 'fetch').and.resolveTo(answer(200, { 'Content-Length': '120', 'Content-Encoding': 'gzip' }));
+    await (await downloads.get('assets/scene/mesh.bin')).arrayBuffer();
+    expect(told[told.length - 1]).toBe(0.5);
+  });
+
+  it('says nothing about a compressed file of no known size', async () => {
+    spyOn(window, 'fetch').and.resolveTo(answer(100, { 'Content-Length': '60', 'Content-Encoding': 'gzip' }));
+    await (await downloads.get('other.bin')).arrayBuffer();
     expect(told).toEqual([]);
   });
 

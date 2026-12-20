@@ -1,3 +1,5 @@
+import { SCENE_SIZES } from './scene-sizes';
+
 // The files of the scene, counted together: how far they are, 0 to 1, as they come in.
 export class Downloads {
   private arrived = 0;
@@ -6,14 +8,20 @@ export class Downloads {
   private told = 0;
   private known = true;
 
-  constructor(private readonly files: number, private readonly signal: AbortSignal, private readonly tell: (done: number) => void) {}
+  constructor(
+    private readonly files: number,
+    private readonly signal: AbortSignal,
+    private readonly tell: (done: number) => void,
+    private readonly sizes: Readonly<Record<string, number>> = SCENE_SIZES,
+  ) {}
 
   readonly get = async (url: string): Promise<Response> => {
     const response = await fetch(url, { signal: this.signal });
     if (!response.ok || !response.body) throw new Error(`${url}: ${response.status}`);
-    const length = Number(response.headers.get('Content-Length'));
-    // Compressed on the way, or no length: the bytes read here say nothing about the rest.
-    if (!length || response.headers.has('Content-Encoding')) this.known = false;
+    // The size written at build time: a file sent compressed has a length that is not its own.
+    const sent = response.headers.has('Content-Encoding') ? 0 : Number(response.headers.get('Content-Length'));
+    const length = this.sizes[url.slice(url.lastIndexOf('/') + 1)] ?? sent;
+    if (!length) this.known = false;
     this.arrived++;
     this.total += length;
     const counted = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
