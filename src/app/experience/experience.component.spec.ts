@@ -39,7 +39,7 @@ describe('ExperienceComponent', () => {
   const text = (n: Element) => n.textContent!.replace(/\s+/g, ' ').trim();
   const details = () => Array.from(el.querySelectorAll<HTMLElement>('.detail'));
   const visible = () => details().filter((e) => !e.hasAttribute('hidden'));
-  const clientOf = (e: HTMLElement) => text(e.querySelector('.detail-client')!);
+  const clientOf = (e: HTMLElement) => text(e.closest('.client')!.querySelector('.toggle-client')!);
   const toggles = () => Array.from(el.querySelectorAll<HTMLButtonElement>('button.toggle'));
   const show = (hash: string) => {
     nav.setFromHash(hash);
@@ -68,20 +68,28 @@ describe('ExperienceComponent', () => {
     details().slice(1).forEach((e) => expect(e.getAttribute('hidden')).toBe('until-found'));
   });
 
-  it('shows the client the hash names: employer, sector, project, role and stack', () => {
+  it('shows the client the hash names: project, role and stack', () => {
     show('#experience/bper-banca');
     expect(visible().map(clientOf)).toEqual(['BPER Banca']);
     const [detail] = visible();
-    expect(text(detail.querySelector('.detail-period')!)).toBe('2022 – 2025 · Then Co');
-    expect(Array.from(detail.querySelectorAll('.detail-meta')).map(text)).toEqual(['Banking · ESB', 'Role Developer']);
+    expect(text(detail.querySelector('.detail-project')!)).toBe('ESB');
     expect(text(detail.querySelector('.detail-desc')!)).toBe('Middleware.');
-    expect(detail.querySelector('ul.tags')!.getAttribute('aria-label')).toBe('Stack');
-    expect(Array.from(detail.querySelectorAll('.tags li')).map(text)).toEqual(['Kafka']);
+    expect(Array.from(detail.querySelectorAll('dt')).map(text)).toEqual(['Role', 'Stack']);
+    expect(Array.from(detail.querySelectorAll('dd')).map(text)).toEqual(['Developer', 'Kafka']);
   });
 
   it('lists no stack when it is empty', () => {
     show('#experience/faber');
-    expect(visible()[0].querySelector('.tags')).toBeNull();
+    expect(Array.from(visible()[0].querySelectorAll('dt')).map(text)).toEqual(['Role']);
+  });
+
+  it('brings into view the client the address names, and none without one', () => {
+    const scroll = spyOn(Element.prototype, 'scrollIntoView');
+    show('#experience');
+    expect(scroll).not.toHaveBeenCalled();
+    show('#experience/faber');
+    expect(scroll).toHaveBeenCalledOnceWith({ block: 'nearest' });
+    expect(scroll.calls.mostRecent().object as unknown as Element).toBe(details()[2].parentElement!);
   });
 
   it('fades in the client picked, on every switch', () => {
@@ -98,17 +106,6 @@ describe('ExperienceComponent', () => {
     expect(visible().map(clientOf)).toEqual(['Avio Aero']);
   });
 
-  it('links the clients grouped by employer, each with its sector, marking the one shown', () => {
-    show('#experience/bper-banca');
-    const list = el.querySelector('nav.clients')!;
-    expect(list.getAttribute('aria-label')).toBe('Clients');
-    expect(Array.from(list.querySelectorAll('.employer-head')).map(text)).toEqual(['Now Co 2026 – now', 'Then Co 2022 – 2025']);
-    const links = Array.from(list.querySelectorAll<HTMLAnchorElement>('.client-link'));
-    expect(links.map(text)).toEqual(['Avio Aero Aerospace', 'BPER Banca Banking', 'Faber Industrial IoT']);
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#experience/avio-aero', '#experience/bper-banca', '#experience/faber']);
-    expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'page', null]);
-  });
-
   it('opens a hidden client that find-in-page matched', () => {
     const goSpy = spyOn(nav, 'go');
     const event = new Event('beforematch', { bubbles: true });
@@ -119,7 +116,7 @@ describe('ExperienceComponent', () => {
     expect(outside).not.toHaveBeenCalled();
   });
 
-  describe('as an accordion (narrow)', () => {
+  describe('as an accordion', () => {
     let replaceState: jasmine.Spy;
 
     beforeEach(() => {
@@ -128,8 +125,13 @@ describe('ExperienceComponent', () => {
 
     const expanded = () => toggles().map((b) => b.getAttribute('aria-expanded'));
 
-    it('names each fold by client, employer and period, and ties it to its detail', () => {
-      expect(toggles().map(text)).toEqual(['Avio Aero Now Co, 2026 – now', 'BPER Banca Then Co, 2022 – 2025', 'Faber Then Co, 2022 – 2025']);
+    it('names each fold by client, period, employer and sector, and ties it to its detail', () => {
+      expect(el.querySelector('.clients')!.getAttribute('aria-label')).toBe('Clients');
+      expect(toggles().map(text)).toEqual([
+        'Avio Aero 2026 – now, Now Co Aerospace',
+        'BPER Banca 2022 – 2025, Then Co Banking',
+        'Faber 2022 – 2025, Then Co Industrial IoT'
+      ]);
       toggles().forEach((b, i) => expect(b.getAttribute('aria-controls')).toBe(details()[i].id));
       expect(expanded()).toEqual(['true', 'false', 'false']);
     });
