@@ -2,26 +2,40 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background-color: var(--color-paper);
+}
+
+// A strip of the home page's sky, with its sun setting behind the ink line.
+.legal-sky {
+  position: relative;
+  overflow: hidden;
+  border-bottom: var(--line) solid var(--color-ink);
+  background-color: var(--color-bg);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: var(--space-8);
+    left: 50%;
+    width: 12rem;
+    aspect-ratio: 1;
+    translate: -50%;
+    border: var(--line) solid var(--color-ink);
+    border-radius: 50%;
+    background-color: var(--color-sun);
+  }
 }
 
 .legal-bar {
-  max-width: 960px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  height: 56px;
+  position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-}
-
-.legal-brand {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  color: var(--color-text);
+  gap: var(--space-3);
+  max-width: 720px;
+  min-height: 7rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--gutter);
 }
 
 .legal {
@@ -29,79 +43,74 @@
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: var(--space-7) 1.5rem var(--space-8);
+  padding: var(--space-7) var(--gutter);
 }
 
 .legal-title { margin-bottom: var(--space-2); }
 
 .legal-updated {
-  font-size: var(--text-xs);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   color: var(--color-muted);
-  margin-bottom: var(--space-7);
 }
 
 .legal-section {
   margin-bottom: var(--space-6);
 
   h2 {
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    color: var(--color-text);
     margin-bottom: var(--space-3);
+    font-size: var(--text-lg);
   }
 
   p {
-    font-size: var(--text-base);
-    line-height: 1.7;
-    color: var(--color-text);
     margin-bottom: var(--space-3);
+    line-height: 1.6;
   }
 }
 
 .legal-links {
-  list-style: none;
-  padding: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
 
   a {
-    font-size: var(--text-base);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
     color: var(--color-accent-text);
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-}
 
-.legal-back {
-  display: inline-block;
-  margin-top: var(--space-4);
+    &:hover { color: var(--color-accent-hover); }
+  }
 }
 
 // Same line as the home page's footer, closing the page.
 .legal-footer {
-  font-size: 0.8125rem;
-  padding: var(--space-5) var(--gutter);
-  border-top: 1px solid var(--color-border);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: var(--space-2) 1.25rem;
-  color: var(--color-muted);
+  gap: 0 var(--space-5);
+  padding: var(--space-4) var(--gutter);
+  border-top: var(--line-thin) solid var(--color-ink);
+  font-size: var(--text-sm);
 }
 
 .legal-footer-links {
   display: flex;
-  gap: 1.25rem;
+  gap: var(--space-5);
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     text-decoration: underline;
     text-underline-offset: 3px;
 
-    &:hover { color: var(--color-text); text-decoration-thickness: 2px; }
-    &[aria-current] { color: var(--color-text); }
+    &:hover { text-decoration-thickness: 2px; }
+    &[aria-current] { font-weight: 800; }
   }
 }
