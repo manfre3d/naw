@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HeaderComponent } from './header.component';
 import { HERO } from '../scene/hero.fixture';
+import { SceneState } from '../scene/scene-state.service';
 
 describe('HeaderComponent', () => {
   let fixture: ComponentFixture<HeaderComponent>;
@@ -28,15 +29,19 @@ describe('HeaderComponent', () => {
     expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'page']);
   });
 
-  it('ends with the scene controls, once there is a scene, and the language', () => {
+  it('ends with day and night, on every topic, and the language; the pause only where the scene shows', () => {
     const controls = () => Array.from(el.querySelector('.bar-controls')!.children).map((c) => c.localName);
     expect(controls()).toEqual(['app-site-controls']);
     fixture.componentRef.setInput('hero', HERO);
     fixture.detectChanges();
     expect(controls()).toEqual(['app-scene-controls', 'app-site-controls']);
     expect(el.querySelector('.time')).not.toBeNull();
+    TestBed.inject(SceneState).live.set(true);
+    fixture.detectChanges();
+    expect(el.querySelector('.pause')).not.toBeNull();
     fixture.componentRef.setInput('view', null);
     fixture.detectChanges();
-    expect(el.querySelector('.time')).toBeNull();
+    expect(el.querySelector('.time')).not.toBeNull();
+    expect(el.querySelector('.pause')).toBeNull();
   });
 });

@@ -21,6 +21,6 @@ export class HeaderComponent {
   navLabel = input.required<string>();
   // The Profile section: it holds the scene controls' labels.
   hero = input<HeroSection>();
-  // What the scene shows; null where a page covers it, and its controls have nothing to do.
+  // What the scene shows; null where a page covers it, and there is nothing to pause.
   view = input<SceneView | null>('home');
 }

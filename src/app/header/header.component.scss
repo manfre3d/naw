@@ -25,7 +25,9 @@
 
 .bar-nav {
   border: var(--line) solid var(--color-ink);
+  --color-focus: var(--color-ink);
   background-color: var(--color-sun);
+  color: var(--color-ink);
   pointer-events: auto;
 
   @media #{$stacked} { display: none; }
@@ -48,7 +50,7 @@
   font-weight: 800;
   white-space: nowrap;
 
-  &:hover { background-color: var(--color-paper); }
+  &:hover { background-color: var(--color-lit); }
 
   &[aria-current='page'] { border-bottom-color: currentColor; }
 

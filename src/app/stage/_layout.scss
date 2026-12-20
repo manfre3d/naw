@@ -15,6 +15,9 @@ $wide-medium: '(min-aspect-ratio: 8501/10000) and (min-width: 640.02px) and (max
 $wide-small: '(min-aspect-ratio: 8501/10000) and (min-width: 640.02px) and (max-width: 840px)';
 // Small phones: the pause is an icon.
 $stacked-narrow: '(max-width: 410px)';
+// Smaller still: beside day/night and IT/EN there is no room for the switch between two
+// topics, and a little less for a title.
+$stacked-tight: '(max-width: 380px)';
 
 // The comic pages (Experience, Skills, Education, Projects). Spread: the whole page
 // on one screen. Strip: one column of panels, for everything narrower.

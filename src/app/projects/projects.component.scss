@@ -6,7 +6,7 @@ $squarish: '(min-aspect-ratio: 8501/10000) and (min-width: 1000px) and (max-aspe
 
 p { margin: 0; }
 
-// After hours: the only page at night. A row with the title and the three projects,
+// After hours: a page at night, whatever the hour. A row with the title and the three projects,
 // and under it the picked one, the screenshot beside its story.
 .page {
   --gap: 0.875rem;
@@ -14,7 +14,7 @@ p { margin: 0; }
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-columns: minmax(0, 0.37fr) minmax(0, 1fr);
   gap: var(--gap);
-  background: var(--color-night) radial-gradient(color-mix(in srgb, var(--color-night), var(--color-paper) 9%) 24%, transparent 26%) 0 0 / 14px 14px;
+  background: var(--color-night) radial-gradient(color-mix(in srgb, var(--color-night), white 9%) 24%, transparent 26%) 0 0 / 14px 14px;
 
   @media #{$strip} {
     --gap: 0.625rem;
@@ -28,7 +28,7 @@ p { margin: 0; }
 
 .section-lead {
   font-weight: 600;
-  color: var(--color-paper);
+  color: var(--color-on-ink);
 
   @media #{$spread} {
     padding-bottom: 0;
@@ -72,7 +72,7 @@ p { margin: 0; }
   height: 100%;
   min-height: 3.5rem;
   padding: 0.25rem calc(var(--slant) + 0.5rem) 0.25rem calc(var(--slant) + 0.75rem);
-  background-color: var(--color-paper);
+  background-color: var(--color-press);
   clip-path: polygon(var(--left, var(--slant)) 0, 100% 0, calc(100% - var(--right, var(--slant))) 100%, 0 100%);
   line-height: 1.25;
 
@@ -90,7 +90,7 @@ p { margin: 0; }
     outline-offset: -8px;
     box-shadow: none;
 
-    &[aria-current='page'] { outline-color: var(--color-paper); }
+    &[aria-current='page'] { outline-color: var(--color-on-accent); }
   }
 
   @media #{$strip} { padding-inline: calc(var(--slant) + 0.125rem); }
@@ -218,7 +218,7 @@ p { margin: 0; }
     outline-offset: -7px;
     box-shadow: none;
   }
-  .btn-primary:focus-visible { outline-color: var(--color-paper); }
+  .btn-primary:focus-visible { outline-color: var(--color-on-accent); }
 }
 
 // --- The story ---

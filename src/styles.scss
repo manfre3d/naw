@@ -74,20 +74,24 @@ hr {
   --font-body:    'Albert Sans', system-ui, -apple-system, sans-serif;
 
   // Ink, paper, ground
-  --color-ink:          #10131F;  // outlines, shadows, text
+  --color-ink:          #10131F;  // outlines, shadows, text on sun
   --color-paper:        #FFFFFF;  // panels
   --color-bg:           #4CC3EE;  // the sky: the ground where no scene shows
   --color-surface:      var(--color-paper);
   --color-surface-2:    #E6F6FC;  // quiet fill inside a panel
   --color-border:       var(--color-ink);
-  --color-text:         var(--color-ink);  // 18:1 on paper, 9:1 on the sky
+  --color-text:         #10131F;  // 18:1 on paper, 9:1 on the sky
   --color-muted:        #454A5C;  // 8.7:1 on paper; not on the sky
 
   // Sun: the bars and the dates
   --color-sun:          #FFE03A;
   --color-sun-dots:     #F7C21B;
+  --color-lit:          #FFFFFF;  // in the bars, the open tab and what the pointer is on
 
   // Grounds of the comic pages, from the scene
+  --color-ground:       var(--color-paper);     // Experience
+  --color-ground-work:  var(--color-sun);       // Skills
+  --color-ground-dots:  var(--color-sun-dots);
   --color-night:        #141A33;
   --color-sky:          #2FA9EA;
   --color-sky-light:    #6CC6F3;
@@ -100,6 +104,11 @@ hr {
   --color-accent-solid: #C8102E;
   --color-accent-hover: var(--color-ink);
   --color-on-accent:    #FFFFFF;
+  --color-on-ink:       #FFFFFF;
+  --color-result:       var(--color-accent-solid);
+  --color-focus:        var(--color-ink);
+  --color-focus-halo:   var(--color-paper);
+  --color-press:        var(--color-paper);  // what can be pressed
 
   // Ink line and hard shadow. Compact and short screens thin them (below).
   --line:      4px;
@@ -184,6 +193,31 @@ hr {
   color-scheme: light;
 }
 
+// Night, over the whole home page: the stage sets it from SceneState.night. The same
+// drawing in the colours the scene has then: ink lines, moonlit blue grounds, darker
+// sheets, light text. Sun, ink and the red fills are the same at any hour.
+:root[data-time='night'] {
+  --color-paper:        #1B2654;
+  --color-bg:           #2F4C9C;
+  --color-surface-2:    #33458A;
+  --color-text:         #F4F7FF;
+  --color-muted:        #BAC6EA;
+  --color-press:        #3E55A6;
+  --color-ground:       #2F4894;
+  --color-ground-work:  #2F4894;
+  --color-ground-dots:  #283F86;
+  --color-sky:          #2C4795;
+  --color-sky-light:    #3A58AC;
+  --color-sun-disc:     #F6EFCF;
+  --color-accent:       #FF8A8A;
+  --color-accent-text:  #FF9C9C;
+  --color-result:       #FF8A8A;
+  --color-focus:        #FFFFFF;
+  --color-focus-halo:   var(--color-ink);
+
+  color-scheme: dark;
+}
+
 // ── Base ─────────────────────────────────────────────────────────────────────
 html, body {
   background-color: var(--color-bg);
@@ -206,9 +240,9 @@ a {
 
 // Keyboard-only focus ring — invisible to mouse users, clear for keyboard nav
 :focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px var(--color-paper);
+  box-shadow: 0 0 0 3px var(--color-focus-halo);
 }
 :focus:not(:focus-visible) {
   outline: none;
@@ -253,6 +287,7 @@ a {
       align-items: center;
       min-height: 3.375rem;
     }
+    @media #{$stacked-tight} { font-size: clamp(2.25rem, 11.5vw, 2.75rem); }
     // Sized on the height too: the panels below need it more on a low window.
     @media #{$one-screen} { font-size: clamp(3rem, min(6.6vw, 9svh), 7rem); }
   }
@@ -301,6 +336,7 @@ a {
   background-color: var(--color-sun);
   font-size: var(--text-base);
   font-weight: 800;
+  color: var(--color-ink);
 }
 
 // What this panel is: white on ink.
@@ -311,7 +347,7 @@ a {
   background-color: var(--color-ink);
   font-size: var(--text-base);
   font-weight: 800;
-  color: var(--color-paper);
+  color: var(--color-on-ink);
 }
 
 // Technologies: one tile each.
@@ -337,7 +373,7 @@ a {
 .result {
   font-family: var(--font-display);
   line-height: 1;
-  color: var(--color-accent-solid);
+  color: var(--color-result);
 }
 
 // ── CTA buttons ──────────────────────────────────────────────────────────────
@@ -371,10 +407,13 @@ a {
 }
 
 .btn-outline {
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--color-press);
+  color: var(--color-text);
 
-  &:hover { background-color: var(--color-sun); }
+  &:hover {
+    background-color: var(--color-sun);
+    color: var(--color-ink);
+  }
 }
 
 // A control in the bar: sun fill, ink outline.
@@ -393,7 +432,7 @@ a {
   line-height: 1.2;
   white-space: nowrap;
 
-  &:hover { background-color: var(--color-paper); }
+  &:hover { background-color: var(--color-lit); }
 }
 
 // ── Sheet ────────────────────────────────────────────────────────────────────

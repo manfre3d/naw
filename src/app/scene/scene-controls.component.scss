@@ -50,6 +50,11 @@ svg.icon {
 
 .time {
   @media #{$wide-small} { @include icon-only; }
+
+  // Beside the page's title, or the switch between two topics.
+  :host(.is-alone) & {
+    @media #{$stacked} { @include icon-only; }
+  }
 }
 
 // Paper, because there is nothing to press yet: it fills with the sun of a button,
@@ -61,9 +66,9 @@ svg.icon {
   align-items: center;
   justify-items: center;
   overflow: hidden;
-  background-color: var(--color-paper);
+  background-color: var(--color-lit);
 
-  &:hover { background-color: var(--color-paper); }
+  &:hover { background-color: var(--color-lit); }
 
   > * { grid-area: 1 / 1; }
 

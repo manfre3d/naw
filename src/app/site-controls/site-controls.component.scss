@@ -3,7 +3,9 @@
 .lang {
   display: flex;
   border: var(--line) solid var(--color-ink);
+  --color-focus: var(--color-ink);
   background-color: var(--color-sun);
+  color: var(--color-ink);
 }
 
 .lang-btn {
@@ -20,7 +22,7 @@
   font-size: var(--bar-text, var(--text-base));
   font-weight: 800;
 
-  &:hover { background-color: var(--color-paper); }
+  &:hover { background-color: var(--color-lit); }
 
   &[aria-current] { border-bottom-color: currentColor; }
 

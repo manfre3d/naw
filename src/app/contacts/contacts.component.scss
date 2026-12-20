@@ -103,7 +103,7 @@ p { margin: 0; }
   font-size: max(1.375rem, min(3.6cqi, 9cqb));
   font-weight: 400;
   line-height: 1.1;
-  color: var(--color-accent-solid);
+  color: var(--color-result);
 
   @media #{$stacked} { font-size: max(1.375rem, min(5.6cqi, 12cqb)); }
 }
@@ -227,10 +227,13 @@ p { margin: 0; }
   min-height: calc(2.75rem + 2 * var(--line));
   padding: 0.25em 0.875em;
   border: var(--line) solid var(--color-ink);
-  background-color: var(--color-paper);
+  background-color: var(--color-press);
 
   &:not(:focus-visible) { box-shadow: var(--shadow-press); }
-  &:hover { background-color: var(--color-sun); }
+  &:hover {
+    background-color: var(--color-sun);
+    color: var(--color-ink);
+  }
 
   @media #{$stacked} {
     justify-content: center;
@@ -255,6 +258,13 @@ p { margin: 0; }
 .channel-mark {
   width: auto;
   height: 1em;
+
+  // It is black: at night it keeps a white tile of its own.
+  :host-context([data-time='night']) & {
+    height: 1.25em;
+    padding: 0.125em;
+    background-color: var(--color-lit);
+  }
 }
 
 // Where an address fits on one line; elsewhere the name of the channel is enough.

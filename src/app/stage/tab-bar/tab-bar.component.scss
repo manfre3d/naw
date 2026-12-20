@@ -5,7 +5,9 @@
   height: var(--tabbar-h);
   padding-bottom: env(safe-area-inset-bottom);
   border-top: var(--line) solid var(--color-ink);
+  --color-focus: var(--color-ink);
   background-color: var(--color-sun);
+  color: var(--color-ink);
 }
 
 // Tabs share the width by the length of their label: five fit at 320px.
@@ -32,7 +34,7 @@
   line-height: 1.2;
   white-space: nowrap;
 
-  &:hover { background-color: var(--color-paper); }
+  &:hover { background-color: var(--color-lit); }
 
   &:focus-visible {
     outline-offset: -4px;
@@ -42,7 +44,7 @@
   // The open topic: a paper tab hanging from a thicker line.
   &[aria-current='page'] {
     border-top-color: var(--color-ink);
-    background-color: var(--color-paper);
+    background-color: var(--color-lit);
   }
 }
 
