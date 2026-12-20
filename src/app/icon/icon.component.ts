@@ -24,9 +24,9 @@ import { ICONS, IconName } from './icons';
       width: 1em;
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      stroke-width: 2;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
     }
   `,
   host: { 'aria-hidden': 'true' },
