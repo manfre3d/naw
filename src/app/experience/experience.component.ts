@@ -2,6 +2,7 @@ import {
   Component, ChangeDetectionStrategy, ElementRef, afterRenderEffect, computed, inject, input
 } from '@angular/core';
 import { ExperienceElement, ExperienceProject, ExperienceSection } from '../models/descriptor.model';
+import { PageTurn } from '../stage/page-turn.service';
 import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
 
 interface Engagement extends ExperienceProject {
@@ -23,6 +24,7 @@ export class ExperienceComponent {
   subDescriptor = input.required<ExperienceSection>();
 
   private readonly nav = inject(StageNav);
+  private readonly turn = inject(PageTurn);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly engagements = computed<Engagement[]>(() =>
@@ -46,15 +48,16 @@ export class ExperienceComponent {
       const slug = this.addressed();
       const strip = this.host.nativeElement.querySelector('.strip');
       if (!slug || !strip || getComputedStyle(strip).flexDirection !== 'column') return;
-      strip.querySelector(`#client-${slug}`)?.parentElement?.scrollIntoView({ block: 'nearest' });
+      strip.querySelector(`#client-${slug}`)?.parentElement?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
   }
 
   protected open(slug: string): void {
     if (slug === this.active()) return;
     const href = stageHref(this.subDescriptor().id, slug);
-    this.nav.setFromHash(href);
-    history.replaceState(history.state, '', href);
+    this.turn.run('client', () => this.nav.setFromHash(href));
+    // The query string stays: an address without it is another page to Back.
+    history.replaceState(history.state, '', location.pathname + location.search + href);
   }
 
   // Find-in-page matched text in a hidden client. Stopped here so the stage's

@@ -6,7 +6,7 @@
       [attr.lang]="l.code"
       [attr.aria-label]="l.name"
       [attr.aria-current]="langService.currentLang() === l.code ? 'true' : null"
-      (click)="langService.setLang(l.code)"
+      (click)="setLang(l.code)"
     >{{ l.short }}</button>
   }
 </div>

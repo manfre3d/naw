@@ -9,7 +9,7 @@
     @for (e of engagements(); track e.slug) {
       @let shown = e.slug === active();
       @let detailId = 'client-' + e.slug;
-      <div class="client" [class.is-open]="shown">
+      <div class="client" [class.is-open]="shown" [style.--turn-name]="'client-panel-' + e.slug">
         <div class="frame">
           <img class="art" [src]="e.art" alt="" width="600" height="600" loading="lazy" decoding="async" />
           <h3 class="name">
@@ -22,7 +22,7 @@
             </button>
           </h3>
           <!-- No box of its own: a hidden="until-found" one keeps it -->
-          <article class="detail" [id]="detailId" [class.swap-in]="shown" [attr.aria-labelledby]="'client-toggle-' + e.slug"
+          <article class="detail" [id]="detailId" [attr.aria-labelledby]="'client-toggle-' + e.slug"
             [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
             <p class="detail-headline">{{ e.headline }}</p>
             <p class="detail-desc">{{ e.description }}</p>

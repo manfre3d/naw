@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SiteControlsComponent } from './site-controls.component';
 import { LanguageService } from '../services/language.service';
+import { PageTurn, Turn } from '../stage/page-turn.service';
 
 describe('SiteControlsComponent', () => {
   let fixture: ComponentFixture<SiteControlsComponent>;
@@ -11,7 +12,10 @@ describe('SiteControlsComponent', () => {
 
   beforeEach(async () => {
     saved = localStorage.getItem('lang');
-    await TestBed.configureTestingModule({ imports: [SiteControlsComponent] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [SiteControlsComponent],
+      providers: [{ provide: PageTurn, useValue: { run: (_: Turn, change: () => void) => change() } }],
+    }).compileComponents();
     lang = TestBed.inject(LanguageService);
     lang.currentLang.set('it');
     fixture = TestBed.createComponent(SiteControlsComponent);

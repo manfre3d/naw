@@ -15,7 +15,8 @@
         [class.is-active]="section.id === active()"
         [class.is-over-scene]="section.type === 'HERO' || section.type === 'CONTACTS'"
         [class.has-segment]="section.id === active() && !!segment()"
-        [id]="section.id"
+        [id]="panelId()(section.id)"
+        [style.view-transition-name]="section.id === active() ? 'page-' + section.id : null"
         [attr.hidden]="section.id === active() ? null : 'until-found'"
         (beforematch)="reveal(section.id)"
       >

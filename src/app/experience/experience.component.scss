@@ -18,7 +18,7 @@ p { margin: 0; }
 // spread, one under the other in a column. An ink shape with a paper one inside it
 // draws the outline, which a border cannot do on a slant.
 .strip {
-  --slant: clamp(2.25rem, 8svh, 5rem);
+  --slant: var(--strip-slant);
   --overlap: calc(0.75rem - var(--slant));
   // The text grows with the window, on both sides.
   --body: clamp(1rem, min(1.2vw, 2.2svh), 1.625rem);
@@ -34,13 +34,11 @@ p { margin: 0; }
   --closed: 8.25rem;
 
   @media (max-width: 1240px) {
-    --slant: 2rem;
     --art: 24%;
     --closed: 7.75rem;
   }
 
   @media #{$strip} {
-    --slant: 1.375rem;
     --body: 1.0625rem;
     flex: none;
     flex-direction: column;
@@ -57,7 +55,18 @@ p { margin: 0; }
   clip-path: var(--cut);
   // Scrolled into view clear of the bars.
   scroll-margin-block: calc(var(--page-top) + var(--space-2)) calc(var(--tabbar-h) + var(--space-4));
-  transition: flex-grow 380ms var(--ease-enter);
+
+  // Cut out of the page only while one opens and another closes (styles.scss).
+  :host-context([data-turn='client']) & {
+    view-transition-name: var(--turn-name);
+    view-transition-class: client;
+
+    &.is-open { view-transition-class: client open; }
+    &:first-child { view-transition-class: client first; }
+    &:last-child { view-transition-class: client last; }
+    &.is-open:first-child { view-transition-class: client open first; }
+    &.is-open:last-child { view-transition-class: client open last; }
+  }
 
   & + & { margin-left: var(--overlap); }
   &:first-child { --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }

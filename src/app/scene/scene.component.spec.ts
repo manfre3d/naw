@@ -97,12 +97,12 @@ describe('SceneComponent', () => {
     motion.matches = true;
     await create();
     expect(state.paused()).toBeTrue();
-    expect(options().input).toEqual({ view: 'home', night: false, paused: true, reduced: true });
+    expect(options().input).toEqual({ view: 'home', night: false, paused: true, covered: false, reduced: true });
     motion.matches = false;
     motion.change();
     fixture.detectChanges();
     expect(state.paused()).toBeFalse();
-    expect(scene.update.calls.mostRecent().args[0]).toEqual({ view: 'home', night: false, paused: false, reduced: false });
+    expect(scene.update.calls.mostRecent().args[0]).toEqual({ view: 'home', night: false, paused: false, covered: false, reduced: false });
   });
 
   it('passes on the topic, the pointer and a click on the scene', async () => {
@@ -126,7 +126,7 @@ describe('SceneComponent', () => {
       return scene.update.calls.mostRecent().args[0];
     };
     show('contacts');
-    expect(show(null)).toEqual({ view: 'contacts', night: false, paused: true, reduced: false });
+    expect(show(null)).toEqual({ view: 'contacts', night: false, paused: true, covered: true, reduced: false });
     expect(show('home').paused).toBeFalse();
     expect(state.paused()).toBeFalse();
   });

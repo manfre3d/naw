@@ -116,6 +116,12 @@ p { margin: 0; }
   // A hidden="until-found" one keeps a box: out of the grid.
   &[hidden] { position: absolute; }
 
+  // Cut out of the page only to be swapped: a page turn takes it along (styles.scss).
+  :host-context([data-turn='item']) &:not([hidden]) {
+    view-transition-name: item;
+    view-transition-class: item;
+  }
+
   // A squarer window: a wider screenshot, no taller than it can be without losing its sides.
   @media #{$squarish} { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 
