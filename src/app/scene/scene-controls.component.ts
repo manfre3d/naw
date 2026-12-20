@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { HeroSection } from '../models/descriptor.model';
 import { IconComponent } from '../icon/icon.component';
+import { PageTurn } from '../stage/page-turn.service';
 import { SceneState } from './scene-state.service';
 
-// The scene's controls, in the top bar: day or night, pause or play. While the
+// In the top bar: day or night, for the whole page, and the scene's pause or play. While the
 // scene loads, a box fills up where the pause button will be, and then becomes it. Where the
 // bar is short of room the icon takes the label's place; the label stays the name.
 @Component({
@@ -22,7 +23,9 @@ import { SceneState } from './scene-state.service';
         </svg>
         <span class="label">{{ state.night() ? hero().time.toDay : hero().time.toNight }}</span>
       </button>
-      @if (state.live()) {
+      @if (!scene()) {
+        <!-- A page covers the scene: nothing moves. -->
+      } @else if (state.live()) {
         <button type="button" class="chip pause" (click)="state.paused.set(!state.paused())">
           <app-icon class="icon" [name]="state.paused() ? 'play' : 'pause'" />
           <span class="label">{{ state.paused() ? hero().playLabel : hero().pauseLabel }}</span>
@@ -40,12 +43,16 @@ import { SceneState } from './scene-state.service';
     <p class="visually-hidden" role="status">{{ status() }}</p>
   `,
   styleUrl: './scene-controls.component.scss',
+  host: { '[class.is-alone]': '!scene()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneControlsComponent {
   hero = input.required<HeroSection>();
+  // Whether the scene is in sight.
+  scene = input(true);
 
   protected readonly state = inject(SceneState);
+  private readonly turn = inject(PageTurn);
   private readonly changed = signal(false);
   protected readonly status = computed(() => {
     if (!this.changed()) return '';
@@ -54,7 +61,9 @@ export class SceneControlsComponent {
   });
 
   protected toggleTime(): void {
-    this.state.night.update((n) => !n);
-    this.changed.set(true);
+    this.turn.run('time', () => {
+      this.state.night.update((n) => !n);
+      this.changed.set(true);
+    });
   }
 }

@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { SceneState } from '../scene/scene-state.service';
 import { PageTurn, Turn } from './page-turn.service';
 import { StageComponent } from './stage.component';
 import { DescriptorSection } from '../models/descriptor.model';
@@ -90,6 +91,29 @@ describe('StageComponent', () => {
       await goTo(topic);
       expect(view()).toBe(seen);
     }
+  });
+
+  it('puts the whole page at night, on every topic, and by day again', async () => {
+    const root = document.documentElement;
+    const { night } = TestBed.inject(SceneState);
+    expect(root.hasAttribute('data-time')).toBeFalse();
+    await goTo('experience');
+    el.querySelector<HTMLButtonElement>('.time')!.click();
+    fixture.detectChanges();
+    expect(night()).toBeTrue();
+    expect(root.getAttribute('data-time')).toBe('night');
+    await goTo('skills');
+    expect(root.getAttribute('data-time')).toBe('night');
+    night.set(false);
+    fixture.detectChanges();
+    expect(root.hasAttribute('data-time')).toBeFalse();
+  });
+
+  it('takes the night away with it', () => {
+    TestBed.inject(SceneState).night.set(true);
+    fixture.detectChanges();
+    fixture.destroy();
+    expect(document.documentElement.hasAttribute('data-time')).toBeFalse();
   });
 
   it('ignores a hash that is not a topic', async () => {

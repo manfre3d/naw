@@ -4,8 +4,8 @@ import { DOCUMENT, Injectable, Injector, afterNextRender, inject } from '@angula
 // cover: a page slides over what was there. uncover: the page leaves, the scene is
 // behind it. scene: the scene stays in sight, its camera moves. item: another
 // project of the same page. client: one panel of Experience opens, another closes.
-// text: the same page in the other language.
-export type Turn = 'cover' | 'uncover' | 'scene' | 'item' | 'client' | 'text';
+// text: the same page in the other language. time: the same page by day or at night.
+export type Turn = 'cover' | 'uncover' | 'scene' | 'item' | 'client' | 'text' | 'time';
 
 @Injectable({ providedIn: 'root' })
 export class PageTurn {

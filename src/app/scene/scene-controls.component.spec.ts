@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HERO } from './hero.fixture';
+import { PageTurn } from '../stage/page-turn.service';
 import { SceneControlsComponent } from './scene-controls.component';
 import { SceneState } from './scene-state.service';
 
@@ -7,9 +8,14 @@ describe('SceneControlsComponent', () => {
   let fixture: ComponentFixture<SceneControlsComponent>;
   let el: HTMLElement;
   let state: SceneState;
+  let turns: string[];
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [SceneControlsComponent] }).compileComponents();
+    turns = [];
+    await TestBed.configureTestingModule({
+      imports: [SceneControlsComponent],
+      providers: [{ provide: PageTurn, useValue: { run: (turn: string, change: () => void) => { turns.push(turn); change(); } } }],
+    }).compileComponents();
     fixture = TestBed.createComponent(SceneControlsComponent);
     fixture.componentRef.setInput('hero', HERO);
     fixture.detectChanges();
@@ -25,6 +31,7 @@ describe('SceneControlsComponent', () => {
     el.querySelector('button')!.click();
     fixture.detectChanges();
     expect(state.night()).toBeTrue();
+    expect(turns).toEqual(['time']);
     expect(labels()).toEqual(['Make it day']);
     expect(el.querySelector('[role="status"]')!.textContent).toBe('It is night now');
   });

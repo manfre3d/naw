@@ -61,6 +61,8 @@
 
   &.has-segment {
     @media #{$stacked} { --page-top: calc(var(--header-h) + var(--space-2)); }
+    // The switch is on a row of its own.
+    @media #{$stacked-tight} { --page-top: calc(2 * var(--header-h)); }
   }
 }
 
@@ -96,6 +98,7 @@
   background-color: var(--color-paper);
 
   @media #{$stacked} { display: flex; }
+  @media #{$stacked-tight} { top: var(--header-h); }
 }
 
 .segment-link {
@@ -114,7 +117,9 @@
 
   &[aria-current='page'] {
     border-bottom-color: var(--color-ink);
+    --color-focus: var(--color-ink);
     background-color: var(--color-sun);
+    color: var(--color-ink);
   }
 
   &:focus-visible {

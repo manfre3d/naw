@@ -1,11 +1,11 @@
-import { Component, ChangeDetectionStrategy, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, input, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DOCUMENT, DestroyRef, ElementRef, Injector, afterNextRender, computed, effect, inject, input, signal } from '@angular/core';
 import { DynamicSingleContainerComponent } from '../dynamic-single-container/dynamic-single-container.component';
 import { FooterComponent } from '../footer/footer.component';
 import { HeaderComponent } from '../header/header.component';
 import { SceneComponent } from '../scene/scene.component';
 import { IconName } from '../icon/icons';
 import { LanguageService } from '../services/language.service';
-import type { SceneView } from '../scene/scene-state.service';
+import { SceneState, type SceneView } from '../scene/scene-state.service';
 import { PageTurn, Turn } from './page-turn.service';
 import { StageNav, parseHash, slugify } from './stage-nav.service';
 import { Tab, TabBarComponent } from './tab-bar/tab-bar.component';
@@ -108,6 +108,14 @@ export class StageComponent {
   });
 
   constructor() {
+    // The palette of the hour (styles.scss).
+    const root = inject(DOCUMENT).documentElement;
+    const { night } = inject(SceneState);
+    effect(() => {
+      if (night()) root.setAttribute('data-time', 'night');
+      else root.removeAttribute('data-time');
+    });
+    this.destroyRef.onDestroy(() => root.removeAttribute('data-time'));
     afterNextRender(() => {
       const fromHash = () => {
         const { revealing } = this;
