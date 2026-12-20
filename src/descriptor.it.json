@@ -121,7 +121,7 @@
               "art": "assets/clients/telco.svg",
               "headline": "Quanta potenza può aggiungere un’antenna",
               "description": "Backend in Python e Flask che calcola quanta potenza può aggiungere ogni impianto entro i limiti di legge sui campi elettromagnetici.",
-              "stack": ["Python", "Flask", "Docker"]
+              "stack": ["Python", "Flask", "Firestore", "GCP", "Docker"]
             },
             {
               "client": "Avio Aero",
@@ -199,8 +199,8 @@
           "name": "Backend",
           "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", "C#", "WPF", "Node.js", "NestJS", "Python", "Flask"]
         },
-        { "name": "Dati", "skills": ["Oracle", "Cassandra", "PostgreSQL", "SQL Server", "Vector databases"] },
-        { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "Azure", "AWS"] },
+        { "name": "Dati", "skills": ["Oracle", "Cassandra", "PostgreSQL", "SQL Server", "Firestore", "Vector databases"] },
+        { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "GCP", "Azure", "AWS"] },
         { "name": "Monitoraggio e test", "skills": ["Kibana", "Dynatrace", "Splunk", "Eggplant", "Telerik Test Studio"] },
         { "name": "AI", "skills": ["Agenti IA", "OpenAI", "Google Gemini"] }
       ]
