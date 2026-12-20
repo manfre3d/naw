@@ -1,125 +1,260 @@
-// One column: the projects to pick from, then the one shown.
-:host {
-  display: block;
-  container-type: inline-size;
-}
+@use '../stage/layout' as *;
+
+:host { display: block; }
 
 p { margin: 0; }
 
-// --- Thumbnails: the projects' links; the address picks the one shown ---
-.thumbs-list {
+.board {
+  --gap: 0.875rem;
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: var(--space-4);
+
+  @media #{$strip} {
+    --gap: 0.625rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--gap);
+  }
+}
+
+// --- The window on the scene ---
+// The page has no ground: the panel casts the night around itself, and leaves the
+// scene in sight inside. Its place is known to framings.ts (projects).
+.scene-panel {
+  position: relative;
+  border: var(--line) solid var(--color-ink);
+  box-shadow: 0 0 0 200vmax var(--color-night);
+  pointer-events: none;
+
+  // The white edge of a drawn panel.
+  &::after {
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--color-paper);
+    content: '';
+  }
+
+  @media #{$strip} { height: clamp(14rem, 45svh, 19rem); }
+
+  .section-title {
+    position: absolute;
+    top: var(--space-5);
+    left: var(--space-5);
+    font-size: 5.25rem;
+    color: var(--color-sun);
+
+    @media #{$strip} {
+      top: 4.25rem;
+      left: var(--space-4);
+      font-size: clamp(2.75rem, 14.5vw, 5rem);
+    }
+  }
+}
+
+.scene-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+
+.scene-caption {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1.25rem 1.25rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+
+  @media #{$strip} {
+    inset: auto auto 0.625rem 0.625rem;
+    max-width: calc(100% - 1.25rem);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.9375rem;
+  }
+}
+
+// --- The story ---
+.story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
 
-  // Under this a name does not fit a third of the row: one project per row.
-  @container (min-width: 26rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
+  // A long name on a small phone takes room from the short ones.
+  @media #{$strip} { grid-template-columns: repeat(3, minmax(min-content, 1fr)); }
 }
 
-.thumb {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+.pick {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   height: 100%;
-  border: var(--line-thin) solid transparent;
-  color: var(--color-text);
-
-  &:hover .thumb-name { text-decoration: underline; text-underline-offset: 3px; }
-
-  &[aria-current='page'] {
-    border-color: var(--color-ink);
-    background-color: var(--color-sun);
-
-    .thumb-image { outline-color: transparent; }
-    .thumb-tags { color: var(--color-ink); }
-  }
-
-  @container (min-width: 26rem) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-}
-
-.thumb-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-  outline: var(--line-thin) solid var(--color-ink);
-}
-
-.thumb-text {
-  display: grid;
-  gap: 2px;
-  align-content: center;
-  padding: 0 var(--space-3);
-
-  @container (min-width: 26rem) {
-    align-content: start;
-    padding: var(--space-2);
-  }
-}
-
-.thumb-name {
-  font-weight: 800;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
   line-height: 1.25;
+
+  &:hover { background-color: var(--color-surface-2); }
+  &[aria-current='page'] { background-color: var(--color-sun); }
+
+  // On the night the ring is light.
+  &:focus-visible {
+    outline-color: var(--color-sun);
+    box-shadow: none;
+  }
+
+  @media #{$strip} { padding-inline: 0.5rem; }
 }
 
-.thumb-tags {
-  font-size: var(--text-sm);
-  line-height: 1.35;
-  color: var(--color-muted);
+.pick-name {
+  font-size: var(--text-md);
+  font-weight: 800;
+
+  @media #{$strip} { font-size: clamp(0.8125rem, 3.6vw, 1rem); }
 }
 
-// --- The project shown ---
+// On a phone the names are enough: the project is right below.
+.pick-tagline {
+  @media (max-width: 640px) { display: none; }
+}
+
+// The hidden ones keep a box (hidden="until-found"): it takes back its own gap.
+.project[hidden] { margin-top: calc(-1 * var(--gap)); }
+
+.project:not([hidden]) {
+  display: flex;
+  flex: 1;
+}
+
 .project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+// The screenshot and its title share a slanted gutter.
+.splash {
+  --slant: 60px;
   display: grid;
-  gap: var(--space-4);
-  padding-top: var(--space-5);
-  border-top: var(--line-thin) solid var(--color-ink);
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 29vw, 27rem);
+  min-height: 22.5rem;
+
+  @media #{$strip} {
+    --slant: 24px;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+
+.shot {
+  position: relative;
+  background-color: var(--color-paper);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+
+  @media #{$strip} {
+    height: clamp(12.5rem, 46vw, 24rem);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+  }
 }
 
 .project-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
+  position: absolute;
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
   object-fit: cover;
-  object-position: top;
-  border: var(--line-thin) solid var(--color-ink);
+  object-position: 0 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+
+  @media #{$strip} { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
 }
 
-.project-text {
-  display: grid;
-  gap: var(--space-3);
+.about {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.875rem;
+  margin-left: calc(var(--gap) - var(--slant));
+  padding: 1.5rem 1.25rem 1.5rem calc(var(--slant) + 1rem);
+  background-color: var(--color-paper);
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+
+  @media #{$strip} {
+    gap: 0.625rem;
+    margin: calc(var(--gap) - var(--slant)) 0 0;
+    padding: calc(var(--slant) + 0.875rem) 1rem 1rem;
+    clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+  }
 }
 
 .project-name {
   margin: 0;
-  font-size: var(--text-lg);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.1vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1;
 }
+
+.project-stack { font-size: 1.0625rem; }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-5);
+  gap: 0.625rem;
+
+  // The panel is clipped: the ring stays inside the button.
+  a:focus-visible {
+    outline-offset: -7px;
+    box-shadow: none;
+  }
+  .btn-primary:focus-visible { outline-color: var(--color-paper); }
 }
 
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  font-weight: 600;
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.beats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
 
-  &:hover { color: var(--color-accent-hover); }
+  @media #{$strip} { grid-template-columns: minmax(0, 1fr); }
+}
+
+.beat {
+  min-height: 11.75rem;
+  padding: 0 1.125rem 1rem;
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
+
+  p { font-size: 1.125rem; }
+
+  .caption {
+    margin: 0 0 0.625rem -1.125rem;
+    border-width: 0 var(--line-thin) var(--line-thin) 0;
+  }
+
+  @media #{$strip} {
+    min-height: 0;
+    padding: 0 0.875rem 0.75rem;
+
+    p { font-size: 1rem; }
+    .caption { margin: 0 0 0.5rem -0.875rem; }
+  }
 }

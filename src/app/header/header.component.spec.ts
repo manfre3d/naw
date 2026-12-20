@@ -34,5 +34,9 @@ describe('HeaderComponent', () => {
     fixture.componentRef.setInput('hero', HERO);
     fixture.detectChanges();
     expect(controls()).toEqual(['app-scene-controls', 'app-site-controls']);
+    expect(el.querySelector('.time')).not.toBeNull();
+    fixture.componentRef.setInput('view', null);
+    fixture.detectChanges();
+    expect(el.querySelector('.time')).toBeNull();
   });
 });

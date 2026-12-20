@@ -38,6 +38,10 @@ export function viewProjection(fov: number, aspect: number, eye: Vec3, target: V
   ];
 }
 
+// Moves the finished picture on the screen, in half widths and half heights, without turning the camera.
+export const slide = (m: Mat4, x: number, y: number): Mat4 =>
+  m.map((value, i) => (i % 4 === 0 ? value + x * m[i + 3] : i % 4 === 1 ? value + y * m[i + 2] : value));
+
 // Scales, turns around the vertical, tilts in the screen's plane, then moves.
 export function place(turn: number, scale: number, [x, y, z]: Vec3, tilt = 0): Mat4 {
   const c = Math.cos(turn) * scale;

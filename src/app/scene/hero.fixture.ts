@@ -4,7 +4,6 @@ export const HERO: HeroSection = {
   id: 'home',
   type: 'HERO',
   style: 'SECTION',
-  imgPath: 'assets/scene/poster-day-wide.webp',
   primaryHeaderText: 'Manfredi Piraino',
   bio: 'Bio by day',
   cvPath: 'assets/cv.pdf',

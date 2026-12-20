@@ -1,9 +1,7 @@
 import {
-  Component, ChangeDetectionStrategy, ElementRef, afterRenderEffect, computed, inject, input, linkedSignal
+  Component, ChangeDetectionStrategy, ElementRef, afterRenderEffect, computed, inject, input
 } from '@angular/core';
-import { IconComponent } from '../icon/icon.component';
 import { ExperienceElement, ExperienceProject, ExperienceSection } from '../models/descriptor.model';
-import { SectionTitleComponent } from '../section-title/section-title.component';
 import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
 
 interface Engagement extends ExperienceProject {
@@ -11,13 +9,12 @@ interface Engagement extends ExperienceProject {
   employer: ExperienceElement;
 }
 
-// One client at a time, latest first, addressed #experience/<client>: an
-// accordion. Opening a client rewrites the address in place, adding no history
-// entry.
+// A strip of panels, one per client, latest first: all in sight, one of them open,
+// addressed #experience/<client>. Opening a client rewrites the address in place,
+// adding no history entry.
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [IconComponent, SectionTitleComponent],
   templateUrl: './experience.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './experience.component.scss'
@@ -42,23 +39,19 @@ export class ExperienceComponent {
 
   protected readonly active = computed(() => this.addressed() || (this.engagements()[0]?.slug ?? ''));
 
-  // The open client folded away. Opening another unfolds it.
-  protected readonly folded = linkedSignal({ source: this.active, computation: () => false });
-
   constructor() {
-    // A client opened by a link may be below the screen, and one opened by its
-    // toggle moves up when the client above it closes: bring it into view.
+    // Where the panels are in a column, a client opened by a link may be below it, and one opened
+    // by its button moves up when the client above it closes: bring it into view.
     afterRenderEffect(() => {
       const slug = this.addressed();
-      if (slug) this.host.nativeElement.querySelector(`#client-${slug}`)?.parentElement?.scrollIntoView({ block: 'nearest' });
+      const strip = this.host.nativeElement.querySelector('.strip');
+      if (!slug || !strip || getComputedStyle(strip).flexDirection !== 'column') return;
+      strip.querySelector(`#client-${slug}`)?.parentElement?.scrollIntoView({ block: 'nearest' });
     });
   }
 
-  protected toggle(slug: string): void {
-    if (slug === this.active()) {
-      this.folded.update((folded) => !folded);
-      return;
-    }
+  protected open(slug: string): void {
+    if (slug === this.active()) return;
     const href = stageHref(this.subDescriptor().id, slug);
     this.nav.setFromHash(href);
     history.replaceState(history.state, '', href);

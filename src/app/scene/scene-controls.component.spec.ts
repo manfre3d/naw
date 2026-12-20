@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HERO } from './hero.fixture';
 import { SceneControlsComponent } from './scene-controls.component';
-import { SceneState } from './scene-state.service';
+import { SceneState, SceneView } from './scene-state.service';
 
 describe('SceneControlsComponent', () => {
   let fixture: ComponentFixture<SceneControlsComponent>;
@@ -37,5 +37,17 @@ describe('SceneControlsComponent', () => {
     fixture.detectChanges();
     expect(state.paused()).toBeTrue();
     expect(labels()[1]).toBe('Play animation');
+  });
+
+  it('offers only what works on the open topic', () => {
+    state.live.set(true);
+    const on = (view: SceneView | null) => {
+      fixture.componentRef.setInput('view', view);
+      fixture.detectChanges();
+      return labels();
+    };
+    expect(on('contacts')).toEqual(['Make it night', 'Pause animation']);
+    expect(on('projects')).toEqual(['Pause animation']);
+    expect(on(null)).toEqual([]);
   });
 });

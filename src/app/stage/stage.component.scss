@@ -1,25 +1,17 @@
 @use 'layout' as *;
 
 // One screen. The scene fills the viewport behind everything, the bars are
-// fixed over it, and the open topic is a sheet: wide, on the left, under the
-// bar; compact, full width, rising over the scene from 42% of the screen. A
-// sheet taller than the screen scrolls the page; the scene and the bars stay.
-// --stage-h is the height above the tab bar: Profile fills it.
+// fixed over it, and the open topic is a page as tall as the screen, or taller:
+// then the page scrolls; the scene and the bars stay.
+// --stage-h is the height above the tab bar.
 :host {
   display: block;
-  --stage-top: var(--header-h);
   --stage-h: 100svh;
-  --sheet-pad: 2rem;
-  --sheet-from: -2rem;
-
-  @media #{$wide-medium} { --sheet-pad: 1.5rem; }
-  @media #{$wide-small} { --sheet-pad: 1rem; }
+  --page-top: var(--header-h);
 
   @media #{$stacked} {
-    --stage-top: max(42svh, var(--header-h));
     --stage-h: calc(100svh - var(--tabbar-h));
-    --sheet-pad: 1.125rem;
-    --sheet-from: 0, 2rem;
+    --page-top: var(--bar-inset);
   }
 }
 
@@ -28,8 +20,8 @@
   inset: 0 0 auto;
   z-index: var(--z-header);
 
-  // The controls belong to the scene: they leave with it when a sheet scrolls
-  // over, instead of covering its text. The topics stay, in the tab bar.
+  // The controls scroll away with the page, instead of covering its text.
+  // The topics stay, in the tab bar.
   @media #{$stacked} { position: absolute; }
 }
 
@@ -48,98 +40,61 @@
 }
 
 .stage-column {
-  // The floor keeps a readable line on small landscape screens.
-  width: min(40rem, max(44vw, 21rem));
-  margin-left: var(--stage-x);
-  padding-block: var(--stage-top) var(--space-7);
-
-  @media #{$stacked} {
-    display: flex;
-    flex-direction: column;
-    width: auto;
-    min-height: 100svh;
-    margin-left: 0;
-    padding-bottom: var(--tabbar-h);
-  }
-
-  &.is-profile {
-    width: auto;
-    margin-left: 0;
-    padding-top: 0;
-
-    @media #{$wide} { padding-bottom: 0; }
-  }
-}
-
-.stage-main {
-  @media #{$stacked} {
-    display: flex;
-    flex: 1 0 auto;
-    flex-direction: column;
-  }
+  @media #{$stacked} { padding-bottom: var(--tabbar-h); }
 }
 
 .panel {
   position: relative;
   z-index: 1;
-  min-width: 0;
-  // A link to the panel scrolls it to its place at the top, not under the bar.
-  scroll-margin-top: var(--stage-top);
 
-  &.sheet {
-    padding: var(--sheet-pad);
+  // Between the boxes the pointer reaches the scene.
+  &.is-over-scene { pointer-events: none; }
 
-    @media #{$stacked} {
-      flex: 1 0 auto;
-      border-inline: 0;
-      border-bottom: 0;
-      box-shadow: none;
+  // The page opens once as its topic does.
+  &.is-active {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: page-in var(--enter-duration) ease-out;
     }
   }
 
-  &.is-hero { pointer-events: none; }
+  &.has-segment {
+    @media #{$stacked} { --page-top: calc(var(--header-h) + var(--space-2)); }
+  }
 }
 
-// The foot of the Contacts sheet: same paper, its top rule over the sheet's edge.
+@keyframes page-in { from { opacity: 0; } }
+
+// Contacts leaves it --footer-h at the foot of the screen.
 .stage-footer {
   position: relative;
   z-index: 1;
-  margin-top: calc(-1 * var(--line));
-  padding: var(--space-2) var(--sheet-pad);
-  border: var(--line) solid var(--color-ink);
+  width: fit-content;
+  margin: 0 0 var(--stage-x) var(--stage-x);
+  padding: 0 var(--space-4);
+  border: var(--line-thin) solid var(--color-ink);
   background-color: var(--color-paper);
-  box-shadow: var(--shadow);
 
   &:not(.is-shown) { display: none; }
 
   @media #{$stacked} {
-    margin-top: 0;
+    width: auto;
+    margin: 0;
+    padding-inline: 0.875rem;
     border-width: var(--line-thin) 0 0;
-    box-shadow: none;
   }
-}
-
-// The sheet slides in once as its topic opens; the footer is part of it.
-.panel.sheet,
-.stage-footer.is-shown {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: sheet-in var(--enter-duration) var(--ease-enter);
-  }
-}
-
-// Compact from below: sideways would open a gap at the screen's edge.
-@keyframes sheet-in {
-  from { transform: translate(var(--sheet-from)); }
 }
 
 // Compact: the switch between the two topics of a merged tab.
 .segment {
+  position: absolute;
+  z-index: 1;
+  top: var(--bar-inset);
+  left: 0.875rem;
   display: none;
-  grid-template-columns: 1fr 1fr;
-  margin-bottom: 1.25rem;
   border: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
 
-  @media #{$stacked} { display: grid; }
+  @media #{$stacked} { display: flex; }
 }
 
 .segment-link {
@@ -147,8 +102,9 @@
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  padding-top: 3px;
+  padding: 3px clamp(0.375rem, 2.4vw, 0.75rem) 0;
   border-bottom: 3px solid transparent;
+  font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
   font-weight: 800;
 
   + .segment-link { border-left: var(--line) solid var(--color-ink); }

@@ -11,7 +11,7 @@
 
   <div class="bar-controls">
     @if (hero(); as h) {
-      <app-scene-controls [hero]="h" />
+      <app-scene-controls [hero]="h" [view]="view()" />
     }
     <app-site-controls />
   </div>

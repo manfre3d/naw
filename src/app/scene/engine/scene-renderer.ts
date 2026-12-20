@@ -1,7 +1,7 @@
 import type { Mesh } from '../mesh';
-import { Framing, isPortrait } from './framings';
+import type { Framing } from './framings';
 import { Model, Program, Uniforms, uploadMesh, uploadTexture } from './gl';
-import { Mat4, Vec3, along, orbit, place, project, transform, viewProjection } from './matrix';
+import { Mat4, Vec3, along, orbit, place, project, slide, transform, viewProjection } from './matrix';
 import { BEAM, CABLE, CLOUD, GROUND, HOUSES, MODEL, SIGN, SKY } from './shaders';
 
 export interface Surface {
@@ -21,6 +21,8 @@ export interface Frame {
   width: number;
   height: number;
   camera: Framing;
+  // The world as portrait screens have it: Rome right below, no scaffold.
+  tall: boolean;
   // Seconds of animation.
   time: number;
   // 0 day, 1 night.
@@ -52,8 +54,8 @@ const ROME_TURN = -1.15;
 const CABLE_TOP: Vec3 = [0, 5.2, -0.2];
 const CABLE_ENDS: Vec3[] = [[-1.1, -0.19, -0.155], [1.1, -0.19, -0.155]];
 
-function layout(aspect: number): Layout {
-  if (isPortrait({ width: aspect, height: 1 })) {
+function layout(aspect: number, tall: boolean): Layout {
+  if (tall) {
     return {
       ground: -8.6,
       sun: [0.9, 3.2, -16],
@@ -129,7 +131,7 @@ export class SceneRenderer {
     const { gl } = this;
     const { width, height, time, night } = frame;
     const aspect = width / height;
-    const l = layout(aspect);
+    const l = layout(aspect, frame.tall);
     const { view, eye, horizon } = this.camera(frame, aspect);
     const common: Uniforms = {
       uView: view,
@@ -162,7 +164,7 @@ export class SceneRenderer {
 
     this.model.use();
     this.model.set({ ...common, uFigure: 0, uHaze: 0 });
-    if (this.scaffold && !isPortrait(frame)) {
+    if (this.scaffold && !frame.tall) {
       const [x, y, z] = l.scaffold;
       const { scale } = l.sign;
       this.model.setTexture('uTexture', UNIT.scaffold);
@@ -184,7 +186,7 @@ export class SceneRenderer {
     }
 
     this.clouds.use();
-    this.clouds.set({ ...common, uTime: time, uPortrait: isPortrait(frame) ? 1 : 0 });
+    this.clouds.set({ ...common, uTime: time, uPortrait: frame.tall ? 1 : 0 });
     this.drawInked(this.clouds, this.cloud, l.outline, l.clouds);
 
     this.drawSeat(frame, common, l.outline);
@@ -215,7 +217,7 @@ export class SceneRenderer {
   }
 
   private camera({ camera, time, kick, pointer, looseness }: Frame, aspect: number): { view: Mat4; eye: Vec3; horizon: number } {
-    const [azimuth0, elevation0, distance0, x, y, z, shiftX, shiftY, fov0] = camera;
+    const [azimuth0, elevation0, distance0, x, y, z, shiftX, shiftY, fov0, lensX, lensY] = camera;
     // The kick opens the field of view and moves nearer: the subject keeps its size, Rome falls away.
     const fov = fov0 + vertigo(kick) * 0.55;
     const distance = (distance0 * Math.tan(fov0 / 2)) / Math.tan(fov / 2);
@@ -226,7 +228,7 @@ export class SceneRenderer {
     const target = along([x, y, z], right, shiftX * aspect * halfHeight, up, shiftY * halfHeight);
     const eye = along(target, back, distance);
     return {
-      view: viewProjection(fov, aspect, eye, target),
+      view: slide(viewProjection(fov, aspect, eye, target), lensX, lensY),
       eye,
       horizon: clamp(Math.tan(elevation) / Math.tan(fov / 2), -3, 3),
     };

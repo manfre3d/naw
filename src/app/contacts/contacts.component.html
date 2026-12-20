@@ -1,37 +1,42 @@
 @let section = subDescriptor();
-<div class="section-wrapper">
-  <app-section-title [text]="section.primaryTitleText" [lead]="section.secondaryTitleText" [headingId]="section.id + '-title'" />
-
-  <div class="mail">
-    <p class="mail-label"><app-icon name="mail" />{{ section.writeLabel }}</p>
-    <a #address class="mail-address" [href]="'mailto:' + section.mail">{{ section.mail }}</a>
-    <button type="button" class="btn-outline mail-copy" (click)="copy()">
-      <app-icon [name]="copied() ? 'check' : 'copy'" />{{ copied() ? section.copiedLabel : section.copyLabel }}
-    </button>
-    <p class="visually-hidden" role="status">{{ copied() ? section.copiedStatus : '' }}</p>
+<div class="page">
+  <!-- The tail points to the subject's mouth: above it on portrait screens, beside it on the others. -->
+  <div class="balloon">
+    <svg class="balloon-shape is-wide" viewBox="0 0 820 400" aria-hidden="true">
+      <path class="balloon-shadow" d="M350 24C560 14 690 70 694 150L812 178L684 224C650 316 510 358 340 352C150 346 24 290 24 186C24 84 160 32 350 24Z" transform="translate(9 10)" />
+      <path d="M350 24C560 14 690 70 694 150L812 178L684 224C650 316 510 358 340 352C150 346 24 290 24 186C24 84 160 32 350 24Z" />
+    </svg>
+    <svg class="balloon-shape is-tall" viewBox="0 0 362 250" aria-hidden="true">
+      <path d="M180 6C290 4 354 36 354 88C354 136 300 168 214 172L190 216L166 173C70 170 8 140 8 90C8 38 70 8 180 6Z" />
+    </svg>
+    <div class="balloon-text">
+      <h2 class="balloon-title" [id]="section.id + '-title'" tabindex="-1">{{ section.primaryTitleText }}</h2>
+      <p class="balloon-line">{{ section.secondaryTitleText }}</p>
+    </div>
   </div>
 
-  @if (channels().length) {
-    <ul class="channels" role="list">
-      @for (c of channels(); track c.label) {
-        <li>
-          @if (c.download) {
-            <a class="channel" [href]="c.href" download>
-              <app-icon class="channel-icon" [name]="c.icon" />
-              <span class="channel-label">{{ c.label }}</span>{{ ' ' }}
+  <div class="reach">
+    <div class="sheet mail">
+      <a #address class="mail-address" [href]="'mailto:' + section.mail">{{ section.mail }}</a>
+      <a class="btn-primary" [href]="'mailto:' + section.mail">{{ section.writeLabel }}</a>
+      <button type="button" class="btn-outline mail-copy" (click)="copy()">
+        <app-icon [name]="copied() ? 'check' : 'copy'" />{{ copied() ? section.copiedLabel : section.copyLabel }}
+      </button>
+      <p class="visually-hidden" role="status">{{ copied() ? section.copiedStatus : '' }}</p>
+    </div>
+
+    @if (channels().length) {
+      <ul class="channels" role="list">
+        @for (c of channels(); track c.label) {
+          <li>
+            <a class="channel" [href]="c.href" [attr.download]="c.download ? '' : null"
+              [attr.target]="c.download ? null : '_blank'" [attr.rel]="c.download ? null : 'noopener noreferrer'">
+              <span class="channel-label"><app-icon [name]="c.icon" />{{ c.label }}</span>{{ ' ' }}
               <span class="channel-text">{{ c.head }}<wbr />{{ c.tail }}</span>
-              <app-icon class="channel-arrow" name="arrow-down" />
             </a>
-          } @else {
-            <a class="channel" [href]="c.href" target="_blank" rel="noopener noreferrer">
-              <app-icon class="channel-icon" [name]="c.icon" />
-              <span class="channel-label">{{ c.label }}</span>{{ ' ' }}
-              <span class="channel-text">{{ c.head }}<wbr />{{ c.tail }}</span>
-              <app-icon class="channel-arrow" name="arrow-up-right" />
-            </a>
-          }
-        </li>
-      }
-    </ul>
-  }
+          </li>
+        }
+      </ul>
+    }
+  </div>
 </div>

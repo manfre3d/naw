@@ -17,15 +17,15 @@ const mockSection: ExperienceSection = {
       company: 'Now Co',
       role: 'Engineer',
       period: '2026 – now',
-      projects: [{ client: 'Avio Aero', name: 'Engine app', sector: 'Aerospace', stack: ['Java', 'Angular'], description: 'Engine work.' }]
+      projects: [{ client: 'Avio Aero', art: 'avio.svg', headline: 'Engine app', sector: 'Aerospace', stack: ['Java', 'Angular'], description: 'Engine work.' }]
     },
     {
       company: 'Then Co',
       role: 'Developer',
       period: '2022 – 2025',
       projects: [
-        { client: 'BPER Banca', name: 'ESB', sector: 'Banking', stack: ['Kafka'], description: 'Middleware.' },
-        { client: 'Faber', name: 'IoT', sector: 'Industrial IoT', stack: [], description: 'Sensors.' }
+        { client: 'BPER Banca', shortName: 'BPER', art: 'bper.svg', headline: 'ESB', sector: 'Banking', stack: ['Kafka'], description: 'Middleware.' },
+        { client: 'Faber', art: 'faber.svg', headline: 'IoT', sector: 'Industrial IoT', stack: [], description: 'Sensors.' }
       ]
     }
   ]
@@ -40,6 +40,7 @@ describe('ExperienceComponent', () => {
   const details = () => Array.from(el.querySelectorAll<HTMLElement>('.detail'));
   const visible = () => details().filter((e) => !e.hasAttribute('hidden'));
   const clientOf = (e: HTMLElement) => text(e.closest('.client')!.querySelector('.toggle-client')!);
+  const CLIENTS = ['Avio Aero', 'BPER', 'Faber'];
   const toggles = () => Array.from(el.querySelectorAll<HTMLButtonElement>('button.toggle'));
   const show = (hash: string) => {
     nav.setFromHash(hash);
@@ -63,16 +64,16 @@ describe('ExperienceComponent', () => {
   it('renders every client, showing only the latest without a hash', () => {
     expect(el.querySelectorAll('h2').length).toBe(1);
     expect(el.querySelector('h2')!.id).toBe('experience-title');
-    expect(details().map(clientOf)).toEqual(['Avio Aero', 'BPER Banca', 'Faber']);
+    expect(details().map(clientOf)).toEqual(CLIENTS);
     expect(visible().map(clientOf)).toEqual(['Avio Aero']);
     details().slice(1).forEach((e) => expect(e.getAttribute('hidden')).toBe('until-found'));
   });
 
-  it('shows the client the hash names: project, role and stack', () => {
+  it('shows the client the hash names, in full: headline, role and stack', () => {
     show('#experience/bper-banca');
     expect(visible().map(clientOf)).toEqual(['BPER Banca']);
     const [detail] = visible();
-    expect(text(detail.querySelector('.detail-project')!)).toBe('ESB');
+    expect(text(detail.querySelector('.detail-headline')!)).toBe('ESB');
     expect(text(detail.querySelector('.detail-desc')!)).toBe('Middleware.');
     expect(Array.from(detail.querySelectorAll('dt')).map(text)).toEqual(['Role', 'Stack']);
     expect(Array.from(detail.querySelectorAll('dd')).map(text)).toEqual(['Developer', 'Kafka']);
@@ -83,10 +84,15 @@ describe('ExperienceComponent', () => {
     expect(Array.from(visible()[0].querySelectorAll('dt')).map(text)).toEqual(['Role']);
   });
 
-  it('brings into view the client the address names, and none without one', () => {
+  it('brings into view the client the address names, where the panels are in a column', () => {
     const scroll = spyOn(Element.prototype, 'scrollIntoView');
     show('#experience');
     expect(scroll).not.toHaveBeenCalled();
+    const strip = el.querySelector<HTMLElement>('.strip')!;
+    strip.style.flexDirection = 'row';
+    show('#experience/bper-banca');
+    expect(scroll).not.toHaveBeenCalled();
+    strip.style.flexDirection = 'column';
     show('#experience/faber');
     expect(scroll).toHaveBeenCalledOnceWith({ block: 'nearest' });
     expect(scroll.calls.mostRecent().object as unknown as Element).toBe(details()[2].parentElement!);
@@ -116,7 +122,7 @@ describe('ExperienceComponent', () => {
     expect(outside).not.toHaveBeenCalled();
   });
 
-  describe('as an accordion', () => {
+  describe('as a strip of panels', () => {
     let replaceState: jasmine.Spy;
 
     beforeEach(() => {
@@ -125,12 +131,12 @@ describe('ExperienceComponent', () => {
 
     const expanded = () => toggles().map((b) => b.getAttribute('aria-expanded'));
 
-    it('names each fold by client, period, employer and sector, and ties it to its detail', () => {
-      expect(el.querySelector('.clients')!.getAttribute('aria-label')).toBe('Clients');
+    it('names each panel by client, sector and period, and ties it to its detail', () => {
+      expect(el.querySelector('.strip')!.getAttribute('aria-label')).toBe('Clients');
       expect(toggles().map(text)).toEqual([
-        'Avio Aero 2026 – now, Now Co Aerospace',
-        'BPER Banca 2022 – 2025, Then Co Banking',
-        'Faber 2022 – 2025, Then Co Industrial IoT'
+        'Avio Aero Aerospace 2026 – now, Now Co',
+        'BPER Banking 2022 – 2025',
+        'Faber Industrial IoT 2022 – 2025'
       ]);
       toggles().forEach((b, i) => expect(b.getAttribute('aria-controls')).toBe(details()[i].id));
       expect(expanded()).toEqual(['true', 'false', 'false']);
@@ -150,24 +156,12 @@ describe('ExperienceComponent', () => {
       expect(expanded()).toEqual(['false', 'true', 'false']);
     });
 
-    it('folds the open client away and back without changing the address', () => {
-      toggles()[0].click();
-      fixture.detectChanges();
-      expect(expanded()).toEqual(['false', 'false', 'false']);
-      expect(el.querySelector('.client.is-folded')).not.toBeNull();
-      expect(replaceState).not.toHaveBeenCalled();
-
+    it('keeps the open client open: its button says so and does nothing', () => {
+      expect(toggles().map((b) => b.getAttribute('aria-disabled'))).toEqual(['true', null, null]);
       toggles()[0].click();
       fixture.detectChanges();
       expect(expanded()).toEqual(['true', 'false', 'false']);
-    });
-
-    it('unfolds when another client opens', () => {
-      toggles()[0].click();
-      fixture.detectChanges();
-      show('#experience/faber');
-      expect(expanded()).toEqual(['false', 'false', 'true']);
-      expect(el.querySelector('.client.is-folded')).toBeNull();
+      expect(replaceState).not.toHaveBeenCalled();
     });
   });
 });

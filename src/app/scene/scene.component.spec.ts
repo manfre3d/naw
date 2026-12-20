@@ -117,4 +117,34 @@ describe('SceneComponent', () => {
     el.click();
     expect(scene.kick).toHaveBeenCalledTimes(1);
   });
+
+  it('rests on the last framing while a page covers it', async () => {
+    await create();
+    const show = (view: string | null) => {
+      fixture.componentRef.setInput('view', view);
+      fixture.detectChanges();
+      return scene.update.calls.mostRecent().args[0];
+    };
+    show('contacts');
+    expect(show(null)).toEqual({ view: 'contacts', night: false, paused: true, reduced: false });
+    expect(show('home').paused).toBeFalse();
+    expect(state.paused()).toBeFalse();
+  });
+
+  it('is at night on Projects, whatever the visitor chose', async () => {
+    await create();
+    fixture.componentRef.setInput('view', 'projects');
+    fixture.detectChanges();
+    expect(scene.update.calls.mostRecent().args[0].night).toBeTrue();
+    expect(state.night()).toBeFalse();
+  });
+
+  it('has a poster for Contacts where the scene does not run', async () => {
+    spyOn(console, 'warn');
+    startScene.and.rejectWith(new Error('no WebGL2'));
+    await create();
+    fixture.componentRef.setInput('view', 'contacts');
+    fixture.detectChanges();
+    expect(el.querySelector('.scene-poster')!.getAttribute('src')).toBe('assets/scene/poster-contacts-day-wide.webp');
+  });
 });

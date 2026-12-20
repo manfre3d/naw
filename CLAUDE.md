@@ -40,13 +40,23 @@ AppComponent (skip link + <router-outlet />)
 
 ### Stage
 
-The home page is one screen: the comic scene fills the viewport behind everything (`app-scene`, `position: fixed`, inside `<main>`), never dimmed, and the open topic sits over it in one white sheet (`.sheet`). The camera moves to a framing of its own for each topic (`SceneView`). Breakpoints live in `src/app/stage/_layout.scss` only. Wide: sheet on the left, subject on the right, topics in the top bar with the scene's controls (day/night, pause) and IT/EN. Stacked (portrait screens and very narrow windows): the sheet starts at 42svh and scrolls up over the scene with the page, the controls scroll away with it, and a bottom tab bar (`stage/tab-bar/`) holds the topics; the HEADER's `nav.mergeOnCompact` folds Education into the Skills tab, with a segment in the sheet to switch between the two. The page itself scrolls only when a topic is taller than the screen. The footer (copyright + legal links) closes the Contacts sheet.
+The home page is one screen: the comic scene fills the viewport behind everything (`app-scene`, `position: fixed`, inside `<main>`), never dimmed, and each topic is a comic page (`.page`, as tall as the screen or taller) of its own shape:
+
+- Projects: a night page; the scene shows through one panel (`.scene-panel`, which paints the night around itself), then one project told in three panels
+- Experience: a strip of slanted panels, one per client, one of them open
+- Skills: pick a technology and the clients and projects it was used in light up
+- Education: the degrees as steps, the subject sitting on the last one (`seated.webp`)
+- Contacts: the subject in close-up with a speech balloon, over the scene
+
+`SceneView` (`home`, `projects`, `contacts`) names the topics that show the scene, with a camera framing each; on the others the stage passes `null`: the page covers the scene, which rests on its last framing. `framings.ts` repeats a few sizes of the Projects panel and of the Contacts balloon (both say so): change them together. The scene's controls follow: day/night only on Profile and Contacts (Projects is always at night), pause wherever the scene shows.
+
+Breakpoints live in `src/app/stage/_layout.scss` only. The bars: `$wide` (topics in the top bar with the scene's controls and IT/EN) or `$stacked` (portrait screens and very narrow windows: the controls scroll away with the page, and a bottom tab bar, `stage/tab-bar/`, holds the topics; the HEADER's `nav.mergeOnCompact` folds Education into the Skills tab, with a segment to switch between the two). The pages: `$spread` (the whole page on one screen) or `$strip` (one column of panels). The page itself scrolls only when a topic is taller than the screen. The footer (copyright + legal links) shows under Contacts.
 
 Profile (`HERO`) is a small sheet at the foot of the screen; its `h1` is visually hidden because the name is part of the scene and of every poster. The rest of its panel lets the pointer through to the scene. `SceneState.night` switches the scene between day and night and Profile's text with it: the job and the CV by day, the side projects at night.
 
 Every section stays in the prerendered HTML; inactive panels are `hidden="until-found"` (find-in-page reaches them; `beforematch` switches to that topic). The active panel gets `.is-active`, which drives the entrance (`.enter`). The address is the state (`StageNav`, `src/app/stage/stage-nav.service.ts`, provided by the stage): `#topic`, or `#topic/item` for a topic that shows one item at a time (Projects: one project; Experience: one client); `hashchange` sets it, unknown topics fall back to the first, unknown items to the topic's first. A topic switch scrolls to the top (an item switch keeps the position) and moves focus to the topic's heading (`<id>-title`, `tabindex="-1"`; Profile's h1 is `home-title`), except when find-in-page revealed it. Items: the other items stay in the HTML as `hidden="until-found"`; find-in-page inside one fires `beforematch` on the item (which calls `StageNav.go` and stops propagation), so the item's address survives. Experience's accordion rewrites the address with `history.replaceState`, adding no history entry.
 
-Sections lay themselves out with container queries on their own width, not viewport media queries. Skills writes no evidence of its own: where a skill was used comes from the clients' `stack` (Experience) and the projects' `tags` (Projects), matched by name; the stage passes every panel to each section as `related` for that, and every evidence name links to `#experience/<slug>` or `#projects/<slug>`.
+Skills writes no evidence of its own: where a skill was used comes from the clients' `stack` (Experience) and the projects' `tags` (Projects), matched by name; the stage passes every panel to each section as `related` for that, and every client and project there links to `#experience/<slug>` or `#projects/<slug>`.
 
 ### Legal pages
 
@@ -63,21 +73,21 @@ Version 3 replaces v2's filmed scene and warm palette with a comic page: the sub
 
 - SCSS throughout; design tokens and global primitives live in `src/styles.scss`. One light palette, no dark theme (night is a state of the scene, not of the sheets). Components never hard-code colour
 - No CSS framework: `styles.scss` opens with a minimal reset; layout is plain flex/grid
-- No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`), line icons with a 2px square stroke, brand marks filled; only where they help recognise something, with a text label or an accessible name. Fonts self-hosted via `@fontsource/*`: `--font-display` (Bangers) for topic titles only, `--font-body` (Albert Sans 500/600/800) for everything else
+- No third-party requests at runtime (keeps the privacy policy short and true). Icons: `<app-icon name="...">` (`src/app/icon/`), line icons with a 2px square stroke, brand marks filled; only where they help recognise something, with a text label or an accessible name. Fonts self-hosted via `@fontsource/*`: `--font-display` (Bangers) for topic titles, item names, results and the balloon, `--font-body` (Albert Sans 500/600/800) for everything else
 - Flat colour, ink outlines, hard offset shadows, square corners. `--color-sun` for bars, controls and the picked item; red `--color-accent*` for links and the primary action; white paper for content
-- One `.sheet` per topic; inside it, ink rules (`--line-thin`) and space separate things, never nested boxes. Stacks are `.tags` or comma text. No pills, gradients, blur, translucent panels, emoji, em dashes in copy, eyebrow labels, uppercase tracked labels, fake metrics
-- Content sections lay themselves out with container queries on their own width; the legal pages have no scene
+- Panels are part of the page's drawing: ink outlines and one gutter, cut on a slant where two belong together. `.caption` is the yellow box that says when, where or what. Stacks are comma text. Client art is flat SVG in `src/assets/clients/` and says the sector. No pills, gradients, blur, translucent panels, emoji, em dashes in copy, eyebrow labels, uppercase tracked labels, fake metrics
+- `.sheet` is the white box over the scene (Profile, the email card) and the legal pages, which have no scene
 - No preloader: content is prerendered and visible on first paint (the poster paints first, the live scene fades in over it)
 
 Motion (v3):
-- The scene moves on every topic: a gentle sway, clouds, a slight camera shift with the mouse, a short zoom when the scene is clicked. The pause button stops all of it and the engine draws only on change. `prefers-reduced-motion: reduce` starts paused, with instant camera and time changes
-- A topic's sheet slides in once; switching item inside a topic only fades (`.swap-in`). No scroll reveals, no typing animations, no animation libraries
+- The scene moves wherever it shows: a gentle sway, clouds, a slight camera shift with the mouse, a short zoom when the scene is clicked. The pause button stops all of it and the engine draws only on change. `prefers-reduced-motion: reduce` starts paused, with instant camera and time changes
+- A topic's page fades in once; switching item inside a topic only fades (`.swap-in`). No scroll reveals, no typing animations, no animation libraries
 
 ### Scene
 
-`src/app/scene/engine/` is raw WebGL2, no library, loaded with a dynamic import after first render: `scene-engine.ts` (loading, loop, easing), `scene-renderer.ts` (one frame), `shaders.ts`, `framings.ts` (a camera position per topic, wide and portrait), `sign-texture.ts` (the name). Without WebGL2, with Save-Data or on any failure the poster stays. Portrait screens have no scaffold (hung in mid-air it made no sense): only the beam on its cables; the name shows on Profile only.
+`src/app/scene/engine/` is raw WebGL2, no library, loaded with a dynamic import after first render: `scene-engine.ts` (loading, loop, easing), `scene-renderer.ts` (one frame), `shaders.ts`, `framings.ts` (a camera position per view, wide and portrait), `sign-texture.ts` (the name). Without WebGL2, with Save-Data or on any failure the poster stays. Portrait screens have no scaffold (hung in mid-air it made no sense): only the beam on its cables, and Projects has that same world at any size; the name shows on Profile only. The models keep only the triangles some framing can see (`tools/scene/visible.mjs`): after a change to the framings or the layout, run `tools/scene/build.sh` again.
 
-`src/assets/scene/`: meshes as `.bin` (gzipped inside; format in `mesh.ts`, written by the tools in `tools/scene/`), textures as `.webp` (`-s` for phones), and `poster-{day,night}-{wide,tall}.webp`. The posters are renders of the Profile framing: after a visible change to models, textures or that framing, render them again, and the `og_image_mp.jpg` crop with them. The face is an approved likeness: do not decimate, recolour or smooth the head.
+`src/assets/scene/`: meshes as `.bin` (gzipped inside; format in `mesh.ts`, written by the tools in `tools/scene/`), textures as `.webp` (`-s` for phones), `poster-{day,night}-{wide,tall}.webp` (Profile), `poster-contacts-*` and `projects-night.webp` (shown where the scene does not run) and `seated.webp` (the subject cut out, for Education). They are renders of the scene: after a visible change to models, textures or framings, render them again, and the `og_image_mp.jpg` crop with them. The face is an approved likeness: do not decimate, recolour or smooth the head.
 
 ### Subagents
 

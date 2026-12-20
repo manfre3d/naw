@@ -1,84 +1,272 @@
-// The clients as an accordion, one open at a time, separated by ink rules.
-:host {
-  display: block;
-  container-type: inline-size;
-}
+@use '../stage/layout' as *;
+
+:host { display: block; }
 
 p { margin: 0; }
 
-.client {
-  // Scrolled into view clear of the fixed bars.
-  scroll-margin-block: calc(var(--header-h) + var(--space-4)) calc(var(--tabbar-h) + var(--space-4));
-
-  & + & { border-top: var(--line-thin) solid var(--color-ink); }
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background-color: var(--color-paper);
 }
 
-.toggle-heading { margin: 0; }
+// The panels of one strip, cut by parallel slanted gutters: side by side when
+// spread, one under the other in a column. An ink shape with a paper one inside it
+// draws the outline, which a border cannot do on a slant.
+.strip {
+  --slant: 4rem;
+  --overlap: calc(0.75rem - var(--slant));
+  display: flex;
+  flex: 1;
+  min-height: 38rem;
+
+  @media (max-width: 1240px) { --slant: 2.5rem; }
+
+  @media #{$strip} {
+    --slant: 1.375rem;
+    flex: none;
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+
+.client {
+  --cut: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--line);
+  background-color: var(--color-ink);
+  clip-path: var(--cut);
+  // Scrolled into view clear of the bars.
+  scroll-margin-block: calc(var(--page-top) + var(--space-2)) calc(var(--tabbar-h) + var(--space-4));
+  transition: flex-grow 380ms var(--ease-enter);
+
+  & + & { margin-left: var(--overlap); }
+  &:first-child { --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+  &:last-child { --cut: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
+
+  &.is-open {
+    flex-grow: 3.5;
+
+    @media (max-width: 1240px) { flex-grow: 2.7; }
+  }
+
+  @media #{$strip} {
+    --cut: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+    flex: none;
+
+    & + & { margin: var(--overlap) 0 0; }
+    &:first-child,
+    &:last-child { --cut: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
+  }
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-paper);
+  clip-path: var(--cut);
+
+  .is-open > & { justify-content: flex-start; }
+
+  @media #{$strip} {
+    height: 9rem;
+
+    .is-open > & { height: auto; }
+  }
+}
+
+// Behind the button, which covers the whole panel.
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  .is-open & {
+    position: static;
+    flex: 1 1 0;
+    height: auto;
+    min-height: 14rem;
+  }
+
+  @media #{$strip} {
+    width: 46%;
+
+    .is-open & {
+      flex: none;
+      width: 100%;
+      height: clamp(12.5rem, 40vw, 20rem);
+    }
+  }
+}
+
+.name { margin: 0; }
 
 .toggle {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
   width: 100%;
-  padding: var(--space-3) 0;
+  min-height: 7.25rem;
+  padding: 0.75rem calc(var(--slant) + 0.25rem) 0.875rem 1.875rem;
   border: 0;
-  background: none;
-  font-weight: 500;
-  line-height: 1.4;
+  border-top: var(--line) solid var(--color-ink);
+  background-color: var(--color-paper);
+  line-height: 1.2;
   text-align: left;
   color: var(--color-text);
 
-  &:hover .toggle-client {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+  // The whole panel is the button.
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
   }
 
-  &[aria-expanded='true'] .toggle-icon { transform: rotate(180deg); }
-}
+  &:hover { background-color: var(--color-sun); }
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
 
-.toggle-text { display: grid; }
+    .toggle-client {
+      outline: 3px solid var(--color-ink);
+      outline-offset: 3px;
+    }
+  }
+
+  @media (max-width: 1240px) { padding-left: 1.25rem; }
+
+  .client:last-child & { padding-right: 0.5rem; }
+
+  .client.is-open & {
+    min-height: 0;
+    padding: 1rem calc(var(--slant) + 0.5rem) 0 3rem;
+    background-color: var(--color-paper);
+    cursor: default;
+
+    &::after { display: none; }
+  }
+  .client.is-open:first-child & { padding-left: 1.75rem; }
+
+  @media #{$strip} {
+    .client & {
+      width: 54%;
+      height: 9rem;
+      margin-left: 46%;
+      padding: var(--slant) 0.75rem 0.5rem 0.875rem;
+      border-top: 0;
+      border-left: var(--line) solid var(--color-ink);
+    }
+    .client.is-open &,
+    .client.is-open:first-child & {
+      width: 100%;
+      height: auto;
+      margin-left: 0;
+      padding: 0.875rem 1rem 0;
+      border-top: var(--line) solid var(--color-ink);
+      border-left: 0;
+    }
+  }
+}
 
 .toggle-client {
-  font-size: var(--text-md);
+  font-size: 1.375rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.1;
+
+  .is-open & {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 3.3vw, 3rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  @media #{$strip} {
+    .client:not(.is-open) & { font-size: 1.25rem; }
+  }
 }
 
-.toggle-meta {
-  font-size: var(--text-sm);
+.toggle-sector {
+  font-size: 0.9375rem;
+  font-weight: 500;
 
-  strong { font-weight: 800; }
+  @media (max-width: 1240px) { font-size: 0.875rem; }
+
+  // Open, the headline says it better; the name of the button keeps it.
+  .is-open & {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
-.toggle-icon {
-  flex: none;
-  font-size: 1.5rem;
-  transition: transform var(--transition-fast);
+.toggle-period {
+  position: absolute;
+  top: 1rem;
+  left: calc(var(--slant) + 0.625rem);
+  padding-inline: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: nowrap;
+
+  @media (max-width: 1240px) { font-size: 0.8125rem; }
+
+  .client:first-child & { left: 1rem; }
+
+  @media #{$strip} {
+    .client & {
+      top: calc(var(--slant) + 0.5rem);
+      left: 0.75rem;
+      font-size: 0.875rem;
+    }
+  }
 }
 
-.detail {
+.detail:not([hidden]) {
   display: grid;
-  gap: var(--space-2);
+  gap: 0.5rem;
+  padding: 0.5rem calc(var(--slant) + 1rem) 1.5rem 2.5rem;
+  background-color: var(--color-paper);
 
-  &:not([hidden]) { padding: var(--space-1) 0 var(--space-5); }
+  .client:first-child & { padding-left: 1.75rem; }
+
+  @media #{$strip} {
+    .client.is-open & { padding: 0.5rem 1rem calc(var(--slant) + 0.75rem); }
+  }
 }
 
-.is-folded .detail { display: none; }
+.detail-headline {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
 
-.detail-project { font-weight: 800; }
+.detail-desc { font-size: 1.0625rem; }
 
 .facts {
   display: grid;
-  gap: 0 var(--space-4);
-  margin: var(--space-1) 0 0;
-  font-size: var(--text-sm);
+  gap: 0.375rem;
+  margin: 0;
 
-  dt { font-weight: 800; }
-  dd { margin: 0 0 var(--space-2); }
-
-  @container (min-width: 22rem) {
-    grid-template-columns: max-content minmax(0, 1fr);
+  dt,
+  dd {
+    display: inline;
+    margin: 0;
+  }
+  dt {
+    margin-right: 0.375em;
+    font-weight: 800;
   }
 }

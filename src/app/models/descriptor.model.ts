@@ -8,7 +8,6 @@ export interface HeroSection {
   id: string;
   type: 'HERO';
   style: string;
-  imgPath: string;        // the scene's poster by day: paints first
   primaryHeaderText: string;
   bio: string;
   cvPath: string;
@@ -52,25 +51,35 @@ export interface SkillsSection {
   type: 'SKILLS';
   style: string;
   title: string;
-  lead: string;  // one line under the title
+  lead: string;  // one line beside the title
+  coreLabel: string;  // name of the group of core skills
   core: CoreSkill[];
-  // Evidence under each core skill: "In production" Avio Aero, ...; "Side projects" Double-O Agent, ...
-  productionLabel: string;
-  sideProjectsLabel: string;
-  // Title of the card with the areas.
-  tableLabel: string;
+  evidence: EvidenceLabels;
+  tableLabel: string;  // name of the group with every skill by area
   areas: SkillArea[];
+}
+
+// "3 clients in production and 2 side projects"; {n} is the number.
+export interface EvidenceLabels {
+  client: string;
+  clients: string;
+  project: string;
+  projects: string;
+  and: string;
 }
 
 // --- Experience ---
 export interface ExperienceProject {
   client: string;
-  name: string;
-  // Industry, shown under the client in the list.
+  // Where the full name does not fit: a closed panel, the pictures in Skills.
+  shortName?: string;
   sector: string;
+  // The picture of the engagement: it says the sector before the text does.
+  art: string;
+  headline: string;
+  description: string;
   // Technologies used on the engagement: the Skills section reads them too.
   stack: string[];
-  description: string;
 }
 
 export interface ExperienceElement {
@@ -85,8 +94,8 @@ export interface ExperienceSection {
   type: 'EXPERIENCE';
   style: string;
   title: string;
-  lead: string;  // one line under the title
-  // Name of the list of clients.
+  lead: string;  // one line beside the title
+  // Name of the strip of clients.
   navLabel: string;
   roleLabel: string;
   stackLabel: string;
@@ -99,7 +108,8 @@ export interface EducationElement {
   degree: string;
   period: string;
   location: string;
-  grade?: string;
+  result: string;       // the grade, or the hours: set large
+  resultNote?: string;
   description: string;
 }
 
@@ -109,7 +119,9 @@ export interface EducationSection {
   style: string;
   title: string;
   lead: string;  // one line under the title
-  elements: EducationElement[];
+  img: string;   // the subject, sitting on the last step
+  imgAlt: string;
+  elements: EducationElement[];  // latest first
 }
 
 // --- Projects ---
@@ -118,7 +130,11 @@ export interface ProjectElement {
   imgWidth: number;   // intrinsic size, set as width/height attributes to reserve space (no CLS)
   imgHeight: number;
   name: string;
-  description: string;
+  tagline: string;  // what it is, in a few words: on the tab that picks it
+  // The story in three panels.
+  case: string;
+  what: string;
+  how: string;
   link?: string;
   liveUrl?: string;
   tags?: string[];
@@ -129,11 +145,14 @@ export interface ProjectsSection {
   type: 'PROJECTS';
   style: string;
   title: string;
-  lead: string;  // one line under the title
+  lead: string;  // the caption of the scene
   linkLabel: string;
   liveDemoLabel: string;
   stackLabel: string;
-  // Name of the row of thumbnails that picks the project.
+  caseLabel: string;
+  whatLabel: string;
+  howLabel: string;
+  // Name of the row of tabs that picks the project.
   navLabel: string;
   elements: ProjectElement[];
 }
@@ -157,7 +176,7 @@ export interface ContactsSection {
   mail: string;
   primaryTitleText: string;
   secondaryTitleText: string;
-  writeLabel: string;    // label of the email card
+  writeLabel: string;
   copyLabel: string;
   copiedLabel: string;
   copiedStatus: string;  // announced to screen readers

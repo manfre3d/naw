@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, computed, effect, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, computed, effect, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { HeroSection } from '../models/descriptor.model';
 import type { SceneHandle, SceneInput } from './engine/scene-engine';
 import { LOAD_SCENE_ENGINE } from './scene-engine.token';
@@ -16,15 +16,24 @@ import { SceneState, SceneView } from './scene-state.service';
 })
 export class SceneComponent {
   hero = input.required<HeroSection>();
-  // The open topic: the camera moves to its framing.
-  view = input.required<SceneView>();
+  // The camera moves to the framing of the open topic. Null: a page covers the scene, which rests.
+  view = input.required<SceneView | null>();
 
   protected readonly state = inject(SceneState);
-  protected readonly alt = computed(() => this.hero().sceneAlt[this.state.night() ? 'night' : 'day']);
+  // The last framing holds while the scene is covered. Projects is after hours.
+  private readonly framed = linkedSignal<SceneView | null, SceneView>({
+    source: this.view,
+    computation: (view, previous) => view ?? previous?.value ?? 'home',
+  });
+  private readonly night = computed(() => this.state.night() || this.framed() === 'projects');
+  // Only Contacts has a poster of its own, for where the scene does not run.
+  private readonly poster = computed(() => (this.framed() === 'contacts' && !this.state.live() ? 'poster-contacts' : 'poster'));
+  private readonly time = computed(() => (this.night() ? 'night' : 'day'));
+  protected readonly alt = computed(() => this.hero().sceneAlt[this.time()]);
   // $stacked in stage/_layout.scss.
   protected readonly portraitQuery = '(max-aspect-ratio: 85/100), (max-width: 640px)';
-  protected readonly widePoster = computed(() => (this.state.night() ? 'assets/scene/poster-night-wide.webp' : this.hero().imgPath));
-  protected readonly tallPoster = computed(() => `assets/scene/poster-${this.state.night() ? 'night' : 'day'}-tall.webp`);
+  protected readonly widePoster = computed(() => `assets/scene/${this.poster()}-${this.time()}-wide.webp`);
+  protected readonly tallPoster = computed(() => `assets/scene/${this.poster()}-${this.time()}-tall.webp`);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly zone = inject(NgZone);
@@ -34,9 +43,9 @@ export class SceneComponent {
   private readonly reduced = signal(false);
   private readonly scene = signal<SceneHandle | null>(null);
   private readonly sceneInput = computed<SceneInput>(() => ({
-    view: this.view(),
-    night: this.state.night(),
-    paused: this.state.paused(),
+    view: this.framed(),
+    night: this.night(),
+    paused: this.state.paused() || !this.view(),
     reduced: this.reduced(),
   }));
 

@@ -1,78 +1,189 @@
-:host {
-  display: block;
-  container-type: inline-size;
-}
+@use '../stage/layout' as *;
+
+:host { display: block; }
 
 p { margin: 0; }
 
-// --- The email ---
-.mail {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-2);
+// No ground: the scene fills the page. Sizes follow the subject, whom the wide
+// framing puts at 64% of the width, as large as the screen is high; framings.ts
+// reads the portrait balloon's.
+.page {
+  --footer-h: calc(2.75rem + 2 * var(--line-thin) + var(--stage-x));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: calc(var(--stage-h) - var(--footer-h));
+  padding-bottom: var(--space-4);
+
+  @media #{$stacked} {
+    --footer-h: calc(2.75rem + var(--line-thin));
+    // On a low phone the page scrolls, so that the card starts below the face.
+    min-height: max(var(--stage-h) - var(--footer-h), 38.5rem);
+    padding-top: var(--header-h);
+  }
 }
 
-.mail-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: 800;
+.balloon {
+  --w: min(58rem, 64vw - 9svh - var(--stage-x));
+  position: relative;
+  flex: none;
+  width: var(--w);
+  margin: max(0px, 33svh - 0.217 * var(--w) - var(--header-h)) 0 0 max(0px, 64vw - 9svh - var(--stage-x) - var(--w));
+  aspect-ratio: 820 / 400;
+  container-type: inline-size;
+
+  @media #{$stacked} {
+    width: min(100%, 44svh, 26rem);
+    margin: 0 auto;
+    aspect-ratio: 362 / 250;
+  }
+}
+
+.balloon-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 6;
+  stroke-linejoin: round;
+
+  &.is-tall { stroke-width: 4; }
+
+  @media #{$wide} { &.is-tall { display: none; } }
+  @media #{$stacked} { &.is-wide { display: none; } }
+}
+
+.balloon-shadow { fill: var(--color-ink); }
+
+.balloon-text {
+  position: absolute;
+  inset: 15% 23% 20% 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5cqi;
+  font-family: var(--font-display);
+  text-align: center;
+
+  @media #{$stacked} { inset: 5% 7% 34%; }
+}
+
+.balloon-title {
+  margin: 0;
+  font-size: max(1.125rem, 3.6cqi);
+  font-weight: 400;
+  color: var(--color-accent-solid);
+
+  @media #{$stacked} { font-size: 5.6cqi; }
+}
+
+.balloon-line {
+  font-size: 6.5cqi;
+  line-height: 1.17;
+  text-wrap: balance;
+
+  @media #{$stacked} { font-size: 8cqi; }
+}
+
+.reach {
+  display: grid;
+  gap: 1.375rem;
+  width: max(19rem, min(40rem, 64vw - 29svh - var(--stage-x)));
+  margin-top: auto;
+  pointer-events: auto;
+
+  @media #{$stacked} {
+    gap: 0.75rem;
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+}
+
+.mail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.375rem 1.25rem;
+  container-type: inline-size;
+
+  @media #{$stacked} {
+    gap: 0.5rem 0.625rem;
+    padding: 0.625rem 0.75rem 0.75rem;
+
+    > .btn-primary,
+    > .btn-outline {
+      flex: 1;
+      padding-inline: 0.625rem;
+    }
+  }
 }
 
 .mail-address {
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 100%;
   align-items: center;
-  max-width: 100%;
   min-height: 2.75rem;
-  font-size: clamp(1rem, 6.6cqi, 1.75rem);
+  font-size: clamp(1rem, 6.4cqi, 1.75rem);
   font-weight: 800;
   line-height: 1.2;
   overflow-wrap: anywhere;
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration: underline var(--color-accent) 3px;
   text-underline-offset: 0.2em;
 
-  &:hover { color: var(--color-accent-hover); }
+  &:hover { color: var(--color-accent-text); }
 }
 
-.mail-copy { margin-top: var(--space-2); }
-
-// --- The other channels: each row is its link ---
 .channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
   margin: 0;
   padding: 0;
   list-style: none;
 
-  > li { border-top: var(--line-thin) solid var(--color-ink); }
+  @media #{$stacked} { gap: 0.5rem; }
 }
 
 .channel {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 var(--space-4);
-  padding-block: var(--space-3);
+  display: block;
+  height: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-sun);
 
-  &:hover .channel-text { color: var(--color-accent-hover); }
+  &:hover { background-color: var(--color-paper); }
+
+  @media #{$stacked} {
+    display: grid;
+    place-items: center;
+    padding: 0.5rem 0.25rem;
+  }
 }
-
-.channel-icon,
-.channel-arrow {
-  grid-row: 1 / span 2;
-  font-size: 1.5rem;
-}
-
-.channel-arrow { grid-column: 3; }
 
 .channel-label {
-  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
   font-weight: 800;
+
+  @media #{$stacked} {
+    gap: 0.375rem;
+    font-size: clamp(0.875rem, 4.2vw, 1rem);
+  }
 }
 
 .channel-text {
-  grid-column: 2;
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+
+  // Phones and low windows: the name of the channel is enough.
+  @media #{$stacked} { display: none; }
+  @media #{$short-landscape} { display: none; }
 }

@@ -68,8 +68,8 @@ hr {
 // Flat colour, ink outlines, hard offset shadows. Components never hard-code
 // colours. The WebGL scene has its own palette; these come from it.
 :root {
-  // Typefaces. Bangers is for the name, topic titles and nothing smaller than
-  // 1.75rem; every other heading is the body face at 800.
+  // Typefaces. Bangers is for the name, titles, the picked item's name and big
+  // results, never under 1.375rem; every other heading is the body face at 800.
   --font-display: 'Bangers', 'Arial Narrow', sans-serif;
   --font-body:    'Albert Sans', system-ui, -apple-system, sans-serif;
 
@@ -83,8 +83,16 @@ hr {
   --color-text:         var(--color-ink);  // 18:1 on paper, 9:1 on the sky
   --color-muted:        #454A5C;  // 8.7:1 on paper; not on the sky
 
-  // Sun: chrome (bars, controls), the active place
+  // Sun: chrome (bars, controls), the active place, captions
   --color-sun:          #FFE03A;
+  --color-sun-dots:     #F7C21B;
+
+  // Grounds of the comic pages, from the scene
+  --color-night:        #141A33;
+  --color-sky:          #2FA9EA;
+  --color-sky-light:    #6CC6F3;
+  --color-sun-disc:     #FFD21F;
+  --color-beam:         #F26A1B;
 
   // Accent: red, for links and the primary action
   --color-accent:       #C8102E;
@@ -113,7 +121,7 @@ hr {
   --space-8: 4rem;
 
   // Type scale: ratio 1.25 on a 16px base (12/14/16/20/25/31/39)
-  --text-section: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);  // section titles (h2)
+  --text-section: clamp(2.75rem, 1.5rem + 5vw, 5.25rem);  // topic titles (h2)
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
   --text-base: 1rem;
@@ -132,8 +140,8 @@ hr {
   --transition-base: 300ms ease;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-enter: cubic-bezier(0.2, 0.7, 0.3, 1);
-  // A topic's entrance: its sheet slides in once.
-  --enter-duration: 340ms;
+  // A topic's entrance: its page fades in once.
+  --enter-duration: 240ms;
   // Switching item inside a topic (a project, a client) only fades.
   --swap-duration: 220ms;
 
@@ -206,15 +214,34 @@ a {
   outline: none;
 }
 
-// ── Section layout ────────────────────────────────────────────────────────────
-// A section is one topic of the stage, in its column (the stage spaces the
-// column from the bars and the screen's edges).
-// Markup: .section-wrapper > app-section-title + .section-body
-.section-wrapper {
+// ── Comic pages ──────────────────────────────────────────────────────────────
+// A topic is a page: it fills the screen under the bar, on a ground of its own or
+// as a window on the scene. --page-top (the stage sets it) clears the bar.
+.page {
   position: relative;
+  min-height: var(--stage-h);
+  padding: var(--page-top) var(--stage-x) var(--stage-x);
+
+  @media #{$stacked} { padding-inline: 0.875rem; }
+}
+
+// Title and lead on one line, over the page's panels.
+.page-head {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 var(--space-5);
+
+  @media #{$strip} { display: block; }
+
+  // In one row with the bar's language switch.
+  .section-title {
+    @media #{$stacked} {
+      display: flex;
+      align-items: center;
+      min-height: 3.375rem;
+    }
+  }
 }
 
 .section-title {
@@ -223,12 +250,38 @@ a {
   font-size: var(--text-section);
   font-weight: 400;
   letter-spacing: 0.01em;
-  line-height: 1.05;
+  line-height: 1;
   color: var(--color-text);
+
+  // Over a picture: the letters carry their own ink, tilted like the name in the scene.
+  &.is-lettered {
+    paint-order: stroke fill;
+    transform: rotate(-4deg);
+    transform-origin: 0 100%;
+    -webkit-text-stroke: 0.135em var(--color-ink);
+  }
 }
 
-.section-body {
-  min-width: 0;
+.section-lead {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  font-size: var(--text-md);
+
+  @media #{$strip} {
+    padding: 0;
+    font-size: var(--text-base);
+  }
+}
+
+// A caption box: when, where, what this panel is.
+.caption {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 12px;
+  border: var(--line-thin) solid var(--color-ink);
+  background-color: var(--color-sun);
+  font-size: var(--text-base);
+  font-weight: 800;
 }
 
 // ── CTA buttons ──────────────────────────────────────────────────────────────
@@ -285,8 +338,7 @@ a {
 }
 
 // ── Sheet ────────────────────────────────────────────────────────────────────
-// A comic panel over the scene: paper, ink outline, hard shadow. One per topic:
-// what is inside is separated by rules (--line-thin) and space, not by nested sheets.
+// A comic panel over the scene: paper, ink outline, hard shadow (Profile, the email).
 .sheet {
   border: var(--line) solid var(--color-ink);
   background-color: var(--color-paper);
@@ -301,25 +353,6 @@ a {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-// ── Tags ─────────────────────────────────────────────────────────────────────
-// A stack, as small squared labels.
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  > li {
-    padding: 5px 8px;
-    border: 2px solid var(--color-ink);
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1;
-  }
 }
 
 // ── Item swap ────────────────────────────────────────────────────────────────

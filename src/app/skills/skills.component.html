@@ -1,29 +1,51 @@
 @let section = subDescriptor();
-<div class="section-wrapper">
-  <app-section-title [text]="section.title" [lead]="section.lead" [headingId]="section.id + '-title'" />
+<div class="page">
+  <header class="page-head">
+    <h2 class="section-title" [id]="section.id + '-title'" tabindex="-1">{{ section.title }}</h2>
+    <p class="section-lead">{{ section.lead }}</p>
+  </header>
 
-  <ul class="core" role="list">
-    @for (skill of core(); track skill.name) {
-      <li class="core-skill">
-        <h3 class="core-name">{{ skill.name }}</h3>
-        <div class="core-evidence">
-          @for (line of skill.evidence; track line.label) {
-            <p class="evidence"><span class="evidence-label">{{ line.label }}</span>{{ ' ' }}@for (source of line.sources; track source.href; let last = $last) {<a [href]="source.href">{{ source.label }}</a>@if (!last) {{{ ', ' }}}}</p>
-          }
-        </div>
-      </li>
-    }
-  </ul>
+  <div class="proof">
+    <div class="core" role="group" [attr.aria-label]="section.coreLabel">
+      @for (skill of section.core; track skill.name) {
+        <button type="button" class="core-skill" [attr.aria-pressed]="skill.name === picked().name" (click)="pick(skill)">{{ skill.name }}</button>
+      }
+    </div>
 
-  <section class="areas" [attr.aria-labelledby]="section.id + '-areas'">
-    <h3 class="areas-title" [id]="section.id + '-areas'">{{ section.tableLabel }}</h3>
-    <dl class="area-list">
-      @for (area of section.areas; track area.name) {
+    <ul class="works" role="list">
+      @for (work of works(); track work.href) {
+        <li>
+          <a class="work" [class.is-lit]="work.lit" [href]="work.href">
+            <img class="work-image" [src]="work.img" alt="" [width]="work.width" [height]="work.height" loading="lazy" decoding="async" />
+            <span class="work-name">{{ work.label }}</span>
+            @if (work.lit) {
+              <app-icon class="work-check" name="check" />
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <section class="stack" [attr.aria-label]="section.tableLabel">
+    <p class="summary" role="status"><strong>{{ picked().name }}</strong>{{ ' ' }}<span>{{ summary() }}</span></p>
+    <div class="areas">
+      @for (area of areas(); track area.name) {
         <div class="area">
-          <dt>{{ area.name }}</dt>
-          <dd>{{ area.skills.join(', ') }}</dd>
+          <h3 class="area-name">{{ area.name }}</h3>
+          <ul class="area-skills" role="list">
+            @for (skill of area.skills; track skill.name) {
+              <li>
+                @if (skill.used) {
+                  <button type="button" class="skill" [attr.aria-pressed]="skill.name === picked().name" (click)="pick(skill)">{{ skill.name }}</button>
+                } @else {
+                  <span class="skill">{{ skill.name }}</span>
+                }
+              </li>
+            }
+          </ul>
         </div>
       }
-    </dl>
+    </div>
   </section>
 </div>
