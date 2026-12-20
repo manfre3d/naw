@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProjectsComponent } from './projects.component';
 import { ProjectsSection } from '../models/descriptor.model';
-import { SceneState } from '../scene/scene-state.service';
 import { StageNav } from '../stage/stage-nav.service';
 
 const mockSection: ProjectsSection = {
@@ -60,7 +59,7 @@ describe('ProjectsComponent', () => {
     const title = el.querySelector('h2')!;
     expect(title.id).toBe('projects-title');
     expect(title.textContent!.trim()).toBe('Projects');
-    expect(el.querySelector('.scene-caption')!.textContent!.trim()).toBe('Lead');
+    expect(el.querySelector('.section-lead')!.textContent!.trim()).toBe('Lead');
     expect(texts('.project-name')).toEqual(['Alpha', 'Gamma', 'Delta']);
     expect(el.querySelector('button')).toBeNull();
   });
@@ -108,13 +107,6 @@ describe('ProjectsComponent', () => {
     expect(links.map((a) => a.textContent!.replace(/\s+/g, ' ').trim())).toEqual(['Alpha First', 'Gamma Third', 'Delta Fourth']);
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['#projects/alpha', '#projects/gamma', '#projects/delta']);
     expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, null, 'page']);
-  });
-
-  it('opens on the scene, and on a picture of it where the scene does not run', () => {
-    expect(el.querySelector('.scene-panel .scene-still')).not.toBeNull();
-    TestBed.inject(SceneState).live.set(true);
-    fixture.detectChanges();
-    expect(el.querySelector('.scene-still')).toBeNull();
   });
 
   it('opens a hidden project that find-in-page matched', () => {

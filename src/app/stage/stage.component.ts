@@ -23,12 +23,11 @@ const TAB_ICONS: Partial<Record<DescriptorSection['type'], IconName>> = {
 
 const SCENE_VIEWS: Partial<Record<DescriptorSection['type'], SceneView>> = {
   HERO: 'home',
-  PROJECTS: 'projects',
   CONTACTS: 'contacts',
 };
 
 // The whole home page on one screen: the scene behind everything, the top bar,
-// and the open topic as a comic page: over the scene, around it or covering it.
+// and the open topic as a comic page: over the scene or covering it.
 // Every section stays in the prerendered HTML; the inactive ones are
 // hidden="until-found", so find-in-page still reaches them. The hash is the state (#topic, #topic/item): links, Back and deep
 // links all work. Compact screens swap the top nav for a bottom tab bar, where

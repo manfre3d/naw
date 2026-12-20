@@ -40,6 +40,8 @@
 }
 
 .stage-column {
+  position: relative;
+
   @media #{$stacked} { padding-bottom: var(--tabbar-h); }
 }
 
@@ -64,22 +66,21 @@
 
 @keyframes page-in { from { opacity: 0; } }
 
-// Contacts leaves it --footer-h at the foot of the screen.
+// On the Contacts page: a box in its free corner, or the line the page leaves at its foot.
 .stage-footer {
-  position: relative;
+  position: absolute;
+  right: var(--stage-x);
+  bottom: var(--stage-x);
   z-index: 1;
-  width: fit-content;
-  margin: 0 0 var(--stage-x) var(--stage-x);
-  padding: 0 var(--space-4);
+  padding: var(--space-2) var(--space-4) 0;
   border: var(--line-thin) solid var(--color-ink);
   background-color: var(--color-paper);
 
   &:not(.is-shown) { display: none; }
 
   @media #{$stacked} {
-    width: auto;
-    margin: 0;
-    padding-inline: 0.875rem;
+    inset: auto 0 var(--tabbar-h);
+    padding: 0 0.75rem;
     border-width: var(--line-thin) 0 0;
   }
 }

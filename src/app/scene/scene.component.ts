@@ -20,15 +20,14 @@ export class SceneComponent {
   view = input.required<SceneView | null>();
 
   protected readonly state = inject(SceneState);
-  // The last framing holds while the scene is covered. Projects is after hours.
+  // The last framing holds while the scene is covered.
   private readonly framed = linkedSignal<SceneView | null, SceneView>({
     source: this.view,
     computation: (view, previous) => view ?? previous?.value ?? 'home',
   });
-  private readonly night = computed(() => this.state.night() || this.framed() === 'projects');
   // Only Contacts has a poster of its own, for where the scene does not run.
   private readonly poster = computed(() => (this.framed() === 'contacts' && !this.state.live() ? 'poster-contacts' : 'poster'));
-  private readonly time = computed(() => (this.night() ? 'night' : 'day'));
+  private readonly time = computed(() => (this.state.night() ? 'night' : 'day'));
   protected readonly alt = computed(() => this.hero().sceneAlt[this.time()]);
   // $stacked in stage/_layout.scss.
   protected readonly portraitQuery = '(max-aspect-ratio: 85/100), (max-width: 640px)';
@@ -44,7 +43,7 @@ export class SceneComponent {
   private readonly scene = signal<SceneHandle | null>(null);
   private readonly sceneInput = computed<SceneInput>(() => ({
     view: this.framed(),
-    night: this.night(),
+    night: this.state.night(),
     paused: this.state.paused() || !this.view(),
     reduced: this.reduced(),
   }));

@@ -243,8 +243,8 @@
       "style": "SECTION",
       "footerText": "Manfredi Piraino",
       "legalLinks": [
-        { "description": "Privacy policy", "link": "privacy/" },
-        { "description": "Terms of use", "link": "terms/" }
+        { "description": "Privacy", "link": "privacy/" },
+        { "description": "Terms", "link": "terms/" }
       ]
     }
   ]

@@ -246,8 +246,8 @@
       "style": "SECTION",
       "footerText": "Manfredi Piraino",
       "legalLinks": [
-        { "description": "Informativa privacy", "link": "privacy/" },
-        { "description": "Termini d'uso", "link": "terms/" }
+        { "description": "Privacy", "link": "privacy/" },
+        { "description": "Termini", "link": "terms/" }
       ]
     }
   ]

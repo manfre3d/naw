@@ -60,7 +60,7 @@ describe('StageComponent', () => {
     expect(through()).toEqual(['contacts', 'home']);
     const view = () => fixture.componentInstance.view();
     expect(view()).toBe('home');
-    for (const [topic, seen] of [['projects', 'projects'], ['experience', null], ['skills', null], ['education', null], ['contacts', 'contacts']] as const) {
+    for (const [topic, seen] of [['projects', null], ['experience', null], ['skills', null], ['education', null], ['contacts', 'contacts']] as const) {
       await goTo(topic);
       expect(view()).toBe(seen);
     }

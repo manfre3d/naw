@@ -2,18 +2,15 @@
 
 :host { display: block; }
 
-// Portrait screens: one line down to 375px.
+// Two short rows in a corner of the screen; on portrait screens one line, down to 320px.
 .footer {
-  --gap: 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--gap);
-  font-size: var(--text-sm);
+  font-size: clamp(0.9375rem, 1.5svh, 1.25rem);
+  line-height: 1.2;
 
   @media #{$stacked} {
-    --gap: 0.75rem;
-    font-size: var(--text-xs);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 
@@ -21,15 +18,17 @@
 
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--gap);
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 
+  @media #{$stacked} { gap: 0.75rem; }
+
   a {
     display: flex;
     align-items: center;
+    min-width: 2.75rem;
     min-height: 2.75rem;
     text-decoration: underline;
     text-underline-offset: 3px;

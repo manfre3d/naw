@@ -10,8 +10,8 @@
   </nav>
 
   <div class="bar-controls">
-    @if (hero(); as h) {
-      <app-scene-controls [hero]="h" [view]="view()" />
+    @if (view() && hero(); as h) {
+      <app-scene-controls [hero]="h" />
     }
     <app-site-controls />
   </div>

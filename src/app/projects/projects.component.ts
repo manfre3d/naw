@@ -1,13 +1,12 @@
 import { Component, ChangeDetectionStrategy, computed, inject, input } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { ProjectsSection } from '../models/descriptor.model';
-import { SceneState } from '../scene/scene-state.service';
 import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
 
-// A night page: the scene in one panel, and one project at a time told in three
-// (the case, what it does, how it is built), addressed as #projects/<slug>. A row
-// of tabs picks it. Every project stays in the HTML; the inactive ones are
-// hidden="until-found".
+// A night page: the three projects in a row, and the picked one below it, its
+// screenshot beside its story in three panels (the case, what it does, how it is
+// built), addressed as #projects/<slug>. Every project stays in the HTML; the
+// inactive ones are hidden="until-found".
 @Component({
   selector: 'app-projects',
   standalone: true,
@@ -21,7 +20,6 @@ export class ProjectsComponent {
 
   private readonly nav = inject(StageNav);
   protected readonly stageHref = stageHref;
-  protected readonly live = inject(SceneState).live;
 
   protected readonly projects = computed(() =>
     this.subDescriptor().elements.map((project) => ({

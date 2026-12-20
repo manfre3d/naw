@@ -131,14 +131,6 @@ describe('SceneComponent', () => {
     expect(state.paused()).toBeFalse();
   });
 
-  it('is at night on Projects, whatever the visitor chose', async () => {
-    await create();
-    fixture.componentRef.setInput('view', 'projects');
-    fixture.detectChanges();
-    expect(scene.update.calls.mostRecent().args[0].night).toBeTrue();
-    expect(state.night()).toBeFalse();
-  });
-
   it('has a poster for Contacts where the scene does not run', async () => {
     spyOn(console, 'warn');
     startScene.and.rejectWith(new Error('no WebGL2'));

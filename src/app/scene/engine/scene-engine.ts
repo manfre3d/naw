@@ -241,8 +241,6 @@ class SceneEngine implements SceneHandle {
       width,
       height,
       camera: this.camera,
-      // Projects looks straight down from a panel of its own: Rome is there.
-      tall: portrait || view === 'projects',
       time: this.time,
       night: this.night,
       sign: this.sign,

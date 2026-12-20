@@ -4,100 +4,140 @@
 
 p { margin: 0; }
 
-// No ground: the scene fills the page. Sizes follow the subject, whom the wide
-// framing puts at 64% of the width, as large as the screen is high; framings.ts
-// reads the portrait balloon's.
+// No ground: the scene fills the page. The page has the height of the scene's canvas,
+// which follows the phone's browser bar (dvh, not svh), and the balloon is placed by the
+// fractions of it where framings.ts puts the face: CONTACTS has the mouth at 35.5% of the
+// height, beside 64% of the width; CONTACTS_PORTRAIT the top of the hair at 31%, the
+// mouth at 45.5%. Change them together.
 .page {
-  --footer-h: calc(2.75rem + 2 * var(--line-thin) + var(--stage-x));
+  --stage-h: 100dvh;
+  --unit: clamp(1rem, 1.85dvh, 1.5rem);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  min-height: calc(var(--stage-h) - var(--footer-h));
-  padding-bottom: var(--space-4);
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: var(--stage-h);
+  min-height: min-content;
 
   @media #{$stacked} {
-    --footer-h: calc(2.75rem + var(--line-thin));
-    // On a low phone the page scrolls, so that the card starts below the face.
-    min-height: max(var(--stage-h) - var(--footer-h), 38.5rem);
+    --stage-h: calc(100dvh - var(--tabbar-h));
     padding-top: var(--header-h);
+    // The footer's line.
+    padding-bottom: calc(2.75rem + var(--line-thin) + 0.375rem);
   }
 }
 
 .balloon {
-  --w: min(58rem, 64vw - 9svh - var(--stage-x));
+  --room: calc(64vw - 7.5dvh - var(--stage-x));
+  // The tail's tip is at 47% of the balloon.
+  --h: min((35.5dvh - var(--header-h)) / 0.47, 44dvh, 0.52 * var(--room));
+  --w: min(var(--room), 3 * var(--h));
   position: relative;
   flex: none;
   width: var(--w);
-  margin: max(0px, 33svh - 0.217 * var(--w) - var(--header-h)) 0 0 max(0px, 64vw - 9svh - var(--stage-x) - var(--w));
-  aspect-ratio: 820 / 400;
-  container-type: inline-size;
+  height: var(--h);
+  margin: calc(35.5dvh - 0.47 * var(--h) - var(--header-h)) 0 0 calc(var(--room) - var(--w));
+  container-type: size;
 
   @media #{$stacked} {
-    width: min(100%, 44svh, 26rem);
+    --h: calc(30.75dvh - var(--header-h));
+    --w: min(100%, 2.1 * var(--h) + 4rem);
     margin: 0 auto;
-    aspect-ratio: 362 / 250;
   }
 }
 
-.balloon-shape {
+.balloon-shape,
+.balloon-tail {
+  --stroke: clamp(4px, 0.75dvh, 8px);
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
   overflow: visible;
   fill: var(--color-paper);
   stroke: var(--color-ink);
-  stroke-width: 6;
+  stroke-width: var(--stroke);
   stroke-linejoin: round;
 
-  &.is-tall { stroke-width: 4; }
+  path { vector-effect: non-scaling-stroke; }
+}
+
+.balloon-shape {
+  inset: 0;
+  width: 100%;
+  height: 100%;
 
   @media #{$wide} { &.is-tall { display: none; } }
   @media #{$stacked} { &.is-wide { display: none; } }
 }
 
-.balloon-shadow { fill: var(--color-ink); }
+.balloon-shadow {
+  fill: var(--color-ink);
+  transform: translate(1.1%, 2.5%);
+}
+
+// Down the side of the hair, as long as the head is tall.
+.balloon-tail {
+  top: calc(100% - 1.5dvh);
+  left: calc(50% + 1.75dvh);
+  height: 16dvh;
+  // Half of it is behind the paper.
+  stroke-width: calc(2 * var(--stroke));
+
+  &.is-open { stroke: none; }
+
+  @media #{$wide} { display: none; }
+}
 
 .balloon-text {
   position: absolute;
-  inset: 15% 23% 20% 9%;
+  inset: 8% 19% 8% 5%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.5cqi;
   font-family: var(--font-display);
   text-align: center;
 
-  @media #{$stacked} { inset: 5% 7% 34%; }
+  @media #{$stacked} { inset: 3% 5% 7%; }
 }
 
 .balloon-title {
   margin: 0;
-  font-size: max(1.125rem, 3.6cqi);
+  font-size: max(1.375rem, min(3.6cqi, 9cqb));
   font-weight: 400;
+  line-height: 1.1;
   color: var(--color-accent-solid);
 
-  @media #{$stacked} { font-size: 5.6cqi; }
+  @media #{$stacked} { font-size: max(1.375rem, min(5.6cqi, 12cqb)); }
 }
 
 .balloon-line {
-  font-size: 6.5cqi;
-  line-height: 1.17;
+  font-size: min(7cqi, 21cqb);
+  line-height: 1.12;
   text-wrap: balance;
 
-  @media #{$stacked} { font-size: 8cqi; }
+  @media #{$stacked} {
+    font-size: min(8.2cqi, 25cqb);
+
+    // On three lines, larger.
+    @container (max-aspect-ratio: 21/10) { font-size: min(10.75cqi, 19cqb); }
+  }
 }
 
 .reach {
   display: grid;
-  gap: 1.375rem;
-  width: max(19rem, min(40rem, 64vw - 29svh - var(--stage-x)));
-  margin-top: auto;
+  gap: calc(0.75 * var(--unit) + 8px);
+  width: max(19rem, 64vw - 29dvh - var(--stage-x));
+  container-type: inline-size;
+  font-size: var(--unit);
   pointer-events: auto;
 
-  @media #{$stacked} {
+  // Beside the footer's box, over the subject's lap.
+  @media #{$short-landscape} {
     gap: 0.75rem;
-    width: min(100%, 34rem);
+    width: min(33rem, 100vw - 2 * var(--stage-x) - 15rem);
+  }
+
+  @media #{$stacked} {
+    gap: 0.625rem;
+    width: min(100%, 34 * var(--unit));
     margin-inline: auto;
   }
 }
@@ -105,19 +145,35 @@ p { margin: 0; }
 .mail {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 1rem 1.375rem 1.25rem;
-  container-type: inline-size;
+  gap: 0.5em 0.75em;
+  padding: 0.5em 1.375em 1em;
 
-  @media #{$stacked} {
-    gap: 0.5rem 0.625rem;
-    padding: 0.625rem 0.75rem 0.75rem;
+  > .btn-primary,
+  > .btn-outline {
+    min-height: max(2.75rem, 2.75em);
+    padding-inline: 1.375em;
+    font-size: 1em;
 
-    > .btn-primary,
-    > .btn-outline {
-      flex: 1;
+    @media #{$short-landscape} {
+      min-width: 2.75rem;
       padding-inline: 0.625rem;
     }
+
+    @media #{$stacked} {
+      flex: 1;
+      padding-inline: 0.375rem;
+    }
+  }
+
+  @media #{$short-landscape} {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+  }
+
+  @media #{$stacked} {
+    gap: calc(2em - 2rem) 0.5rem;
+    padding: calc(1.5em - 1.375rem) 0.75rem 0.5rem;
   }
 }
 
@@ -126,7 +182,7 @@ p { margin: 0; }
   flex: 1 1 100%;
   align-items: center;
   min-height: 2.75rem;
-  font-size: clamp(1rem, 6.4cqi, 1.75rem);
+  font-size: clamp(1rem, 5.6cqi, 2.5em);
   font-weight: 800;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -134,6 +190,23 @@ p { margin: 0; }
   text-underline-offset: 0.2em;
 
   &:hover { color: var(--color-accent-text); }
+
+  @media #{$short-landscape} {
+    flex: 1 0 auto;
+    font-size: 1rem;
+  }
+}
+
+// A phone on its side, short of width: the icon alone, which keeps the name.
+.mail-copy-label {
+  @media #{$short-landscape} {
+    @container (max-width: 32rem) {
+      position: absolute;
+      width: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
 }
 
 .channels {
@@ -148,19 +221,19 @@ p { margin: 0; }
 }
 
 .channel {
-  display: block;
+  display: grid;
+  align-content: center;
   height: 100%;
-  min-height: 3rem;
-  padding: 0.625rem 0.875rem;
+  min-height: calc(2.75rem + 2 * var(--line));
+  padding: 0.25em 0.875em;
   border: var(--line) solid var(--color-ink);
   background-color: var(--color-sun);
 
   &:hover { background-color: var(--color-paper); }
 
   @media #{$stacked} {
-    display: grid;
-    place-items: center;
-    padding: 0.5rem 0.25rem;
+    justify-content: center;
+    padding-inline: 0.25rem;
   }
 }
 
@@ -168,22 +241,20 @@ p { margin: 0; }
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.125rem;
+  font-size: 1.0625em;
   font-weight: 800;
 
   @media #{$stacked} {
     gap: 0.375rem;
-    font-size: clamp(0.875rem, 4.2vw, 1rem);
+    font-size: clamp(0.9375rem, 4.2vw, 1em);
   }
 }
 
+// Where an address fits on one line; elsewhere the name of the channel is enough.
 .channel-text {
-  display: block;
-  font-size: 0.875rem;
+  display: none;
+  font-size: max(0.9375rem, 0.875em);
   line-height: 1.35;
-  overflow-wrap: anywhere;
 
-  // Phones and low windows: the name of the channel is enough.
-  @media #{$stacked} { display: none; }
-  @media #{$short-landscape} { display: none; }
+  @container (min-width: 54rem) { display: block; }
 }

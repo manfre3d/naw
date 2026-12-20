@@ -1,13 +1,20 @@
 @let section = subDescriptor();
 <div class="page">
-  <!-- The tail points to the subject's mouth: above it on portrait screens, beside it on the others. -->
+  <!-- The tail ends beside the subject's mouth. The balloon takes any proportion; its line keeps its weight. -->
   <div class="balloon">
-    <svg class="balloon-shape is-wide" viewBox="0 0 820 400" aria-hidden="true">
-      <path class="balloon-shadow" d="M350 24C560 14 690 70 694 150L812 178L684 224C650 316 510 358 340 352C150 346 24 290 24 186C24 84 160 32 350 24Z" transform="translate(9 10)" />
+    <svg class="balloon-shape is-wide" viewBox="20 18 792 340" preserveAspectRatio="none" aria-hidden="true">
+      <path class="balloon-shadow" d="M350 24C560 14 690 70 694 150L812 178L684 224C650 316 510 358 340 352C150 346 24 290 24 186C24 84 160 32 350 24Z" />
       <path d="M350 24C560 14 690 70 694 150L812 178L684 224C650 316 510 358 340 352C150 346 24 290 24 186C24 84 160 32 350 24Z" />
     </svg>
-    <svg class="balloon-shape is-tall" viewBox="0 0 362 250" aria-hidden="true">
-      <path d="M180 6C290 4 354 36 354 88C354 136 300 168 214 172L190 216L166 173C70 170 8 140 8 90C8 38 70 8 180 6Z" />
+    <!-- Behind the balloon its line, over it only its paper: that opens the balloon into the tail. -->
+    <svg class="balloon-tail" viewBox="0 0 100 130" aria-hidden="true">
+      <path d="M52 -14V0C50 46 34 84 0 128C52 106 82 62 94 0V-14" />
+    </svg>
+    <svg class="balloon-shape is-tall" viewBox="8 4 346 168" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M180 6C290 4 354 36 354 88C354 136 300 172 180 172C70 172 8 140 8 90C8 38 70 8 180 6Z" />
+    </svg>
+    <svg class="balloon-tail is-open" viewBox="0 0 100 130" aria-hidden="true">
+      <path d="M52 -14V0C50 46 34 84 0 128C52 106 82 62 94 0V-14" />
     </svg>
     <div class="balloon-text">
       <h2 class="balloon-title" [id]="section.id + '-title'" tabindex="-1">{{ section.primaryTitleText }}</h2>
@@ -20,7 +27,7 @@
       <a #address class="mail-address" [href]="'mailto:' + section.mail">{{ section.mail }}</a>
       <a class="btn-primary" [href]="'mailto:' + section.mail">{{ section.writeLabel }}</a>
       <button type="button" class="btn-outline mail-copy" (click)="copy()">
-        <app-icon [name]="copied() ? 'check' : 'copy'" />{{ copied() ? section.copiedLabel : section.copyLabel }}
+        <app-icon [name]="copied() ? 'check' : 'copy'" /><span class="mail-copy-label">{{ copied() ? section.copiedLabel : section.copyLabel }}</span>
       </button>
       <p class="visually-hidden" role="status">{{ copied() ? section.copiedStatus : '' }}</p>
     </div>

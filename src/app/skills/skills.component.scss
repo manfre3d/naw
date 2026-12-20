@@ -8,43 +8,56 @@
   gap: var(--space-4);
   background: var(--color-sun) radial-gradient(var(--color-sun-dots) 24%, transparent 26%) 0 0 / 14px 14px;
 
+  // The choice on the left, what it lights up on the right, all in one look.
+  @media #{$spread} {
+    --body: clamp(0.9375rem, min(1.1vw, 2.1svh), 1.75rem);
+    // A taller target as the window allows.
+    --skill-y: clamp(0.125rem, 2.6svh - 0.8rem, 0.6875rem);
+    display: grid;
+    grid-template: auto auto 1fr auto / minmax(0, 48fr) minmax(0, 52fr);
+    gap: 0.75rem var(--space-4);
+  }
+  @media #{$spread} and (max-width: 1200px) { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+
   @media #{$strip} { gap: 0.625rem; }
+}
+
+// Their parts are placed on the page's own grid.
+.proof,
+.stack {
+  @media #{$spread} { display: contents; }
+}
+
+.page-head {
+  @media #{$spread} { grid-column: 1 / -1; }
 }
 
 .section-lead { font-weight: 800; }
 
 // --- The core skills, and the work that lights up ---
 .proof {
-  display: grid;
-  flex: 1;
-  grid-template-columns: clamp(16rem, 25.7vw, 24rem) minmax(0, 1fr);
-  gap: var(--space-4);
-  min-height: 24rem;
-
   @media #{$strip} {
-    flex: none;
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.625rem;
-    min-height: 0;
   }
 }
 
 .core {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
 
-  @media #{$strip} {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
+  @media #{$strip} { gap: 0.5rem; }
 }
 
 .core-skill {
-  padding: 0.25rem 1.25rem;
+  min-height: max(2.75rem, 10.5svh - 0.75rem);
+  padding: 0.25rem 1rem;
   border: var(--line) solid var(--color-ink);
   background-color: var(--color-paper);
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 2.9vw, 2.625rem);
+  font-size: clamp(1.375rem, min(2.2vw, 4.5svh), 4rem);
   line-height: 1.1;
   text-align: left;
   color: var(--color-text);
@@ -74,6 +87,12 @@
   padding: 0;
   list-style: none;
 
+  @media #{$spread} {
+    grid-area: 2 / 2 / span 2;
+    grid-auto-rows: 1fr;
+    min-height: min-content;
+  }
+  @media #{$spread} and (max-width: 1200px) { column-gap: 0.5rem; }
   @media #{$strip} { gap: 0.5rem; }
   @media (max-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -82,7 +101,7 @@
   position: relative;
   display: block;
   height: 100%;
-  min-height: 9rem;
+  min-height: 7rem;
   overflow: hidden;
   border: var(--line) solid var(--color-ink);
   background-color: var(--color-paper);
@@ -109,13 +128,14 @@
   bottom: 0;
   left: 0;
   max-width: 100%;
-  padding: 0.25rem 0.75rem;
+  padding: 0.25rem clamp(0.25rem, 2vw - 1rem, 1rem);
   border: solid var(--color-ink);
   border-width: var(--line-thin) var(--line-thin) 0 0;
   background-color: var(--color-paper);
-  font-size: 1.0625rem;
+  font-size: var(--body);
   font-weight: 600;
   line-height: 1.3;
+  overflow-wrap: anywhere;
   color: var(--color-muted);
 
   .is-lit > & {
@@ -151,11 +171,11 @@
 
 // --- What was picked, and every skill by area ---
 .stack {
-  padding: var(--space-4) 1.25rem;
-  border: var(--line) solid var(--color-ink);
-  background-color: var(--color-paper);
-
-  @media #{$strip} { padding: 0 0.875rem 0.75rem; }
+  @media #{$strip} {
+    padding: 0 0.875rem 0.75rem;
+    border: var(--line) solid var(--color-ink);
+    background-color: var(--color-paper);
+  }
 }
 
 .summary {
@@ -163,18 +183,28 @@
   flex-wrap: wrap;
   gap: 0 0.875rem;
   margin: 0;
-  padding-bottom: 0.625rem;
-  border-bottom: var(--line-thin) solid var(--color-ink);
-  font-size: var(--text-md);
 
   strong { font-weight: 800; }
+
+  // Room for the longest answer, so the panels above keep their size.
+  @media #{$spread} {
+    grid-area: 4 / 2;
+    align-content: center;
+    min-height: calc(3 * 1.35 * 1.1 * var(--body) + 1.25rem);
+    padding: 0.375rem 1rem;
+    border: var(--line) solid var(--color-ink);
+    background-color: var(--color-paper);
+    font-size: calc(1.1 * var(--body));
+    line-height: 1.35;
+  }
 
   // The panels that light up are above: what they say stays in sight.
   @media #{$strip} {
     position: sticky;
     z-index: 1;
     top: 0;
-    padding-top: 0.625rem;
+    padding-block: 0.625rem;
+    border-bottom: var(--line-thin) solid var(--color-ink);
     background-color: var(--color-paper);
     font-size: 1rem;
   }
@@ -182,19 +212,40 @@
 
 .areas {
   display: grid;
-  grid-template-columns: 1fr 2.1fr 1.25fr 1.5fr 1.35fr 1fr;
-  gap: 1.25rem;
-  padding-top: 0.75rem;
+
+  @media #{$spread} {
+    grid-area: 3 / 1 / span 2;
+    // Across a flexible row an item has no minimum of its own: without it, larger text spills.
+    min-height: min-content;
+    align-content: space-evenly;
+    padding: 0.25rem 1rem;
+    border: var(--line) solid var(--color-ink);
+    background-color: var(--color-paper);
+  }
 
   @media #{$strip} {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.625rem;
+    padding-top: 0.75rem;
+  }
+}
+
+.area {
+  @media #{$spread} {
+    display: grid;
+    grid-template-columns: calc(7 * var(--body)) minmax(0, 1fr);
   }
 }
 
 .area-name {
   margin: 0 0 2px;
   font-size: 1rem;
+
+  @media #{$spread} {
+    padding-block: var(--skill-y);
+    font-size: var(--body);
+    line-height: 1.4;
+  }
 }
 
 .area-skills {
@@ -208,10 +259,10 @@
 
 .skill {
   display: block;
-  padding: 0.1875rem 0.25rem;
+  padding: var(--skill-y) 0.25rem;
   border: 0;
   background: none;
-  font-size: 1rem;
+  font-size: var(--body);
   line-height: 1.4;
   white-space: nowrap;
   color: var(--color-text);
@@ -228,5 +279,8 @@
     }
   }
 
-  @media #{$strip} { padding: 0.6875rem 0.375rem; }
+  @media #{$strip} {
+    padding: 0.6875rem 0.375rem;
+    font-size: 1rem;
+  }
 }

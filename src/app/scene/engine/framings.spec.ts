@@ -1,23 +1,11 @@
 import type { SceneView } from '../scene-state.service';
 import { framing, isPortrait } from './framings';
-import { along, orbit, project, slide, viewProjection } from './matrix';
 
-const VIEWS: SceneView[] = ['home', 'projects', 'contacts'];
+const VIEWS: SceneView[] = ['home', 'contacts'];
 const WIDE = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
 const SHIFT_X = 6;
 const DISTANCE = 2;
-
-// Where the point the camera circles falls, in CSS pixels.
-function target(view: SceneView, { width, height }: { width: number; height: number }): [number, number] {
-  const [azimuth, elevation, distance, x, y, z, shiftX, shiftY, fov, lensX, lensY] = framing(view, { width, height });
-  const { back, right, up } = orbit(azimuth, elevation);
-  const half = distance * Math.tan(fov / 2);
-  const centre = along([x, y, z], right, shiftX * (width / height) * half, up, shiftY * half);
-  const camera = slide(viewProjection(fov, width / height, along(centre, back, distance), centre), lensX, lensY);
-  const [sx, sy] = project(camera, [x, y, z])!;
-  return [((sx + 1) / 2) * width, ((1 - sy) / 2) * height];
-}
 
 describe('framings', () => {
   it('turns portrait below a ratio of 0.85', () => {
@@ -32,21 +20,15 @@ describe('framings', () => {
   });
 
   it('keeps the subject on the right on wide screens, in the middle on portrait', () => {
-    for (const view of ['home', 'contacts'] as const) {
+    for (const view of VIEWS) {
       expect(framing(view, WIDE)[SHIFT_X]).toBeLessThanOrEqual(-0.4);
       expect(framing(view, PHONE)[SHIFT_X]).toBe(0);
     }
   });
 
-  it('centres the subject in the panel Projects leaves open', () => {
-    for (const viewport of [WIDE, { width: 1920, height: 1080 }, { width: 1280, height: 720 }]) {
-      const [x, y] = target('projects', viewport);
-      expect(x).toBeCloseTo(32 + 330 / 2);
-      expect(y).toBeCloseTo((92 + viewport.height - 32) / 2);
-    }
-    const [x, y] = target('projects', PHONE);
-    expect(x).toBeGreaterThan(PHONE.width / 2);
-    expect(y).toBeLessThan(8 + 304);
+  it('holds one camera at every size in Contacts, where the balloon expects the face', () => {
+    for (const [width, height] of [[320, 568], [820, 1180]]) expect(framing('contacts', { width, height })).toEqual(framing('contacts', PHONE));
+    for (const [width, height] of [[844, 390], [2560, 1300]]) expect(framing('contacts', { width, height })).toEqual(framing('contacts', WIDE));
   });
 
   it('steps back on Profile where the bars and the sheet leave less height, or the screen less width', () => {

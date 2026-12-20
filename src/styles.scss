@@ -222,6 +222,12 @@ a {
   min-height: var(--stage-h);
   padding: var(--page-top) var(--stage-x) var(--stage-x);
 
+  // The panels share the height there is. If larger text needs more, the page grows instead of cutting it.
+  @media #{$one-screen} {
+    height: var(--stage-h);
+    min-height: min-content;
+  }
+
   @media #{$stacked} { padding-inline: 0.875rem; }
 }
 
@@ -241,6 +247,12 @@ a {
       align-items: center;
       min-height: 3.375rem;
     }
+    // Sized on the height too: the panels below need it more on a low window.
+    @media #{$one-screen} { font-size: clamp(3rem, min(6.6vw, 9svh), 7rem); }
+  }
+
+  .section-lead {
+    @media #{$one-screen} { font-size: clamp(1.0625rem, min(1.6vw, 2.5svh), 1.875rem); }
   }
 }
 

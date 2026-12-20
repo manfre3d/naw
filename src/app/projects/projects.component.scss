@@ -1,101 +1,68 @@
 @use '../stage/layout' as *;
 
+$squarish: '(min-aspect-ratio: 8501/10000) and (min-width: 1000px) and (max-aspect-ratio: 3/2)';
+
 :host { display: block; }
 
 p { margin: 0; }
 
-.board {
+// After hours: the only page at night. A row with the title and the three projects,
+// and under it the picked one, the screenshot beside its story.
+.page {
   --gap: 0.875rem;
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr);
-  gap: var(--space-4);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.37fr) minmax(0, 1fr);
+  gap: var(--gap);
+  background: var(--color-night) radial-gradient(color-mix(in srgb, var(--color-night), var(--color-paper) 9%) 24%, transparent 26%) 0 0 / 14px 14px;
 
   @media #{$strip} {
     --gap: 0.625rem;
+    grid-template-rows: none;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: var(--gap);
   }
 }
 
-// --- The window on the scene ---
-// The page has no ground: the panel casts the night around itself, and leaves the
-// scene in sight inside. Its place is known to framings.ts (projects).
-.scene-panel {
-  position: relative;
-  border: var(--line) solid var(--color-ink);
-  box-shadow: 0 0 0 200vmax var(--color-night);
-  pointer-events: none;
+.section-title { color: var(--color-sun); }
 
-  // The white edge of a drawn panel.
-  &::after {
-    position: absolute;
-    inset: 0;
-    border: 3px solid var(--color-paper);
-    content: '';
-  }
+.section-lead {
+  font-weight: 600;
+  color: var(--color-paper);
 
-  @media #{$strip} { height: clamp(14rem, 45svh, 19rem); }
-
-  .section-title {
-    position: absolute;
-    top: var(--space-5);
-    left: var(--space-5);
-    font-size: 5.25rem;
-    color: var(--color-sun);
-
-    @media #{$strip} {
-      top: 4.25rem;
-      left: var(--space-4);
-      font-size: clamp(2.75rem, 14.5vw, 5rem);
-    }
+  @media #{$spread} {
+    padding-bottom: 0;
+    font-size: clamp(1rem, 1.3vw, 1.375rem);
+    line-height: 1.3;
   }
 }
 
-.scene-still {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 34%;
-}
-
-.scene-caption {
-  position: absolute;
-  z-index: 1;
-  inset: auto 1.25rem 1.25rem;
-  padding: 0.5rem 0.875rem;
-  font-size: 1.125rem;
-  line-height: 1.4;
-
-  @media #{$strip} {
-    inset: auto auto 0.625rem 0.625rem;
-    max-width: calc(100% - 1.25rem);
-    padding: 0.25rem 0.625rem;
-    font-size: 0.9375rem;
-  }
-}
-
-// --- The story ---
-.story {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap);
-  min-width: 0;
-}
-
+// --- The three projects ---
+// Panels of one strip, cut by parallel slanted gutters like the splash below.
 .picks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
+  --slant: 1.25rem;
+  display: flex;
+  height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 
+  @media #{$strip} { --slant: 0.625rem; }
+  @media (max-width: 350px) { --slant: 0.375rem; }
+}
+
+.pick-panel {
+  flex: 1 1 0;
+
+  & + & { margin-left: calc(var(--gap) - var(--slant)); }
+
   // A long name on a small phone takes room from the short ones.
-  @media #{$strip} { grid-template-columns: repeat(3, minmax(min-content, 1fr)); }
+  @media #{$strip} {
+    flex-basis: auto;
+
+    // Nor does the last one break at its hyphen.
+    &:last-child { flex-shrink: 0; }
+  }
 }
 
 .pick {
@@ -103,125 +70,152 @@ p { margin: 0; }
   flex-direction: column;
   justify-content: center;
   height: 100%;
-  min-height: 3.25rem;
-  padding: 0.5rem 1rem;
-  border: var(--line) solid var(--color-ink);
+  min-height: 3.5rem;
+  padding: 0.25rem calc(var(--slant) + 0.5rem) 0.25rem calc(var(--slant) + 0.75rem);
   background-color: var(--color-paper);
+  clip-path: polygon(var(--left, var(--slant)) 0, 100% 0, calc(100% - var(--right, var(--slant))) 100%, 0 100%);
   line-height: 1.25;
+
+  .pick-panel:first-child & { --left: 0px; }
+  .pick-panel:last-child & { --right: 0px; }
 
   &:hover { background-color: var(--color-surface-2); }
   &[aria-current='page'] { background-color: var(--color-sun); }
 
-  // On the night the ring is light.
+  // The panel is clipped: the ring stays inside.
   &:focus-visible {
-    outline-color: var(--color-sun);
+    outline-offset: -8px;
     box-shadow: none;
   }
 
-  @media #{$strip} { padding-inline: 0.5rem; }
+  @media #{$strip} { padding-inline: calc(var(--slant) + 0.125rem); }
 }
 
 .pick-name {
-  font-size: var(--text-md);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, min(2.9vw, 5svh), 3.5rem);
+  line-height: 1.05;
 
-  @media #{$strip} { font-size: clamp(0.8125rem, 3.6vw, 1rem); }
+  @media #{$strip} { font-size: clamp(1.375rem, 4.4vw, 2.25rem); }
 }
 
-// On a phone the names are enough: the project is right below.
 .pick-tagline {
+  font-size: clamp(0.9375rem, 1.2vw, 1.375rem);
+  font-weight: 600;
+
+  // On a phone the names are enough: the project is right below.
   @media (max-width: 640px) { display: none; }
 }
 
-// The hidden ones keep a box (hidden="until-found"): it takes back its own gap.
-.project[hidden] { margin-top: calc(-1 * var(--gap)); }
-
-.project:not([hidden]) {
-  display: flex;
-  flex: 1;
-}
-
-.project-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--gap);
-  min-width: 0;
-}
-
-// The screenshot and its title share a slanted gutter.
-.splash {
-  --slant: 60px;
+// --- The picked project ---
+.project {
   display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr) clamp(20rem, 29vw, 27rem);
-  min-height: 22.5rem;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.55fr) minmax(26rem, 1fr);
+
+  // A hidden="until-found" one keeps a box: out of the grid.
+  &[hidden] { position: absolute; }
+
+  // A squarer window: a wider screenshot, no taller than it can be without losing its sides.
+  @media #{$squarish} { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 
   @media #{$strip} {
-    --slant: 24px;
-    flex: none;
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
+    gap: var(--gap);
   }
+}
+
+// One slanted gutter runs between the splash and the story, top to bottom.
+.splash,
+.beats {
+  --slant: min(9svh, 4.5rem);
+
+  @media #{$strip} { --slant: 0px; }
+}
+
+.splash,
+.splash-inner { clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+
+// The white edge of a drawn panel, then the screenshot over the strip with the actions.
+.splash {
+  padding: 5px;
+  background-color: var(--color-paper);
+}
+
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .shot {
   position: relative;
-  background-color: var(--color-paper);
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  flex: 1;
+  min-height: 9rem;
+  border-bottom: var(--line) solid var(--color-ink);
+
+  @media #{$squarish} {
+    max-height: 37vw;
+  }
 
   @media #{$strip} {
-    height: clamp(12.5rem, 46vw, 24rem);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+    --cut: 1.25rem;
+    flex: none;
+    aspect-ratio: 16 / 9;
+    max-height: min(24rem, 70svh);
+    border: 0;
+    background-color: var(--color-ink);
   }
+}
+
+// On a column the screenshot is the one with a slanted edge, inked along it.
+.shot,
+.project-image {
+  @media #{$strip} { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
 }
 
 .project-image {
   position: absolute;
-  inset: 5px;
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 0 0;
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  object-position: 54% 0;
 
-  @media #{$strip} { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
+  @media #{$strip} { height: calc(100% - var(--line)); }
 }
 
-.about {
+.foot {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.875rem;
-  margin-left: calc(var(--gap) - var(--slant));
-  padding: 1.5rem 1.25rem 1.5rem calc(var(--slant) + 1rem);
-  background-color: var(--color-paper);
-  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.5rem calc(var(--slant) + 0.5rem) 0.375rem 0.5rem;
 
-  @media #{$strip} {
-    gap: 0.625rem;
-    margin: calc(var(--gap) - var(--slant)) 0 0;
-    padding: calc(var(--slant) + 0.875rem) 1rem 1rem;
-    clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+  @media #{$squarish}, #{$strip} {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-block: auto;
   }
-}
 
-.project-name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.1vw, 3.75rem);
-  font-weight: 400;
-  line-height: 1;
+  @media #{$strip} { padding: 0.5rem 0.75rem 0.75rem; }
 }
-
-.project-stack { font-size: 1.0625rem; }
 
 .project-links {
   display: flex;
-  flex-wrap: wrap;
+  flex: none;
   gap: 0.625rem;
 
-  // The panel is clipped: the ring stays inside the button.
+  a {
+    min-height: 3em;
+    padding-inline: 1.25em;
+    font-size: clamp(1rem, 1.7svh, 1.375rem);
+
+    @media #{$strip} { padding-inline: 0.875em; }
+    @media (max-width: 350px) { padding-inline: 0.5em; }
+  }
+
+  @media #{$strip} { flex-wrap: wrap; }
+
   a:focus-visible {
     outline-offset: -7px;
     box-shadow: none;
@@ -229,32 +223,67 @@ p { margin: 0; }
   .btn-primary:focus-visible { outline-color: var(--color-paper); }
 }
 
+.project-stack {
+  font-size: clamp(0.9375rem, min(2.3svh, 1.6vw), 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+
+  @media #{$strip} { font-size: 1rem; }
+}
+
+// --- The story ---
+// What it does is the panel that counts: the largest, in larger type.
 .beats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(min-content, 1fr) minmax(min-content, 1.45fr) minmax(min-content, 1fr);
   gap: var(--gap);
+  margin-left: calc(var(--gap) - var(--slant));
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
 
-  @media #{$strip} { grid-template-columns: minmax(0, 1fr); }
+  @media #{$strip} {
+    grid-template-rows: none;
+    margin-left: 0;
+  }
 }
 
 .beat {
-  min-height: 11.75rem;
-  padding: 0 1.125rem 1rem;
-  border: var(--line) solid var(--color-ink);
+  // The slanted edge comes nearer panel after panel.
+  --edge: var(--slant);
+  display: flex;
+  flex-direction: column;
+  padding-left: calc(var(--edge) + 0.75rem);
   background-color: var(--color-paper);
 
-  p { font-size: 1.125rem; }
+  &:nth-child(2) { --edge: calc(var(--slant) * 0.71); }
+  &:nth-child(3) { --edge: calc(var(--slant) * 0.29); }
+
+  &:nth-child(2) { background-color: var(--color-sky-light); }
 
   .caption {
-    margin: 0 0 0.625rem -1.125rem;
+    align-self: flex-start;
+    margin-left: calc(-1 * (var(--edge) + 0.75rem));
+    padding-left: calc(var(--edge) + 0.75rem);
     border-width: 0 var(--line-thin) var(--line-thin) 0;
+    font-size: clamp(1rem, 1.8svh, 1.375rem);
   }
+}
+
+.beat-text {
+  margin-block: auto;
+  padding: 0.25rem 1rem 0.375rem 0;
+  font-size: clamp(0.9375rem, min(2.3svh, 1.6vw), 2rem);
+  line-height: 1.4;
 
   @media #{$strip} {
-    min-height: 0;
-    padding: 0 0.875rem 0.75rem;
+    padding-block: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
 
-    p { font-size: 1rem; }
-    .caption { margin: 0 0 0.5rem -0.875rem; }
+  .beat:nth-child(2) & {
+    font-size: clamp(1.0625rem, min(3.3svh, 1.9vw), 2.75rem);
+    font-weight: 800;
+    line-height: 1.25;
+
+    @media #{$strip} { font-size: 1.1875rem; }
   }
 }
