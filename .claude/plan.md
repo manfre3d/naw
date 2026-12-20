@@ -377,3 +377,70 @@ V1–V6 fatte in parallelo (V1 prima, poi V2–V6 su worktree separati con file 
 7. **V7 `feature/visual-cleanup`**: rimossi i primitivi morti (`.tile`, `.badge-chip`, `.social-icon`) e il sollevamento al hover dei bottoni; `--color-logo-plate` dietro i loghi clienti (visibili in dark); `LinkElement` ridotto a link + label; 7 icone e 4 immagini non più usate eliminate; spec di header e dynamic-single-container sistemati (22/22 verdi).
 
 Aperti: foto di fallback del ritratto con sfondo grigio (in dark si vede un ovale chiaro: serve una versione scontornata); foto dei lavori su commissione pesanti quanto gli screenshot dei progetti; sovrapposizione tra "Client work" ed Esperienza.
+
+---
+
+## Piano visibilità e referenze (2026-12-20)
+
+Fonti: documentazione ufficiale Google, Bing, GitHub, OpenAI, Anthropic e Perplexity
+letta il 2026-12-20, sondaggi di settore 2025-2026, misure sul sito online.
+
+### Obiettivo realistico
+
+Il sito serve soprattutto a **confermare** chi è già arrivato al nome (da CV, LinkedIn,
+GitHub), meno a farsi scoprire. Ricerche raggiungibili: nome, nome + ruolo, nomi dei
+progetti. Non raggiungibili: "Angular developer", "full stack developer Milano".
+
+### Punto di partenza
+
+- Lighthouse online, prima dei nuovi metadati: SEO 100, accessibilità 100, prestazioni
+  100 desktop e 82 mobile (LCP 1,2 s, CLS 0,011, TBT 710 ms).
+- Tutti i testi sono nell'HTML prerenderizzato, ma solo in inglese.
+- `robots.txt` aperto a tutti i crawler; immagine di anteprima 1200x630, 223 KB.
+
+### Nel codice, in ordine
+
+| # | Intervento | Valore | Fatica | Stato |
+|---|---|---|---|---|
+| 1 | Metadati, dati strutturati, icona PNG da 192 px | Medio | Bassa | `feature/metadati-seo` |
+| 2 | Italiano su `/it/` (sostituisce il punto 14) | Alto se contano le ricerche in italiano | Media | Da decidere |
+| 3 | Una pagina per progetto, da Double-O Agent | Alto per chi valuta, medio-basso per la ricerca | Medio-alta | Servono contenuti |
+| 4 | Pagina 404 del sito con link alla home | Basso per Google, utile a chi sbaglia | Bassa | Da fare |
+| 5 | Meno lavoro all'avvio su telefono (TBT) | Medio per chi visita, basso per la ricerca | Media | Da misurare |
+
+**2. `/it/`.** Prerender di `/` (en) e `/it/` (it), ognuna con canonical, `lang`, titolo,
+descrizione e i tre hreflang reciproci (`x-default` verso `/`); entrambe nella sitemap.
+IT/EN diventa un link vero che conserva `#sezione`. Niente cambio automatico di lingua.
+Decidere anche le pagine legali e la chiave `localStorage` della lingua: se sparisce,
+aggiornare la privacy. Oggi gli hreflang indicano tutti `/`, quindi non hanno effetto.
+
+**3. Progetti.** Un `#projects/nome` non può essere un risultato a sé. La pagina ha senso
+solo con contenuto che la home non ha: problema e vincoli, due o tre decisioni con le
+alternative scartate, risultato verificabile, cosa cambierei, codice e demo. I testi li
+conferma il proprietario: nessun numero o dettaglio inventato.
+
+### Fuori dal codice (proprietario)
+
+| # | Azione | Valore | Fatica |
+|---|---|---|---|
+| A | Link al sito su LinkedIn (informazioni di contatto e "In primo piano"), profilo GitHub e CV | Alto | Minima |
+| B | Stesse date, ruoli e competenze su CV, LinkedIn e sito | Alto | Bassa |
+| C | Google Search Console e Bing Webmaster Tools: verifica, sitemap, ispezione di `/` | Alto: unica misura reale | Bassa |
+| D | GitHub: sito nuovo su profilo e repo `naw`, descrizione, topic, link nei README dei tre progetti | Medio | Bassa |
+| E | Post Inspector di LinkedIn dopo il deploy dei metadati | Medio | Minima |
+| F | Uno o due articoli su problemi davvero risolti | Medio-basso, lento | Alta |
+
+### Da verificare
+
+- In Search Console, ispezione di `/`: il testo delle sezioni `hidden="until-found"` deve
+  comparire nell'HTML visto da Google. Google ammette i contenuti in schede, ma nessuna
+  sua pagina di Search nomina questo attributo; per i motori AI non ci sono dati.
+- Dopo 4-6 settimane: impressioni per nome e progetti, poi decidere il punto F.
+
+### Scartati
+
+- `llms.txt`, copie in Markdown, testi o schemi scritti per l'AI: Google dice che non servono.
+- FAQ per i risultati arricchiti: tolte da Google a maggio 2026.
+- Contatore di visite: richiesta a terzi e privacy da riscrivere, per pochi dati.
+- Directory di massa, link comprati, parole chiave generiche, inseguire Lighthouse 100.
+- IndexNow: riguarda Bing, non vale un passo in più nel deploy con così pochi aggiornamenti.
