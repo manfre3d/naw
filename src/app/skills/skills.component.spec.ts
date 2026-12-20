@@ -49,7 +49,7 @@ describe('SkillsComponent', () => {
   let el: HTMLElement;
 
   const text = (n: Element) => n.textContent!.replace(/\s+/g, ' ').trim();
-  const cards = () => Array.from(el.querySelectorAll('.core-skill'));
+  const skills = () => Array.from(el.querySelectorAll('.core-skill'));
   const hrefs = (n: Element) => Array.from(n.querySelectorAll('a')).map((a) => a.getAttribute('href'));
 
   beforeEach(async () => {
@@ -61,29 +61,27 @@ describe('SkillsComponent', () => {
     el = fixture.nativeElement;
   });
 
-  it('opens with the titled heading and one card per core skill', () => {
+  it('opens with the titled heading and one entry per core skill', () => {
     expect(el.querySelector('h2')!.id).toBe('skills-title');
-    expect(cards().map((c) => text(c.querySelector('h3')!))).toEqual(['Angular', 'LLM APIs', 'Vue']);
-    cards().forEach((c) => expect(c.classList).toContain('card'));
+    expect(skills().map((c) => text(c.querySelector('h3')!))).toEqual(['Angular', 'LLM APIs', 'Vue']);
   });
 
   it('proves a skill with the clients and the projects that used it, each linked', () => {
-    const lines = Array.from(cards()[0].querySelectorAll('.evidence'));
+    const lines = Array.from(skills()[0].querySelectorAll('.evidence'));
     expect(lines.map(text)).toEqual(['In production Avio Aero, Faber', 'Side projects Double-O Agent']);
     expect(hrefs(lines[0])).toEqual(['#experience/avio-aero', '#experience/faber']);
     expect(hrefs(lines[1])).toEqual(['#projects/double-o-agent']);
   });
 
   it('says only where a skill was used: side projects alone, or nowhere', () => {
-    const [, llm, vue] = cards();
+    const [, llm, vue] = skills();
     expect(Array.from(llm.querySelectorAll('.evidence')).map(text)).toEqual(['Side projects Double-O Agent, py-tts']);
     expect(hrefs(llm)).toEqual(['#projects/double-o-agent', '#projects/py-tts']);
     expect(vue.querySelector('.evidence')).toBeNull();
   });
 
-  it('lists every skill by area in a titled card', () => {
+  it('lists every skill by area under their own title', () => {
     const areas = el.querySelector('.areas')!;
-    expect(areas.classList).toContain('card');
     const title = areas.querySelector('h3')!;
     expect(text(title)).toBe('Stack by area');
     expect(areas.getAttribute('aria-labelledby')).toBe(title.id);

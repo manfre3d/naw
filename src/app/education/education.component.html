@@ -4,15 +4,15 @@
 
   <ol class="timeline" role="list">
     @for (item of section.elements; track item.degree) {
-      <li class="card entry">
+      <li class="entry">
         <p class="entry-period">{{ item.period }}</p>
         <div class="entry-body">
           <h3 class="entry-degree">{{ item.degree }}</h3>
           <p class="entry-text">{{ item.institution }}, {{ item.location }}. {{ item.description }}</p>
+          @if (item.grade) {
+            <p class="entry-grade">{{ item.grade }}</p>
+          }
         </div>
-        @if (item.grade) {
-          <p class="entry-grade">{{ item.grade }}</p>
-        }
       </li>
     }
   </ol>
