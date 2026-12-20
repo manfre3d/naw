@@ -5,14 +5,14 @@
 
   <p class="hero-role">{{ subDescriptor().role }}</p>
 
-  @if (outfit() === 'work') {
+  @if (!night()) {
     <p class="hero-bio swap-in">{{ subDescriptor().bio }}</p>
   } @else {
-    <p class="hero-bio swap-in">{{ subDescriptor().offBio }}</p>
+    <p class="hero-bio swap-in">{{ subDescriptor().nightBio }}</p>
   }
 
   <div class="hero-actions">
-    @if (outfit() === 'work') {
+    @if (!night()) {
       <a class="btn-primary hero-cta swap-in" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">
         <app-icon name="arrow-down" /> {{ subDescriptor().ctaDownload }}
       </a>
@@ -22,9 +22,9 @@
     <a class="btn-outline hero-cta hero-email" [href]="'mailto:' + subDescriptor().email">{{ subDescriptor().ctaEmail }}</a>
   </div>
 
-  <!-- Off hours the CV stays one quiet link away; the line keeps its height at work so nothing jumps. -->
+  <!-- At night the CV stays one quiet link away; the line keeps its height by day so nothing jumps. -->
   <p class="hero-cv">
-    @if (outfit() === 'off') {
+    @if (night()) {
       <a class="swap-in" [href]="subDescriptor().cvPath" download="Manfredi_Piraino_CV.pdf">
         <app-icon name="arrow-down" /> {{ subDescriptor().ctaDownload }}
       </a>

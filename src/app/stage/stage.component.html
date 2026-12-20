@@ -1,23 +1,12 @@
 @if (header()) {
-  <app-header class="stage-header" [class.is-profile]="isProfile()" [topics]="topics()" [active]="active()" [navLabel]="navLabel()" />
+  <app-header class="stage-header" [class.is-profile]="isProfile()" [topics]="topics()" [active]="active()" [navLabel]="navLabel()" [hero]="hero()" />
   <app-tab-bar class="stage-tabs" [tabs]="tabs()" [label]="navLabel()" />
-
-  <!-- Wide and tall screens: the topics down the left column, in place of the bar's. -->
-  <nav class="rail" [attr.aria-label]="navLabel()">
-    <ul class="rail-list" role="list">
-      @for (topic of topics(); track topic.id) {
-        <li>
-          <a class="rail-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
-        </li>
-      }
-    </ul>
-  </nav>
 }
 
 <div class="stage-column" [class.is-profile]="isProfile()">
   <main id="main-content" class="stage-main" tabindex="-1">
     @if (hero(); as heroSection) {
-      <app-scene class="stage-figure" [hero]="heroSection" [active]="isProfile()" />
+      <app-scene class="stage-figure" [hero]="heroSection" [view]="view()" />
     }
 
     @if (segment(); as seg) {
@@ -42,7 +31,7 @@
     }
   </main>
 
-  <!-- Under Contacts; wide and tall screens keep it at the foot of the left column, on every topic. -->
+  <!-- Under Contacts. -->
   @if (footer(); as f) {
     <app-footer class="stage-footer" [class.is-shown]="isContacts()" [subDescriptor]="f" [links]="profileLinks()" />
   }

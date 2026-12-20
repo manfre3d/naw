@@ -20,7 +20,7 @@
       "id": "home",
       "type": "HERO",
       "style": "SECTION",
-      "imgPath": "assets/scene/poster-work.webp",
+      "imgPath": "assets/scene/poster-day-wide.webp",
       "primaryHeaderText": "Manfredi Piraino",
       "bio": "Consulente in Blue Reply. Angular, TypeScript, Java e Spring Boot in produzione per Avio Aero e Reale Mutua.",
       "cvPath": "assets/cv_manfredi_piraino_ita_2026.pdf",
@@ -28,12 +28,12 @@
       "ctaEmail": "Scrivimi",
       "email": "manfredipiraino@gmail.com",
       "role": "Full Stack Software Engineer",
-      "outfit": { "label": "Abbigliamento", "work": "Al lavoro", "off": "Fuori orario", "workStatus": "Modalità al lavoro", "offStatus": "Modalità fuori orario" },
-      "offBio": "Fuori orario costruisco progetti personali: agenti IA con OpenAI e Gemini, Node.js e NestJS.",
+      "time": { "label": "Momento della giornata", "toNight": "Fai notte", "toDay": "Fai giorno", "nightStatus": "Ora è notte", "dayStatus": "Ora è giorno" },
+      "nightBio": "Fuori orario costruisco progetti personali: agenti IA con OpenAI e Gemini, Node.js e NestJS.",
       "ctaProjects": "Vedi i progetti",
-      "sceneAlt": { "work": "Manfredi Piraino in giacca, seduto su una trave d’acciaio sopra Roma al tramonto", "off": "Manfredi Piraino in felpa, seduto su una trave d’acciaio sopra Roma al tramonto" },
-      "pauseLabel": "Metti in pausa l’animazione di sfondo",
-      "playLabel": "Riprendi l’animazione di sfondo"
+      "sceneAlt": { "day": "Manfredi Piraino, in versione fumetto, seduto su una trave sospesa sopra Roma di giorno, con il suo nome alle spalle", "night": "Manfredi Piraino, in versione fumetto, seduto su una trave sospesa sopra Roma di notte, con il suo nome alle spalle" },
+      "pauseLabel": "Ferma animazione",
+      "playLabel": "Riprendi animazione"
     },
     {
       "id": "projects",

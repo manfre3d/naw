@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HeroComponent } from './hero.component';
 import { SceneState } from '../scene/scene-state.service';
-import { HERO } from '../scene/scene.component.spec';
+import { HERO } from '../scene/hero.fixture';
 
 describe('HeroComponent', () => {
   let fixture: ComponentFixture<HeroComponent>;
@@ -27,8 +27,8 @@ describe('HeroComponent', () => {
     expect(h1.getAttribute('tabindex')).toBe('-1');
   });
 
-  it('at work leads with the CV download and the email', () => {
-    expect(el.querySelector('.hero-bio')?.textContent?.trim()).toBe('Bio at work');
+  it('by day leads with the CV download and the email', () => {
+    expect(el.querySelector('.hero-bio')?.textContent?.trim()).toBe('Bio by day');
     const cta = el.querySelector('.hero-cta')!;
     expect(cta.getAttribute('href')).toBe('assets/cv.pdf');
     expect(cta.hasAttribute('download')).toBeTrue();
@@ -36,10 +36,10 @@ describe('HeroComponent', () => {
     expect(el.querySelector('.hero-cv a')).toBeNull();
   });
 
-  it('off hours leads with the projects and keeps the CV one link away', () => {
-    state.outfit.set('off');
+  it('at night leads with the projects and keeps the CV one link away', () => {
+    state.night.set(true);
     fixture.detectChanges();
-    expect(el.querySelector('.hero-bio')?.textContent?.trim()).toBe('Bio off hours');
+    expect(el.querySelector('.hero-bio')?.textContent?.trim()).toBe('Bio at night');
     const cta = el.querySelector('.hero-cta')!;
     expect(cta.getAttribute('href')).toBe('#projects');
     expect(cta.hasAttribute('download')).toBeFalse();

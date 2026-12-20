@@ -5,6 +5,7 @@ import { HeaderComponent } from '../header/header.component';
 import { SceneComponent } from '../scene/scene.component';
 import { IconName } from '../icon/icons';
 import { LanguageService } from '../services/language.service';
+import type { SceneView } from '../scene/scene-state.service';
 import { StageNav } from './stage-nav.service';
 import { Tab, TabBarComponent } from './tab-bar/tab-bar.component';
 import { ContactsSection, DescriptorSection, FooterSection, HeaderSection, HeroSection } from '../models/descriptor.model';
@@ -82,6 +83,7 @@ export class StageComponent {
 
   private activeType = computed(() => this.panels().find((s) => s.id === this.active())?.type);
   isProfile = computed(() => this.activeType() === 'HERO');
+  view = computed(() => (this.activeType()?.toLowerCase().replace('hero', 'home') ?? 'home') as SceneView);
   isContacts = computed(() => this.activeType() === 'CONTACTS');
 
   // Both merged topics must be on the stage, or each keeps its own tab.

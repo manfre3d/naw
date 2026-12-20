@@ -5,7 +5,7 @@ import { SceneState } from '../scene/scene-state.service';
 
 // The Profile topic of the stage: role, intro, actions and the name, over the
 // scene (SceneComponent, the stage's). The intro and the main action follow
-// the outfit picked on the scene: at work the CV, off hours the projects.
+// the scene's time: by day the CV, at night the projects.
 @Component({
   selector: 'app-hero',
   standalone: true,
@@ -17,7 +17,7 @@ import { SceneState } from '../scene/scene-state.service';
 export class HeroComponent {
   subDescriptor = input.required<HeroSection>();
 
-  protected readonly outfit = inject(SceneState).outfit.asReadonly();
+  protected readonly night = inject(SceneState).night.asReadonly();
 
   // First name and surname in their own spans (stacked: one per line); the h1 still reads as the full name.
   name = computed(() => {

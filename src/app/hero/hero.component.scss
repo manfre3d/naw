@@ -14,7 +14,7 @@
   flex-direction: column;
   justify-content: center;
   min-height: var(--stage-h);
-  padding: var(--header-h) calc(var(--scene-w) + var(--space-7)) var(--space-7) var(--stage-x);
+  padding: var(--header-h) var(--stage-x) var(--space-7) var(--stage-x);
 
   > :not(.hero-name) {
     max-width: 32rem;
@@ -23,7 +23,7 @@
 
   @media #{$stacked} {
     justify-content: flex-start;
-    padding: calc(var(--scene-photo-h) + var(--space-4)) var(--stage-x) var(--space-5);
+    padding: 42svh var(--stage-x) var(--space-5);
 
     > :not(.hero-name) { max-width: none; }
   }
@@ -142,6 +142,3 @@
 }
 
 // Wide and tall: the block starts past the stage's left column (the topics).
-@media #{$rail} {
-  .hero { padding-left: var(--content-x); }
-}

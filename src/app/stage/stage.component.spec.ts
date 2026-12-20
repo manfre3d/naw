@@ -69,7 +69,7 @@ describe('StageComponent', () => {
     expect(el.querySelector('main app-footer')).toBeNull();
   });
 
-  it('marks the footer as shown under Contacts only (the left column shows it on every topic)', async () => {
+  it('marks the footer as shown under Contacts only', async () => {
     const footer = () => el.querySelector('app-footer')!;
     expect(footer().classList).not.toContain('is-shown');
     await goTo('contacts');
@@ -87,17 +87,6 @@ describe('StageComponent', () => {
       'https://github.com/manfre3d',
       'mailto:manfredipiraino@gmail.com',
     ]);
-  });
-
-  it('lists the topics in the left column nav, before main, the open one current', async () => {
-    const rail = el.querySelector('nav.rail')!;
-    expect(rail.getAttribute('aria-label')).toBe('Sections');
-    expect(rail.compareDocumentPosition(el.querySelector('main')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(Array.from(rail.querySelectorAll('a')).map((a) => a.textContent?.trim()))
-      .toEqual(['Profile', 'Projects', 'Experience', 'Skills', 'Education', 'Contact']);
-    expect(current('.rail-link')).toEqual(['#home']);
-    await goTo('skills');
-    expect(current('.rail-link')).toEqual(['#skills']);
   });
 
   describe('compact tab bar', () => {

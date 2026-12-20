@@ -12,5 +12,8 @@
     </ul>
   </nav>
 
+  @if (hero(); as h) {
+    <app-scene-controls class="bar-scene" [hero]="h" />
+  }
   <app-site-controls class="bar-lang" />
 </header>
