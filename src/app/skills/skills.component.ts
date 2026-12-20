@@ -1,6 +1,7 @@
-import { Component, ChangeDetectionStrategy, computed, input, linkedSignal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, inject, input, linkedSignal } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { CoreSkill, DescriptorSection, ExperienceSection, ProjectsSection, SkillsSection } from '../models/descriptor.model';
+import { LanguageService } from '../services/language.service';
 import { slugify, stageHref } from '../stage/stage-nav.service';
 
 // A client or a project: where skills were used.
@@ -30,6 +31,8 @@ export class SkillsComponent {
   // The other sections of the page: Experience and Projects are read for evidence.
   related = input<DescriptorSection[]>([]);
 
+  private readonly lang = inject(LanguageService);
+
   // A change of language starts again from the first: names differ.
   protected readonly picked = linkedSignal<CoreSkill>(() => this.subDescriptor().core[0]);
 
@@ -38,7 +41,7 @@ export class SkillsComponent {
     if (!experience) return [];
     return experience.elements.flatMap((employer) => employer.projects).map((p) => ({
       label: p.shortName ?? p.client,
-      href: stageHref(experience.id, slugify(p.client)),
+      href: this.lang.link(stageHref(experience.id, slugify(p.client))),
       img: p.art,
       width: 600,
       height: 600,
@@ -51,7 +54,7 @@ export class SkillsComponent {
     if (!projects) return [];
     return projects.elements.map((p) => ({
       label: p.name,
-      href: stageHref(projects.id, slugify(p.name)),
+      href: this.lang.link(stageHref(projects.id, slugify(p.name))),
       img: p.img,
       width: p.imgWidth,
       height: p.imgHeight,

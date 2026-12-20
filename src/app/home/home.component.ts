@@ -1,24 +1,17 @@
 import { Component, ChangeDetectionStrategy, computed, effect, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { Meta, Title } from '@angular/platform-browser';
 import { StageComponent } from '../stage/stage.component';
 import { DescriptorSection } from '../models/descriptor.model';
-import { LanguageService } from '../services/language.service';
+import { Lang, LanguageService } from '../services/language.service';
+import { PageHeadService } from '../services/page-head.service';
 import descriptorEn from '../../descriptor.en.json';
 import descriptorIt from '../../descriptor.it.json';
 
-// The English texts are also in index.html, for whoever reads the page without running it.
-const META = {
-  en: {
-    title:       'Manfredi Piraino · Full Stack Software Engineer',
-    description: 'Full stack software engineer at Blue Reply: Angular, TypeScript, Java and Spring Boot for aerospace, insurance and banking. Projects, experience and CV.',
-    locale:      'en_GB',
-  },
-  it: {
-    title:       'Manfredi Piraino · Full Stack Software Engineer',
-    description: 'Full stack software engineer in Blue Reply: Angular, TypeScript, Java e Spring Boot per aerospazio, assicurazioni e banche. Progetti, esperienza e CV.',
-    locale:      'it_IT',
-  },
+// The English text is also in index.html, the template of every prerendered page.
+const TITLE = 'Manfredi Piraino · Full Stack Software Engineer';
+const DESCRIPTION = {
+  en: 'Full stack software engineer at Blue Reply: Angular, TypeScript, Java and Spring Boot for aerospace, insurance and banking. Projects, experience and CV.',
+  it: 'Full stack software engineer in Blue Reply: Angular, TypeScript, Java e Spring Boot per aerospazio, assicurazioni e banche. Progetti, esperienza e CV.',
 };
 
 @Component({
@@ -29,10 +22,9 @@ const META = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {
-  private langService  = inject(LanguageService);
-  private titleService = inject(Title);
-  private metaService  = inject(Meta);
-  private doc          = inject(DOCUMENT);
+  private readonly langService = inject(LanguageService);
+  private readonly head = inject(PageHeadService);
+  private readonly doc = inject(DOCUMENT);
 
   siteStructure = computed<DescriptorSection[]>(() =>
     this.langService.currentLang() === 'en'
@@ -43,17 +35,22 @@ export class HomeComponent {
   constructor() {
     effect(() => {
       const lang = this.langService.currentLang();
-      const m = META[lang];
-
-      this.doc.documentElement.lang = lang;
-      this.titleService.setTitle(m.title);
-      this.metaService.updateTag({ name: 'description',         content: m.description });
-      this.metaService.updateTag({ property: 'og:title',        content: m.title });
-      this.metaService.updateTag({ property: 'og:description',  content: m.description });
-      this.metaService.updateTag({ property: 'og:locale',       content: m.locale });
-      this.metaService.updateTag({ property: 'og:locale:alternate', content: META[lang === 'en' ? 'it' : 'en'].locale });
-      this.metaService.updateTag({ name: 'twitter:title',       content: m.title });
-      this.metaService.updateTag({ name: 'twitter:description', content: m.description });
+      const description = DESCRIPTION[lang];
+      this.head.set({ lang, page: '', title: TITLE, description });
+      this.describeProfile(lang, description);
     });
+  }
+
+  // The JSON-LD of index.html in the page's language. The site and the person are the
+  // same in both, with the same @id; the profile page is one per language.
+  private describeProfile(lang: Lang, description: string): void {
+    const script = this.doc.querySelector('script[type="application/ld+json"]');
+    if (!script?.textContent) return;
+    const data = JSON.parse(script.textContent);
+    const node = (type: string) => data['@graph'].find((n: Record<string, unknown>) => n['@type'] === type);
+    const url = node('WebSite').url + (lang === 'it' ? 'it/' : '');
+    Object.assign(node('ProfilePage'), { '@id': `${url}#page`, url, inLanguage: lang });
+    Object.assign(node('Person'), { description });
+    script.textContent = JSON.stringify(data);
   }
 }

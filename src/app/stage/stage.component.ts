@@ -8,6 +8,7 @@ import { LanguageService } from '../services/language.service';
 import { SceneState, type SceneView } from '../scene/scene-state.service';
 import { PageTurn, Turn } from './page-turn.service';
 import { StageNav, parseHash, slugify } from './stage-nav.service';
+import { isPlainClick } from './plain-click';
 import { Tab, TabBarComponent } from './tab-bar/tab-bar.component';
 import { DescriptorSection, FooterSection, HeaderSection, HeroSection, ProjectsSection } from '../models/descriptor.model';
 
@@ -48,7 +49,7 @@ export class StageComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
-  private readonly lang = inject(LanguageService);
+  protected readonly lang = inject(LanguageService);
   private readonly nav = inject(StageNav);
   private readonly turn = inject(PageTurn);
   // Until the stage runs, a panel has the id the links name and the browser opens it by
@@ -146,19 +147,32 @@ export class StageComponent {
         // The browser has scrolled to the topic's panel: the topic opens at the top.
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
-      // With <base href>, a bare #link drops the query string the visitor came with
+      // With <base href>, a link to a topic drops the query string the visitor came with
       // (?utm_source=...), and the page would load again.
       const keepQuery = (event: MouseEvent) => {
-        const href = (event.target as Element).closest('a[href^="#"]')?.getAttribute('href');
-        if (!href || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = (event.target as Element).closest<HTMLAnchorElement>(`a[href^="${this.lang.link('#')}"]`);
+        if (!link || !isPlainClick(event)) return;
         event.preventDefault();
-        location.hash = href;
+        location.hash = link.hash;
       };
       const host = this.host.nativeElement;
-      window.addEventListener('hashchange', fromHash);
+      // A step in the history that also changes language (/it/) brings no hashchange; one
+      // inside the same address brings both, and the first is enough.
+      let popped = '';
+      const onPop = () => {
+        popped = location.href;
+        fromHash();
+      };
+      const onHash = () => {
+        if (popped !== location.href) fromHash();
+        popped = '';
+      };
+      window.addEventListener('popstate', onPop);
+      window.addEventListener('hashchange', onHash);
       host.addEventListener('click', keepQuery);
       this.destroyRef.onDestroy(() => {
-        window.removeEventListener('hashchange', fromHash);
+        window.removeEventListener('popstate', onPop);
+        window.removeEventListener('hashchange', onHash);
         host.removeEventListener('click', keepQuery);
       });
       this.running.set(true);

@@ -395,7 +395,7 @@ progetti. Non raggiungibili: "Angular developer", "full stack developer Milano".
 
 - Lighthouse online, prima dei nuovi metadati: SEO 100, accessibilità 100, prestazioni
   100 desktop e 82 mobile (LCP 1,2 s, CLS 0,011, TBT 710 ms).
-- Tutti i testi sono nell'HTML prerenderizzato, ma solo in inglese.
+- Tutti i testi erano nell'HTML prerenderizzato, ma solo in inglese.
 - `robots.txt` aperto a tutti i crawler; immagine di anteprima 1200x630, 223 KB.
 
 ### Nel codice, in ordine
@@ -403,7 +403,7 @@ progetti. Non raggiungibili: "Angular developer", "full stack developer Milano".
 | # | Intervento | Valore | Fatica | Stato |
 |---|---|---|---|---|
 | 1 | Metadati, dati strutturati, icona PNG da 192 px | Medio | Bassa | `feature/metadati-seo` |
-| 2 | Italiano su `/it/` (sostituisce il punto 14) | Alto se contano le ricerche in italiano | Media | Da decidere |
+| 2 | Italiano su `/it/` (sostituisce il punto 14) | Alto se contano le ricerche in italiano | Media | ✅ `feature/italiano-it` (2026-12-20) |
 | 3 | Una pagina per progetto, da Double-O Agent | Alto per chi valuta, medio-basso per la ricerca | Medio-alta | Servono contenuti |
 | 4 | Pagina 404 del sito con link alla home | Basso per Google, utile a chi sbaglia | Bassa | Da fare |
 | 5 | Meno lavoro all'avvio su telefono (TBT) | Medio per chi visita, basso per la ricerca | Media | Da misurare |
@@ -412,7 +412,8 @@ progetti. Non raggiungibili: "Angular developer", "full stack developer Milano".
 descrizione e i tre hreflang reciproci (`x-default` verso `/`); entrambe nella sitemap.
 IT/EN diventa un link vero che conserva `#sezione`. Niente cambio automatico di lingua.
 Decidere anche le pagine legali e la chiave `localStorage` della lingua: se sparisce,
-aggiornare la privacy. Oggi gli hreflang indicano tutti `/`, quindi non hanno effetto.
+aggiornare la privacy. Fatto anche per le pagine legali; la lingua non si salva più, decide
+l'indirizzo. Regole in `CLAUDE.md`, sezione Languages.
 
 **3. Progetti.** Un `#projects/nome` non può essere un risultato a sé. La pagina ha senso
 solo con contenuto che la home non ha: problema e vincoli, due o tre decisioni con le

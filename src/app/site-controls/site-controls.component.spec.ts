@@ -1,45 +1,60 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SiteControlsComponent } from './site-controls.component';
-import { LanguageService } from '../services/language.service';
-import { PageTurn, Turn } from '../stage/page-turn.service';
+import { Lang, LanguageService } from '../services/language.service';
+import { StageNav } from '../stage/stage-nav.service';
 
 describe('SiteControlsComponent', () => {
   let fixture: ComponentFixture<SiteControlsComponent>;
   let el: HTMLElement;
-  let lang: LanguageService;
-  let saved: string | null;
+  let nav: StageNav;
+  let switchTo: jasmine.Spy;
 
   beforeEach(async () => {
-    saved = localStorage.getItem('lang');
+    switchTo = jasmine.createSpy('switchTo');
+    const address = (lang: Lang, hash: string) => (lang === 'it' ? 'it/' : './') + hash;
     await TestBed.configureTestingModule({
       imports: [SiteControlsComponent],
-      providers: [{ provide: PageTurn, useValue: { run: (_: Turn, change: () => void) => change() } }],
+      providers: [StageNav, { provide: LanguageService, useValue: { currentLang: signal('it'), address, switchTo } }],
     }).compileComponents();
-    lang = TestBed.inject(LanguageService);
-    lang.currentLang.set('it');
+    nav = TestBed.inject(StageNav);
     fixture = TestBed.createComponent(SiteControlsComponent);
     fixture.detectChanges();
     el = fixture.nativeElement;
   });
 
-  afterEach(() => (saved === null ? localStorage.removeItem('lang') : localStorage.setItem('lang', saved)));
-
-  const buttons = () => Array.from(el.querySelectorAll<HTMLButtonElement>('.lang-btn'));
+  const links = () => Array.from(el.querySelectorAll<HTMLAnchorElement>('.lang-btn'));
+  const all = (name: string) => links().map((a) => a.getAttribute(name));
 
   it('offers IT / EN, each named in its own language, the active one current', () => {
-    expect(buttons().map((b) => b.textContent?.trim())).toEqual(['IT', 'EN']);
-    expect(buttons().map((b) => b.getAttribute('aria-label'))).toEqual(['Italiano', 'English']);
-    expect(buttons().map((b) => b.getAttribute('lang'))).toEqual(['it', 'en']);
-    expect(buttons().map((b) => b.getAttribute('aria-current'))).toEqual(['true', null]);
+    expect(links().map((a) => a.textContent?.trim())).toEqual(['IT', 'EN']);
+    expect(all('aria-label')).toEqual(['Italiano', 'English']);
+    expect(all('lang')).toEqual(['it', 'en']);
+    expect(all('hreflang')).toEqual(['it', 'en']);
+    expect(all('aria-current')).toEqual(['page', null]);
     expect(el.querySelector('[role="group"]')?.getAttribute('aria-label')).toBe('Lingua');
   });
 
-  it('switches the language and stores it', () => {
-    buttons()[1].click();
+  it('links to the same topic in the other language', () => {
+    expect(all('href')).toEqual(['it/', './']);
+    nav.setFromHash('#projects/py-tts');
     fixture.detectChanges();
-    expect(lang.currentLang()).toBe('en');
-    expect(localStorage.getItem('lang')).toBe('en');
-    expect(buttons().map((b) => b.getAttribute('aria-current'))).toEqual([null, 'true']);
+    expect(all('href')).toEqual(['it/#projects/py-tts', './#projects/py-tts']);
+  });
+
+  it('switches in place on a plain click, and leaves the others to the browser', () => {
+    nav.setFromHash('#skills');
+    const click = (init: MouseEventInit) => {
+      const event = new MouseEvent('click', { cancelable: true, ...init });
+      links()[1].dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    expect(click({})).toBeTrue();
+    expect(switchTo).toHaveBeenCalledOnceWith('en', '#skills');
+    // Stopped by the test, or its page would leave.
+    links()[1].addEventListener('click', (e) => { expect(e.defaultPrevented).toBeFalse(); e.preventDefault(); }, { once: true });
+    click({ metaKey: true });
+    expect(switchTo).toHaveBeenCalledTimes(1);
   });
 });

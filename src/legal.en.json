@@ -8,7 +8,7 @@
   "privacy": {
     "title": "Privacy policy",
     "description": "How manfredipiraino.com handles personal data: no cookies, no analytics, hosting logs on GitHub Pages, emails you send.",
-    "updated": "18 December 2026",
+    "updated": "20 December 2026",
     "sections": [
       {
         "heading": "Who is responsible",
@@ -45,10 +45,9 @@
         ]
       },
       {
-        "heading": "Preferences stored in your browser",
+        "heading": "Nothing is saved in your browser",
         "paragraphs": [
-          "If you choose a language, the site saves it in your browser's local storage. This value stays on your device, is never sent to me or anyone else and is not used to recognise you.",
-          "It only makes a feature you use work, so it needs no consent (Art. 122 of the Italian Privacy Code, Legislative Decree 196/2003). You can delete it by clearing this site's data in your browser."
+          "The site saves no preferences in your browser. The language is part of the page's address, and day or night lasts until you leave or reload the page."
         ]
       },
       {

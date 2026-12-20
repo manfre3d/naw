@@ -3,7 +3,7 @@
     <ul class="bar-nav-list" role="list">
       @for (topic of topics(); track topic.id) {
         <li>
-          <a class="bar-link" [href]="'#' + topic.id" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
+          <a class="bar-link" [href]="lang.link('#' + topic.id)" [attr.aria-current]="topic.id === active() ? 'page' : null">{{ topic.label }}</a>
         </li>
       }
     </ul>

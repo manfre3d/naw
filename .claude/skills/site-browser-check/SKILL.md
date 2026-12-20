@@ -15,6 +15,7 @@ Unit tests do not see a cut line, a page that scrolls or a missing file. Command
 | Changed | Run |
 |---|---|
 | Layout or text of a page | `pages.mjs` on that topic **and each of its items**, in both languages |
+| Language, addresses, `<head>` | `languages.mjs` |
 | Navigation, transitions | `turns.mjs`, then `frames.mjs` on the changed turn |
 | Scene, its controls, its assets | `loading.mjs`, `tour.mjs` |
 | Anything, before a pull request | `tour.mjs` and the unit tests (`npx ng test --watch=false --browsers=ChromeHeadless`) |

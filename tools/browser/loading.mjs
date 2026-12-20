@@ -24,11 +24,8 @@ await browser.send('Network.setCacheDisabled', { cacheDisabled: true });
 for (const [width, height, mbps, lang] of [[1440, 780, 8, 'it'], [1440, 780, 8, 'en'], [1000, 600, 8, 'it'], [390, 844, 4, 'it'], [320, 640, 4, 'en'], [844, 390, 8, 'it']]) {
   const name = `${width}x${height} ${lang}`;
   await browser.size(width, height);
-  await speed(1000);
-  await browser.navigate(`${server.url}/privacy/`);
-  await browser.evaluate(`localStorage.setItem('lang', '${lang}')`);
   await speed(mbps);
-  browser.send('Page.navigate', { url: `${server.url}/?${Math.random()}` });
+  browser.send('Page.navigate', { url: `${server.url}/${lang === 'it' ? 'it/' : ''}?${Math.random()}` });
   let box, end, pictured = false;
   const percents = [];
   for (const stop = Date.now() + 30000; Date.now() < stop && !end; await sleep(60)) {

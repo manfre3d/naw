@@ -1,7 +1,8 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { HeroSection } from '../models/descriptor.model';
 import { SceneControlsComponent } from '../scene/scene-controls.component';
 import type { SceneView } from '../scene/scene-state.service';
+import { LanguageService } from '../services/language.service';
 import { SiteControlsComponent } from '../site-controls/site-controls.component';
 import type { Topic } from '../stage/stage.component';
 
@@ -16,6 +17,7 @@ import type { Topic } from '../stage/stage.component';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
+  protected readonly lang = inject(LanguageService);
   topics = input.required<Topic[]>();
   active = input.required<string>();
   navLabel = input.required<string>();

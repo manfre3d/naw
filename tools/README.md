@@ -8,6 +8,7 @@ Plain Node 24 scripts, nothing to install in the repo. They need Google Chrome (
 |---|---|
 | `node tools/browser/serve.mjs [4470]` | The build, to look at by hand |
 | `node tools/browser/tour.mjs` | Does everything still work, on a computer and on a phone? (about 1 minute) |
+| `node tools/browser/languages.mjs` | Is each language complete at its own address, before any script runs? Does IT/EN keep topic, scene and hour? |
 | `node tools/browser/pages.mjs <folder> [topics] [langs] [sizes]` | Does every page fit its window, with no cut text? Saves a picture of each (all of them: about 10 minutes; name the topics you touched) |
 | `node tools/browser/turns.mjs` | Do changes of view end well, Back and quick clicks included? |
 | `node tools/browser/frames.mjs <folder> <WxH> <from> <to>` | What does a change of view look like halfway? |

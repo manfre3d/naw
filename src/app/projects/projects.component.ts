@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, computed, inject, input } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { ProjectsSection } from '../models/descriptor.model';
+import { LanguageService } from '../services/language.service';
 import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
 
 // A night page: the three projects in a row, and the picked one below it, its
@@ -19,13 +20,13 @@ export class ProjectsComponent {
   subDescriptor = input.required<ProjectsSection>();
 
   private readonly nav = inject(StageNav);
-  protected readonly stageHref = stageHref;
+  private readonly lang = inject(LanguageService);
 
   protected readonly projects = computed(() =>
-    this.subDescriptor().elements.map((project) => ({
-      ...project,
-      slug: slugify(project.name)
-    }))
+    this.subDescriptor().elements.map((project) => {
+      const slug = slugify(project.name);
+      return { ...project, slug, href: this.lang.link(stageHref(this.subDescriptor().id, slug)) };
+    })
   );
 
   protected readonly active = computed(() => {

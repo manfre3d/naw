@@ -1,2 +1,2 @@
-<a class="skip-nav" href="#main-content" (click)="skipToMain($event)">Skip to main content</a>
+<a class="skip-nav" [href]="lang.address(lang.currentLang(), '#main-content')" (click)="skipToMain($event)">{{ lang.currentLang() === 'it' ? 'Vai al contenuto' : 'Skip to main content' }}</a>
 <router-outlet />
