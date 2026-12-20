@@ -19,8 +19,8 @@ export interface SceneOptions {
   name: string;
   input: SceneInput;
   signal: AbortSignal;
-  // How much of the scene's files is here, 0 to 1.
-  onProgress: (done: number) => void;
+  // The bytes of the scene's files received so far, out of all of them.
+  onProgress: (loaded: number, total: number) => void;
   // The context is gone for good: the scene has stopped by itself.
   onLost: () => void;
 }
@@ -98,8 +98,9 @@ class SceneEngine implements SceneHandle {
     const { signal } = this.controller;
     const size = Math.min(screen.width, screen.height) < 700 ? '-s' : '';
     const portrait = isPortrait(this.viewport());
-    // Two files for each surface, one for the cloud.
-    const { get } = new Downloads(portrait ? 5 : 7, signal, this.options.onProgress);
+    const files = ['figure.bin', `figure${size}.webp`, 'rome.bin', `rome${size}.webp`, 'cloud.bin'];
+    if (!portrait) files.push('scaffold.bin', 'scaffold.webp');
+    const { get } = new Downloads(files, signal, this.options.onProgress);
     try {
       const [figure, rome, cloud, sign, scaffold] = await Promise.all([
         loadSurface('figure', `figure${size}`, get),
@@ -261,7 +262,7 @@ class SceneEngine implements SceneHandle {
   // A window that turns wide after the start. Without it the scene is still whole.
   private async loadScaffold(): Promise<void> {
     try {
-      const { get } = new Downloads(2, this.controller.signal, () => {});
+      const { get } = new Downloads(['scaffold.bin', 'scaffold.webp'], this.controller.signal, () => {});
       const surface = await loadSurface('scaffold', 'scaffold', get);
       if (this.controller.signal.aborted) return;
       this.renderer.addScaffold(surface);

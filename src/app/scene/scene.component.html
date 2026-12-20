@@ -1,5 +1,5 @@
 <picture>
   <source [media]="portraitQuery" [attr.srcset]="tallPoster()" width="900" height="1600" />
-  <img class="scene-poster" [src]="widePoster()" [alt]="alt()" width="1600" height="900" fetchpriority="high" />
+  <img #poster class="scene-poster" [src]="widePoster()" [alt]="alt()" width="1600" height="900" fetchpriority="high" />
 </picture>
 <canvas #canvas class="scene-canvas" [class.is-live]="state.live()" aria-hidden="true"></canvas>

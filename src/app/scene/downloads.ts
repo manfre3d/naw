@@ -1,29 +1,31 @@
 import { SCENE_SIZES } from './scene-sizes';
 
-// The files of the scene, counted together: how far they are, 0 to 1, as they come in.
+// The files of the scene, counted together: the bytes received out of all of them, as they
+// come in. The sizes are the ones written at build time: a file sent compressed has a length
+// that is not its own, and the files still to answer have none yet.
 export class Downloads {
-  private arrived = 0;
+  private readonly total: number;
   private loaded = 0;
-  private total = 0;
-  private told = 0;
-  private known = true;
+  private started = false;
 
   constructor(
-    private readonly files: number,
+    files: readonly string[],
     private readonly signal: AbortSignal,
-    private readonly tell: (done: number) => void,
-    private readonly sizes: Readonly<Record<string, number>> = SCENE_SIZES,
-  ) {}
+    private readonly tell: (loaded: number, total: number) => void,
+    sizes: Readonly<Record<string, number>> = SCENE_SIZES,
+  ) {
+    // One file of no known size would make every number wrong: then nothing is told.
+    const known = files.map((file) => sizes[file] ?? 0);
+    this.total = known.every(Boolean) ? known.reduce((sum, size) => sum + size, 0) : 0;
+  }
 
   readonly get = async (url: string): Promise<Response> => {
+    if (!this.started) {
+      this.started = true;
+      this.report();
+    }
     const response = await fetch(url, { signal: this.signal });
     if (!response.ok || !response.body) throw new Error(`${url}: ${response.status}`);
-    // The size written at build time: a file sent compressed has a length that is not its own.
-    const sent = response.headers.has('Content-Encoding') ? 0 : Number(response.headers.get('Content-Length'));
-    const length = this.sizes[url.slice(url.lastIndexOf('/') + 1)] ?? sent;
-    if (!length) this.known = false;
-    this.arrived++;
-    this.total += length;
     const counted = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
       transform: (chunk, controller) => {
         this.loaded += chunk.byteLength;
@@ -35,11 +37,6 @@ export class Downloads {
   };
 
   private report(): void {
-    if (!this.known) return;
-    // Files still to answer have no size yet: they count as their share of the number.
-    const done = Math.min(1, (this.loaded / this.total) * (this.arrived / this.files));
-    if (done <= this.told) return;
-    this.told = done;
-    this.tell(done);
+    if (this.total) this.tell(Math.min(this.loaded, this.total), this.total);
   }
 }

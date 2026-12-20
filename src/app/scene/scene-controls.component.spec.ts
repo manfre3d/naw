@@ -36,19 +36,29 @@ describe('SceneControlsComponent', () => {
     expect(el.querySelector('[role="status"]')!.textContent).toBe('It is night now');
   });
 
-  it('fills a box while the scene loads, then gives its place to the pause', () => {
+  it('tells how far the scene is while it loads, then gives its place to the pause', () => {
     const box = () => el.querySelector('[role="progressbar"]');
     expect(box()).toBeNull();
-    state.loading.set(42);
+    state.loading.set({ loaded: 1_300_000, total: 3_100_000 });
     fixture.detectChanges();
-    expect(box()!.getAttribute('aria-valuenow')).toBe('42');
+    expect(box()!.getAttribute('aria-valuenow')).toBe('41');
     expect(box()!.getAttribute('aria-label')).toBe('Loading scene');
+    expect(box()!.getAttribute('aria-valuetext')).toBe('41%, 1.3 of 3.1 MB');
+    expect(el.querySelector('.note-title')!.textContent).toBe('Loading scene');
+    expect(el.querySelector('.note-bytes')!.textContent).toBe('1.3 of 3.1 MB');
     expect(labels()).toEqual(['Make it night']);
     state.loading.set(null);
     state.live.set(true);
     fixture.detectChanges();
     expect(box()).toBeNull();
     expect(labels()).toEqual(['Make it night', 'Pause animation']);
+  });
+
+  it('leaves the megabytes out while the sizes are unknown', () => {
+    state.loading.set({ loaded: 0, total: 0 });
+    fixture.detectChanges();
+    expect(el.querySelector('[role="progressbar"]')!.getAttribute('aria-valuenow')).toBe('0');
+    expect(el.querySelector('.note-bytes')).toBeNull();
   });
 
   it('offers the pause only while the scene is live', () => {

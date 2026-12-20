@@ -1,6 +1,7 @@
 @use '../stage/layout' as *;
 
 .controls {
+  position: relative;
   display: flex;
   gap: var(--space-2);
 }
@@ -57,40 +58,81 @@ svg.icon {
   }
 }
 
-// Paper, because there is nothing to press yet: it fills with the sun of a button,
-// on a slanted edge.
+// Paper, because there is nothing to press yet: the percentage, in the place and at the size
+// of the button to come.
 .loading {
-  position: relative;
-  isolation: isolate;
+  position: static;
   display: inline-grid;
   align-items: center;
   justify-items: center;
-  overflow: hidden;
   background-color: var(--color-lit);
+  cursor: default;
 
   &:hover { background-color: var(--color-lit); }
 
-  > * { grid-area: 1 / 1; }
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 -1rem;
-    z-index: -1;
-    background-color: var(--color-sun);
-    transform: translateX(calc((var(--done) - 1) * 100%)) skewX(-14deg);
-    transition: transform var(--transition-base);
-
-    @media (prefers-reduced-motion: reduce) { transition: none; }
-  }
+  > .percent,
+  > .to-come { grid-area: 1 / 1; }
 }
 
 .to-come { visibility: hidden; }
 
 .percent {
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+// The caption that hangs under the controls: what is loading, how far, how much. In line with
+// the box on its right; on phones with day/night on its left, which keeps it on the screen.
+.note {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  display: grid;
+  gap: var(--space-1);
+  width: 15rem;
+  padding: var(--space-1) var(--space-3) var(--space-2);
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-sun);
+  box-shadow: var(--shadow);
+  color: var(--color-ink);
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+
+  @media #{$stacked} {
+    right: auto;
+    left: 0;
+    width: 13.5rem;
+  }
+}
+
+.note-title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.note-bar {
+  height: 0.875rem;
+  margin-block: var(--space-1);
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-lit);
+
+  &::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background-color: var(--color-ink);
+    transform: scaleX(var(--done));
+    transform-origin: left;
+    transition: transform var(--transition-fast);
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+}
+
+.note-bytes {
+  font-size: var(--text-sm);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

@@ -16,6 +16,7 @@ export const HERO: HeroSection = {
   ctaProjects: 'See the projects',
   sceneAlt: { day: 'Above Rome by day', night: 'Above Rome at night' },
   loadingLabel: 'Loading scene',
+  loadingBytes: '{loaded} of {total} MB',
   pauseLabel: 'Pause animation',
   playLabel: 'Play animation',
 };
