@@ -4,13 +4,13 @@
 
 | Where | What | Synced with |
 |---|---|---|
-| `src/index.html` | static `<title>`, description, OG/Twitter tags (EN defaults) | `META` const in `app.component.ts` (per-language runtime values) |
-| `src/index.html` JSON-LD | `Person` schema: jobTitle, worksFor, knowsAbout, sameAs | reality (career changes) + skills section content |
-| `src/index.html` og:image | `assets/generated_work_image_mp.jpg` | file must exist in `src/assets` — never delete without swapping the tag |
-| `src/robots.txt` + `src/sitemap.xml` | canonical URLs | `https://manfre3d.github.io/naw/` base; both are deployed via `angular.json` assets |
+| `src/index.html` | static `<title>`, description, OG/Twitter tags (EN defaults) | `META` const in `src/app/home/home.component.ts` (per-language runtime values) |
+| `src/index.html` JSON-LD | `WebSite`, `ProfilePage` and `Person`: jobTitle, worksFor, alumniOf, knowsAbout, sameAs | reality (career changes) + skills section content: name only what the page shows |
+| `src/index.html` og:image | `assets/og_image_mp.jpg` | file must exist in `src/assets` — never delete without swapping the tag |
+| `src/robots.txt` + `src/sitemap.xml` | canonical URLs | `https://manfredipiraino.com/` base; set `lastmod` when the content changes; both are deployed via `angular.json` assets |
 
 When the job title/employer changes: update **index.html** (description, OG,
-JSON-LD) *and* `META` in `app.component.ts` *and* both descriptors.
+JSON-LD) *and* `META` in `home.component.ts` *and* both descriptors.
 
 ## EN ↔ IT descriptor parity
 
@@ -43,6 +43,6 @@ performance.md rules).
 
 1. `<title>` and meta description still accurate (< ~160 chars).
 2. JSON-LD parses: paste into https://validator.schema.org after changes.
-3. og:image renders (1200×800, < 300 kB, committed).
+3. og:image renders (1200×630, < 300 kB, committed).
 4. New anchors/sections appear in header nav in **both** descriptors.
 5. If any public URL changed: update `sitemap.xml` (and canonical/hreflang).
