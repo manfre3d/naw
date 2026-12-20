@@ -10,8 +10,8 @@ import descriptorIt from '../../descriptor.it.json';
 // The English text is also in index.html, the template of every prerendered page.
 const TITLE = 'Manfredi Piraino · Full Stack Software Engineer';
 const DESCRIPTION = {
-  en: 'Full stack software engineer at Blue Reply: Angular, TypeScript, Java and Spring Boot for aerospace, insurance and banking. Projects, experience and CV.',
-  it: 'Full stack software engineer in Blue Reply: Angular, TypeScript, Java e Spring Boot per aerospazio, assicurazioni e banche. Progetti, esperienza e CV.',
+  en: 'Full stack software engineer at Nova Reply: Python, Angular, TypeScript, Java and Spring Boot for telecommunications, aerospace, insurance and banking. Projects, experience and CV.',
+  it: 'Full stack software engineer in Nova Reply: Python, Angular, TypeScript, Java e Spring Boot per telecomunicazioni, aerospazio, assicurazioni e banche. Progetti, esperienza e CV.',
 };
 
 @Component({

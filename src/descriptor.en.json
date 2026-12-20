@@ -22,9 +22,9 @@
       "style": "SECTION",
       "primaryHeaderText": "Manfredi Piraino",
       "facts": [
-        { "label": "Now", "text": "Consultant at Blue Reply" },
-        { "label": "I use", "tags": ["Angular", "TypeScript", "Java", "Spring Boot"] },
-        { "label": "Clients", "text": "Avio Aero, Reale Mutua" }
+        { "label": "Now", "text": "Consultant at Nova Reply" },
+        { "label": "I use", "tags": ["Python", "Angular", "TypeScript", "Spring Boot"] },
+        { "label": "Clients", "text": "Telco, Avio Aero, Reale Mutua" }
       ],
       "cvPath": "assets/cv_manfredi_piraino_eng_2026.pdf",
       "ctaDownload": "Download CV",
@@ -103,21 +103,29 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Experience",
-      "lead": "Enterprise consulting for aerospace, banking, insurance and industry.",
+      "lead": "Enterprise consulting for telecommunications, aerospace, banking, insurance and industry.",
       "navLabel": "Clients",
       "stackLabel": "Stack",
       "elements": [
         {
-          "company": "Blue Reply",
+          "company": "Reply Group",
           "role": "Consultant Software Engineer",
           "period": "2026 – now",
           "projects": [
             {
+              "client": "Telco",
+              "sector": "Mobile networks",
+              "art": "assets/clients/telco.svg",
+              "headline": "How much power a site can add",
+              "description": "A Python and Flask backend that calculates how much power each site can add within the legal limits on electromagnetic fields.",
+              "stack": ["Python", "Flask", "Docker"]
+            },
+            {
               "client": "Avio Aero",
               "sector": "Aerospace",
               "art": "assets/clients/avio.svg",
-              "headline": "A critical application for the Eurofighter’s engine",
-              "description": "Development and maintenance for the EJ200 engine: from monolith to microservices, plus new features, with cross-functional teams.",
+              "headline": "Critical software for aircraft engines",
+              "description": "From monolith to microservices, Angular and Spring Boot upgrades and new features, with cross-functional teams.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"]
             }
           ]
@@ -133,8 +141,7 @@
               "sector": "Insurance",
               "art": "assets/clients/reale.svg",
               "headline": "Interfaces generated from a JSON file",
-              "description": "Project Vites: a JSON-configurable interface generator, with Spring Boot microservices.",
-              "result": { "value": "Over 50%", "text": "less frontend build time" },
+              "description": "A generator that turns a JSON file into an interface wired to Spring Boot microservices: screens are configured.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
@@ -142,7 +149,7 @@
               "sector": "Banking",
               "art": "assets/clients/bper.svg",
               "headline": "The messages between the bank’s systems",
-              "description": "ESB layer microservices with Apache Camel and Spring Boot, Kafka queues between core systems, monitoring and CI/CD pipelines on OpenShift.",
+              "description": "ESB microservices in Apache Camel and Spring Boot, linked by Kafka queues on OpenShift.",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"]
             },
             {
@@ -158,8 +165,8 @@
               "sector": "Aerospace logistics",
               "art": "assets/clients/leonardo.svg",
               "headline": "The logistics behind the aircraft",
-              "description": "Development and maintenance of INESS (WPF/.NET, MVVM). Automated tests with Telerik Test Studio and Eggplant, which reduced QA effort.",
-              "stack": [".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
+              "description": "Developed INESS (WPF/.NET, MVVM) and automated tests that reduced QA effort.",
+              "stack": ["C#", ".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]
         }
@@ -187,7 +194,7 @@
         { "name": "Frontend", "skills": ["Angular", "TypeScript", "Vue.js"] },
         {
           "name": "Backend",
-          "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", ".NET", "WPF", "Node.js", "NestJS", "Python", "Flask"]
+          "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", "C#", "WPF", "Node.js", "NestJS", "Python", "Flask"]
         },
         { "name": "Data", "skills": ["Oracle", "Cassandra", "PostgreSQL", "SQL Server", "Vector databases"] },
         { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "Azure", "AWS"] },
@@ -215,7 +222,7 @@
         },
         {
           "institution": "Università Pegaso",
-          "degree": "MSc in Security Engineering",
+          "degree": "MSc in Safety Engineering",
           "period": "2019 – 2021",
           "location": "Palermo",
           "result": "110/110",

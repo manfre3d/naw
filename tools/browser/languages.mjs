@@ -22,7 +22,7 @@ const HEAD = `(() => {
     descriptions: new Set([at('meta[name=description]', 'content'), at('meta[property="og:description"]', 'content'), at('meta[name="twitter:description"]', 'content')]).size,
     profile: graph.find((n) => n['@type'] === 'ProfilePage'), person: graph.find((n) => n['@type'] === 'Person'),
     description: at('meta[name=description]', 'content'), heading: document.querySelector('h1').textContent, text: document.querySelector('main').textContent,
-    links: [...document.querySelectorAll('a[href], link[href], img[src], script[src], source[srcset]')].map((e) => e.srcset ? new URL(e.srcset, document.baseURI).href : e.href || e.src)
+    links: [...document.querySelectorAll('a[href], link[href]:not([hreflang]):not([rel=canonical]), img[src], script[src], source[srcset]')].map((e) => e.srcset ? new URL(e.srcset, document.baseURI).href : e.href || e.src)
       .filter((u) => u.startsWith(location.origin)),
     switch: [...document.querySelectorAll('.lang-btn')].map((a) => a.pathname).join(' '),
   };
