@@ -4,6 +4,9 @@ import type { SceneHandle, SceneInput } from './engine/scene-engine';
 import { LOAD_SCENE_ENGINE } from './scene-engine.token';
 import { SceneState, SceneView } from './scene-state.service';
 
+// A shorter wait goes unsaid: the poster is already there.
+const TELL_AFTER_MS = 500;
+
 // The comic scene behind every topic: the subject on a steel beam hung above Rome.
 // A poster paints first; the WebGL scene takes over once it has drawn a frame,
 // and where it cannot run the poster stays.
@@ -77,6 +80,13 @@ export class SceneComponent {
 
   private async start(): Promise<void> {
     const { signal } = this.leaving;
+    let done = 0;
+    const telling = setTimeout(() => this.state.loading.set(done), TELL_AFTER_MS);
+    const told = () => {
+      clearTimeout(telling);
+      this.state.loading.set(null);
+    };
+    signal.addEventListener('abort', told);
     try {
       const startScene = await this.loadEngine();
       if (signal.aborted) return;
@@ -84,6 +94,10 @@ export class SceneComponent {
         name: this.hero().primaryHeaderText,
         input: this.sceneInput(),
         signal,
+        onProgress: (part) => {
+          done = Math.floor(part * 100);
+          if (this.state.loading() !== null) this.state.loading.set(done);
+        },
         onLost: () => this.close(),
       });
       if (signal.aborted) return scene.destroy();
@@ -92,6 +106,9 @@ export class SceneComponent {
       this.listen(scene);
     } catch (error) {
       if (!signal.aborted) console.warn('The scene stays a picture:', error);
+    } finally {
+      told();
+      signal.removeEventListener('abort', told);
     }
   }
 

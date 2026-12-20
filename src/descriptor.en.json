@@ -39,6 +39,7 @@
       ],
       "ctaProjects": "See the projects",
       "sceneAlt": { "day": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome by day, his name behind him", "night": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome at night, his name behind him" },
+      "loadingLabel": "Loading scene",
       "pauseLabel": "Pause animation",
       "playLabel": "Play animation"
     },

@@ -27,6 +27,7 @@ export interface HeroSection {
   nightFacts: HeroFact[];  // at night, as many as by day
   ctaProjects: string;     // at night the main action leads to Projects instead of the CV
   sceneAlt: { day: string; night: string };
+  loadingLabel: string;  // while the scene downloads, where the pause button will be
   pauseLabel: string;
   playLabel: string;
 }

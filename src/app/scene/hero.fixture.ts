@@ -15,6 +15,7 @@ export const HERO: HeroSection = {
   nightFacts: [{ label: 'Evenings', text: 'Side projects' }, { label: 'I use', tags: ['OpenAI'] }],
   ctaProjects: 'See the projects',
   sceneAlt: { day: 'Above Rome by day', night: 'Above Rome at night' },
+  loadingLabel: 'Loading scene',
   pauseLabel: 'Pause animation',
   playLabel: 'Play animation',
 };

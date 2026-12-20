@@ -69,6 +69,39 @@ describe('SceneComponent', () => {
     expect(state.live()).toBeFalse();
   });
 
+  it('tells how far it is only when the wait is long', async () => {
+    let drawn!: (s: SceneHandle) => void;
+    startScene.and.returnValue(new Promise((r) => (drawn = r)));
+    await create();
+    options().onProgress(0.256);
+    expect(state.loading()).toBeNull();
+    await new Promise((r) => setTimeout(r, 550));
+    expect(state.loading()).toBe(25);
+    options().onProgress(0.9);
+    expect(state.loading()).toBe(90);
+    drawn(scene);
+    await new Promise((r) => setTimeout(r));
+    expect(state.loading()).toBeNull();
+    expect(state.live()).toBeTrue();
+  });
+
+  it('stops telling when the scene fails or leaves', async () => {
+    spyOn(console, 'warn');
+    let fail!: (e: Error) => void;
+    startScene.and.returnValue(new Promise((_, r) => (fail = r)));
+    await create();
+    await new Promise((r) => setTimeout(r, 550));
+    expect(state.loading()).toBe(0);
+    fail(new Error('offline'));
+    await new Promise((r) => setTimeout(r));
+    expect(state.loading()).toBeNull();
+    fixture.destroy();
+    await create();
+    fixture.destroy();
+    await new Promise((r) => setTimeout(r, 550));
+    expect(state.loading()).toBeNull();
+  });
+
   it('keeps the poster when the engine cannot start', async () => {
     const warn = spyOn(console, 'warn');
     startScene.and.rejectWith(new Error('no WebGL2'));

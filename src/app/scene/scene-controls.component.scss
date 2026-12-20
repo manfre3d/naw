@@ -51,3 +51,41 @@ svg.icon {
 .time {
   @media #{$wide-small} { @include icon-only; }
 }
+
+// Paper, because there is nothing to press yet: it fills with the sun of a button,
+// on a slanted edge.
+.loading {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+  background-color: var(--color-paper);
+
+  &:hover { background-color: var(--color-paper); }
+
+  > * { grid-area: 1 / 1; }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 -1rem;
+    z-index: -1;
+    background-color: var(--color-sun);
+    transform: translateX(calc((var(--done) - 1) * 100%)) skewX(-14deg);
+    transition: transform var(--transition-base);
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+}
+
+.to-come { visibility: hidden; }
+
+.percent {
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
