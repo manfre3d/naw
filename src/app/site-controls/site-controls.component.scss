@@ -1,20 +1,9 @@
-:host {
-  display: flex;
-  align-items: center;
-}
+:host { display: block; }
 
 .lang {
   display: flex;
-  align-items: center;
-  font-size: var(--text-sm);
-  color: color-mix(in srgb, var(--color-text) 78%, transparent);
-  text-shadow: var(--shadow-text);
-}
-
-// Pulled in under the buttons' 44px targets, so the pair reads as one.
-.lang-sep {
-  margin-inline: -0.5rem;
-  user-select: none;
+  border: var(--line) solid var(--color-ink);
+  background-color: var(--color-sun);
 }
 
 .lang-btn {
@@ -23,17 +12,21 @@
   justify-content: center;
   min-width: 2.75rem;
   height: 2.75rem;
-  padding: 0 var(--space-1);
+  padding: 3px 0 0;
   border: 0;
+  border-bottom: 3px solid transparent;
   background: none;
   color: inherit;
-  font-weight: 500;
-  transition: color var(--transition-fast);
+  font-size: var(--bar-text, var(--text-base));
+  font-weight: 800;
 
-  &:hover { color: var(--color-text); }
+  &:hover { background-color: var(--color-paper); }
 
-  &[aria-current] {
-    color: var(--color-text);
-    font-weight: 600;
+  &[aria-current] { border-bottom-color: currentColor; }
+
+  // Inside the box, as the topics' in the bar.
+  &:focus-visible {
+    outline-offset: -5px;
+    box-shadow: none;
   }
 }

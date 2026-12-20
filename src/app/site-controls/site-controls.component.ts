@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy, computed, inject } from '@angular/c
 import { Lang, LanguageService } from '../services/language.service';
 
 // The language switch (IT / EN), shared by the home page's top bar and the
-// legal pages. The site has one dark theme, so the language is the only control.
+// legal pages.
 @Component({
   selector: 'app-site-controls',
   standalone: true,
