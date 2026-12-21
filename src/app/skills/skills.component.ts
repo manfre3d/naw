@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy, computed, inject, input, linkedSign
 import { IconComponent } from '../icon/icon.component';
 import { CoreSkill, DescriptorSection, ExperienceSection, ProjectsSection, SkillsSection } from '../models/descriptor.model';
 import { LanguageService } from '../services/language.service';
-import { slugify, stageHref } from '../stage/stage-nav.service';
+import { projectSlug, slugify, stageHref } from '../stage/stage-nav.service';
 
 // A client or a project: where skills were used.
 interface Work {
@@ -54,7 +54,7 @@ export class SkillsComponent {
     if (!projects) return [];
     return projects.elements.map((p) => ({
       label: p.name,
-      href: this.lang.link(stageHref(projects.id, slugify(p.name))),
+      href: this.lang.link(stageHref(projects.id, projectSlug(p))),
       img: p.img,
       width: p.imgWidth,
       height: p.imgHeight,

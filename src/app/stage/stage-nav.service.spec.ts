@@ -1,4 +1,4 @@
-import { StageNav, slugify, stageHref } from './stage-nav.service';
+import { StageNav, projectSlug, slugify, stageHref } from './stage-nav.service';
 
 describe('StageNav', () => {
   it('reads the topic and the item from the hash', () => {
@@ -30,5 +30,10 @@ describe('StageNav', () => {
     expect(slugify('Double-O Agent')).toBe('double-o-agent');
     expect(slugify('Reale Mutua Assicurazioni')).toBe('reale-mutua-assicurazioni');
     expect(slugify('Università Pegaso')).toBe('universita-pegaso');
+  });
+
+  it('keeps a renamed project at the address already shared', () => {
+    expect(projectSlug({ name: 'Viva Voce', slug: 'py-tts' })).toBe('py-tts');
+    expect(projectSlug({ name: 'AiPocondriaco' })).toBe('aipocondriaco');
   });
 });

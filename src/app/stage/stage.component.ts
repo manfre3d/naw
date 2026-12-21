@@ -7,7 +7,7 @@ import { IconName } from '../icon/icons';
 import { LanguageService } from '../services/language.service';
 import { SceneState, type SceneView } from '../scene/scene-state.service';
 import { PageTurn, Turn } from './page-turn.service';
-import { StageNav, parseHash, slugify } from './stage-nav.service';
+import { StageNav, parseHash, projectSlug } from './stage-nav.service';
 import { isPlainClick } from './plain-click';
 import { Tab, TabBarComponent } from './tab-bar/tab-bar.component';
 import { DescriptorSection, FooterSection, HeaderSection, HeroSection, ProjectsSection } from '../models/descriptor.model';
@@ -136,7 +136,7 @@ export class StageComponent {
         if (to !== from) {
           this.turn.run(this.turnTo(to), change, before(this.panels().map((s) => s.id), to, from));
         } else if (projects && item !== this.nav.item()) {
-          const names = projects.elements.map((p) => slugify(p.name));
+          const names = projects.elements.map(projectSlug);
           this.turn.run('item', change, before(names, item, this.nav.item() || names[0]));
         } else {
           change();

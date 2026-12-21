@@ -41,3 +41,8 @@ export function slugify(name: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
+
+// A project keeps its address when its name changes: links to it have been shared.
+export function projectSlug(project: { name: string; slug?: string }): string {
+  return project.slug ?? slugify(project.name);
+}

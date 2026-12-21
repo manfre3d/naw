@@ -85,14 +85,15 @@
           "liveUrl": "https://aipocondriaco.onrender.com"
         },
         {
-          "img": "assets/py_tts_lacca.webp",
-          "imgWidth": 1680,
-          "imgHeight": 888,
-          "name": "py-tts",
+          "img": "assets/viva_voce.webp",
+          "imgWidth": 1440,
+          "imgHeight": 900,
+          "name": "Viva Voce",
+          "slug": "py-tts",
           "tagline": "Documenti da ascoltare",
           "case": "Un documento lungo, quando ascoltarlo è più comodo che leggerlo.",
           "what": "Carichi un PDF, DOCX o TXT: il testo viene inciso su un disco e scorre sotto la puntina mentre lo ascolti, in inglese.",
-          "how": "Flask, progresso via SSE e pulizia del testo opzionale con GPT-4o-mini. Disco e player in JavaScript, senza framework.",
+          "how": "Flask, progresso via SSE e pulizia del testo opzionale con OpenAI. Disco e player in JavaScript, senza framework.",
           "tags": ["Python", "Flask", "gTTS", "OpenAI", "SSE", "JavaScript"],
           "link": "https://github.com/manfre3d/py-tts",
           "liveUrl": "https://py-tts.onrender.com"
@@ -121,8 +122,8 @@
               "sector": "Reti mobili",
               "art": "assets/clients/telco.svg",
               "headline": "Quanta potenza può aggiungere un’antenna",
-              "description": "Backend in Python e Flask che calcola quanta potenza può aggiungere ogni impianto entro i limiti di legge sui campi elettromagnetici.",
-              "stack": ["Python", "Flask", "Firestore", "GCP", "Docker"]
+              "description": "Applicazione full stack che calcola i campi elettromagnetici delle antenne e quanta potenza si può aggiungere entro i limiti di legge.",
+              "stack": ["Python", "Flask", "Jinja", "JavaScript", "Firestore", "GCP"]
             },
             {
               "client": "Avio Aero",
@@ -130,7 +131,7 @@
               "art": "assets/clients/avio.svg",
               "headline": "Software critico per motori aeronautici",
               "description": "Passaggio da monolite a microservizi, aggiornamento di Angular e Spring Boot e nuove funzionalità, con team cross-funzionali.",
-              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"]
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "SQL", "Oracle", "WildFly", "Git", "SVN", "Eggplant"]
             }
           ]
         },
@@ -144,8 +145,8 @@
               "shortName": "Reale Mutua",
               "sector": "Assicurazioni",
               "art": "assets/clients/reale.svg",
-              "headline": "Interfacce generate da un file JSON",
-              "description": "Un generatore che trasforma un file JSON in un’interfaccia sui microservizi Spring Boot: le schermate si configurano.",
+              "headline": "La gestione delle polizze vita",
+              "description": "Funzioni per le agenzie. Le schermate nascono da un file JSON, grazie al generatore che ho progettato.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
@@ -153,7 +154,7 @@
               "sector": "Bancario",
               "art": "assets/clients/bper.svg",
               "headline": "I messaggi fra i sistemi della banca",
-              "description": "Microservizi ESB con Apache Camel e Spring Boot, collegati da code Kafka, su OpenShift.",
+              "description": "Microservizi fra i sistemi core, con circa 60 ore al mese di reperibilità.",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"]
             },
             {
@@ -161,16 +162,16 @@
               "sector": "IoT industriale",
               "art": "assets/clients/faber.svg",
               "headline": "Sensori industriali in tempo reale",
-              "description": "Monitoraggio in tempo reale di sensori IoT: frontend Angular, backend Express.js e dati dei sensori su Cassandra.",
-              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"]
+              "description": "Frontend e backend del monitoraggio in tempo reale, poi la migrazione del database a CouchDB.",
+              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra", "CouchDB"]
             },
             {
               "client": "Leonardo Velivoli",
               "sector": "Logistica aeronautica",
               "art": "assets/clients/leonardo.svg",
               "headline": "La logistica degli aerei",
-              "description": "Sviluppo di INESS (WPF/.NET, MVVM) e test automatici che hanno ridotto il lavoro di QA.",
-              "stack": ["C#", ".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
+              "description": "Bug corretti su INESS, applicazione desktop WPF/.NET, e un contributo ad automatizzare test prima fatti a mano.",
+              "stack": ["C#", ".NET", "WPF", "SQL", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]
         }
@@ -195,12 +196,12 @@
       "evidence": { "client": "1 cliente in produzione", "clients": "{n} clienti in produzione", "project": "1 progetto personale", "projects": "{n} progetti personali", "and": "e" },
       "tableLabel": "Stack per area",
       "areas": [
-        { "name": "Frontend", "skills": ["Angular", "TypeScript", "Vue.js"] },
+        { "name": "Frontend", "skills": ["Angular", "TypeScript"] },
         {
           "name": "Backend",
           "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", "C#", "WPF", "Node.js", "NestJS", "Python", "Flask"]
         },
-        { "name": "Dati", "skills": ["Oracle", "Cassandra", "PostgreSQL", "SQL Server", "Firestore", "Vector databases"] },
+        { "name": "Dati", "skills": ["SQL", "Oracle", "Cassandra", "CouchDB", "PostgreSQL", "Firestore"] },
         { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "GCP", "Azure", "AWS"] },
         { "name": "Monitoraggio e test", "skills": ["Kibana", "Dynatrace", "Splunk", "Eggplant", "Telerik Test Studio"] },
         { "name": "AI", "skills": ["Agenti IA", "OpenAI", "Google Gemini"] }
@@ -211,18 +212,18 @@
       "type": "EDUCATION",
       "style": "SECTION",
       "title": "Formazione",
-      "lead": "Informatica, ingegneria e un master full stack.",
+      "lead": "Informatica, ingegneria e un bootcamp full stack.",
       "img": "assets/scene/seated.webp",
       "imgAlt": "Manfredi Piraino, in versione fumetto, seduto sull’ultimo gradino",
       "elements": [
         { "institution": "Università Pegaso", "degree": "Laurea Triennale in Informatica", "period": "2024 – 2025", "location": "Torino", "result": "109/110", "description": "Sviluppo software, algoritmi e progetti pratici." },
         {
           "institution": "Boolean Careers",
-          "degree": "Master in Sviluppo Web",
+          "degree": "Bootcamp di Sviluppo Web",
           "period": "2021 – 2022",
           "location": "Milano",
           "duration": "700 ore",
-          "description": "Sviluppo web full stack, con un’app di food delivery come progetto di team."
+          "description": "Sviluppo web full stack con Vue.js, e un’app di food delivery come progetto di team."
         },
         {
           "institution": "Università Pegaso",

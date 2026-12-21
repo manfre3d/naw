@@ -3,7 +3,7 @@ import { IconComponent } from '../icon/icon.component';
 import { ProjectsSection } from '../models/descriptor.model';
 import { LanguageService } from '../services/language.service';
 import { DemoWarmup } from './demo-warmup.service';
-import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
+import { StageNav, projectSlug, stageHref } from '../stage/stage-nav.service';
 
 // A night page: the three projects in a row, and the picked one below it, its
 // screenshot beside its story in three panels (the case, what it does, how it is
@@ -25,7 +25,7 @@ export class ProjectsComponent {
 
   protected readonly projects = computed(() =>
     this.subDescriptor().elements.map((project) => {
-      const slug = slugify(project.name);
+      const slug = projectSlug(project);
       return { ...project, slug, href: this.lang.link(stageHref(this.subDescriptor().id, slug)) };
     })
   );
