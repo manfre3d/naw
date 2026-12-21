@@ -72,15 +72,15 @@
           "liveUrl": "https://double-o-agent.onrender.com"
         },
         {
-          "img": "assets/screenshot_aipocondriaco.jpg",
-          "imgWidth": 1100,
-          "imgHeight": 501,
+          "img": "assets/aipocondriaco_referto.webp",
+          "imgWidth": 1680,
+          "imgHeight": 888,
           "name": "AiPocondriaco",
-          "tagline": "Il compagno IA ipocondriaco",
+          "tagline": "Il Dottore che teme il peggio",
           "case": "Un sintomo qualsiasi sembra subito una malattia grave. È satira, non un parere medico.",
-          "what": "Descrivi i sintomi a un’IA ipocondriaca e ricevi una valutazione teatrale, con ritratto.",
-          "how": "Chat in streaming con Google Gemini. La demo online gira senza API key, con risposte preimpostate.",
-          "tags": ["Angular", "Node.js", "Express.js", "Google Gemini", "PostgreSQL", "TypeScript"],
+          "what": "Dichiari un sintomo innocuo: il Dottore ne fa una tragedia e ti consegna il ritratto del tuo male immaginario.",
+          "how": "Angular ed Express, risposte di Google Gemini in streaming. La demo online recita un copione già scritto.",
+          "tags": ["Angular", "TypeScript", "Node.js", "Express.js", "Google Gemini", "SSE"],
           "link": "https://github.com/manfre3d/AiPocondriaco",
           "liveUrl": "https://aipocondriaco.onrender.com"
         },
