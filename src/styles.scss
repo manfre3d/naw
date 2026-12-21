@@ -194,8 +194,9 @@ hr {
 }
 
 // Night, over the whole home page: the stage sets it from SceneState.night. The same
-// drawing in the colours the scene has then: ink lines, moonlit blue grounds, darker
-// sheets, light text. Sun, ink and the red fills are the same at any hour.
+// drawing in the colours the scene has then: ink lines, darker sheets, light text. Each page
+// keeps a ground of its own: Experience moonlit blue, Skills the amber of Rome's street lamps,
+// Education deep indigo under the moon. Sun, ink and the red fills are the same at any hour.
 :root[data-time='night'] {
   --color-paper:        #1B2654;
   --color-bg:           #2F4C9C;
@@ -204,10 +205,10 @@ hr {
   --color-muted:        #BAC6EA;
   --color-press:        #3E55A6;
   --color-ground:       #2F4894;
-  --color-ground-work:  #2F4894;
-  --color-ground-dots:  #283F86;
-  --color-sky:          #2C4795;
-  --color-sky-light:    #3A58AC;
+  --color-ground-work:  #6B400E;
+  --color-ground-dots:  #82511A;
+  --color-sky:          #1D2B63;
+  --color-sky-light:    #2E4699;
   --color-sun-disc:     #F6EFCF;
   --color-accent:       #FF8A8A;
   --color-accent-text:  #FF9C9C;
