@@ -166,7 +166,7 @@
               "sector": "Aerospace logistics",
               "art": "assets/clients/leonardo.svg",
               "headline": "The logistics behind the aircraft",
-              "description": "Fixed bugs on INESS, a WPF/.NET desktop application, and helped automate tests once run by hand.",
+              "description": "Fixed bugs on INESS, a WPF/.NET desktop app, and helped automate tests once run by hand.",
               "stack": ["C#", ".NET", "WPF", "SQL", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]
