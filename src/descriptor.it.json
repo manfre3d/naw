@@ -144,8 +144,8 @@
               "shortName": "Reale Mutua",
               "sector": "Assicurazioni",
               "art": "assets/clients/reale.svg",
-              "headline": "Interfacce generate da un file JSON",
-              "description": "Ho progettato il generatore di interfacce da JSON: una decina di funzioni per le polizze vita, in meno tempo.",
+              "headline": "La gestione delle polizze vita",
+              "description": "Più di dieci funzioni usate dalle agenzie, con un generatore di schermate da JSON progettato da me.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
