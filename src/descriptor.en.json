@@ -82,15 +82,15 @@
           "liveUrl": "https://aipocondriaco.onrender.com"
         },
         {
-          "img": "assets/py_tts_home.jpg",
-          "imgWidth": 1100,
-          "imgHeight": 560,
+          "img": "assets/py_tts_lacca.webp",
+          "imgWidth": 1680,
+          "imgHeight": 888,
           "name": "py-tts",
           "tagline": "Documents to listen to",
           "case": "A long document, when listening is easier than reading.",
-          "what": "Drop a PDF, DOCX or TXT, pick one of eight voices and listen at the speed you like.",
-          "how": "REST API in Flask, progress over SSE, optional text cleanup with GPT-4o-mini, WaveSurfer.js player.",
-          "tags": ["Python", "Flask", "gTTS", "OpenAI", "Bootstrap", "WaveSurfer.js"],
+          "what": "Upload a PDF, DOCX or TXT: the text is engraved on a record and turns under the needle as you listen, in English.",
+          "how": "Flask, progress over SSE and optional text cleanup with GPT-4o-mini. Record and player in JavaScript, no framework.",
+          "tags": ["Python", "Flask", "gTTS", "OpenAI", "SSE", "JavaScript"],
           "link": "https://github.com/manfre3d/py-tts",
           "liveUrl": "https://py-tts.onrender.com"
         }
