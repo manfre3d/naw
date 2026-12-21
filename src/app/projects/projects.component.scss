@@ -114,10 +114,12 @@ p { margin: 0; }
 
 // --- The picked project ---
 .project {
-  display: grid;
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1.55fr) minmax(26rem, 1fr);
 
+  // Only here: a display on the hidden ones would show them all in Safari before 26.2,
+  // which reads until-found as a plain hidden.
+  &:not([hidden]) { display: grid; }
   // A hidden="until-found" one keeps a box: out of the grid.
   &[hidden] { position: absolute; }
 
