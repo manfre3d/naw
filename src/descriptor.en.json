@@ -158,15 +158,15 @@
               "sector": "Industrial IoT",
               "art": "assets/clients/faber.svg",
               "headline": "Industrial sensors in real time",
-              "description": "Real-time monitoring of IoT sensors: Angular frontend, Express.js backend and sensor data on Cassandra.",
-              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra"]
+              "description": "Frontend and backend of the real-time monitoring, then the move of the database to CouchDB.",
+              "stack": ["Angular", "TypeScript", "Express.js", "Cassandra", "CouchDB"]
             },
             {
               "client": "Leonardo Velivoli",
               "sector": "Aerospace logistics",
               "art": "assets/clients/leonardo.svg",
               "headline": "The logistics behind the aircraft",
-              "description": "Bug fixing on INESS (WPF/.NET) and automated tests once logged by hand in Excel.",
+              "description": "Fixed bugs on INESS, a WPF/.NET desktop application, and helped automate tests once run by hand.",
               "stack": ["C#", ".NET", "WPF", "SQL", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]
@@ -197,7 +197,7 @@
           "name": "Backend",
           "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", "C#", "WPF", "Node.js", "NestJS", "Python", "Flask"]
         },
-        { "name": "Data", "skills": ["SQL", "Oracle", "Cassandra", "PostgreSQL", "Firestore"] },
+        { "name": "Data", "skills": ["SQL", "Oracle", "Cassandra", "CouchDB", "PostgreSQL", "Firestore"] },
         { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "GCP", "Azure", "AWS"] },
         { "name": "Monitoring and testing", "skills": ["Kibana", "Dynatrace", "Splunk", "Eggplant", "Telerik Test Studio"] },
         { "name": "AI", "skills": ["AI Agents", "OpenAI", "Google Gemini"] }
