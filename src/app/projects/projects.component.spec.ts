@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProjectsComponent } from './projects.component';
+import { DemoWarmup } from './demo-warmup.service';
 import { ProjectsSection } from '../models/descriptor.model';
 import { StageNav } from '../stage/stage-nav.service';
 
@@ -25,6 +26,7 @@ describe('ProjectsComponent', () => {
   let fixture: ComponentFixture<ProjectsComponent>;
   let el: HTMLElement;
   let nav: StageNav;
+  let wake: jasmine.Spy;
 
   const texts = (selector: string) =>
     Array.from(el.querySelectorAll(selector)).map((n) => n.textContent!.trim());
@@ -38,6 +40,7 @@ describe('ProjectsComponent', () => {
     })
     .compileComponents();
 
+    wake = spyOn(TestBed.inject(DemoWarmup), 'wake');
     fixture = TestBed.createComponent(ProjectsComponent);
     fixture.componentRef.setInput('subDescriptor', mockSection);
     fixture.detectChanges();
@@ -98,6 +101,13 @@ describe('ProjectsComponent', () => {
     expect(links.map((a) => a.textContent!.replace(/\s+/g, ' ').trim())).toEqual(['Alpha First', 'Gamma Third', 'Delta Fourth']);
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['#projects/alpha', '#projects/gamma', '#projects/delta']);
     expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, null, 'page']);
+  });
+
+  it('wakes the live demos when the page opens, not before', () => {
+    go('#skills');
+    expect(wake).not.toHaveBeenCalled();
+    go('#projects');
+    expect(wake).toHaveBeenCalledOnceWith(['https://example.com/c']);
   });
 
   it('opens a hidden project that find-in-page matched', () => {

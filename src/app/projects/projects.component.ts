@@ -1,7 +1,8 @@
-import { Component, ChangeDetectionStrategy, computed, inject, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, computed, effect, inject, input, untracked } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { ProjectsSection } from '../models/descriptor.model';
 import { LanguageService } from '../services/language.service';
+import { DemoWarmup } from './demo-warmup.service';
 import { StageNav, slugify, stageHref } from '../stage/stage-nav.service';
 
 // A night page: the three projects in a row, and the picked one below it, its
@@ -34,6 +35,16 @@ export class ProjectsComponent {
     const item = this.nav.topic() === this.subDescriptor().id ? this.nav.item() : '';
     return slugs.includes(item) ? item : (slugs[0] ?? '');
   });
+
+  constructor() {
+    const warmup = inject(DemoWarmup);
+    // Never while prerendering: the topic comes from the hash, which only the browser has.
+    effect(() => {
+      if (this.nav.topic() !== this.subDescriptor().id) return;
+      const demos = this.projects().flatMap((p) => p.liveUrl ?? []);
+      untracked(() => warmup.wake(demos));
+    });
+  }
 
   // Find-in-page matched text in a hidden project. Stopped here so the stage's
   // own handler on the enclosing panel does not readdress the bare topic.

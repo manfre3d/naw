@@ -8,7 +8,7 @@
   "privacy": {
     "title": "Informativa privacy",
     "description": "Come manfredipiraino.com tratta i dati personali: nessun cookie, nessuna analitica, log di hosting su GitHub Pages, email che mi invii.",
-    "updated": "20 dicembre 2026",
+    "updated": "21 dicembre 2026",
     "sections": [
       {
         "heading": "Titolare del trattamento",
@@ -23,7 +23,7 @@
         "heading": "Cosa questo sito non fa",
         "paragraphs": [
           "Il sito non imposta cookie e non usa strumenti di analisi, pubblicità, pixel di tracciamento o widget social. Non ci sono moduli né account.",
-          "Font e icone sono serviti da questo dominio, quindi durante la navigazione il tuo browser non contatta servizi di terze parti."
+          "Font e icone sono serviti da questo dominio. Durante la navigazione il tuo browser contatta un solo servizio di terze parti, Render, e solo se apri la pagina Progetti, come spiegato qui sotto."
         ]
       },
       {
@@ -35,6 +35,16 @@
         "links": [
           { "label": "GitHub General Privacy Statement", "href": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" },
           { "label": "GitHub Pages: raccolta dei dati", "href": "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection" }
+        ]
+      },
+      {
+        "heading": "Demo dei progetti",
+        "paragraphs": [
+          "Le demo sono ospitate su Render, servizio di Render Services, Inc., con sede negli Stati Uniti, che spegne i server quando nessuno li usa. Quando apri la pagina Progetti, il tuo browser invia una richiesta a ciascuna demo per riaccenderla, così la trovi pronta se decidi di provarla. La richiesta parte senza cookie e senza indicare la pagina da cui arriva, e non parte se il tuo browser segnala il risparmio dati.",
+          "Render riceve il tuo indirizzo IP e i dati tecnici di ogni richiesta web, come il tipo di browser, e li tratta come descritto nella sua informativa. Io non li uso per identificarti né per statistiche. La base giuridica è il legittimo interesse a mostrare demo funzionanti senza lunghe attese (art. 6, par. 1, lett. f GDPR). Anche Render aderisce all'EU-U.S. Data Privacy Framework."
+        ],
+        "links": [
+          { "label": "Render Privacy Policy", "href": "https://render.com/privacy" }
         ]
       },
       {
@@ -53,7 +63,7 @@
       {
         "heading": "Link esterni",
         "paragraphs": [
-          "I link a GitHub, LinkedIn e alle demo dei progetti portano ad altri siti, con le loro informative. I relativi trattamenti iniziano solo se li apri."
+          "I link a GitHub, LinkedIn e alle demo dei progetti portano ad altri siti, con le loro informative. A parte la richiesta alle demo descritta sopra, i relativi trattamenti iniziano solo se li apri."
         ]
       },
       {
