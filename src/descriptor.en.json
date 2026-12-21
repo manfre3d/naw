@@ -142,7 +142,7 @@
               "sector": "Insurance",
               "art": "assets/clients/reale.svg",
               "headline": "Managing life insurance policies",
-              "description": "The features agents use to manage clients’ policies, and the JSON generator for their screens.",
+              "description": "Features for its agents. Screens come from a JSON file, through the generator I designed.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {

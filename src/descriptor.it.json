@@ -145,7 +145,7 @@
               "sector": "Assicurazioni",
               "art": "assets/clients/reale.svg",
               "headline": "La gestione delle polizze vita",
-              "description": "Le funzioni con cui le agenzie gestiscono le polizze dei clienti, e il generatore di schermate da JSON.",
+              "description": "Funzioni per le agenzie. Le schermate nascono da un file JSON, grazie al generatore che ho progettato.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
