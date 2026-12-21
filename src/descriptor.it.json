@@ -122,7 +122,7 @@
               "art": "assets/clients/telco.svg",
               "headline": "Quanta potenza può aggiungere un’antenna",
               "description": "Backend in Python e Flask che dice all’operatore quanta potenza può aggiungere ogni impianto senza superare i limiti di legge.",
-              "stack": ["Python", "Flask", "Firestore", "GCP", "Docker"]
+              "stack": ["Python", "Flask", "Firestore", "GCP"]
             },
             {
               "client": "Avio Aero",

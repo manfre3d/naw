@@ -119,7 +119,7 @@
               "art": "assets/clients/telco.svg",
               "headline": "How much power a site can add",
               "description": "A Python and Flask backend that tells the operator how much power each site can add without exceeding the legal limits.",
-              "stack": ["Python", "Flask", "Firestore", "GCP", "Docker"]
+              "stack": ["Python", "Flask", "Firestore", "GCP"]
             },
             {
               "client": "Avio Aero",
