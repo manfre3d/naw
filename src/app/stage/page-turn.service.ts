@@ -17,7 +17,8 @@ export class PageTurn {
   // reader wants motion. `back` mirrors it, for what comes earlier in the order.
   run(turn: Turn, change: () => void, back = false): void {
     const { doc } = this;
-    if (!('startViewTransition' in doc) || doc.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Without classes (Chrome before 125, Safari before 18.2) the styles match nothing: worse than no transition.
+    if (!('startViewTransition' in doc) || !CSS.supports('view-transition-class', 'page') || doc.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       change();
       return;
     }

@@ -63,7 +63,7 @@
   color: var(--color-text);
 
   &:not(:focus-visible) { box-shadow: var(--shadow-press); }
-  &:hover { background-color: var(--color-surface-2); }
+  @media (hover: hover) { &:hover { background-color: var(--color-surface-2); } }
 
   &[aria-pressed='true'] {
     background-color: var(--color-accent-solid);
@@ -166,9 +166,11 @@
     font-weight: 800;
     color: var(--color-text);
   }
-  .work:hover > & {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  @media (hover: hover) {
+    .work:hover > & {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 
   @media #{$strip} {
@@ -289,7 +291,7 @@
 
   &:is(button) {
     &:not(:focus-visible) { box-shadow: 2px 2px 0 var(--color-ink); }
-    &:hover { background-color: var(--color-surface-2); }
+    @media (hover: hover) { &:hover { background-color: var(--color-surface-2); } }
     &[aria-pressed='true'] {
       background-color: var(--color-accent-solid);
       color: var(--color-on-accent);

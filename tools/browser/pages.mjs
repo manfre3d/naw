@@ -5,7 +5,7 @@
 import { mkdirSync } from 'node:fs';
 import { checks, launch, site, sleep } from './chrome.mjs';
 
-const [folder, topics, langs = 'it,en', sizes = '1000x600,1280x600,1280x665,1440x780,1920x950,390x844'] = process.argv.slice(2);
+const [folder, topics, langs = 'it,en', sizes = '1000x600,1180x746,1280x600,1280x665,1366x641,1440x780,1920x950,390x844'] = process.argv.slice(2);
 if (!folder) throw new Error('Name the folder for the pictures');
 mkdirSync(folder, { recursive: true });
 

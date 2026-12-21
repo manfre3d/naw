@@ -83,7 +83,7 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 
-    &:hover { color: var(--color-accent-hover); }
+    @media (hover: hover) { &:hover { color: var(--color-accent-hover); } }
   }
 }
 
@@ -110,7 +110,7 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 
-    &:hover { text-decoration-thickness: 2px; }
+    @media (hover: hover) { &:hover { text-decoration-thickness: 2px; } }
     &[aria-current] { font-weight: 800; }
   }
 }

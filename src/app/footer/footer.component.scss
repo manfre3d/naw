@@ -33,6 +33,6 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 
-    &:hover { color: var(--color-accent-text); }
+    @media (hover: hover) { &:hover { color: var(--color-accent-text); } }
   }
 }

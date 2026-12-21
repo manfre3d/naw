@@ -32,6 +32,9 @@ Unit tests do not see a cut line, a page that scrolls or a missing file. Command
 - **A missing-file test that never failed the file**: small windows load the `-s` textures. Match both names, and see the test fail once before trusting it.
 - **First and last frame were fine, the middle flashed.** Use `frames.mjs`.
 - Frame times depend on what else the machine is doing: compare with the same run on `master`, not with a number.
-- The scripts cover Chrome only. Safari, Firefox and a real phone are not checked: say so.
+- The scripts cover Chrome only: say so, or check the other engines as below. A real phone is never checked.
+- **An old Safari showed what newer browsers hide** (`hidden="until-found"` before 26.2). Playwright, installed in a scratch folder, runs WebKit and Firefox; its earlier releases bring the WebKit of their time (1.32 is 16.4, 1.40 is 17.4, 1.48 is 18.0). Its WebKit screenshots miss what a view transition brings in: record a video.
+- Common laptops leave low windows (1366x641, 1536x703): look at Profile there, no number says that the sheet covers the name.
+- Windows' high contrast replaces every colour (`forcedColors: 'active'` in Playwright): a state told by its fill alone disappears.
 
 Stop only the servers and browsers you started. Scratch scripts and pictures stay out of the repo; a check worth running twice belongs in `tools/browser`.

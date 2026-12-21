@@ -67,7 +67,7 @@ svg.icon {
   background-color: var(--color-lit);
   cursor: default;
 
-  &:hover { background-color: var(--color-lit); }
+  @media (hover: hover) { &:hover { background-color: var(--color-lit); } }
 
   > .percent,
   > .to-come { grid-area: 1 / 1; }

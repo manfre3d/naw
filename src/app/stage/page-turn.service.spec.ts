@@ -15,6 +15,16 @@ describe('PageTurn', () => {
     expect(dataset['turn']).toBeUndefined();
   });
 
+  it('makes the change at once where transitions have no classes to draw them with', () => {
+    media(false);
+    spyOn(CSS, 'supports').and.returnValue(false);
+    const start = spyOn(document, 'startViewTransition');
+    const change = jasmine.createSpy('change');
+    TestBed.inject(PageTurn).run('cover', change);
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(start).not.toHaveBeenCalled();
+  });
+
   it('names the turn and its way for the styles until it is over', async () => {
     media(false);
     let end!: () => void;
