@@ -208,14 +208,14 @@
       "type": "EDUCATION",
       "style": "SECTION",
       "title": "Education",
-      "lead": "Computer science, engineering and a full stack master’s.",
+      "lead": "Computer science, engineering and a full stack bootcamp.",
       "img": "assets/scene/seated.webp",
       "imgAlt": "Comic-style Manfredi Piraino sitting on the last step",
       "elements": [
         { "institution": "Università Pegaso", "degree": "BSc in Computer Science", "period": "2024 – 2025", "location": "Turin", "result": "109/110", "description": "Software development, algorithms and hands-on project work." },
         {
           "institution": "Boolean Careers",
-          "degree": "Master in Web Development",
+          "degree": "Web Development Bootcamp",
           "period": "2021 – 2022",
           "location": "Milan",
           "duration": "700 hours",

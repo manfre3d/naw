@@ -211,14 +211,14 @@
       "type": "EDUCATION",
       "style": "SECTION",
       "title": "Formazione",
-      "lead": "Informatica, ingegneria e un master full stack.",
+      "lead": "Informatica, ingegneria e un bootcamp full stack.",
       "img": "assets/scene/seated.webp",
       "imgAlt": "Manfredi Piraino, in versione fumetto, seduto sull’ultimo gradino",
       "elements": [
         { "institution": "Università Pegaso", "degree": "Laurea Triennale in Informatica", "period": "2024 – 2025", "location": "Torino", "result": "109/110", "description": "Sviluppo software, algoritmi e progetti pratici." },
         {
           "institution": "Boolean Careers",
-          "degree": "Master in Sviluppo Web",
+          "degree": "Bootcamp di Sviluppo Web",
           "period": "2021 – 2022",
           "location": "Milano",
           "duration": "700 ore",
