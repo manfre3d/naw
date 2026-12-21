@@ -118,7 +118,7 @@
               "sector": "Mobile networks",
               "art": "assets/clients/telco.svg",
               "headline": "How much power a site can add",
-              "description": "A Python and Flask backend that calculates how much power each site can add within the legal limits on electromagnetic fields.",
+              "description": "A Python and Flask backend that tells the operator how much power each site can add without exceeding the legal limits.",
               "stack": ["Python", "Flask", "Firestore", "GCP", "Docker"]
             },
             {
@@ -142,7 +142,7 @@
               "sector": "Insurance",
               "art": "assets/clients/reale.svg",
               "headline": "Interfaces generated from a JSON file",
-              "description": "A generator that turns a JSON file into an interface wired to Spring Boot microservices: screens are configured.",
+              "description": "Designed the generator that builds the interface from a JSON file: screens are configured, in less time.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
@@ -150,7 +150,7 @@
               "sector": "Banking",
               "art": "assets/clients/bper.svg",
               "headline": "The messages between the bank’s systems",
-              "description": "ESB microservices in Apache Camel and Spring Boot, linked by Kafka queues on OpenShift.",
+              "description": "Camel and Spring Boot services linking core systems, supported in production.",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"]
             },
             {
@@ -166,7 +166,7 @@
               "sector": "Aerospace logistics",
               "art": "assets/clients/leonardo.svg",
               "headline": "The logistics behind the aircraft",
-              "description": "Developed INESS (WPF/.NET, MVVM) and automated tests that reduced QA effort.",
+              "description": "Bug fixing on INESS (WPF/.NET) and automated tests once logged by hand in Excel.",
               "stack": ["C#", ".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]

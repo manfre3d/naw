@@ -121,7 +121,7 @@
               "sector": "Reti mobili",
               "art": "assets/clients/telco.svg",
               "headline": "Quanta potenza può aggiungere un’antenna",
-              "description": "Backend in Python e Flask che calcola quanta potenza può aggiungere ogni impianto entro i limiti di legge sui campi elettromagnetici.",
+              "description": "Backend in Python e Flask che dice all’operatore quanta potenza può aggiungere ogni impianto senza superare i limiti di legge.",
               "stack": ["Python", "Flask", "Firestore", "GCP", "Docker"]
             },
             {
@@ -145,7 +145,7 @@
               "sector": "Assicurazioni",
               "art": "assets/clients/reale.svg",
               "headline": "Interfacce generate da un file JSON",
-              "description": "Un generatore che trasforma un file JSON in un’interfaccia sui microservizi Spring Boot: le schermate si configurano.",
+              "description": "Ho progettato il generatore che da un file JSON crea l’interfaccia: ogni schermata si configura, in meno tempo.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
@@ -153,7 +153,7 @@
               "sector": "Bancario",
               "art": "assets/clients/bper.svg",
               "headline": "I messaggi fra i sistemi della banca",
-              "description": "Microservizi ESB con Apache Camel e Spring Boot, collegati da code Kafka, su OpenShift.",
+              "description": "Microservizi Camel e Spring Boot fra i sistemi core, seguiti in produzione.",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"]
             },
             {
@@ -169,7 +169,7 @@
               "sector": "Logistica aeronautica",
               "art": "assets/clients/leonardo.svg",
               "headline": "La logistica degli aerei",
-              "description": "Sviluppo di INESS (WPF/.NET, MVVM) e test automatici che hanno ridotto il lavoro di QA.",
+              "description": "Bug fixing e sviluppo su INESS (WPF/.NET) e automazione di test prima eseguiti a mano e registrati su Excel.",
               "stack": ["C#", ".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]
