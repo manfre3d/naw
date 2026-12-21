@@ -195,7 +195,7 @@
       "evidence": { "client": "1 cliente in produzione", "clients": "{n} clienti in produzione", "project": "1 progetto personale", "projects": "{n} progetti personali", "and": "e" },
       "tableLabel": "Stack per area",
       "areas": [
-        { "name": "Frontend", "skills": ["Angular", "TypeScript", "Vue.js"] },
+        { "name": "Frontend", "skills": ["Angular", "TypeScript"] },
         {
           "name": "Backend",
           "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", "C#", "WPF", "Node.js", "NestJS", "Python", "Flask"]
@@ -222,7 +222,7 @@
           "period": "2021 – 2022",
           "location": "Milano",
           "duration": "700 ore",
-          "description": "Sviluppo web full stack, con un’app di food delivery come progetto di team."
+          "description": "Sviluppo web full stack con Vue.js, e un’app di food delivery come progetto di team."
         },
         {
           "institution": "Università Pegaso",
