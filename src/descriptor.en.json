@@ -127,7 +127,7 @@
               "art": "assets/clients/avio.svg",
               "headline": "Critical software for aircraft engines",
               "description": "From monolith to microservices, Angular and Spring Boot upgrades and new features, with cross-functional teams.",
-              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Oracle", "WildFly", "Git", "SVN", "Eggplant"]
+              "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "SQL", "Oracle", "WildFly", "Git", "SVN", "Eggplant"]
             }
           ]
         },
@@ -167,7 +167,7 @@
               "art": "assets/clients/leonardo.svg",
               "headline": "The logistics behind the aircraft",
               "description": "Bug fixing on INESS (WPF/.NET) and automated tests once logged by hand in Excel.",
-              "stack": ["C#", ".NET", "WPF", "Oracle", "Telerik Test Studio", "Eggplant"]
+              "stack": ["C#", ".NET", "WPF", "SQL", "Oracle", "Telerik Test Studio", "Eggplant"]
             }
           ]
         }
