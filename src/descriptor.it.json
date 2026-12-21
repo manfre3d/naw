@@ -121,7 +121,7 @@
               "sector": "Reti mobili",
               "art": "assets/clients/telco.svg",
               "headline": "Quanta potenza può aggiungere un’antenna",
-              "description": "Backend in Python e Flask che dice all’operatore quanta potenza può aggiungere ogni impianto senza superare i limiti di legge.",
+              "description": "Applicazione full stack che calcola i campi elettromagnetici delle antenne e quanta potenza si può aggiungere entro i limiti di legge.",
               "stack": ["Python", "Flask", "Firestore", "GCP"]
             },
             {

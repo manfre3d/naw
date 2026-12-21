@@ -118,7 +118,7 @@
               "sector": "Mobile networks",
               "art": "assets/clients/telco.svg",
               "headline": "How much power a site can add",
-              "description": "A Python and Flask backend that tells the operator how much power each site can add without exceeding the legal limits.",
+              "description": "A full stack application that calculates the antennas’ electromagnetic fields and how much power fits within the legal limits.",
               "stack": ["Python", "Flask", "Firestore", "GCP"]
             },
             {
