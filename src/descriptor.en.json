@@ -197,7 +197,7 @@
           "name": "Backend",
           "skills": ["Java", "Spring Boot", "Apache Camel", "Kafka", "WildFly", "Express.js", "C#", "WPF", "Node.js", "NestJS", "Python", "Flask"]
         },
-        { "name": "Data", "skills": ["Oracle", "Cassandra", "PostgreSQL", "Firestore", "Vector databases"] },
+        { "name": "Data", "skills": ["Oracle", "Cassandra", "PostgreSQL", "Firestore"] },
         { "name": "Delivery", "skills": ["Git", "SVN", "Jenkins", "CI/CD", "Docker", "OpenShift", "GCP", "Azure", "AWS"] },
         { "name": "Monitoring and testing", "skills": ["Kibana", "Dynatrace", "Splunk", "Eggplant", "Telerik Test Studio"] },
         { "name": "AI", "skills": ["AI Agents", "OpenAI", "Google Gemini"] }
