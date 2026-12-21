@@ -145,7 +145,7 @@
               "sector": "Assicurazioni",
               "art": "assets/clients/reale.svg",
               "headline": "Interfacce generate da un file JSON",
-              "description": "Ho progettato il generatore che da un file JSON crea l’interfaccia: ogni schermata si configura, in meno tempo.",
+              "description": "Ho progettato il generatore di interfacce da JSON: una decina di funzioni per le polizze vita, in meno tempo.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
@@ -153,7 +153,7 @@
               "sector": "Bancario",
               "art": "assets/clients/bper.svg",
               "headline": "I messaggi fra i sistemi della banca",
-              "description": "Microservizi Camel e Spring Boot fra i sistemi core, seguiti in produzione.",
+              "description": "Microservizi fra i sistemi core, con circa 60 ore al mese di reperibilità.",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"]
             },
             {

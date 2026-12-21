@@ -142,7 +142,7 @@
               "sector": "Insurance",
               "art": "assets/clients/reale.svg",
               "headline": "Interfaces generated from a JSON file",
-              "description": "Designed the generator that builds the interface from a JSON file: screens are configured, in less time.",
+              "description": "Designed the generator that builds interfaces from JSON: about ten life policy features, in less time.",
               "stack": ["Java", "Spring Boot", "Angular", "TypeScript", "Azure", "CI/CD", "Splunk"]
             },
             {
@@ -150,7 +150,7 @@
               "sector": "Banking",
               "art": "assets/clients/bper.svg",
               "headline": "The messages between the bank’s systems",
-              "description": "Camel and Spring Boot services linking core systems, supported in production.",
+              "description": "Services linking core systems, with about 60 hours a month on call.",
               "stack": ["Java", "Spring Boot", "Apache Camel", "Kafka", "Jenkins", "CI/CD", "Docker", "OpenShift", "AWS", "Kibana", "Dynatrace"]
             },
             {
