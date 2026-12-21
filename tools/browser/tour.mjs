@@ -14,6 +14,13 @@ const go = async (hash, ms = 1000) => {
 };
 const isOpen = (topic) => evaluate(`!document.getElementById('panel-${topic}').hidden && document.querySelectorAll('.panel.is-active').length === 1`);
 
+// Projects wakes the demos: noted here, not sent, so that a check wakes nothing.
+await browser.before(`{
+  const real = window.fetch;
+  window.demoCalls = [];
+  window.fetch = (url, options) => /onrender\\.com/.test(url) ? (demoCalls.push(url), Promise.resolve(new Response())) : real(url, options);
+}`);
+
 let topics;
 for (const [width, height] of SIZES) {
   const at = (name) => `${width} ${name}`;
@@ -21,7 +28,7 @@ for (const [width, height] of SIZES) {
   await browser.navigate(`${server.url}/?${width}`);
   check(at('the scene runs'), await browser.live());
   topics = await evaluate(`[...document.querySelectorAll('.panel')].map((p) => p.id.replace('panel-', '')).reverse()`);
-  check(at('no third-party request'), await evaluate(`performance.getEntriesByType('resource').every((r) => r.name.startsWith(location.origin))`));
+  check(at('no third-party request'), await evaluate(`performance.getEntriesByType('resource').every((r) => r.name.startsWith(location.origin)) && !demoCalls.length`));
   const fps = await evaluate(`new Promise((done) => {
     let frames = 0;
     const start = performance.now();
@@ -40,6 +47,10 @@ for (const [width, height] of SIZES) {
       .filter(([, high]) => high < ${width < 700 ? 44 : 24})`);
     check(at(`${topic}: targets large enough`), !small.length, JSON.stringify(small));
   }
+  check(at('projects: each demo woken once'), await evaluate(`(() => {
+    const demos = [...document.querySelectorAll('.project-links .btn-primary')].map((a) => a.getAttribute('href'));
+    return demos.length > 0 && demoCalls.length === demos.length && demos.every((d) => demoCalls.includes(d));
+  })()`), await evaluate(`demoCalls.join(' ')`));
   check(at('one h1'), await evaluate(`document.querySelectorAll('h1').length === 1`));
 
   await go('experience');
