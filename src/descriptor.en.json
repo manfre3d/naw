@@ -119,7 +119,7 @@
               "art": "assets/clients/telco.svg",
               "headline": "How much power a site can add",
               "description": "A full stack application that calculates the antennas’ electromagnetic fields and how much power fits within the legal limits.",
-              "stack": ["Python", "Flask", "Firestore", "GCP"]
+              "stack": ["Python", "Flask", "Jinja", "JavaScript", "Firestore", "GCP"]
             },
             {
               "client": "Avio Aero",

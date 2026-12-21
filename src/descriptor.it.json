@@ -122,7 +122,7 @@
               "art": "assets/clients/telco.svg",
               "headline": "Quanta potenza può aggiungere un’antenna",
               "description": "Applicazione full stack che calcola i campi elettromagnetici delle antenne e quanta potenza si può aggiungere entro i limiti di legge.",
-              "stack": ["Python", "Flask", "Firestore", "GCP"]
+              "stack": ["Python", "Flask", "Jinja", "JavaScript", "Firestore", "GCP"]
             },
             {
               "client": "Avio Aero",
