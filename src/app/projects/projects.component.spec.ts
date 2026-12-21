@@ -93,6 +93,14 @@ describe('ProjectsComponent', () => {
     expect(project('Delta').getAttribute('hidden')).toBe('until-found');
   });
 
+  // Safari before 26.2 reads until-found as a plain hidden.
+  it('takes the other projects off the page where until-found is unknown', () => {
+    const others = [project('Gamma'), project('Delta')];
+    others.forEach((p) => p.setAttribute('hidden', ''));
+    expect(others.map((p) => getComputedStyle(p).display)).toEqual(['none', 'none']);
+    expect(getComputedStyle(project('Alpha')).display).toBe('grid');
+  });
+
   it('links each project by name and tagline, marking the one shown', () => {
     go('#projects/delta');
     const nav = el.querySelector('nav')!;
