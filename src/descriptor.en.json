@@ -86,6 +86,7 @@
           "imgWidth": 1440,
           "imgHeight": 900,
           "name": "Viva Voce",
+          "slug": "py-tts",
           "tagline": "Documents to listen to",
           "case": "A long document, when listening is easier than reading.",
           "what": "Upload a PDF, DOCX or TXT: the text is engraved on a record and turns under the needle as you listen, in English.",

@@ -89,6 +89,7 @@
           "imgWidth": 1440,
           "imgHeight": 900,
           "name": "Viva Voce",
+          "slug": "py-tts",
           "tagline": "Documenti da ascoltare",
           "case": "Un documento lungo, quando ascoltarlo è più comodo che leggerlo.",
           "what": "Carichi un PDF, DOCX o TXT: il testo viene inciso su un disco e scorre sotto la puntina mentre lo ascolti, in inglese.",

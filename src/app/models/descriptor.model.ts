@@ -144,6 +144,7 @@ export interface ProjectElement {
   imgWidth: number;   // intrinsic size, set as width/height attributes to reserve space (no CLS)
   imgHeight: number;
   name: string;
+  slug?: string;  // the address, when it no longer follows the name
   tagline: string;  // what it is, in a few words: on the tab that picks it
   // The story in three panels.
   case: string;

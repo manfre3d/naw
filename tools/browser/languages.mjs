@@ -61,7 +61,7 @@ for (const [width, height] of [[1440, 780], [390, 844]]) {
   await browser.size(width, height);
   await browser.navigate(`${server.url}/?visit=${width}`);
   await browser.live();
-  const topics = await evaluate(`[...document.querySelectorAll('.panel')].map((p) => p.id.replace('panel-', '')).concat('projects/viva-voce', 'experience/faber')`);
+  const topics = await evaluate(`[...document.querySelectorAll('.panel')].map((p) => p.id.replace('panel-', '')).concat('projects/py-tts', 'experience/faber')`);
   await evaluate(`window.mark = 1; window.canvas = document.querySelector('canvas'); document.querySelector('.time').click()`);
   await sleep(600);
   let lang = 'en';
@@ -91,7 +91,7 @@ for (const [width, height] of [[1440, 780], [390, 844]]) {
   check(`${width} Forward returns to Italian`, now.path === '/it/' && now.lang === 'it' && now.nav === 'Profilo', JSON.stringify(now));
 }
 
-await browser.navigate(`${server.url}/it/#projects/viva-voce`);
+await browser.navigate(`${server.url}/it/#projects/py-tts`);
 await sleep(1000);
 let now = await evaluate(STATE);
 check('a shared Italian address opens its project and keeps its slash', now.path === '/it/' && now.open === 'projects' && now.lang === 'it', JSON.stringify(now));

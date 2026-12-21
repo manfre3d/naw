@@ -69,7 +69,7 @@ describe('StageComponent', () => {
   });
 
   it('turns the page by what covers the scene and by the order of the topics', async () => {
-    for (const hash of ['projects', 'projects/viva-voce', 'projects/aipocondriaco', 'experience', 'projects', 'contacts', 'home']) await goTo(hash);
+    for (const hash of ['projects', 'projects/py-tts', 'projects/aipocondriaco', 'experience', 'projects', 'contacts', 'home']) await goTo(hash);
     expect(turns).toEqual(['cover', 'item', 'item back', 'cover', 'cover back', 'uncover', 'scene back']);
   });
 
@@ -144,7 +144,7 @@ describe('StageComponent', () => {
     const scroll = spyOn(window, 'scrollTo');
     await goTo('projects');
     expect(scroll).toHaveBeenCalledTimes(1);
-    await goTo('projects/viva-voce');
+    await goTo('projects/py-tts');
     expect(scroll).toHaveBeenCalledTimes(1);
     await goTo('experience');
     expect(scroll).toHaveBeenCalledTimes(2);
@@ -210,7 +210,7 @@ describe('StageComponent', () => {
     it('stays put when only the item changes', async () => {
       await goTo('projects');
       (document.activeElement as HTMLElement).blur();
-      await goTo('projects/viva-voce');
+      await goTo('projects/py-tts');
       expect(document.activeElement).toBe(document.body);
     });
 
