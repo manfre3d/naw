@@ -24,6 +24,7 @@
   pointer-events: auto;
 
   @media #{$stacked} { padding: 0.625rem 0.875rem 0.875rem; }
+  @media #{$low} { padding: 0.625rem 1rem 0.875rem; }
 
   @media #{$short-landscape} {
     max-width: min(23rem, 50vw);
@@ -38,6 +39,7 @@
   line-height: 1.2;
 
   @media #{$stacked} { font-size: clamp(1.1875rem, 5.6vw, 1.5rem); }
+  @media #{$low} { font-size: 1.25rem; }
   @media #{$short-landscape} {
     margin-bottom: var(--space-2);
     font-size: var(--text-base);
@@ -49,6 +51,7 @@
   margin: var(--space-3) 0 var(--space-4);
 
   @media #{$stacked} { margin-block: 0.25rem 0.625rem; }
+  @media #{$low} { margin-block: 0.25rem 0.625rem; }
 
   // Low screens: the intro would cover the name in the scene.
   @media #{$short-landscape} { display: none; }
@@ -73,6 +76,10 @@
     gap: 0.1875rem;
     font-size: 0.9375rem;
   }
+  @media #{$low} {
+    gap: 0.25rem;
+    font-size: 1rem;
+  }
 }
 
 .fact {
@@ -86,6 +93,11 @@
     font-weight: 600;
   }
   .tags { font-size: 0.9375rem; }
+
+  // The clients (at night, the last fact) are one click away.
+  @media #{$low} {
+    &:last-child:not(:only-child) { display: none; }
+  }
 
   // On a phone the tiles say what they are: all the width is theirs, on one line.
   @media (max-width: 480px) {
@@ -112,6 +124,9 @@
   @media #{$short-landscape} {
     > a { min-height: 2.75rem; }
   }
+  @media #{$low} {
+    > a { min-height: 2.75rem; }
+  }
 
   // Both buttons stay on one row down to 320px, by day and at night.
   @media #{$stacked-narrow} {
@@ -133,7 +148,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 
-  &:hover { color: var(--color-text); }
+  @media (hover: hover) { &:hover { color: var(--color-text); } }
 
   // The tab bar is right below, with the projects and (Contacts) the CV: the
   // room goes to the scene.

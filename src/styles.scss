@@ -253,6 +253,7 @@ a {
 // focus lands there for the next Tab, with no ring around text.
 [tabindex='-1']:focus {
   outline: none;
+  box-shadow: none;
 }
 
 // ── Comic pages ──────────────────────────────────────────────────────────────
@@ -404,16 +405,18 @@ a {
 
   app-icon { font-size: 0.8em; }
 
-  &:hover { background-color: var(--color-accent-hover); }
+  @media (hover: hover) { &:hover { background-color: var(--color-accent-hover); } }
 }
 
 .btn-outline {
   background-color: var(--color-press);
   color: var(--color-text);
 
-  &:hover {
-    background-color: var(--color-sun);
-    color: var(--color-ink);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-sun);
+      color: var(--color-ink);
+    }
   }
 }
 
@@ -433,7 +436,7 @@ a {
   line-height: 1.2;
   white-space: nowrap;
 
-  &:hover { background-color: var(--color-lit); }
+  @media (hover: hover) { &:hover { background-color: var(--color-lit); } }
 }
 
 // ── Sheet ────────────────────────────────────────────────────────────────────
@@ -648,6 +651,20 @@ $gone: calc(-1 * var(--slant));
 hr {
   border-color: var(--color-border);
   opacity: 1;
+}
+
+// ── High contrast ────────────────────────────────────────────────────────────
+// Windows replaces every colour: what is picked or open would be told by its fill alone,
+// and the ink around the lettered titles would cover them.
+@media (forced-colors: active) {
+  [aria-pressed='true'],
+  [aria-current]:not([aria-current='false']) {
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  .section-title.is-lettered { -webkit-text-stroke: 0; }
 }
 
 // ── Reduced motion ────────────────────────────────────────────────────────────

@@ -37,7 +37,8 @@ p { margin: 0; }
 
   @media (max-width: 1240px) {
     --art: calc(18% + 0.1 * (100vw - 1000px));
-    --closed: 7rem;
+    --closed: clamp(7rem, 7rem + (100vw - 1100px) / 8, 7.625rem);
+    --inset: 0.625rem;
     --band: calc(3.1 * var(--band-type) + 2 * var(--line));
   }
 
@@ -330,9 +331,11 @@ p { margin: 0; }
     content: '';
   }
 
-  &:hover {
-    background-color: var(--color-sun);
-    color: var(--color-ink);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-sun);
+      color: var(--color-ink);
+    }
   }
   &:focus-visible {
     outline: none;

@@ -29,12 +29,13 @@
   gap: 2px;
   height: 100%;
   border-top: 4px solid transparent;
-  font-size: var(--text-xs);
+  // The bar keeps its size, and its five tabs, when the reader enlarges the text.
+  font-size: min(var(--text-xs), 3.75vw);
   font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
 
-  &:hover { background-color: var(--color-lit); }
+  @media (hover: hover) { &:hover { background-color: var(--color-lit); } }
 
   &:focus-visible {
     outline-offset: -4px;
@@ -48,4 +49,4 @@
   }
 }
 
-.tab-icon { font-size: 1.375rem; }
+.tab-icon { font-size: min(1.375rem, 6.875vw); }

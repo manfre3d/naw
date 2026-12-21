@@ -79,7 +79,7 @@ p { margin: 0; }
   .pick-panel:first-child & { --left: 0px; }
   .pick-panel:last-child & { --right: 0px; }
 
-  &:hover { background-color: var(--color-surface-2); }
+  @media (hover: hover) { &:hover { background-color: var(--color-surface-2); } }
   &[aria-current='page'] {
     background-color: var(--color-accent-solid);
     color: var(--color-on-accent);

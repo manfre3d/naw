@@ -179,7 +179,7 @@ p { margin: 0; }
   text-decoration: underline var(--color-accent) 3px;
   text-underline-offset: 0.2em;
 
-  &:hover { color: var(--color-accent-text); }
+  @media (hover: hover) { &:hover { color: var(--color-accent-text); } }
 
   @media #{$short-landscape} {
     flex: 1 0 auto;
@@ -220,9 +220,11 @@ p { margin: 0; }
   background-color: var(--color-press);
 
   &:not(:focus-visible) { box-shadow: var(--shadow-press); }
-  &:hover {
-    background-color: var(--color-sun);
-    color: var(--color-ink);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-sun);
+      color: var(--color-ink);
+    }
   }
 
   @media #{$stacked} {
