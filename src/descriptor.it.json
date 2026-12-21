@@ -85,14 +85,14 @@
           "liveUrl": "https://aipocondriaco.onrender.com"
         },
         {
-          "img": "assets/py_tts_lacca.webp",
-          "imgWidth": 1680,
-          "imgHeight": 888,
-          "name": "py-tts",
+          "img": "assets/viva_voce.webp",
+          "imgWidth": 1440,
+          "imgHeight": 900,
+          "name": "Viva Voce",
           "tagline": "Documenti da ascoltare",
           "case": "Un documento lungo, quando ascoltarlo è più comodo che leggerlo.",
           "what": "Carichi un PDF, DOCX o TXT: il testo viene inciso su un disco e scorre sotto la puntina mentre lo ascolti, in inglese.",
-          "how": "Flask, progresso via SSE e pulizia del testo opzionale con GPT-4o-mini. Disco e player in JavaScript, senza framework.",
+          "how": "Flask, progresso via SSE e pulizia del testo opzionale con OpenAI. Disco e player in JavaScript, senza framework.",
           "tags": ["Python", "Flask", "gTTS", "OpenAI", "SSE", "JavaScript"],
           "link": "https://github.com/manfre3d/py-tts",
           "liveUrl": "https://py-tts.onrender.com"

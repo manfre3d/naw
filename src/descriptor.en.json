@@ -82,14 +82,14 @@
           "liveUrl": "https://aipocondriaco.onrender.com"
         },
         {
-          "img": "assets/py_tts_lacca.webp",
-          "imgWidth": 1680,
-          "imgHeight": 888,
-          "name": "py-tts",
+          "img": "assets/viva_voce.webp",
+          "imgWidth": 1440,
+          "imgHeight": 900,
+          "name": "Viva Voce",
           "tagline": "Documents to listen to",
           "case": "A long document, when listening is easier than reading.",
           "what": "Upload a PDF, DOCX or TXT: the text is engraved on a record and turns under the needle as you listen, in English.",
-          "how": "Flask, progress over SSE and optional text cleanup with GPT-4o-mini. Record and player in JavaScript, no framework.",
+          "how": "Flask, progress over SSE and optional text cleanup with OpenAI. Record and player in JavaScript, no framework.",
           "tags": ["Python", "Flask", "gTTS", "OpenAI", "SSE", "JavaScript"],
           "link": "https://github.com/manfre3d/py-tts",
           "liveUrl": "https://py-tts.onrender.com"
