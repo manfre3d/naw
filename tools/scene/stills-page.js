@@ -14,7 +14,7 @@ const texture = async (name) => createImageBitmap(await (await fetch(`${ASSETS}$
 window.still = async ({ width, height, view, window: [w, h], shiftX, night = 0, sign = 0, looseness = 0 }) => {
   const { gl, canvas, renderer } = await open(width, height, false);
   const camera = framing(view, { width: w, height: h }).map((v, i) => (i === 6 && shiftX !== undefined ? shiftX : v));
-  renderer.draw({ width: canvas.width, height: canvas.height, camera, time: 12, night, sign, kick: 0, pointer: [0, 0], looseness });
+  renderer.draw({ width: canvas.width, height: canvas.height, camera, time: 12, night, sign, kick: 0, pointer: [0, 0], looseness, music: 0 });
   return picture(gl, canvas, width, height);
 };
 
@@ -42,6 +42,8 @@ async function open(width, height, alpha) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha, premultipliedAlpha: false, preserveDrawingBuffer: true });
   const renderer = new SceneRenderer(gl, {
     figure: { mesh: await mesh('figure'), texture: await texture('figure') },
+    radio: { mesh: await mesh('radio'), texture: await texture('radio') },
+    note: { mesh: await mesh('note'), texture: await texture('note') },
     rome: { mesh: await mesh('rome'), texture: await texture('rome') },
     cloud: await mesh('cloud'),
     sign: await drawSign('Manfredi Piraino'),

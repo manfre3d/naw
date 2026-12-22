@@ -33,3 +33,16 @@
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
+
+// Drawn by the scene: the button is only where to press. The scene sets its place and size.
+.scene-radio {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &[hidden] { display: none; }
+}

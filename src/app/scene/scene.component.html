@@ -3,3 +3,4 @@
   <img #poster class="scene-poster" [src]="widePoster()" [alt]="alt()" width="1600" height="900" fetchpriority="high" />
 </picture>
 <canvas #canvas class="scene-canvas" [class.is-live]="state.live()" aria-hidden="true"></canvas>
+<button #radio type="button" class="scene-radio" [hidden]="!radioInSight()" [attr.aria-label]="radioLabel()" (click)="toggleRadio($event)"></button>

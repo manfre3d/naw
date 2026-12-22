@@ -2,7 +2,7 @@ import { Downloads } from '../downloads';
 import { loadMesh } from '../mesh';
 import type { SceneView } from '../scene-state.service';
 import { Framing, framing, isPortrait } from './framings';
-import { SceneRenderer, Surface } from './scene-renderer';
+import { RadioMark, SceneRenderer, Surface } from './scene-renderer';
 import { drawSign } from './sign-texture';
 
 export interface SceneInput {
@@ -13,6 +13,16 @@ export interface SceneInput {
   covered: boolean;
   // prefers-reduced-motion: changes of view and time are instant, nothing follows the pointer.
   reduced: boolean;
+  // The radio plays: notes rise from it.
+  music: boolean;
+}
+
+// The radio on the page, in CSS pixels from the canvas's corner.
+export interface RadioBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
 export interface SceneOptions {
@@ -23,6 +33,8 @@ export interface SceneOptions {
   onProgress: (loaded: number, total: number) => void;
   // The context is gone for good: the scene has stopped by itself.
   onLost: () => void;
+  // After each frame: where the radio is, null where it is out of sight.
+  onRadio: (box: RadioBox | null) => void;
 }
 
 export interface SceneHandle {
@@ -77,6 +89,7 @@ class SceneEngine implements SceneHandle {
   private pointer: [number, number] = [0, 0];
   private pointed: [number, number] = [0, 0];
   private night: number;
+  private music = 0;
   private sign = 1;
   private camera: Framing | null = null;
   private portrait = false;
@@ -98,19 +111,21 @@ class SceneEngine implements SceneHandle {
     const { signal } = this.controller;
     const size = Math.min(screen.width, screen.height) < 700 ? '-s' : '';
     const portrait = isPortrait(this.viewport());
-    const files = ['figure.bin', `figure${size}.webp`, 'rome.bin', `rome${size}.webp`, 'cloud.bin'];
+    const files = ['figure.bin', `figure${size}.webp`, 'radio.bin', 'radio.webp', 'note.bin', 'note.webp', 'rome.bin', `rome${size}.webp`, 'cloud.bin'];
     if (!portrait) files.push('scaffold.bin', 'scaffold.webp');
     const { get } = new Downloads(files, signal, this.options.onProgress);
     try {
-      const [figure, rome, cloud, sign, scaffold] = await Promise.all([
+      const [figure, radio, note, rome, cloud, sign, scaffold] = await Promise.all([
         loadSurface('figure', `figure${size}`, get),
+        loadSurface('radio', 'radio', get),
+        loadSurface('note', 'note', get),
         loadSurface('rome', `rome${size}`, get),
         loadMesh(`${ASSETS}cloud.bin`, get),
         drawSign(this.options.name),
         portrait ? null : loadSurface('scaffold', 'scaffold', get),
       ]);
       signal.throwIfAborted();
-      this.renderer = new SceneRenderer(this.gl, { figure, rome, cloud, sign });
+      this.renderer = new SceneRenderer(this.gl, { figure, radio, note, rome, cloud, sign });
       if (scaffold) {
         this.renderer.addScaffold(scaffold);
         this.scaffold = Promise.resolve();
@@ -234,6 +249,7 @@ class SceneEngine implements SceneHandle {
       this.pointer = [ease(this.pointer[0], this.pointed[0], 5.7, 0.001), ease(this.pointer[1], this.pointed[1], 5.7, 0.001)];
     }
     this.night = ease(this.night, night ? 1 : 0, 4, 0.004);
+    this.music = ease(this.music, this.input.music ? 1 : 0, 3, 0.004);
     const sign = view === 'home' ? 1 : 0;
     const goal = framing(view, viewport);
     if (this.camera && this.portrait === portrait) {
@@ -245,7 +261,7 @@ class SceneEngine implements SceneHandle {
       this.portrait = portrait;
     }
 
-    this.renderer.draw({
+    const radio = this.renderer.draw({
       width,
       height,
       camera: this.camera,
@@ -255,7 +271,9 @@ class SceneEngine implements SceneHandle {
       kick: this.kicked,
       pointer: this.pointer,
       looseness: view === 'home' ? 1 : 0.55,
+      music: this.music,
     });
+    this.options.onRadio(view === 'home' && !this.input.covered && radio ? box(radio, viewport) : null);
     return moving;
   }
 
@@ -271,4 +289,10 @@ class SceneEngine implements SceneHandle {
       // The subject and the name stand on their own.
     }
   }
+}
+
+function box({ x, y, half }: RadioMark, { width, height }: { width: number; height: number }): RadioBox {
+  const tall = 2 * Math.hypot((half[0] * width) / 2, (half[1] * height) / 2);
+  const wide = tall * 0.8;
+  return { x: ((x + 1) / 2) * width - wide / 2, y: ((1 - y) / 2) * height - tall / 2, width: wide, height: tall };
 }

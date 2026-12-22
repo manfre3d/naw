@@ -8,7 +8,7 @@
   "privacy": {
     "title": "Privacy policy",
     "description": "How manfredipiraino.com handles personal data: no cookies, no analytics, hosting logs on GitHub Pages, emails you send.",
-    "updated": "21 December 2026",
+    "updated": "22 December 2026",
     "sections": [
       {
         "heading": "Who is responsible",
@@ -23,7 +23,7 @@
         "heading": "What this site does not do",
         "paragraphs": [
           "The site sets no cookies and uses no analytics, advertising, tracking pixels or social media widgets. There are no forms and no accounts.",
-          "Fonts and icons are served from this domain. While you browse the site, your browser contacts only one third-party service, Render, and only if you open the Projects page, as explained below."
+          "Fonts, icons and the radio's music are served from this domain; the music downloads only if you turn the radio on. While you browse the site, your browser contacts only one third-party service, Render, and only if you open the Projects page, as explained below."
         ]
       },
       {
@@ -87,7 +87,7 @@
   "terms": {
     "title": "Terms of use",
     "description": "Terms of use of manfredipiraino.com, the personal portfolio of Manfredi Piraino.",
-    "updated": "20 December 2026",
+    "updated": "22 December 2026",
     "sections": [
       {
         "heading": "About this site",
@@ -111,11 +111,14 @@
         "heading": "Credits",
         "paragraphs": [
           "The 3D scene and the images made from it start from models generated with Meshy's artificial intelligence and then reworked. The character is a comic version of me, not a photograph.",
+          "The radio plays \"Night in Venice\" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.",
           "The Bangers and Albert Sans fonts are licensed under the SIL Open Font License 1.1. The site uses Angular and other open source libraries: their licence texts are in the file below."
         ],
         "links": [
           { "label": "Font and library licences", "href": "3rdpartylicenses.txt" },
-          { "label": "meshy.ai", "href": "https://www.meshy.ai" }
+          { "label": "meshy.ai", "href": "https://www.meshy.ai" },
+          { "label": "incompetech.com", "href": "https://incompetech.com" },
+          { "label": "CC BY 4.0 licence", "href": "https://creativecommons.org/licenses/by/4.0/" }
         ]
       },
       {

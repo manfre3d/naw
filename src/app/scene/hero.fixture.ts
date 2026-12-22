@@ -19,4 +19,5 @@ export const HERO: HeroSection = {
   loadingBytes: '{loaded} of {total} MB',
   pauseLabel: 'Pause animation',
   playLabel: 'Play animation',
+  radio: { on: 'Turn the radio on', off: 'Turn the radio off' },
 };

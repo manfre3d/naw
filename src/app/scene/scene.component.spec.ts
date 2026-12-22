@@ -148,12 +148,12 @@ describe('SceneComponent', () => {
     motion.matches = true;
     await create();
     expect(state.paused()).toBeTrue();
-    expect(options().input).toEqual({ view: 'home', night: false, paused: true, covered: false, reduced: true });
+    expect(options().input).toEqual({ view: 'home', night: false, paused: true, covered: false, reduced: true, music: false });
     motion.matches = false;
     motion.change();
     fixture.detectChanges();
     expect(state.paused()).toBeFalse();
-    expect(scene.update.calls.mostRecent().args[0]).toEqual({ view: 'home', night: false, paused: false, covered: false, reduced: false });
+    expect(scene.update.calls.mostRecent().args[0]).toEqual({ view: 'home', night: false, paused: false, covered: false, reduced: false, music: false });
   });
 
   it('passes on the topic, the pointer and a click on the scene', async () => {
@@ -177,7 +177,7 @@ describe('SceneComponent', () => {
       return scene.update.calls.mostRecent().args[0];
     };
     show('contacts');
-    expect(show(null)).toEqual({ view: 'contacts', night: false, paused: true, covered: true, reduced: false });
+    expect(show(null)).toEqual({ view: 'contacts', night: false, paused: true, covered: true, reduced: false, music: false });
     expect(show('home').paused).toBeFalse();
     expect(state.paused()).toBeFalse();
   });
@@ -189,5 +189,86 @@ describe('SceneComponent', () => {
     fixture.componentRef.setInput('view', 'contacts');
     fixture.detectChanges();
     expect(el.querySelector('.scene-poster')!.getAttribute('src')).toBe('assets/scene/poster-contacts-day-wide.webp');
+  });
+
+  describe('the radio', () => {
+    let play: jasmine.Spy;
+    let pause: jasmine.Spy;
+    const button = () => el.querySelector<HTMLButtonElement>('.scene-radio')!;
+    const inSight = () => {
+      options().onRadio({ x: 100, y: 200, width: 40, height: 50 });
+      fixture.detectChanges();
+    };
+
+    beforeEach(() => {
+      play = spyOn(HTMLMediaElement.prototype, 'play').and.resolveTo();
+      pause = spyOn(HTMLMediaElement.prototype, 'pause');
+    });
+
+    it('is a button over the radio, only where the scene shows it', async () => {
+      await create();
+      expect(button().hidden).toBeTrue();
+      inSight();
+      expect(button().hidden).toBeFalse();
+      expect(button().style.translate).toBe('100px 200px');
+      expect(button().style.width).toBe('40px');
+      expect(button().getAttribute('aria-label')).toBe('Turn the radio on');
+      options().onRadio(null);
+      fixture.detectChanges();
+      expect(button().hidden).toBeTrue();
+    });
+
+    it('plays the music in a loop, with notes, and stops it at the second press', async () => {
+      await create();
+      inSight();
+      button().click();
+      fixture.detectChanges();
+      expect(state.radio()).toBeTrue();
+      expect(play).toHaveBeenCalledTimes(1);
+      const audio = play.calls.mostRecent().object as HTMLAudioElement;
+      expect(audio.loop).toBeTrue();
+      expect(audio.src).toContain('assets/music/night-in-venice.mp3');
+      expect(scene.update.calls.mostRecent().args[0].music).toBeTrue();
+      expect(scene.kick).not.toHaveBeenCalled();
+      expect(button().getAttribute('aria-label')).toBe('Turn the radio off');
+      button().click();
+      fixture.detectChanges();
+      expect(state.radio()).toBeFalse();
+      expect(pause).toHaveBeenCalled();
+    });
+
+    it('goes off with the pause and with a change of page', async () => {
+      await create();
+      state.radio.set(true);
+      fixture.detectChanges();
+      state.paused.set(true);
+      fixture.detectChanges();
+      expect(state.radio()).toBeFalse();
+      state.paused.set(false);
+      state.radio.set(true);
+      fixture.detectChanges();
+      fixture.componentRef.setInput('view', null);
+      fixture.detectChanges();
+      expect(state.radio()).toBeFalse();
+    });
+
+    it('can play while paused for reduced motion', async () => {
+      motion.matches = true;
+      await create();
+      inSight();
+      button().click();
+      fixture.detectChanges();
+      expect(state.radio()).toBeTrue();
+      expect(play).toHaveBeenCalledTimes(1);
+    });
+
+    it('goes off when the music cannot load', async () => {
+      play.and.rejectWith(new Error('offline'));
+      await create();
+      state.radio.set(true);
+      fixture.detectChanges();
+      await new Promise((r) => setTimeout(r));
+      expect(state.radio()).toBeFalse();
+    });
   });
 });

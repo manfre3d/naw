@@ -11,6 +11,8 @@ export interface Surface {
 
 export interface SceneAssets {
   figure: Surface;
+  radio: Surface;
+  note: Surface;
   rome: Surface;
   cloud: Mesh;
   sign: TexImageSource;
@@ -33,6 +35,15 @@ export interface Frame {
   pointer: readonly [number, number];
   // How much the camera sways and follows the pointer.
   looseness: number;
+  // The radio's notes: 0 silent, 1 playing.
+  music: number;
+}
+
+// Where the radio is on the screen, -1..1, and half its height there.
+export interface RadioMark {
+  x: number;
+  y: number;
+  half: [number, number];
 }
 
 interface Layout {
@@ -46,7 +57,11 @@ interface Layout {
   dotsPerHeight: number;
 }
 
-const UNIT = { figure: 0, scaffold: 1, sign: 2, rome: 3 } as const;
+const UNIT = { figure: 0, scaffold: 1, sign: 2, rome: 3, radio: 4, note: 5 } as const;
+// On the beam beside the subject, in the seat's own space: the beam's top is at -0.185.
+const RADIO = { at: [0.45, -0.185 + 0.13, -0.12] as Vec3, scale: 0.13, turn: -0.35 };
+// They rise from the top of the radio one after the other, sway, and pop in and out.
+const NOTES = { count: 3, seconds: 3.2, rise: 0.42, scale: 0.045 };
 const GRID = 34;
 const ROME_TURN = -1.15;
 const CABLE_TOP: Vec3 = [0, 5.2, -0.2];
@@ -94,6 +109,8 @@ export class SceneRenderer {
   private readonly cable: Program;
 
   private readonly figure: Model;
+  private readonly radio: Model;
+  private readonly note: Model;
   private readonly rome: Model;
   private readonly cloud: Model;
   private scaffold: Model | null = null;
@@ -111,9 +128,13 @@ export class SceneRenderer {
     this.cable = new Program(gl, CABLE);
     this.empty = gl.createVertexArray()!;
     this.figure = uploadMesh(gl, assets.figure.mesh);
+    this.radio = uploadMesh(gl, assets.radio.mesh);
+    this.note = uploadMesh(gl, assets.note.mesh);
     this.rome = uploadMesh(gl, assets.rome.mesh);
     this.cloud = uploadMesh(gl, assets.cloud);
     uploadTexture(gl, UNIT.figure, assets.figure.texture);
+    uploadTexture(gl, UNIT.radio, assets.radio.texture);
+    uploadTexture(gl, UNIT.note, assets.note.texture);
     uploadTexture(gl, UNIT.rome, assets.rome.texture);
     uploadTexture(gl, UNIT.sign, assets.sign);
     for (const p of [this.sky, this.ground, this.houses, this.model, this.clouds, this.beam, this.sign, this.cable]) p.check();
@@ -125,7 +146,7 @@ export class SceneRenderer {
     uploadTexture(this.gl, UNIT.scaffold, texture);
   }
 
-  draw(frame: Frame): void {
+  draw(frame: Frame): RadioMark | null {
     const { gl } = this;
     const { width, height, time, night } = frame;
     const aspect = width / height;
@@ -187,11 +208,11 @@ export class SceneRenderer {
     this.clouds.set({ ...common, uTime: time, uPortrait: isPortrait(frame) ? 1 : 0 });
     this.drawInked(this.clouds, this.cloud, l.outline, l.clouds);
 
-    this.drawSeat(frame, common, l.outline);
+    return this.drawSeat(frame, common, l.outline, view);
   }
 
   // The subject and the beam swing together from the two cables.
-  private drawSeat({ time, kick, pointer }: Frame, common: Uniforms, outline: number): void {
+  private drawSeat({ time, kick, pointer, music }: Frame, common: Uniforms, outline: number, view: Mat4): RadioMark | null {
     const { gl } = this;
     const turn = Math.sin(time * 0.37) * 0.035 + pointer[0] * 0.05;
     const tilt = -0.085 + Math.sin(time * 0.52) * 0.016 + vertigo(kick) * 0.05;
@@ -202,6 +223,12 @@ export class SceneRenderer {
     this.model.set({ ...common, uFigure: 1, uHaze: 0, uModel: seat.map((v, i) => (i < 12 ? v * 0.63 : v)) });
     this.drawInked(this.model, this.figure, outline);
 
+    this.model.setTexture('uTexture', UNIT.radio);
+    this.model.set({ uFigure: 0, uModel: place(turn + RADIO.turn, RADIO.scale, transform(seat, RADIO.at), tilt) });
+    this.drawInked(this.model, this.radio, outline);
+    const [x, y, z] = RADIO.at;
+    if (music > 0) this.drawNotes(transform(seat, [x, y + RADIO.scale, z]), time, music, turn, outline);
+
     this.beam.use();
     this.beam.set({ ...common, uModel: seat });
     this.drawBare(gl.TRIANGLES, 36, 3);
@@ -211,6 +238,23 @@ export class SceneRenderer {
     for (const end of CABLE_ENDS) {
       this.cable.set({ ...common, uFrom: transform(seat, end), uTo: CABLE_TOP, uWidth: 0.003 });
       this.drawBare(gl.TRIANGLE_STRIP, 4);
+    }
+
+    const middle = project(view, transform(seat, RADIO.at));
+    const top = project(view, transform(seat, [x, y + RADIO.scale, z]));
+    return middle && top ? { x: middle[0], y: middle[1], half: [top[0] - middle[0], top[1] - middle[1]] } : null;
+  }
+
+  private drawNotes(from: Vec3, time: number, music: number, turn: number, outline: number): void {
+    this.model.setTexture('uTexture', UNIT.note);
+    for (let i = 0; i < NOTES.count; i++) {
+      const p = (time / NOTES.seconds + i / NOTES.count) % 1;
+      const pop = Math.min(1, p / 0.15, (1 - p) / 0.25);
+      const size = NOTES.scale * music * Math.sin((pop * Math.PI) / 2);
+      if (size <= 0) continue;
+      const at: Vec3 = [from[0] + (i - 1) * 0.035 + Math.sin(p * 5 + i * 2) * 0.05, from[1] + size + p * NOTES.rise, from[2]];
+      this.model.set({ uModel: place(turn + Math.sin(time * 2 + i) * 0.4, size, at, Math.sin(time * 3 + i * 2) * 0.25) });
+      this.drawInked(this.model, this.note, outline * 0.8);
     }
   }
 

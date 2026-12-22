@@ -38,11 +38,12 @@
         { "label": "Topic", "text": "AI agents" }
       ],
       "ctaProjects": "See the projects",
-      "sceneAlt": { "day": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome by day, his name behind him", "night": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome at night, his name behind him" },
+      "sceneAlt": { "day": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome by day, a radio beside him and his name behind him", "night": "Comic-style Manfredi Piraino sitting on a steel beam hung above Rome at night, a radio beside him and his name behind him" },
       "loadingLabel": "Loading scene",
       "loadingBytes": "{loaded} of {total} MB",
       "pauseLabel": "Pause animation",
-      "playLabel": "Play animation"
+      "playLabel": "Play animation",
+      "radio": { "on": "Turn the radio on", "off": "Turn the radio off" }
     },
     {
       "id": "projects",
