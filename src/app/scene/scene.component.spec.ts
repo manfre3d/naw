@@ -227,7 +227,7 @@ describe('SceneComponent', () => {
       expect(play).toHaveBeenCalledTimes(1);
       const audio = play.calls.mostRecent().object as HTMLAudioElement;
       expect(audio.loop).toBeTrue();
-      expect(audio.src).toContain('assets/music/night-in-venice.mp3');
+      expect(audio.src).toContain('assets/music/i-love-to-swing.mp3');
       expect(scene.update.calls.mostRecent().args[0].music).toBeTrue();
       expect(scene.kick).not.toHaveBeenCalled();
       expect(button().getAttribute('aria-label')).toBe('Turn the radio off');

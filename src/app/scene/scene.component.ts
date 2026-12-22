@@ -8,8 +8,8 @@ import { SceneLoading, SceneState, SceneView } from './scene-state.service';
 const TELL_AFTER_MS = 500;
 // The scene waits for the poster, but not for ever: a request that never ends must not stop it.
 const POSTER_WAIT_MS = 10000;
-// Kevin MacLeod's, under CC BY 4.0 (Credits in the terms). Asked for only when the radio is turned on.
-const MUSIC = 'assets/music/night-in-venice.mp3';
+// Sascha Ende's, under CC BY 4.0 (Credits in the terms). Asked for only when the radio is turned on.
+const MUSIC = 'assets/music/i-love-to-swing.mp3';
 
 // The comic scene behind every topic: the subject on a steel beam hung above Rome.
 // A poster paints first; the WebGL scene takes over once it has drawn a frame,
