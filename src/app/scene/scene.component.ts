@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, computed, effect, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { HeroSection } from '../models/descriptor.model';
-import type { SceneHandle, SceneInput } from './engine/scene-engine';
+import type { RadioBox, SceneHandle, SceneInput } from './engine/scene-engine';
 import { LOAD_SCENE_ENGINE } from './scene-engine.token';
 import { SceneLoading, SceneState, SceneView } from './scene-state.service';
 
@@ -8,6 +8,8 @@ import { SceneLoading, SceneState, SceneView } from './scene-state.service';
 const TELL_AFTER_MS = 500;
 // The scene waits for the poster, but not for ever: a request that never ends must not stop it.
 const POSTER_WAIT_MS = 10000;
+// Kevin MacLeod's, under CC BY 4.0 (Credits in the terms). Asked for only when the radio is turned on.
+const MUSIC = 'assets/music/night-in-venice.mp3';
 
 // The comic scene behind every topic: the subject on a steel beam hung above Rome.
 // A poster paints first; the WebGL scene takes over once it has drawn a frame,
@@ -38,12 +40,17 @@ export class SceneComponent {
   protected readonly portraitQuery = '(max-aspect-ratio: 85/100), (max-width: 640px)';
   protected readonly widePoster = computed(() => `assets/scene/${this.poster()}-${this.time()}-wide.webp`);
   protected readonly tallPoster = computed(() => `assets/scene/${this.poster()}-${this.time()}-tall.webp`);
+  // The button lies over the radio, wherever the scene draws it.
+  protected readonly radioInSight = signal(false);
+  protected readonly radioLabel = computed(() => (this.state.radio() ? this.hero().radio.off : this.hero().radio.on));
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly zone = inject(NgZone);
   private readonly loadEngine = inject(LOAD_SCENE_ENGINE);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly posterImage = viewChild.required<ElementRef<HTMLImageElement>>('poster');
+  private readonly radioButton = viewChild.required<ElementRef<HTMLButtonElement>>('radio');
+  private music: HTMLAudioElement | null = null;
   private readonly leaving = new AbortController();
   private readonly reduced = signal(false);
   private readonly scene = signal<SceneHandle | null>(null);
@@ -53,12 +60,21 @@ export class SceneComponent {
     paused: this.state.paused() || !this.view(),
     covered: !this.view(),
     reduced: this.reduced(),
+    music: this.state.radio(),
   }));
 
   constructor() {
     effect(() => {
       const input = this.sceneInput();
       this.zone.runOutsideAngular(() => this.scene()?.update(input));
+    });
+    // Pausing and leaving Profile turn the radio off; it stays off until pressed again.
+    effect(() => {
+      if (this.state.paused() || this.view() !== 'home') untracked(() => this.state.radio.set(false));
+    });
+    effect(() => {
+      const on = this.state.radio();
+      untracked(() => (on ? this.play() : this.music?.pause()));
     });
     afterNextRender(() => {
       this.followMotionPreference();
@@ -68,7 +84,29 @@ export class SceneComponent {
     inject(DestroyRef).onDestroy(() => {
       this.leaving.abort();
       this.close();
+      this.state.radio.set(false);
+      this.music?.pause();
     });
+  }
+
+  protected toggleRadio(event: Event): void {
+    // Not the scene's click: the camera stays still.
+    event.stopPropagation();
+    this.state.radio.update((on) => !on);
+  }
+
+  private play(): void {
+    this.music ??= Object.assign(new Audio(MUSIC), { loop: true });
+    this.music.play().catch(() => this.state.radio.set(false));
+  }
+
+  private placeRadio(box: RadioBox | null): void {
+    this.radioInSight.set(box !== null);
+    if (!box) return;
+    const { style } = this.radioButton().nativeElement;
+    style.translate = `${box.x.toFixed(1)}px ${box.y.toFixed(1)}px`;
+    style.width = `${box.width.toFixed(1)}px`;
+    style.height = `${box.height.toFixed(1)}px`;
   }
 
   private followMotionPreference(): void {
@@ -103,6 +141,7 @@ export class SceneComponent {
           if (this.state.loading() !== null) this.state.loading.set(received);
         },
         onLost: () => this.close(),
+        onRadio: (box) => this.placeRadio(box),
       });
       if (signal.aborted) return scene.destroy();
       this.scene.set(scene);
@@ -139,5 +178,6 @@ export class SceneComponent {
     this.scene()?.destroy();
     this.scene.set(null);
     this.state.live.set(false);
+    this.radioInSight.set(false);
   }
 }

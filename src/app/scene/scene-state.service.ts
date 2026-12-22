@@ -22,4 +22,7 @@ export class SceneState {
   readonly live = signal(false);
   // While the scene loads and the wait is long enough to tell: how far it is. Null otherwise.
   readonly loading = signal<SceneLoading | null>(null);
+  // The radio beside the subject is playing. Off at every start, and whenever the scene
+  // is paused or covered.
+  readonly radio = signal(false);
 }

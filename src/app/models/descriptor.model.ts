@@ -31,6 +31,7 @@ export interface HeroSection {
   loadingBytes: string;  // "{loaded} MB su {total} MB", in the caption
   pauseLabel: string;
   playLabel: string;
+  radio: { on: string; off: string };  // the radio beside the subject: what pressing it does
 }
 
 export interface TimeLabels {
