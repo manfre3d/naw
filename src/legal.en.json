@@ -111,13 +111,13 @@
         "heading": "Credits",
         "paragraphs": [
           "The 3D scene and the images made from it start from models generated with Meshy's artificial intelligence and then reworked. The character is a comic version of me, not a photograph.",
-          "The radio plays \"Night in Venice\" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.",
+          "The radio plays \"I Love To Swing\" by Sascha Ende (ende.app), licensed under Creative Commons: By Attribution 4.0.",
           "The Bangers and Albert Sans fonts are licensed under the SIL Open Font License 1.1. The site uses Angular and other open source libraries: their licence texts are in the file below."
         ],
         "links": [
           { "label": "Font and library licences", "href": "3rdpartylicenses.txt" },
           { "label": "meshy.ai", "href": "https://www.meshy.ai" },
-          { "label": "incompetech.com", "href": "https://incompetech.com" },
+          { "label": "ende.app", "href": "https://ende.app/en/song/12333-i-love-to-swing" },
           { "label": "CC BY 4.0 licence", "href": "https://creativecommons.org/licenses/by/4.0/" }
         ]
       },
