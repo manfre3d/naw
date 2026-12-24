@@ -14,8 +14,8 @@ const MEASURE = `(() => {
   const root = document.documentElement;
   const texts = [...panel.querySelectorAll('p, h2, h3, h4, button, a, li, span, small')].filter((e) =>
     e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
-    // The role of an employer's band leaves on purpose when it does not fit.
-    !e.closest('.visually-hidden, .job-role') && e.textContent.trim());
+    // The note of an employer's band leaves on purpose when it does not fit.
+    !e.closest('.visually-hidden, .job-note') && e.textContent.trim());
   const cut = texts.filter((e) => {
     const range = document.createRange();
     range.selectNodeContents(e);

@@ -13,7 +13,7 @@
         <h3 class="job-head" [id]="jobId">
           <span class="job-label">
             <span class="caption">{{ job.period }}</span>{{ ' ' }}
-            <span class="job-who"><span class="job-company">{{ job.company }}</span>{{ ' ' }}<span class="job-role">{{ job.role }}</span></span>
+            <span class="job-who"><span class="job-company">{{ job.company }}</span>@if (job.note) {{{ ' ' }}<span class="job-note">{{ job.note }}</span>}</span>
           </span>
         </h3>
         <div class="clients">
@@ -27,12 +27,9 @@
                   <img class="art" [src]="e.art" alt="" width="600" height="600" loading="lazy" decoding="async" />
                   <h4 class="name">
                     <!-- One client is always open: its button has nothing left to do. -->
-                    <button type="button" class="toggle" [class.has-short]="shown && e.shortName" [id]="'client-toggle-' + e.slug" (click)="open(e.slug)"
+                    <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="open(e.slug)"
                       [attr.aria-expanded]="shown" [attr.aria-disabled]="shown ? 'true' : null" [attr.aria-controls]="detailId">
                       <span class="toggle-client">{{ shown ? e.client : (e.shortName ?? e.client) }}</span>{{ ' ' }}
-                      @if (shown && e.shortName) {
-                        <span class="toggle-short" aria-hidden="true">{{ e.shortName }}</span>
-                      }
                       <span class="toggle-sector">{{ e.sector }}</span>
                     </button>
                   </h4>
@@ -40,8 +37,6 @@
                 <!-- No box of its own: a hidden="until-found" one keeps it -->
                 <article class="detail" [id]="detailId" [attr.aria-labelledby]="'client-toggle-' + e.slug"
                   [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">
-                  <!-- In a column the story is under all the clients: it says whose it is, and shows the art large. -->
-                  <p class="detail-client" aria-hidden="true">{{ e.client }}</p>
                   <p class="detail-headline">{{ e.headline }}</p>
                   <p class="detail-desc">{{ e.description }}</p>
                   @if (e.result; as result) {
@@ -54,7 +49,6 @@
                       }
                     </ul>
                   }
-                  <img class="detail-art" [src]="e.art" alt="" width="600" height="600" loading="lazy" decoding="async" />
                 </article>
               </div>
             </div>

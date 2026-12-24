@@ -99,7 +99,7 @@ export interface ExperienceProject {
 
 export interface ExperienceElement {
   company: string;
-  role: string;
+  note?: string;  // beside the name: who the work was for. The role is in the lead, once
   period: string;
   projects: ExperienceProject[];
 }

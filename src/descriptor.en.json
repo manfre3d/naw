@@ -106,13 +106,12 @@
       "type": "EXPERIENCE",
       "style": "SECTION",
       "title": "Experience",
-      "lead": "Enterprise consulting for telecommunications, aerospace, banking, insurance and industry.",
+      "lead": "Full Stack Software Engineer for telecoms, aerospace, banking, insurance and industry.",
       "navLabel": "Clients",
       "stackLabel": "Stack",
       "elements": [
         {
           "company": "Reply Group",
-          "role": "Full Stack Software Engineer, consultant",
           "period": "2026 – now",
           "projects": [
             {
@@ -135,7 +134,7 @@
         },
         {
           "company": "Bit S.p.A.",
-          "role": "Full Stack Software Engineer, consultant for Blue Reply",
+          "note": "for Blue Reply",
           "period": "2022 – 2025",
           "projects": [
             {
