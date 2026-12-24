@@ -1,0 +1,21 @@
+<header class="bar">
+  <a [href]="lang.link('')" class="chip">Manfredi Piraino</a>
+  <app-site-controls />
+</header>
+
+<main id="main-content" class="stop" tabindex="-1">
+  <div class="sheet panel">
+    <img class="figure" src="assets/scene/seated.webp" [alt]="text().figure" width="446" height="910" />
+    <h1 class="section-title title">{{ text().title }}</h1>
+    <p class="lead">{{ text().lead }}</p>
+    <a [href]="lang.link('')" class="btn-primary">{{ text().home }}</a>
+    <nav class="topics" aria-labelledby="topics-label">
+      <p id="topics-label" class="topics-label">{{ text().topics }}</p>
+      <ul class="topics-list" role="list">
+        @for (topic of topics(); track topic.link) {
+          <li><a [href]="lang.link(topic.link)" class="btn-outline">{{ topic.description }}</a></li>
+        }
+      </ul>
+    </nav>
+  </div>
+</main>

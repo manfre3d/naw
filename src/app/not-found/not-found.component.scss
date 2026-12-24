@@ -1,0 +1,106 @@
+@use '../stage/layout' as *;
+
+// The sky of the home page, its sun behind the subject.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--bar-inset) var(--stage-x);
+}
+
+.stop {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  // The sun stays behind the panel and over the sky.
+  isolation: isolate;
+  padding: 0 var(--stage-x) var(--space-5);
+}
+
+// An empty panel with the subject on its edge. The seat is at 55% of the image's height: what
+// is above it stands over the panel, the legs hang inside with the text beside them.
+.panel {
+  --figure-h: clamp(10rem, 40svh, 30rem);
+  --figure-w: calc(var(--figure-h) * 446 / 910);
+  position: relative;
+  width: min(100%, 60rem);
+  margin-top: calc(var(--figure-h) * 0.55);
+  padding: var(--space-5) var(--space-6);
+
+  @media #{$stacked} {
+    --figure-h: clamp(13rem, 30svh, 24rem);
+    padding: var(--space-4);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: calc(var(--space-6) + var(--figure-w) / 2);
+    bottom: 100%;
+    width: calc(var(--figure-h) * 0.8);
+    aspect-ratio: 1;
+    translate: 50% 45%;
+    border: var(--line) solid var(--color-ink);
+    border-radius: 50%;
+    background-color: var(--color-sun);
+  }
+}
+
+.figure {
+  position: absolute;
+  top: calc(var(--figure-h) * -0.55);
+  right: var(--space-6);
+  width: var(--figure-w);
+  height: var(--figure-h);
+
+  @media #{$stacked} { right: var(--space-3); }
+}
+
+.title,
+.lead { margin-right: calc(var(--figure-w) + var(--space-5)); }
+
+.title {
+  margin-bottom: var(--space-3);
+  font-size: clamp(2.25rem, min(5vw, 7.5svh), 4.5rem);
+
+  // As tall as the legs: what follows has the panel's whole width.
+  @media #{$stacked} {
+    min-height: calc(var(--figure-h) * 0.45 - var(--space-4));
+    font-size: clamp(1.875rem, 9vw, 3.5rem);
+  }
+}
+
+.lead {
+  max-width: 34rem;
+  margin-bottom: var(--space-5);
+  font-size: var(--text-md);
+
+  @media #{$stacked} {
+    margin-right: 0;
+    font-size: var(--text-base);
+  }
+}
+
+.topics { margin-top: var(--space-5); }
+
+.topics-label { margin-bottom: var(--space-2); }
+
+.topics-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

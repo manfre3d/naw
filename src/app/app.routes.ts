@@ -7,6 +7,12 @@ const legal = (doc: string): Route => ({
   data: { page: doc },
 });
 
+const notFound = (path: string): Route => ({
+  path,
+  loadComponent: () => import('./not-found/not-found.component').then(m => m.NotFoundComponent),
+  data: { page: 'not-found' },
+});
+
 const pages: Routes = [
   { path: '', pathMatch: 'full', component: HomeComponent, data: { page: 'home' } },
   legal('privacy'),
@@ -17,6 +23,9 @@ const pages: Routes = [
 export const routes: Routes = [
   ...pages,
   ...pages.map((page) => ({ ...page, path: ['it', page.path].filter(Boolean).join('/') })),
+  // The first is prerendered, and is the file every unknown address gets.
+  notFound('404'),
+  notFound('**'),
 ];
 
 // The same page in the other language keeps its component: the scene does not start again.
