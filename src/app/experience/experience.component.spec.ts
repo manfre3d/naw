@@ -35,6 +35,7 @@ describe('ExperienceComponent', () => {
   let fixture: ComponentFixture<ExperienceComponent>;
   let el: HTMLElement;
   let nav: StageNav;
+  let turns: [Turn, boolean][];
 
   const text = (n: Element) => n.textContent!.replace(/\s+/g, ' ').trim();
   const details = () => Array.from(el.querySelectorAll<HTMLElement>('.detail'));
@@ -49,9 +50,10 @@ describe('ExperienceComponent', () => {
   };
 
   beforeEach(async () => {
+    turns = [];
     await TestBed.configureTestingModule({
       imports: [ExperienceComponent],
-      providers: [StageNav, { provide: PageTurn, useValue: { run: (_: Turn, change: () => void) => change() } }]
+      providers: [StageNav, { provide: PageTurn, useValue: { run: (turn: Turn, change: () => void, back = false) => { turns.push([turn, back]); change(); } } }]
     })
     .compileComponents();
 
@@ -95,18 +97,26 @@ describe('ExperienceComponent', () => {
     expect(visible()[0].querySelector('.detail-result')).toBeNull();
   });
 
-  it('brings into view the client the address names, where the panels are in a column', () => {
+  it('brings into view the story the address names, where it is under the clients', () => {
     const scroll = spyOn(Element.prototype, 'scrollIntoView');
     show('#experience');
     expect(scroll).not.toHaveBeenCalled();
     const strip = el.querySelector<HTMLElement>('.strip')!;
-    strip.style.flexDirection = 'row';
+    strip.style.display = 'flex';
     show('#experience/bper-banca');
     expect(scroll).not.toHaveBeenCalled();
-    strip.style.flexDirection = 'column';
+    strip.style.display = 'grid';
     show('#experience/faber');
     expect(scroll).toHaveBeenCalledOnceWith({ block: 'nearest', behavior: 'instant' });
-    expect(scroll.calls.mostRecent().object as unknown as Element).toBe(details()[2].parentElement!);
+    expect(scroll.calls.mostRecent().object as unknown as Element).toBe(details()[2]);
+  });
+
+  it('names the open client over its story, in full, for who sees it far from its panel', () => {
+    show('#experience/bper-banca');
+    const name = visible()[0].querySelector('.detail-client')!;
+    expect(text(name)).toBe('BPER Banca');
+    expect(name.getAttribute('aria-hidden')).toBe('true');
+    expect(text(toggles()[1].querySelector('.toggle-short')!)).toBe('BPER');
   });
 
   it('falls back to the latest for an unknown client or another topic', () => {
@@ -153,6 +163,20 @@ describe('ExperienceComponent', () => {
       expect(visible().map(clientOf)).toEqual(['Faber']);
       expect(nav.item()).toBe('faber');
       expect(replaceState).toHaveBeenCalledWith(history.state, '', `${location.pathname}${location.search}#experience/faber`);
+    });
+
+    it('slides the panels in a strip, and swaps the story alone under the clients', () => {
+      const strip = el.querySelector<HTMLElement>('.strip')!;
+      const press = (i: number) => {
+        toggles()[i].click();
+        fixture.detectChanges();
+      };
+      strip.style.display = 'flex';
+      press(1);
+      strip.style.display = 'grid';
+      press(2);
+      press(0);
+      expect(turns).toEqual([['client', false], ['item', false], ['item', true]]);
     });
 
     it('opens the client a deep link names', () => {
