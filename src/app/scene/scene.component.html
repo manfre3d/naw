@@ -3,4 +3,9 @@
   <img #poster class="scene-poster" [src]="widePoster()" [alt]="alt()" width="1600" height="900" fetchpriority="high" />
 </picture>
 <canvas #canvas class="scene-canvas" [class.is-live]="state.live()" aria-hidden="true"></canvas>
-<button #radio type="button" class="scene-radio" [hidden]="!radioInSight()" [attr.aria-label]="radioLabel()" (click)="toggleRadio($event)"></button>
+<button #radio type="button" class="scene-radio" [hidden]="!radioInSight()" [attr.aria-label]="radioLabel()" (click)="toggleRadio($event)"
+  (pointerenter)="hintRadio($event, true)" (pointerleave)="hintRadio($event, false)">
+  @if (state.radio()) {
+    <span class="radio-note">{{ radioLabel() }}</span>
+  }
+</button>

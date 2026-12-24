@@ -35,7 +35,7 @@ export interface Frame {
   pointer: readonly [number, number];
   // How much the camera sways and follows the pointer.
   looseness: number;
-  // The radio's notes: 0 silent, 1 playing.
+  // The size of the radio's notes: 0 silent, 1 playing.
   music: number;
 }
 

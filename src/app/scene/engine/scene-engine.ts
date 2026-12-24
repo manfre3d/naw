@@ -13,8 +13,8 @@ export interface SceneInput {
   covered: boolean;
   // prefers-reduced-motion: changes of view and time are instant, nothing follows the pointer.
   reduced: boolean;
-  // The radio plays: notes rise from it.
-  music: boolean;
+  // The notes that rise from the radio: 0 none, 1 at full size, as when it plays.
+  music: number;
 }
 
 // The radio on the page, in CSS pixels from the canvas's corner.
@@ -249,7 +249,7 @@ class SceneEngine implements SceneHandle {
       this.pointer = [ease(this.pointer[0], this.pointed[0], 5.7, 0.001), ease(this.pointer[1], this.pointed[1], 5.7, 0.001)];
     }
     this.night = ease(this.night, night ? 1 : 0, 4, 0.004);
-    this.music = ease(this.music, this.input.music ? 1 : 0, 3, 0.004);
+    this.music = ease(this.music, this.input.music, 3, 0.004);
     const sign = view === 'home' ? 1 : 0;
     const goal = framing(view, viewport);
     if (this.camera && this.portrait === portrait) {

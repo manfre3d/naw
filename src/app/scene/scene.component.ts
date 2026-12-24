@@ -8,6 +8,8 @@ import { SceneLoading, SceneState, SceneView } from './scene-state.service';
 const TELL_AFTER_MS = 500;
 // The scene waits for the poster, but not for ever: a request that never ends must not stop it.
 const POSTER_WAIT_MS = 10000;
+// The size of the notes under the mouse, against those of the music.
+const HINT = 0.6;
 // Sascha Ende's, under CC BY 4.0 (Credits in the terms). Asked for only when the radio is turned on.
 const MUSIC = 'assets/music/i-love-to-swing.mp3';
 
@@ -42,6 +44,8 @@ export class SceneComponent {
   protected readonly tallPoster = computed(() => `assets/scene/${this.poster()}-${this.time()}-tall.webp`);
   // The button lies over the radio, wherever the scene draws it.
   protected readonly radioInSight = signal(false);
+  // The mouse is on it: it shows that it can play, and leaves the rest to find out.
+  private readonly radioHinted = signal(false);
   protected readonly radioLabel = computed(() => (this.state.radio() ? this.hero().radio.off : this.hero().radio.on));
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -62,7 +66,7 @@ export class SceneComponent {
     paused: this.state.paused() || !this.view(),
     covered: !this.view(),
     reduced: this.reduced(),
-    music: this.state.radio(),
+    music: this.state.radio() ? 1 : this.radioHinted() ? HINT : 0,
   }));
 
   constructor() {
@@ -104,6 +108,11 @@ export class SceneComponent {
     this.state.radio.update((on) => !on);
   }
 
+  // A finger has no hover: it would leave the notes behind.
+  protected hintRadio({ pointerType }: PointerEvent, on: boolean): void {
+    this.radioHinted.set(on && pointerType !== 'touch');
+  }
+
   private play(): void {
     this.music ??= Object.assign(new Audio(MUSIC), { loop: true });
     this.music.play().catch(() => this.state.radio.set(false));
@@ -111,7 +120,8 @@ export class SceneComponent {
 
   private placeRadio(box: RadioBox | null): void {
     this.radioInSight.set(box !== null);
-    if (!box) return;
+    // A button that goes away tells of no pointer leaving it.
+    if (!box) return this.radioHinted.set(false);
     const { style } = this.radioButton().nativeElement;
     style.translate = `${box.x.toFixed(1)}px ${box.y.toFixed(1)}px`;
     style.width = `${box.width.toFixed(1)}px`;

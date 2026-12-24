@@ -34,7 +34,7 @@
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 
-// Drawn by the scene: the button is only where to press. The scene sets its place and size.
+// Drawn by the scene: the button is only where to press, until it plays. The scene sets its place and size.
 .scene-radio {
   position: absolute;
   top: 0;
@@ -45,4 +45,27 @@
   cursor: pointer;
 
   &[hidden] { display: none; }
+}
+
+// While it plays: how to stop it, on the beam under the radio.
+.radio-note {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  translate: -50%;
+  padding: 0.25rem 0.625rem;
+  border: var(--line-thin) solid var(--color-ink);
+  background-color: var(--color-paper);
+  box-shadow: var(--shadow-press);
+  font-size: var(--text-base);
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--color-text);
+
+  // The radio is near the edge of the screen: the label grows away from it.
+  @media #{$stacked} {
+    right: -1rem;
+    left: auto;
+    translate: none;
+  }
 }
