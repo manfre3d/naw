@@ -167,12 +167,12 @@ describe('SceneComponent', () => {
     motion.matches = true;
     await create();
     expect(state.paused()).toBeTrue();
-    expect(options().input).toEqual({ view: 'home', night: false, paused: true, covered: false, reduced: true, music: false });
+    expect(options().input).toEqual({ view: 'home', night: false, paused: true, covered: false, reduced: true, music: 0 });
     motion.matches = false;
     motion.change();
     fixture.detectChanges();
     expect(state.paused()).toBeFalse();
-    expect(scene.update.calls.mostRecent().args[0]).toEqual({ view: 'home', night: false, paused: false, covered: false, reduced: false, music: false });
+    expect(scene.update.calls.mostRecent().args[0]).toEqual({ view: 'home', night: false, paused: false, covered: false, reduced: false, music: 0 });
   });
 
   it('passes on the topic, the pointer and a click on the scene', async () => {
@@ -196,7 +196,7 @@ describe('SceneComponent', () => {
       return scene.update.calls.mostRecent().args[0];
     };
     show('contacts');
-    expect(show(null)).toEqual({ view: 'contacts', night: false, paused: true, covered: true, reduced: false, music: false });
+    expect(show(null)).toEqual({ view: 'contacts', night: false, paused: true, covered: true, reduced: false, music: 0 });
     expect(show('home').paused).toBeFalse();
     expect(state.paused()).toBeFalse();
   });
@@ -247,13 +247,47 @@ describe('SceneComponent', () => {
       const audio = play.calls.mostRecent().object as HTMLAudioElement;
       expect(audio.loop).toBeTrue();
       expect(audio.src).toContain('assets/music/i-love-to-swing.mp3');
-      expect(scene.update.calls.mostRecent().args[0].music).toBeTrue();
+      expect(scene.update.calls.mostRecent().args[0].music).toBe(1);
       expect(scene.kick).not.toHaveBeenCalled();
       expect(button().getAttribute('aria-label')).toBe('Turn the radio off');
       button().click();
       fixture.detectChanges();
       expect(state.radio()).toBeFalse();
       expect(pause).toHaveBeenCalled();
+    });
+
+    it('lets small notes out under the mouse, not under a finger', async () => {
+      await create();
+      inSight();
+      const music = () => scene.update.calls.mostRecent().args[0].music;
+      const pointer = (type: string, pointerType: string) => {
+        button().dispatchEvent(new PointerEvent(type, { pointerType }));
+        fixture.detectChanges();
+      };
+      pointer('pointerenter', 'touch');
+      expect(music()).toBe(0);
+      pointer('pointerenter', 'mouse');
+      expect(music()).toBeGreaterThan(0);
+      expect(music()).toBeLessThan(1);
+      expect(play).not.toHaveBeenCalled();
+      pointer('pointerleave', 'mouse');
+      expect(music()).toBe(0);
+      pointer('pointerenter', 'mouse');
+      options().onRadio(null);
+      fixture.detectChanges();
+      expect(music()).toBe(0);
+    });
+
+    it('says how to turn it off, only while it plays', async () => {
+      await create();
+      inSight();
+      expect(button().textContent!.trim()).toBe('');
+      button().click();
+      fixture.detectChanges();
+      expect(button().textContent!.trim()).toBe('Turn the radio off');
+      button().click();
+      fixture.detectChanges();
+      expect(button().textContent!.trim()).toBe('');
     });
 
     it('goes off with the pause and with a change of page', async () => {
