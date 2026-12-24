@@ -57,9 +57,9 @@
       "stackLabel": "Stack",
       "elements": [
         {
-          "img": "assets/double_o_agent_en.jpg",
-          "imgWidth": 1100,
-          "imgHeight": 691,
+          "img": "assets/double_o_agent_en.webp",
+          "imgWidth": 1664,
+          "imgHeight": 1020,
           "name": "Double-O Agent",
           "tagline": "Hunting duplicate invoices",
           "case": "In small businesses, invoices arrive twice and their details stay locked in PDFs.",

@@ -60,9 +60,9 @@
       "stackLabel": "Stack",
       "elements": [
         {
-          "img": "assets/double_o_agent_it.jpg",
-          "imgWidth": 1100,
-          "imgHeight": 672,
+          "img": "assets/double_o_agent_it.webp",
+          "imgWidth": 1664,
+          "imgHeight": 1020,
           "name": "Double-O Agent",
           "tagline": "Caccia alle fatture doppie",
           "case": "Nelle piccole imprese le fatture arrivano doppie e i dati restano chiusi nei PDF.",
