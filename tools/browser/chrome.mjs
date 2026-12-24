@@ -110,9 +110,10 @@ export async function launch() {
       await loaded;
     },
     // Waits for the live scene, which the bars' controls depend on; false when it does not come.
+    // On a page that covers the scene there is nothing to wait for: it starts only in sight.
     live: async (ms = 8000) => {
       for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) {
-        if (await evaluate(`!!document.querySelector('.scene-canvas.is-live')`)) return true;
+        if (await evaluate(`!!document.querySelector('.scene-canvas.is-live, .panel.is-active:not(.is-over-scene)')`)) return true;
       }
       return false;
     },
