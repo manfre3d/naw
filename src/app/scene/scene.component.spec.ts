@@ -3,7 +3,7 @@ import type { SceneHandle, SceneOptions } from './engine/scene-engine';
 import { HERO } from './hero.fixture';
 import { LOAD_SCENE_ENGINE } from './scene-engine.token';
 import { SceneComponent } from './scene.component';
-import { SceneState } from './scene-state.service';
+import { SceneState, type SceneView } from './scene-state.service';
 
 describe('SceneComponent', () => {
   let fixture: ComponentFixture<SceneComponent>;
@@ -16,13 +16,19 @@ describe('SceneComponent', () => {
 
   const options = () => startScene.calls.mostRecent().args[1] as SceneOptions;
 
-  async function create(): Promise<void> {
-    fixture = TestBed.createComponent(SceneComponent);
-    fixture.componentRef.setInput('hero', HERO);
-    fixture.componentRef.setInput('view', 'home');
+  // The scene starts on the change detection after the first render.
+  async function settle(): Promise<void> {
     fixture.detectChanges();
     await new Promise((r) => setTimeout(r));
     fixture.detectChanges();
+  }
+
+  async function create(view: SceneView | null = 'home'): Promise<void> {
+    fixture = TestBed.createComponent(SceneComponent);
+    fixture.componentRef.setInput('hero', HERO);
+    fixture.componentRef.setInput('view', view);
+    fixture.detectChanges();
+    await settle();
     el = fixture.nativeElement;
   }
 
@@ -101,6 +107,19 @@ describe('SceneComponent', () => {
     decode.and.rejectWith(new DOMException('broken', 'EncodingError'));
     await create();
     expect(startScene).toHaveBeenCalledTimes(1);
+  });
+
+  it('downloads nothing while a page covers it, and starts once, on the view it opens to', async () => {
+    await create(null);
+    expect(startScene).not.toHaveBeenCalled();
+    expect(state.live()).toBeFalse();
+    for (const view of ['contacts', null, 'home']) {
+      fixture.componentRef.setInput('view', view);
+      await settle();
+      expect(startScene).toHaveBeenCalledTimes(1);
+    }
+    expect(startScene.calls.first().args[1].input.view).toBe('contacts');
+    expect(state.live()).toBeTrue();
   });
 
   it('stops telling when the scene fails or leaves', async () => {

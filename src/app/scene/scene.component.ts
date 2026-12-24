@@ -53,6 +53,8 @@ export class SceneComponent {
   private music: HTMLAudioElement | null = null;
   private readonly leaving = new AbortController();
   private readonly reduced = signal(false);
+  // Rendered in the browser, for a visitor who does not save data.
+  private readonly ready = signal(false);
   private readonly scene = signal<SceneHandle | null>(null);
   private readonly sceneInput = computed<SceneInput>(() => ({
     view: this.framed(),
@@ -79,7 +81,14 @@ export class SceneComponent {
     afterNextRender(() => {
       this.followMotionPreference();
       const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-      if (!connection?.saveData) this.zone.runOutsideAngular(() => this.start());
+      if (!connection?.saveData) this.ready.set(true);
+    });
+    // Its files are megabytes: who opens a page that covers the scene does not download them.
+    // Not in afterNextRender: there the view is still the prerendered one, not the address's.
+    const starting = effect(() => {
+      if (!this.ready() || !this.view()) return;
+      starting.destroy();
+      untracked(() => this.zone.runOutsideAngular(() => this.start()));
     });
     inject(DestroyRef).onDestroy(() => {
       this.leaving.abort();
