@@ -14,8 +14,13 @@ p { margin: 0; }
   background-color: var(--color-ground);
 }
 
-// The panels of one strip, cut by parallel slanted gutters: side by side when
-// spread, one under the other in a column. An ink shape with a paper one inside it
+// The longest title, clear of the controls beside it on the smallest phones.
+.page-head .section-title.section-title {
+  @media (max-width: 340px) { font-size: 2rem; }
+}
+
+// The panels of one strip, cut by parallel slanted gutters. In a column: the
+// stops of one line, the open one unfolded in its place. An ink shape with a paper one inside it
 // draws the outline, which a border cannot do on a slant.
 .strip {
   --slant: var(--strip-slant);
@@ -32,22 +37,14 @@ p { margin: 0; }
 
   // How far the text of a panel starts from its side, and the open panel's art.
   --inset: clamp(0.625rem, 1.2vw, 1.75rem);
-  --art: clamp(28%, min(80svh - 20rem, 40vw - 17rem), 42%);
-  --closed: 8.25rem;
+  --art: clamp(28%, min(80svh - 20rem, 43vw - 24.5rem), 42%);
+  --closed: max(8.25rem, 7.25 * var(--body));
 
   @media (max-width: 1240px) {
     --art: calc(18% + 0.1 * (100vw - 1000px));
     --closed: clamp(7rem, 7rem + (100vw - 1100px) / 8, 7.625rem);
     --inset: 0.625rem;
     --band: calc(3.1 * var(--band-type) + 2 * var(--line));
-  }
-
-  @media #{$strip} {
-    --body: 1.0625rem;
-    --band-type: 1rem;
-    flex: none;
-    flex-direction: column;
-    gap: var(--space-4);
   }
 }
 
@@ -70,12 +67,6 @@ p { margin: 0; }
     min-width: max(var(--n) * (var(--slant) + var(--closed)) + (var(--n) - 1) * var(--overlap), var(--label, 0px));
   }
   @media #{$spread} and (min-width: 1240.02px) { --label: calc(13.5 * var(--band-type) + var(--slant)); }
-
-  @media #{$strip} {
-    flex: none;
-
-    & + & { margin-left: 0; }
-  }
 }
 
 .job-head {
@@ -89,13 +80,6 @@ p { margin: 0; }
   // Its panels lean: the band starts where the first one does.
   .job + .job > & { margin-left: var(--slant); }
 
-  @media #{$strip} {
-    height: auto;
-    margin-bottom: 0.375rem;
-
-    .job + .job > & { margin-left: 0; }
-  }
-
   :host-context([data-turn='client']) & {
     view-transition-name: var(--turn-name);
     view-transition-class: band;
@@ -107,8 +91,6 @@ p { margin: 0; }
   height: 100%;
   background-color: var(--color-paper);
   white-space: nowrap;
-
-  @media #{$strip} { flex-wrap: wrap; }
 
   .caption {
     display: grid;
@@ -136,7 +118,7 @@ p { margin: 0; }
   }
 }
 
-// Name and role fill the row: a role with no room wraps out of sight, whole.
+// Name and note fill the row: a note with no room wraps out of sight, whole.
 .job-who {
   display: flex;
   flex: 1;
@@ -151,50 +133,27 @@ p { margin: 0; }
     height: 100%;
     padding-left: 0.5em;
   }
-
-  @media #{$strip} {
-    display: contents;
-
-    > * {
-      height: auto;
-      padding: 0.25rem 0.75em;
-    }
-  }
 }
 
-.job-company {
-  @media #{$strip} { flex: 1; }
-}
-
-.job-role {
+.job-note {
   font-weight: 500;
-
-  @media #{$strip} {
-    flex: 1 1 100%;
-    white-space: normal;
-  }
 }
 
 .clients {
   display: flex;
   flex: 1;
-
-  @media #{$strip} {
-    flex: none;
-    flex-direction: column;
-  }
 }
 
 .client {
   --cut: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  // Where the open panel's text starts, clear of a slanted side.
+  --start: 2.5rem;
   position: relative;
   flex: 1 1 0;
   min-width: 0;
   padding: var(--line);
   background-color: var(--color-ink);
   clip-path: var(--cut);
-  // Scrolled into view clear of the bars.
-  scroll-margin-block: calc(var(--page-top) + var(--space-2)) calc(var(--tabbar-h) + var(--space-4));
 
   // Cut out of the page only while one opens and another closes (styles.scss).
   :host-context([data-turn='client']) & {
@@ -209,7 +168,10 @@ p { margin: 0; }
   }
 
   & + & { margin-left: var(--overlap); }
-  &.is-first { --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+  &.is-first {
+    --start: 1.75rem;
+    --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
   &.is-last { --cut: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
 
   // Room for the dates and the longest word of a closed panel.
@@ -219,15 +181,6 @@ p { margin: 0; }
     flex-grow: 3.5;
 
     @media #{$beside} { flex-grow: 5.5; }
-  }
-
-  @media #{$strip} {
-    --cut: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
-    flex: none;
-
-    & + & { margin: var(--overlap) 0 0; }
-    &.is-first,
-    &.is-last { --cut: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
   }
 }
 
@@ -259,12 +212,6 @@ p { margin: 0; }
       }
     }
   }
-
-  @media #{$strip} {
-    height: 9rem;
-
-    .is-open > & { height: auto; }
-  }
 }
 
 // Behind the button, which covers the whole panel.
@@ -293,16 +240,6 @@ p { margin: 0; }
       margin-top: 0;
       object-position: 50%;
       clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-    }
-  }
-
-  @media #{$strip} {
-    width: 46%;
-
-    .is-open & {
-      flex: none;
-      width: 100%;
-      height: clamp(12.5rem, 40vw, 20rem);
     }
   }
 }
@@ -351,40 +288,18 @@ p { margin: 0; }
 
   .client.is-open & {
     min-height: 0;
-    padding: 1rem calc(var(--slant) + 0.5rem) 0 2.5rem;
+    padding: 1rem calc(var(--slant) + 0.5rem) 0 var(--start);
     background-color: var(--color-paper);
     color: var(--color-text);
     cursor: default;
 
     &::after { display: none; }
   }
-  .client.is-open.is-first & { padding-left: 1.75rem; }
 
   @media #{$beside} {
-    .client.is-open &,
-    .client.is-open.is-first & {
+    .client.is-open & {
       padding: 0.75rem calc(var(--slant) + 0.25rem) 0 var(--inset);
       border-top: 0;
-    }
-  }
-
-  @media #{$strip} {
-    .client & {
-      width: 54%;
-      height: 9rem;
-      margin-left: 46%;
-      padding: var(--slant) 0.75rem 0.5rem 0.875rem;
-      border-top: 0;
-      border-left: var(--line) solid var(--color-ink);
-    }
-    .client.is-open &,
-    .client.is-open.is-first & {
-      width: 100%;
-      height: auto;
-      margin-left: 0;
-      padding: 0.875rem 1rem 0;
-      border-top: var(--line) solid var(--color-ink);
-      border-left: 0;
     }
   }
 }
@@ -402,17 +317,11 @@ p { margin: 0; }
 
     @media #{$beside} { font-size: clamp(2.25rem, min(4vw, 10.5svh - 1.6rem), 7.5rem); }
   }
-
-  @media #{$strip} {
-    .client:not(.is-open) & { font-size: 1.25rem; }
-  }
 }
 
 .toggle-sector {
   font-size: max(0.9375rem, 0.85 * var(--body));
   font-weight: 500;
-
-  @media #{$strip} { font-size: 0.875rem; }
 
   // Open, the headline says it better; the name of the button keeps it.
   .is-open & {
@@ -428,10 +337,8 @@ p { margin: 0; }
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 0.5rem calc(var(--slant) + 1rem) 1.5rem 2.5rem;
+  padding: 0.5rem calc(var(--slant) + 1rem) 1.5rem var(--start);
   background-color: var(--color-paper);
-
-  .client.is-first & { padding-left: 1.75rem; }
 
   // What was done at the top, the stack at the foot.
   @media #{$beside} {
@@ -440,11 +347,10 @@ p { margin: 0; }
       padding: 0.5rem calc(var(--slant) + 0.25rem) 1rem var(--inset);
     }
   }
-
-  @media #{$strip} {
-    .client.is-open & { padding: 0.5rem 1rem calc(var(--slant) + 0.75rem); }
-  }
 }
+
+// The box that holds a panel's art and name, in a column.
+.tile { display: contents; }
 
 .detail-headline {
   font-size: 1.1875rem;
@@ -489,5 +395,149 @@ p { margin: 0; }
     margin-top: auto;
     padding-top: 0.625rem;
     border-top: var(--line-thin) solid var(--color-ink);
+  }
+}
+
+// --- In a column ---
+// The clients are the stops of one line, under their employer's dates. The open one is red
+// and unfolds in its place, so that its story hangs from its name with the others in sight.
+@media #{$strip} {
+  .strip {
+    --body: 1.0625rem;
+    --band-type: 1rem;
+    --stop: clamp(2.75rem, 7vw, 4rem);
+    --node: 1rem;
+    --branch: 1.625rem;
+    --track: 0.375rem;
+    position: relative;
+    display: block;
+    flex: none;
+
+    // The line, down to the last stop.
+    &::before {
+      position: absolute;
+      inset: 0.5rem auto calc(var(--stop) / 2) calc((var(--node) - var(--track)) / 2);
+      width: var(--track);
+      background-color: var(--color-text);
+      content: '';
+    }
+  }
+
+  .job,
+  .clients { display: block; }
+
+  .job + .job { margin: 0.75rem 0 0; }
+
+  .job-head {
+    position: relative;
+    height: auto;
+    border: 0;
+    background: none;
+
+    .job > &,
+    .job + .job > & { margin: 0; }
+    :host-context([data-turn='client']) & { view-transition-name: none; }
+  }
+
+  .job-label {
+    align-items: center;
+    background: none;
+
+    .caption { border-width: var(--line); }
+  }
+
+  .job-who {
+    overflow: visible;
+
+    > * { height: auto; }
+  }
+
+  .client {
+    --cut: none;
+    margin: 0.375rem 0 0 var(--branch);
+    // Scrolled into view clear of the bars.
+    scroll-margin-block: calc(var(--page-top) + var(--space-2)) calc(var(--tabbar-h) + var(--space-2));
+
+    &.is-first,
+    &.is-last { --cut: none; }
+    & + & { margin-left: var(--branch); }
+
+    // Its stop on the line, and the branch from there.
+    &::before,
+    &::after {
+      position: absolute;
+      top: calc(var(--line) + var(--stop) / 2);
+      translate: 0 -50%;
+      content: '';
+    }
+    &::before {
+      z-index: 1;
+      left: calc(-1 * var(--branch));
+      width: var(--node);
+      height: var(--node);
+      border: var(--line) solid var(--color-text);
+      border-radius: 50%;
+      background-color: var(--color-paper);
+    }
+    &::after {
+      left: calc(var(--node) - var(--branch));
+      width: calc(var(--branch) - var(--node));
+      height: var(--track);
+      background-color: var(--color-text);
+    }
+    &.is-open::before { background-color: var(--color-accent-solid); }
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    isolation: isolate;
+    min-height: var(--stop);
+    background-color: var(--color-press);
+
+    .is-open & { background-color: var(--color-accent-solid); }
+  }
+
+  .client .art {
+    position: absolute;
+    width: calc(1.3 * var(--stop));
+    height: 100%;
+    min-height: 0;
+  }
+
+  .name {
+    display: flex;
+    flex: 1;
+    margin-left: calc(1.3 * var(--stop));
+  }
+
+  .name > .toggle.toggle {
+    min-height: 0;
+    padding: 0.25rem 0.625rem;
+    border-top: 0;
+    border-left: var(--line) solid var(--color-ink);
+    background: none;
+    font-size: clamp(1.0625rem, 4.6vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--color-text);
+
+    &[aria-expanded='true'] { color: var(--color-on-accent); }
+  }
+
+  .toggle > .toggle-client { font: inherit; }
+
+  .toggle-sector {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .client.is-open .detail {
+    padding: 0.625rem 0.875rem 0.875rem;
+    border-top: var(--line) solid var(--color-ink);
   }
 }

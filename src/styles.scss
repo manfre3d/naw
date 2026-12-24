@@ -153,7 +153,6 @@ hr {
   --strip-slant: clamp(2.25rem, 8svh, 5rem);
 
   @media (max-width: 1240px) { --strip-slant: 2rem; }
-  @media #{$strip} { --strip-slant: 1.375rem; }
 
   // A page slides over the one before; a change inside a page only fades.
   --turn-duration: 520ms;
@@ -556,8 +555,9 @@ a {
   --cut-first: polygon(0 0, 100% 0, calc(100% - var(--strip-slant)) 100%, 0 100%);
   --cut-last: polygon(var(--strip-slant) 0, 100% 0, 100% 100%, 0 100%);
 
+  // In a column they are not slanted, and each has its stop on the line at its left.
   @media #{$strip} {
-    --cut: polygon(0 var(--strip-slant), 100% 0, 100% calc(100% - var(--strip-slant)), 0 100%);
+    --cut: inset(0 0 0 -2rem);
     --cut-first: var(--cut);
     --cut-last: var(--cut);
   }
@@ -566,6 +566,12 @@ a {
   &::view-transition-old(bar) { display: none; }
   &::view-transition-new(.page),
   &::view-transition-new(bar) { animation: none; }
+  // Where the page scrolls to the client, all of it moves as one with the panels.
+  &::view-transition-group(.page),
+  &::view-transition-group(bar) {
+    animation-duration: 460ms;
+    animation-timing-function: var(--ease-turn);
+  }
 
   // An employer's band is drawn here again: the line keeps its weight as the width changes.
   &::view-transition-group(.band),

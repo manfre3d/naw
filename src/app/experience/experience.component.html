@@ -13,7 +13,7 @@
         <h3 class="job-head" [id]="jobId">
           <span class="job-label">
             <span class="caption">{{ job.period }}</span>{{ ' ' }}
-            <span class="job-who"><span class="job-company">{{ job.company }}</span>{{ ' ' }}<span class="job-role">{{ job.role }}</span></span>
+            <span class="job-who"><span class="job-company">{{ job.company }}</span>@if (job.note) {{{ ' ' }}<span class="job-note">{{ job.note }}</span>}</span>
           </span>
         </h3>
         <div class="clients">
@@ -23,15 +23,17 @@
             <div class="client" [class.is-open]="shown" [class.is-first]="firstJob && $first" [class.is-last]="lastJob && $last"
               [style.--turn-name]="'client-panel-' + e.slug">
               <div class="frame">
-                <img class="art" [src]="e.art" alt="" width="600" height="600" loading="lazy" decoding="async" />
-                <h4 class="name">
-                  <!-- One client is always open: its button has nothing left to do. -->
-                  <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="open(e.slug)"
-                    [attr.aria-expanded]="shown" [attr.aria-disabled]="shown ? 'true' : null" [attr.aria-controls]="detailId">
-                    <span class="toggle-client">{{ shown ? e.client : (e.shortName ?? e.client) }}</span>{{ ' ' }}
-                    <span class="toggle-sector">{{ e.sector }}</span>
-                  </button>
-                </h4>
+                <div class="tile">
+                  <img class="art" [src]="e.art" alt="" width="600" height="600" loading="lazy" decoding="async" />
+                  <h4 class="name">
+                    <!-- One client is always open: its button has nothing left to do. -->
+                    <button type="button" class="toggle" [id]="'client-toggle-' + e.slug" (click)="open(e.slug)"
+                      [attr.aria-expanded]="shown" [attr.aria-disabled]="shown ? 'true' : null" [attr.aria-controls]="detailId">
+                      <span class="toggle-client">{{ shown ? e.client : (e.shortName ?? e.client) }}</span>{{ ' ' }}
+                      <span class="toggle-sector">{{ e.sector }}</span>
+                    </button>
+                  </h4>
+                </div>
                 <!-- No box of its own: a hidden="until-found" one keeps it -->
                 <article class="detail" [id]="detailId" [attr.aria-labelledby]="'client-toggle-' + e.slug"
                   [attr.hidden]="shown ? null : 'until-found'" (beforematch)="reveal($event, e.slug)">

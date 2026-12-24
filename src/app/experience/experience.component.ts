@@ -15,9 +15,9 @@ interface Job extends ExperienceElement {
 }
 
 // A strip of panels, one per client, latest first, under a band per employer with the
-// dates: all in sight, one of them open,
-// addressed #experience/<client>. Opening a client rewrites the address in place,
-// adding no history entry.
+// dates: all in sight, one of them open, addressed #experience/<client>. Where there is no
+// room for a strip they are the stops of one line, and the open one unfolds in its place.
+// Opening a client rewrites the address in place, adding no history entry.
 @Component({
   selector: 'app-experience',
   standalone: true,
@@ -54,14 +54,19 @@ export class ExperienceComponent {
   );
 
   constructor() {
-    // Where the panels are in a column, a client opened by a link may be below it, and one opened
-    // by its button moves up when the client above it closes: bring it into view.
+    // On the line a client opened by a link may be out of sight, and one opened by its button
+    // moves up when the one above it closes: bring it into view.
     afterRenderEffect(() => {
       const slug = this.addressed();
-      const strip = this.host.nativeElement.querySelector('.strip');
-      if (!slug || !strip || getComputedStyle(strip).flexDirection !== 'column') return;
-      strip.querySelector(`#client-${slug}`)?.parentElement?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      if (!slug || !this.inColumn()) return;
+      this.host.nativeElement.querySelector(`#client-${slug}`)?.closest('.client')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
+  }
+
+  // One line of clients from top to bottom, instead of a strip.
+  private inColumn(): boolean {
+    const strip = this.host.nativeElement.querySelector('.strip');
+    return !!strip && getComputedStyle(strip).display === 'block';
   }
 
   protected open(slug: string): void {

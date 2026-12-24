@@ -15,13 +15,12 @@ const mockSection: ExperienceSection = {
   elements: [
     {
       company: 'Now Co',
-      role: 'Engineer',
       period: '2026 – now',
       projects: [{ client: 'Avio Aero', art: 'avio.svg', headline: 'Engine app', sector: 'Aerospace', stack: ['Java', 'Angular'], description: 'Engine work.' }]
     },
     {
       company: 'Then Co',
-      role: 'Developer',
+      note: 'for Other Co',
       period: '2022 – 2025',
       projects: [
         { client: 'BPER Banca', shortName: 'BPER', art: 'bper.svg', headline: 'ESB', sector: 'Banking', stack: ['Kafka', 'Docker'], description: 'Middleware.', result: { value: 'Over 50%', text: 'less time' } },
@@ -35,6 +34,7 @@ describe('ExperienceComponent', () => {
   let fixture: ComponentFixture<ExperienceComponent>;
   let el: HTMLElement;
   let nav: StageNav;
+  let turns: Turn[];
 
   const text = (n: Element) => n.textContent!.replace(/\s+/g, ' ').trim();
   const details = () => Array.from(el.querySelectorAll<HTMLElement>('.detail'));
@@ -49,9 +49,10 @@ describe('ExperienceComponent', () => {
   };
 
   beforeEach(async () => {
+    turns = [];
     await TestBed.configureTestingModule({
       imports: [ExperienceComponent],
-      providers: [StageNav, { provide: PageTurn, useValue: { run: (_: Turn, change: () => void) => change() } }]
+      providers: [StageNav, { provide: PageTurn, useValue: { run: (turn: Turn, change: () => void) => { turns.push(turn); change(); } } }]
     })
     .compileComponents();
 
@@ -81,8 +82,8 @@ describe('ExperienceComponent', () => {
     expect(text(detail.querySelector('.detail-result')!)).toBe('Over 50% less time');
   });
 
-  it('groups the clients by employer, with the dates and the role once', () => {
-    expect(jobs().map((j) => text(j.querySelector('h3')!))).toEqual(['2026 – now Now Co Engineer', '2022 – 2025 Then Co Developer']);
+  it('groups the clients by employer, with the dates and the note once', () => {
+    expect(jobs().map((j) => text(j.querySelector('h3')!))).toEqual(['2026 – now Now Co', '2022 – 2025 Then Co for Other Co']);
     expect(jobs().map((j) => j.querySelectorAll('.client').length)).toEqual([1, 2]);
     expect(jobs().map((j) => j.classList.contains('has-open'))).toEqual([true, false]);
     show('#experience/faber');
@@ -95,18 +96,18 @@ describe('ExperienceComponent', () => {
     expect(visible()[0].querySelector('.detail-result')).toBeNull();
   });
 
-  it('brings into view the client the address names, where the panels are in a column', () => {
+  it('brings into view the client the address names, where they are in a column', () => {
     const scroll = spyOn(Element.prototype, 'scrollIntoView');
     show('#experience');
     expect(scroll).not.toHaveBeenCalled();
     const strip = el.querySelector<HTMLElement>('.strip')!;
-    strip.style.flexDirection = 'row';
+    strip.style.display = 'flex';
     show('#experience/bper-banca');
     expect(scroll).not.toHaveBeenCalled();
-    strip.style.flexDirection = 'column';
+    strip.style.display = 'block';
     show('#experience/faber');
     expect(scroll).toHaveBeenCalledOnceWith({ block: 'nearest', behavior: 'instant' });
-    expect(scroll.calls.mostRecent().object as unknown as Element).toBe(details()[2].parentElement!);
+    expect(scroll.calls.mostRecent().object as unknown as Element).toBe(details()[2].closest('.client')!);
   });
 
   it('falls back to the latest for an unknown client or another topic', () => {
@@ -153,6 +154,11 @@ describe('ExperienceComponent', () => {
       expect(visible().map(clientOf)).toEqual(['Faber']);
       expect(nav.item()).toBe('faber');
       expect(replaceState).toHaveBeenCalledWith(history.state, '', `${location.pathname}${location.search}#experience/faber`);
+    });
+
+    it('slides the panels to open another client', () => {
+      toggles()[1].click();
+      expect(turns).toEqual(['client']);
     });
 
     it('opens the client a deep link names', () => {
