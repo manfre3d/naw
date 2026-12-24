@@ -21,7 +21,7 @@ Deployment is automatic: push to `master` triggers the GitHub Actions workflow, 
 
 ## Architecture
 
-This is an Angular 22 SSR portfolio site: the portfolio is one page, a single screen whose topics switch in place (see Stage below), plus two legal pages (`privacy/`, `terms/`). Each is prerendered twice: English at the root, Italian under `/it/`. Links between these pages are plain `<a href>` (full page loads of prerendered HTML), not `routerLink`; in-page navigation is plain `#section` anchors: the hash is the active topic. The router uses no scroll options on purpose: with `scrollPositionRestoration` on, a hash click (a `popstate` for the router) would jump to the top.
+This is an Angular 22 SSR portfolio site: the portfolio is one page, a single screen whose topics switch in place (see Stage below), plus two legal pages (`privacy/`, `terms/`) and a 404 page. Each but the last is prerendered twice: English at the root, Italian under `/it/`. Links between these pages are plain `<a href>` (full page loads of prerendered HTML), not `routerLink`; in-page navigation is plain `#section` anchors: the hash is the active topic. The router uses no scroll options on purpose: with `scrollPositionRestoration` on, a hash click (a `popstate` for the router) would jump to the top.
 
 ### Data-driven rendering
 
@@ -79,6 +79,10 @@ The address decides the language (`LanguageService`): nothing is stored, and the
 ### Legal pages
 
 `LegalPageComponent` (lazy, routes `privacy` and `terms`, picked via route `data.doc`) renders `src/legal.{en,it}.json` (interfaces in `src/app/models/legal.model.ts`). It sets `robots: noindex`; these pages stay out of `sitemap.xml`. The texts describe what the site actually does (GitHub Pages hosting logs, no cookies/analytics, nothing saved in the browser, email contact): if you add a third-party request, a form, analytics or a new storage key, update both privacy files and their `updated` date in the same change. The terms' Credits section names what comes from others (3D models, fonts, libraries): keep it true when an asset or a font changes. Its licence file, `3rdpartylicenses.txt`, is written by the build and copied next to the site by the `postbuild` script, so only `npm run build` gives a site that has it. The IT/EN switch is `SiteControlsComponent`, shared by the header and the legal pages.
+
+### Unknown addresses
+
+GitHub Pages answers every address without a page with the site's `404.html`. It is `NotFoundComponent` (lazy, routes `404` and `**`), prerendered at `/404` and moved to `404.html` by the `postbuild` script, so only `npm run build` gives a site that has it. The one file is prerendered in English; under `/it/` the app shows it in Italian once it runs.
 
 ### Key services
 

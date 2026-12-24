@@ -105,4 +105,17 @@ for (const page of ['privacy/', 'terms/', 'it/privacy/', 'it/terms/']) {
   await sleep(500);
   check(page, await evaluate(`document.querySelector('h1').textContent.length > 3 && document.documentElement.scrollWidth <= innerWidth`));
 }
+for (const [address, lang] of [['no-such-page', 'en'], ['no/such/page/', 'en'], ['it/nessuna/pagina', 'it']]) {
+  for (const [width, height] of SIZES) {
+    await browser.size(width, height);
+    await browser.navigate(`${server.url}/${address}`);
+    await sleep(700);
+    check(`${width} ${address}: the site's own 404, in its language, with a way back`, await evaluate(`(async () => {
+      const { status } = await fetch(location.href);
+      const back = document.querySelector('main .btn-primary');
+      return status === 404 && document.documentElement.lang === '${lang}' && document.querySelector('.figure').naturalWidth > 0
+        && new URL(back.href).pathname === '${lang === 'it' ? '/it/' : '/'}' && document.documentElement.scrollWidth <= innerWidth;
+    })()`));
+  }
+}
 await finish();

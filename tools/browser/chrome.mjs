@@ -18,14 +18,17 @@ const TYPES = {
 
 export const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-// Serves the last build on a free port, as GitHub Pages does: files and folder indexes, no fallback,
+// Serves the last build on a free port, as GitHub Pages does: files and folder indexes, 404.html for the rest,
 // and files of no known type gzipped on the way, with no length (the scene's meshes).
 export async function serve(root = DIST, port = 0) {
   if (!existsSync(join(root, 'index.html'))) throw new Error(`No site in ${root}: run "npm run build" first`);
   const server = createServer((request, response) => {
     let file = join(root, normalize(decodeURIComponent(new URL(request.url, 'http://x').pathname)));
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-    if (!existsSync(file)) return void response.writeHead(404).end();
+    if (!existsSync(file)) {
+      response.writeHead(404, { 'content-type': TYPES['.html'] });
+      return void createReadStream(join(root, '404.html')).pipe(response);
+    }
     const type = TYPES[extname(file)];
     if (!type && /gzip/.test(request.headers['accept-encoding'] ?? '')) {
       response.writeHead(200, { 'content-type': 'application/octet-stream', 'content-encoding': 'gzip' });
