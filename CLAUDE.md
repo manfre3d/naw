@@ -11,7 +11,7 @@ npx ng test --watch=false --browsers=ChromeHeadless   # unit tests; --include='*
 node tools/browser/tour.mjs                           # the built site in a real browser
 ```
 
-Deployment is automatic: push to `master` triggers the GitHub Actions workflow, which builds with `--base-href=/` and deploys to GitHub Pages, at https://manfredipiraino.com.
+Deployment is automatic: push to `master` triggers the GitHub Actions workflow, which runs the unit tests (a failure stops the deploy), builds with `--base-href=/` and deploys to GitHub Pages, at https://manfredipiraino.com.
 
 ### Before saying it works
 
